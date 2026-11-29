@@ -1729,3 +1729,157 @@ textarea{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
   .card.tool-shell .nav nav a,.theme-segment{transition:none}
 }
+
+
+/* FINAL RESPONSIVE LAYOUT — centered content and reference-led mobile structure */
+html, body, #root { width:100%; min-width:320px; }
+body { overflow-x:hidden; }
+.app { width:100%; min-width:320px; overflow-x:clip; }
+.app > main { width:100%; max-width:1160px; margin-inline:auto; display:flex; flex-direction:column; align-items:center; }
+main > .toolwrap { order:1; width:100%; max-width:1160px; margin-inline:auto; }
+main > .hero { order:2; width:100%; max-width:1050px; margin-inline:auto; }
+main > .band, main > .prose { width:100%; margin-inline:auto; }
+.card.tool-shell { width:100%; overflow:visible; }
+.tool { min-width:0; }
+.editor, .panel, .visitor-clock > * { min-width:0; }
+textarea { display:block; width:100%; max-width:100%; resize:vertical; }
+.actions, .grid, .features { min-width:0; }
+.tile, .feat { min-width:0; overflow-wrap:anywhere; }
+
+/* Header: brand left, theme and menu right */
+.card.tool-shell .nav {
+  display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between;
+  gap:12px; min-width:0; background:#12345d; padding:12px 20px;
+}
+.card.tool-shell .logo { flex:0 1 auto; min-width:0; }
+.card.tool-shell .logo img { width:164px; height:auto; max-width:100%; object-fit:contain; }
+.card.tool-shell .nav-tools { display:flex; align-items:center; gap:9px; flex:none; }
+.card.tool-shell .nav-tools .menu-btn { display:none; }
+.card.tool-shell .nav .site-nav { margin-left:auto; }
+
+/* Local date/time panel */
+.visitor-clock { min-width:0; }
+.visitor-current-tool { display:flex; flex-direction:column; min-width:0; }
+.visitor-current-tool strong, .visitor-location strong { overflow-wrap:anywhere; }
+
+/* Desktop and laptop */
+@media (min-width:901px) {
+  .card.tool-shell .nav { gap:18px; }
+  .tool { grid-template-columns:minmax(0,1.22fr) minmax(300px,.9fr); }
+  .visitor-clock { display:flex; }
+}
+
+/* Tablet */
+@media (min-width:601px) and (max-width:900px) {
+  .toolwrap { padding-inline:20px; }
+  .card.tool-shell .nav { flex-wrap:wrap; }
+  .card.tool-shell .nav .menu-btn { display:grid; }
+  .card.tool-shell .nav .site-nav {
+    display:none; order:3; flex-basis:100%; flex-direction:column; align-items:stretch;
+    padding:10px 0 0; margin:0; background:#12345d;
+  }
+  .card.tool-shell .nav .site-nav.open { display:flex; }
+  .tool { grid-template-columns:minmax(0,1fr); }
+  .visitor-clock { display:grid; grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) auto; }
+}
+
+/* Phones: keep the complete dashboard centered, compact and readable */
+@media (max-width:600px) {
+  .app > main { max-width:430px; }
+  main > .toolwrap { width:100%; max-width:430px; padding:10px 10px 22px; }
+  .card.tool-shell { border-radius:18px; }
+  .card.tool-shell .nav {
+    min-height:68px; padding:9px 10px; gap:8px; flex-wrap:nowrap;
+    border-radius:18px 18px 0 0;
+  }
+  .card.tool-shell .logo { flex:1 1 auto; }
+  .card.tool-shell .logo img { width:clamp(128px,37vw,164px); height:auto; }
+  .card.tool-shell .nav-tools { gap:7px; }
+  .card.tool-shell .nav-tools .menu-btn {
+    display:grid; width:40px; height:40px; flex:none;
+    border:1px solid rgba(255,255,255,.55); color:#fff; background:rgba(255,255,255,.12);
+  }
+  .card.tool-shell .nav .site-nav {
+    display:none; order:3; flex:0 0 100%; flex-direction:column; align-items:stretch;
+    gap:3px; margin:0; padding:9px 0 2px; background:#12345d;
+    border-top:1px solid rgba(255,255,255,.22);
+  }
+  .card.tool-shell .nav .site-nav.open { display:flex; }
+  .card.tool-shell .nav nav a { min-height:40px; padding:8px 12px; color:#fff; }
+  .theme-segmented { padding:3px; gap:2px; }
+  .theme-segment { min-height:34px; padding:5px 8px; gap:4px; font-size:.66rem; }
+  .theme-segment svg { width:14px; height:14px; }
+
+  .visitor-clock {
+    display:grid; grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) auto;
+    grid-template-areas:
+      "clockicon clockcopy clockcopy clockcopy"
+      "tool tool location live";
+    align-items:center; gap:8px 9px;
+    margin:12px 10px 0; padding:11px 10px;
+    border-radius:14px;
+  }
+  .visitor-clock-icon { grid-area:clockicon; width:34px; height:34px; font-size:1.45rem; }
+  .visitor-clock-copy { grid-area:clockcopy; min-width:0; }
+  .visitor-current-tool { grid-area:tool; gap:2px; }
+  .visitor-location {
+    grid-area:location; margin:0; padding:0 0 0 9px;
+    border:0; border-left:1px solid #dce6f4; gap:2px;
+  }
+  .visitor-live { grid-area:live; margin:0; align-self:center; font-size:.68rem; }
+  .visitor-eyebrow { font-size:.56rem; letter-spacing:.075em; }
+  .visitor-time { font-size:1.12rem; }
+  .visitor-date, .visitor-location>span:last-child, .visitor-current-tool>span:last-child { font-size:.68rem; }
+  .visitor-current-tool strong, .visitor-location strong { font-size:.8rem; line-height:1.25; }
+
+  .tool { display:grid; grid-template-columns:minmax(0,1fr); gap:13px; padding:14px 12px; }
+  .editor-top {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);
+    align-items:center; gap:8px; margin-bottom:10px;
+  }
+  .editor-top>label { font-size:.9rem; }
+  .dirpick { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:7px; font-size:.72rem; }
+  .dirpick select { width:100%; min-width:0; min-height:38px; }
+  textarea { min-height:220px; padding:13px; border-radius:13px; font-size:.92rem; }
+  .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .btn { width:100%; min-width:0; min-height:41px; padding:8px 5px; font-size:.78rem; }
+  .panel { gap:9px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .tile { min-height:67px; padding:8px 6px; }
+  .tile strong { font-size:1.3rem; }
+  .tile .lbl { font-size:.6rem; }
+  .tile.big { min-height:72px; }
+  .tile.big strong { font-size:1.6rem; }
+
+  main > .hero { max-width:430px; padding:8px 18px 25px; }
+  .hero h1 { font-size:1.65rem; line-height:1.15; }
+  .hero p { font-size:.88rem; }
+  .pills { gap:7px 10px; }
+  .pill { font-size:.7rem; }
+  main > .band, main > .prose { padding-inline:16px; }
+  .features { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Narrow phones */
+@media (max-width:380px) {
+  main > .toolwrap { padding-inline:7px; }
+  .card.tool-shell .nav { padding-inline:8px; gap:5px; }
+  .card.tool-shell .logo img { width:clamp(116px,35vw,135px); }
+  .theme-segment { padding-inline:6px; font-size:.61rem; }
+  .card.tool-shell .nav-tools { gap:5px; }
+  .card.tool-shell .nav-tools .menu-btn { width:36px; height:36px; }
+  .visitor-clock { grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) auto; gap:7px; padding:9px 8px; }
+  .visitor-clock-icon { width:30px; height:30px; }
+  .visitor-current-tool strong, .visitor-location strong { font-size:.73rem; }
+  .visitor-live { font-size:.62rem; }
+  .tool { padding-inline:9px; }
+  .editor-top { grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); }
+  .dirpick { grid-template-columns:1fr; gap:3px; }
+  textarea { min-height:205px; }
+}
+
+/* Large screens: center the whole site and avoid stretched content */
+@media (min-width:1367px) {
+  .app > main { max-width:1200px; }
+  main > .toolwrap { max-width:1160px; }
+}
