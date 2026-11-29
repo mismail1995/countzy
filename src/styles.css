@@ -1043,3 +1043,12 @@ footer{border-color:#e1e9f5;color:#74839a}
   .features{grid-template-columns:1fr}
   .hero{padding:12px 20px 28px}
 }
+
+
+/* FIX: Keep every main section in the intended visual order.
+   The tool dashboard comes first, followed by the hero, features, guide and FAQ. */
+main > .toolwrap{order:1}
+main > .hero{order:2}
+main > .band{order:3}
+main > .prose:not(#faq){order:4}
+main > #faq{order:5}
