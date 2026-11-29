@@ -134,10 +134,10 @@ export default function App() {
         <Logo />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-          <a href="/essay-word-counter/">Essay</a>
-          <a href="/sentence-counter/">Sentences</a>
-          <a href="/character-counter/">Characters</a>
-          <a href="/read-time-calculator/">Read time</a>
+          <a href="/essay-word-counter.html">Essay</a>
+          <a href="/sentence-counter.html">Sentences</a>
+          <a href="/character-counter.html">Characters</a>
+          <a href="/read-time-calculator.html">Read time</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div className="nav-tools">
