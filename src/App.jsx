@@ -53,26 +53,31 @@ const FEATURES = [
 const n = (v) => v.toLocaleString('en-US')
 
 export default function App() {
-  const page = SEO_PAGES[window.location.pathname] || null
+  // Cloudflare serves essay-word-counter.html at /essay-word-counter (no trailing slash); Apache uses the slash.
+  // Normalise so both resolve to the same page and the same canonical URL (with the slash).
+  const path = window.location.pathname.replace(/\.html$/, '').replace(/\/?$/, '/')
+  const page = SEO_PAGES[path] || null
   useEffect(() => {
     if (!page) return
     document.title = page.title
     const description = document.querySelector('meta[name=\"description\"]')
     if (description) description.content = page.description
     const canonical = document.querySelector('link[rel=\"canonical\"]')
-    if (canonical) canonical.href = `https://countzy.com${window.location.pathname}`
+    if (canonical) canonical.href = `https://countzy.com${path}`
     const ogTitle = document.querySelector('meta[property=\"og:title\"]')
     if (ogTitle) ogTitle.content = page.title
     const ogDescription = document.querySelector('meta[property=\"og:description\"]')
     if (ogDescription) ogDescription.content = page.description
     const ogUrl = document.querySelector('meta[property=\"og:url\"]')
-    if (ogUrl) ogUrl.content = `https://countzy.com${window.location.pathname}`
-  }, [page])
+    if (ogUrl) ogUrl.content = `https://countzy.com${path}`
+  }, [page, path])
   const [text, setText] = useState('')
   const [dir, setDir] = useState('auto')
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [msg, setMsg] = useState('')
   const [announce, setAnnounce] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuBtnRef = useRef(null)
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text), [text])
@@ -91,6 +96,16 @@ export default function App() {
   }, [text, s])
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
+
+  // Mobile menu: close with Escape (and return focus to the button) or when the screen grows to desktop width.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
+    const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false) }
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
+  }, [menuOpen])
 
   const flash = (m) => {
     clearTimeout(toastTimer.current)
@@ -117,17 +132,24 @@ export default function App() {
       <a className="skip" href="#counter">Skip to the word counter</a>
       <header className="nav">
         <Logo />
-        <nav aria-label="Main">
+        <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-          <a href="/essay-word-counter.html">Essay</a>
-          <a href="/sentence-counter.html">Sentences</a>
-          <a href="/character-counter.html">Characters</a>
-          <a href="/read-time-calculator.html/">Read time</a>
+          <a href="/essay-word-counter/">Essay</a>
+          <a href="/sentence-counter/">Sentences</a>
+          <a href="/character-counter/">Characters</a>
+          <a href="/read-time-calculator/">Read time</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
-        </button>
+        <div className="nav-tools">
+          <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+          </button>
+          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </header>
 
       <main>
@@ -207,7 +229,7 @@ export default function App() {
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
             <li><a href="/essay-word-counter/">Essay word counter</a> for checking assignment length.</li>
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
-            <li><a href="/read-time-calculator.html">Online character count</a> for character limits.</li>
+            <li><a href="/character-counter/">Online character count</a> for character limits.</li>
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
           </ul>
         </section>
@@ -218,7 +240,16 @@ export default function App() {
         </section>
       </main>
 
-      <footer>© {new Date().getFullYear()} Countzy. Free online text tools.</footer>
+      <footer>
+        <nav className="footer-links" aria-label="Footer">
+          <a href="/">Word counter</a>
+          <a href="/essay-word-counter/">Essay word counter</a>
+          <a href="/sentence-counter/">Sentence counter</a>
+          <a href="/character-counter/">Character counter</a>
+          <a href="/read-time-calculator/">Read time calculator</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Countzy. Free online text tools.</p>
+      </footer>
     </div>
   )
 }
