@@ -1274,3 +1274,53 @@ main > #faq{order:5}
 [data-theme="light"] .visitor-current-tool strong{color:#172747 !important}
 [data-theme="light"] .visitor-current-tool>span:last-child{color:#526783 !important}
 @media(max-width:700px){.visitor-current-tool{flex-basis:calc(50% - 10px);padding:8px 0 0;border-left:0}.visitor-location{margin-left:0;padding-left:0;border-left:0}}
+
+
+/* Header refinement: tighter left edge and a dedicated contrast surface for the logo */
+.card.tool-shell .nav{
+  padding-left:14px !important;
+}
+.card.tool-shell .logo{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 12px;
+  min-height:58px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ffffff 0%,#eaf4ff 100%);
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 3px 12px rgba(4,28,76,.18),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.card.tool-shell .logo img{
+  width:190px;
+  max-height:48px;
+  height:auto;
+  object-fit:contain;
+  border-radius:0;
+  filter:none;
+}
+/* Keep the logo badge distinct in dark mode without changing the rest of the theme */
+[data-theme="dark"] .card.tool-shell .logo{
+  background:linear-gradient(135deg,#f5f9ff 0%,#dcecff 100%) !important;
+  border-color:#7fb7ff !important;
+  box-shadow:0 3px 14px rgba(0,0,0,.38),0 0 0 1px rgba(73,151,255,.16);
+}
+[data-theme="dark"] .card.tool-shell .logo img{
+  opacity:1;
+  filter:none;
+}
+[data-theme="light"] .card.tool-shell .logo{
+  background:linear-gradient(135deg,#ffffff 0%,#e8f3ff 100%) !important;
+  border-color:#c8e0ff !important;
+}
+@media(max-width:900px){
+  .card.tool-shell .nav{padding-left:11px !important}
+  .card.tool-shell .logo{padding:5px 9px;min-height:52px}
+  .card.tool-shell .logo img{width:166px;max-height:43px}
+}
+@media(max-width:600px){
+  .card.tool-shell .nav{padding-left:9px !important}
+  .card.tool-shell .logo{padding:4px 8px;min-height:46px;border-radius:12px}
+  .card.tool-shell .logo img{width:145px;max-height:38px}
+}
