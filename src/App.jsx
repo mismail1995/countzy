@@ -122,7 +122,7 @@ export default function App() {
           <a href="/essay-word-counter.html">Essay</a>
           <a href="/sentence-counter.html">Sentences</a>
           <a href="/character-counter.html">Characters</a>
-          <a href="/read-time-calculator/">Read time</a>
+          <a href="/read-time-calculator.html/">Read time</a>
           <a href="#faq">FAQ</a>
         </nav>
         <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
