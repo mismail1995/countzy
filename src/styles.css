@@ -159,3 +159,34 @@ footer p{margin:0}
 .app-error-card p{color:var(--muted,#52627d);line-height:1.65}
 .app-error-card button{padding:12px 20px;border:0;border-radius:999px;background:var(--blue,#1560e8);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .app-error-card a:focus-visible,.app-error-card button:focus-visible{outline:3px solid var(--teal,#0f766e);outline-offset:3px}
+
+/* Brand and interaction hover feedback */
+.logo,
+.nav nav a,
+.icon-btn,
+.btn {
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, filter .18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover .wordmark { color: var(--link); }
+  .nav nav a:hover {
+    color: var(--link);
+    border-bottom-color: var(--teal);
+  }
+  .icon-btn:hover {
+    border-color: var(--link);
+    background: var(--surface);
+    box-shadow: 0 4px 14px rgba(21,96,232,.14);
+  }
+  .btn:not(:disabled):hover {
+    border-color: var(--link);
+    background: var(--bg);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(11,31,77,.10);
+  }
+  .btn.primary:not(:disabled):hover {
+    background: #0f50c7;
+    border-color: #0f50c7;
+    color: #fff;
+  }
+}
