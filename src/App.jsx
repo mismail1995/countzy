@@ -119,9 +119,9 @@ export default function App() {
         <Logo />
         <nav aria-label="Main">
           <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-          <a href="/essay-word-counter/">Essay</a>
-          <a href="/sentence-counter/">Sentences</a>
-          <a href="/character-counter/">Characters</a>
+          <a href="/essay-word-counter.html">Essay</a>
+          <a href="/sentence-counter.html">Sentences</a>
+          <a href="/character-counter.html">Characters</a>
           <a href="/read-time-calculator/">Read time</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -207,7 +207,7 @@ export default function App() {
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
             <li><a href="/essay-word-counter/">Essay word counter</a> for checking assignment length.</li>
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
-            <li><a href="/character-counter/">Online character count</a> for character limits.</li>
+            <li><a href="/read-time-calculator.html">Online character count</a> for character limits.</li>
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
           </ul>
         </section>
