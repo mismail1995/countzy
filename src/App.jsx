@@ -189,14 +189,6 @@ export default function App() {
       <a className="skip" href="#counter">Skip to the word counter</a>
 
       <main>
-        <section className="hero">
-          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
-          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
-          <ul className="pills">
-            {PILLS.map((p) => <li key={p} className="pill">{p}</li>)}
-          </ul>
-        </section>
-
         <section className="toolwrap">
           <div className="card tool-shell">
             <header className="nav">
@@ -268,6 +260,14 @@ export default function App() {
             </div>
             </div>
           </div>
+        </section>
+
+        <section className="hero">
+          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
+          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
+          <ul className="pills">
+            {PILLS.map((p) => <li key={p} className="pill">{p}</li>)}
+          </ul>
         </section>
 
         <section id="features" className="band">
