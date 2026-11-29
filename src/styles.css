@@ -1052,3 +1052,73 @@ main > .hero{order:2}
 main > .band{order:3}
 main > .prose:not(#faq){order:4}
 main > #faq{order:5}
+
+
+/* COUNTZY HEADER POLISH — richer brand color, clearer typography and spacing */
+.card.tool-shell .nav{
+  min-height:78px;
+  padding:13px 25px;
+  gap:20px;
+  background:linear-gradient(112deg,#123b78 0%,#1769c9 52%,#2789e8 100%);
+  border-bottom:1px solid rgba(255,255,255,.2);
+  box-shadow:0 5px 16px rgba(19,76,145,.14);
+}
+.card.tool-shell .logo{gap:12px}
+.card.tool-shell .logo img{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  filter:drop-shadow(0 3px 6px rgba(0,20,65,.22));
+}
+.card.tool-shell .wordmark{
+  color:#fff;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:1.68rem;
+  font-weight:850;
+  letter-spacing:-.065em;
+}
+.card.tool-shell .wordmark b{color:#bfe3ff}
+.card.tool-shell .nav nav{gap:7px}
+.card.tool-shell .nav nav a{
+  min-height:43px;
+  padding:9px 14px;
+  color:rgba(255,255,255,.94);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:.96rem;
+  font-weight:700;
+  letter-spacing:-.015em;
+  border-radius:10px;
+}
+.card.tool-shell .nav nav a.active{
+  color:#124d9b;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(0,25,75,.14);
+}
+.card.tool-shell .nav nav a:hover{
+  color:#123f7c;
+  background:rgba(255,255,255,.94);
+}
+.card.tool-shell .nav-tools .icon-btn{
+  width:43px;
+  height:43px;
+  border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.13);
+  color:#fff;
+}
+.card.tool-shell .nav-tools .icon-btn:hover{
+  background:rgba(255,255,255,.25);
+  border-color:#fff;
+}
+@media(max-width:900px){
+  .card.tool-shell .nav .site-nav{
+    background:#155db0;
+    border-top:1px solid rgba(255,255,255,.22);
+  }
+  .card.tool-shell .nav nav a{font-size:.98rem}
+}
+@media(max-width:600px){
+  .card.tool-shell .nav{min-height:70px;padding:10px 13px}
+  .card.tool-shell .logo img{width:42px;height:42px}
+  .card.tool-shell .wordmark{font-size:1.48rem}
+  .card.tool-shell .nav nav a{font-size:.94rem}
+}
