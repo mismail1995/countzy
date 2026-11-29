@@ -229,8 +229,8 @@ export default function App() {
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
             <li><a href="/essay-word-counter.html">Essay word counter</a> for checking assignment length.</li>
             <li><a href="/sentence-counter.html">Sentence counter</a> for sentence totals.</li>
-            <li><a href="/character-counter/">Online character count</a> for character limits.</li>
-            <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
+            <li><a href="/character-counter.html">Online character count</a> for character limits.</li>
+            <li><a href="/read-time-calculator.html">Read time calculator</a> for estimated reading duration.</li>
           </ul>
         </section>
 
@@ -245,8 +245,8 @@ export default function App() {
           <a href="/">Word counter</a>
           <a href="/essay-word-counter.html">Essay word counter</a>
           <a href="/sentence-counter.html">Sentence counter</a>
-          <a href="/character-counter/">Character counter</a>
-          <a href="/read-time-calculator/">Read time calculator</a>
+          <a href="/character-counter.html">Character counter</a>
+          <a href="/read-time-calculator.html">Read time calculator</a>
         </nav>
         <p>© {new Date().getFullYear()} Countzy. Free online text tools.</p>
       </footer>
