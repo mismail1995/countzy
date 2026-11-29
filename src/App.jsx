@@ -210,8 +210,20 @@ export default function App() {
                 <a href="#faq">FAQ</a>
               </nav>
               <div className="nav-tools">
-                <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-                  <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+                <button
+                  type="button"
+                  className={`theme-switch ${dark ? 'is-dark' : 'is-light'}`}
+                  onClick={() => setDark(!dark)}
+                  aria-label={dark ? 'Switch to day mode' : 'Switch to night mode'}
+                  aria-pressed={dark}
+                  title={dark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+                >
+                  <span className="theme-switch-halo" aria-hidden="true" />
+                  <svg className="theme-power-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 5v17" />
+                    <path d="M14.2 10.7a19 19 0 1 0 19.6 0" />
+                  </svg>
+                  <span className="theme-switch-label">{dark ? 'NIGHT' : 'DAY'}</span>
                 </button>
                 <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
