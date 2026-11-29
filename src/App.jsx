@@ -223,7 +223,7 @@ export default function App() {
                     <path d="M24 5v17" />
                     <path d="M14.2 10.7a19 19 0 1 0 19.6 0" />
                   </svg>
-                  <span className="theme-switch-label">{dark ? 'NIGHT' : 'DAY'}</span>
+                  <span className="theme-switch-label">{dark ? 'DAY MODE' : 'NIGHT MODE'}</span>
                 </button>
                 <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
