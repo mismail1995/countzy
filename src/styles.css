@@ -316,6 +316,8 @@ textarea::placeholder{color:#8995ae}
 .t-words{--c:#1470ec}
 .t-chars{--c:#7c3aed}
 .t-nospace{--c:#8b5cf6}
+.t-capitals{--c:#0d9488}
+.t-smallletters{--c:#d97706}
 .t-sentences{--c:#f59e0b}
 .t-paragraphs{--c:#65a30d}
 .t-lines{--c:#e34b73}
