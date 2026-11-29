@@ -1235,3 +1235,23 @@ main > #faq{order:5}
 @media(max-width:600px){
   .card.tool-shell .wordmark{font-size:1.18rem;letter-spacing:.085em}
 }
+
+
+/* Wide official COUNTZY logo lockup */
+.card.tool-shell .logo{display:flex;align-items:center;gap:0;flex:0 0 auto}
+.card.tool-shell .logo img{
+  display:block;
+  width:190px;
+  height:auto;
+  max-height:54px;
+  object-fit:contain;
+  border-radius:0;
+  filter:none;
+}
+.card.tool-shell .wordmark{display:none}
+@media(max-width:900px){
+  .card.tool-shell .logo img{width:166px;max-height:48px}
+}
+@media(max-width:600px){
+  .card.tool-shell .logo img{width:145px;max-height:43px}
+}
