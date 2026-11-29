@@ -1,5 +1,5 @@
 export const SEO_PAGES = {
-  '/essay-word-counter/': {
+  '/essay-word-counter.html': {
     title: 'Essay Word Counter – Check Your Essay Word Count | Countzy',
     description: 'Use Countzy’s free essay word counter to check your essay length instantly. Count words, characters, sentences and paragraphs in your browser.',
     h1: 'Essay Word Counter',
@@ -9,7 +9,7 @@ export const SEO_PAGES = {
     tips: ['Paste the complete essay into the text box.', 'Check the Words total against your required word range.', 'Review characters, paragraphs and reading time while editing.', 'Copy your revised essay or download a TXT copy.'],
     keyword: 'essay word counter',
   },
-  '/sentence-counter/': {
+  '/sentence-counter.html': {
     title: 'Sentence Counter – Count Sentences Online | Countzy',
     description: 'Count sentences online with Countzy. Get an instant sentence count plus words, characters and paragraphs. Free, private and no signup.',
     h1: 'Sentence Counter',
@@ -19,7 +19,7 @@ export const SEO_PAGES = {
     tips: ['Paste or type your text in the editor.', 'Read the Sentences total in the results panel.', 'Use the word and character totals for additional context.', 'Review punctuation if your writing uses unusual abbreviations.'],
     keyword: 'sentence counter',
   },
-  '/character-counter/': {
+  '/character-counter.html': {
     title: 'Online Character Count – Free Character Counter | Countzy',
     description: 'Check your online character count instantly, with and without spaces. Count words, sentences and paragraphs for free with Countzy.',
     h1: 'Online Character Count',
@@ -29,7 +29,7 @@ export const SEO_PAGES = {
     tips: ['Paste the text you want to measure.', 'Use Characters for the total including spaces.', 'Use No spaces to see the count excluding spaces.', 'Edit your text and watch both totals update instantly.'],
     keyword: 'online character count',
   },
-  '/read-time-calculator/': {
+  '/read-time-calculator.html': {
     title: 'Read Time Calculator – Estimate Text Reading Time | Countzy',
     description: 'Estimate reading time with Countzy’s free reading time calculator. Paste text to see reading time, word count and character count instantly.',
     h1: 'Read Time Calculator',
