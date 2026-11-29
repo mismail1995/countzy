@@ -3,10 +3,10 @@ import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 
-function Logo() {
+function Logo({ dark }) {
   return (
     <a href="/" className="logo" aria-label="Countzy home">
-      <img src="/countzy-logo.svg" alt="COUNTZY" width="186" height="48" />
+      <img src={dark ? "/countzy-logo-dark.svg" : "/countzy-logo.svg"} alt="COUNTZY" width="186" height="48" />
     </a>
   )
 }
@@ -195,7 +195,7 @@ export default function App() {
         <section className="toolwrap">
           <div className="card tool-shell">
             <header className="nav">
-              <Logo />
+              <Logo dark={dark} />
               <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
                 <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
                 <a href="/essay-word-counter/">Essay</a>
