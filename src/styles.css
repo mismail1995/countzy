@@ -1218,3 +1218,20 @@ main > #faq{order:5}
 [data-theme="dark"] .footer-links a,
 [data-theme="dark"] .prose a{color:#9fc7ff !important}
 [data-theme="dark"] footer{border-color:#29466f !important}
+
+
+/* Brand wordmark: uppercase lettering with balanced premium spacing */
+.card.tool-shell .wordmark{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:1.42rem;
+  font-weight:900;
+  letter-spacing:.105em;
+  text-transform:uppercase;
+}
+.card.tool-shell .wordmark b{
+  color:#55c8ff;
+  font-weight:950;
+}
+@media(max-width:600px){
+  .card.tool-shell .wordmark{font-size:1.18rem;letter-spacing:.085em}
+}
