@@ -17,6 +17,8 @@ const ICONS = {
   words: <path d="M4 7h16M4 12h10M4 17h13" />,
   chars: <path d="M5 6h14M12 6v13" />,
   nospace: <path d="M8 5H5v14h3M16 5h3v14h-3" />,
+  capitals: <path d="M4 18L10 5l6 13M6.5 14h7" />,
+  smallletters: <path d="M17 11a5 5 0 1 0 0 6M17 8v10" />,
   sentences: <><path d="M4 12h12" /><circle cx="19.5" cy="12" r="1.3" fill="currentColor" stroke="none" /></>,
   paragraphs: <path d="M13 4v16M17 4v16M13 4H9.5a4.5 4.5 0 0 0 0 9H13" />,
   lines: <path d="M20 5v7a2 2 0 0 1-2 2H5M9 10l-4 4 4 4" />,
@@ -67,15 +69,15 @@ export default function App() {
   useEffect(() => {
     if (!page) return
     document.title = page.title
-    const description = document.querySelector('meta[name=\"description\"]')
+    const description = document.querySelector('meta[name="description"]')
     if (description) description.content = page.description
-    const canonical = document.querySelector('link[rel=\"canonical\"]')
+    const canonical = document.querySelector('link[rel="canonical"]')
     if (canonical) canonical.href = `https://countzy.com${canonicalPath}`
-    const ogTitle = document.querySelector('meta[property=\"og:title\"]')
+    const ogTitle = document.querySelector('meta[property="og:title"]')
     if (ogTitle) ogTitle.content = page.title
-    const ogDescription = document.querySelector('meta[property=\"og:description\"]')
+    const ogDescription = document.querySelector('meta[property="og:description"]')
     if (ogDescription) ogDescription.content = page.description
-    const ogUrl = document.querySelector('meta[property=\"og:url\"]')
+    const ogUrl = document.querySelector('meta[property="og:url"]')
     if (ogUrl) ogUrl.content = `https://countzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
@@ -97,7 +99,7 @@ export default function App() {
   // Tell screen-reader users the totals only after they pause typing.
   useEffect(() => {
     const t = setTimeout(() => {
-      setAnnounce(text ? `${s.words} words, ${s.chars} characters, ${s.sentences} sentences` : '')
+      setAnnounce(text ? `${s.words} words, ${s.chars} characters, ${s.capitalLetters} capital letters, ${s.smallLetters} small letters, ${s.sentences} sentences` : '')
     }, 700)
     return () => clearTimeout(t)
   }, [text, s])
@@ -199,6 +201,8 @@ export default function App() {
               <div className="grid">
                 <Tile k="chars" value={n(s.chars)} label="Characters" />
                 <Tile k="nospace" value={n(s.charsNoSpace)} label="No spaces" />
+                <Tile k="capitals" value={n(s.capitalLetters)} label="Capital letters" />
+                <Tile k="smallletters" value={n(s.smallLetters)} label="Small letters" />
                 <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
                 <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
                 <Tile k="lines" value={n(s.lines)} label="Lines" />
