@@ -140,9 +140,6 @@ export default function App() {
 
       <main>
         <section className="hero">
-          <div className="hero-mark">
-            <img src="/favicon.svg" alt="" width="58" height="58" />
-          </div>
           <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
           <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
           <ul className="pills">
