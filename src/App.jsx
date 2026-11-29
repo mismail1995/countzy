@@ -227,7 +227,7 @@ export default function App() {
           <h3>Explore more free text tools</h3>
           <ul>
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
-            <li><a href="/essay-word-counter/">Essay word counter</a> for checking assignment length.</li>
+            <li><a href="/essay-word-counter.html">Essay word counter</a> for checking assignment length.</li>
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
             <li><a href="/character-counter/">Online character count</a> for character limits.</li>
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
@@ -243,7 +243,7 @@ export default function App() {
       <footer>
         <nav className="footer-links" aria-label="Footer">
           <a href="/">Word counter</a>
-          <a href="/essay-word-counter/">Essay word counter</a>
+          <a href="/essay-word-counter.html">Essay word counter</a>
           <a href="/sentence-counter/">Sentence counter</a>
           <a href="/character-counter/">Character counter</a>
           <a href="/read-time-calculator/">Read time calculator</a>
