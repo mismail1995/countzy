@@ -1255,3 +1255,22 @@ main > #faq{order:5}
 @media(max-width:600px){
   .card.tool-shell .logo img{width:145px;max-height:43px}
 }
+
+/* Day-mode visibility: explicit readable foreground/background contrast */
+[data-theme="light"] .app{color:#172747 !important}
+[data-theme="light"] .card.tool-shell,[data-theme="light"] .nav,[data-theme="light"] .tile,[data-theme="light"] .feat,[data-theme="light"] .prose,[data-theme="light"] .band{background-color:#fff !important;color:#172747 !important}
+[data-theme="light"] .hero h1,[data-theme="light"] h1,[data-theme="light"] h2,[data-theme="light"] h3,[data-theme="light"] .tile strong,[data-theme="light"] .visitor-time,[data-theme="light"] .visitor-location strong,[data-theme="light"] .visitor-current-tool strong{color:#172747 !important}
+[data-theme="light"] .hero p,[data-theme="light"] .prose p,[data-theme="light"] .prose li,[data-theme="light"] .feat p,[data-theme="light"] .tile .lbl,[data-theme="light"] .visitor-date,[data-theme="light"] .visitor-location>span:last-child,[data-theme="light"] .visitor-current-tool>span:last-child{color:#526783 !important}
+[data-theme="light"] textarea{background:#fff !important;color:#172747 !important;border-color:#b8d4fa !important}
+[data-theme="light"] textarea::placeholder{color:#71839e !important}
+
+/* Visitor strip center slot: identify the currently selected tool */
+.visitor-current-tool{display:flex;flex:1 1 150px;min-width:135px;flex-direction:column;justify-content:center;gap:3px;padding:0 20px;border-left:1px solid var(--line)}
+.visitor-current-tool strong{color:var(--ink);font-size:1.02rem;line-height:1.3;font-weight:800}
+.visitor-current-tool>span:last-child{color:var(--muted);font-size:.76rem}
+[data-theme="dark"] .visitor-current-tool strong{color:#f3f7ff !important}
+[data-theme="dark"] .visitor-current-tool>span:last-child{color:#b8c9e3 !important}
+[data-theme="dark"] .visitor-current-tool{border-color:#29466f}
+[data-theme="light"] .visitor-current-tool strong{color:#172747 !important}
+[data-theme="light"] .visitor-current-tool>span:last-child{color:#526783 !important}
+@media(max-width:700px){.visitor-current-tool{flex-basis:calc(50% - 10px);padding:8px 0 0;border-left:0}.visitor-location{margin-left:0;padding-left:0;border-left:0}}
