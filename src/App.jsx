@@ -53,7 +53,7 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
-function VisitorClock() {
+function VisitorClock({ toolName }) {
   const [country, setCountry] = useState('Detecting country…')
   const [now, setNow] = useState(() => new Date())
   const [zone, setZone] = useState('')
@@ -86,6 +86,11 @@ function VisitorClock() {
         <span className="visitor-eyebrow">YOUR LOCAL DATE &amp; TIME</span>
         <strong className="visitor-time" aria-live="off">{time}</strong>
         <span className="visitor-date">{date}</span>
+      </div>
+      <div className="visitor-current-tool">
+        <span className="visitor-eyebrow">CURRENT TOOL</span>
+        <strong>{toolName}</strong>
+        <span>Ready to count your text</span>
       </div>
       <div className="visitor-location">
         <span className="visitor-eyebrow">VISITING FROM</span>
@@ -215,7 +220,7 @@ export default function App() {
                 </button>
               </div>
             </header>
-            <VisitorClock />
+            <VisitorClock toolName={page?.h1 || 'Free Word Counter'} />
             <div className="tool" id="counter">
             <div className="editor">
               <div className="editor-top">
