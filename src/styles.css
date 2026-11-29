@@ -1404,3 +1404,44 @@ main > #faq{order:5}
   .theme-switch{flex-basis:50px;width:50px;height:50px}
   .theme-power-icon{width:27px;height:27px}
 }
+
+
+/* Compact day/night control with the mode label beside the power icon */
+.theme-switch{
+  flex:0 0 auto;
+  width:auto;
+  min-width:104px;
+  height:44px;
+  padding:0 11px 0 7px;
+  flex-direction:row;
+  justify-content:flex-start;
+  gap:8px;
+  border-radius:999px;
+}
+.theme-switch-halo{
+  position:absolute;
+  inset:5px auto 5px 5px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+}
+.theme-power-icon{
+  position:relative;
+  z-index:1;
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+  margin-left:4px;
+}
+.theme-switch-label{
+  margin:0 0 0 1px;
+  white-space:nowrap;
+  font-size:9px;
+  letter-spacing:.055em;
+}
+@media(max-width:600px){
+  .theme-switch{min-width:88px;width:auto;height:40px;padding:0 8px 0 5px;gap:5px}
+  .theme-switch-halo{inset:4px auto 4px 4px;width:30px;height:30px}
+  .theme-power-icon{width:23px;height:23px;flex-basis:23px;margin-left:4px}
+  .theme-switch-label{font-size:8px}
+}
