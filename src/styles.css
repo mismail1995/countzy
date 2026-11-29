@@ -758,3 +758,288 @@ textarea:focus{outline:3px solid rgba(46,126,229,.16);border-color:#3986e9;outli
   .visitor-clock{margin:12px 12px 0}
   .tile{min-height:70px}
 }
+
+
+/* COUNTZY COMPLETE DASHBOARD REDESIGN — original layout, based on the supplied blue/white visual reference */
+:root{
+  --bg:#f3f7ff !important;
+  --surface:#fff !important;
+  --surface-soft:#f7faff !important;
+  --ink:#172747 !important;
+  --muted:#64748b !important;
+  --blue:#1769e8 !important;
+  --blue-dark:#1055c5 !important;
+  --link:#155fc9 !important;
+  --teal:#1769e8 !important;
+  --ok:#14836d !important;
+  --line:#dce7f7 !important;
+  color-scheme:light;
+}
+body{
+  background:#f3f7ff !important;
+  color:#172747;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.app{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(89,145,237,.11),transparent 38rem),
+    linear-gradient(180deg,#f8fbff 0%,#edf3ff 100%) !important;
+  color:#172747;
+}
+/* The tool panel is the first visual focus, like the reference dashboard. */
+main{display:flex;flex-direction:column}
+.toolwrap{order:1;max-width:1120px;padding:22px 22px 30px}
+.hero{order:2;max-width:1050px;padding:10px 24px 38px}
+.hero::before,.hero::after{display:none}
+.hero-mark{display:none}
+.hero h1{
+  color:#172747;
+  font-size:clamp(1.65rem,3.5vw,2.35rem);
+  line-height:1.15;
+  letter-spacing:-.045em;
+  text-transform:none;
+  font-weight:800;
+}
+.hero p{color:#64748b;max-width:720px;font-size:.98rem}
+.pills{gap:8px 18px;margin-top:13px}
+.pill{font-size:.78rem;color:#526783}
+.pill::before{width:21px;height:21px;background:#e8f1ff;color:#1769e8}
+.card.tool-shell{
+  overflow:hidden;
+  border:1px solid #d7e4f7;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 16px 38px rgba(38,83,155,.13),0 3px 9px rgba(38,83,155,.05);
+}
+.nav{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:11px 22px;
+  border:0;
+  border-bottom:1px solid #e6edf8;
+  border-radius:20px 20px 0 0;
+  background:#fff;
+}
+.logo{gap:10px}
+.logo img{width:39px;height:39px;object-fit:contain}
+.wordmark{font-size:1.38rem;font-weight:850;letter-spacing:-.055em;color:#182b4b}
+.wordmark b{color:#1769e8}
+.site-nav{gap:5px}
+.nav nav a{
+  padding:9px 12px;
+  border-radius:9px;
+  color:#53647f;
+  font-size:.83rem;
+  font-weight:700;
+}
+.nav nav a.active{background:#eaf2ff;color:#155fc9}
+.nav-tools .icon-btn{
+  width:39px;height:39px;
+  border:1px solid #e0e9f7;
+  border-radius:50%;
+  background:#f7faff;
+  color:#31547e;
+}
+.visitor-clock{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin:16px 20px 0;
+  padding:11px 15px;
+  border:1px solid #e0eaf8;
+  border-radius:13px;
+  background:linear-gradient(100deg,#f5f9ff,#edf4ff);
+  box-shadow:0 3px 10px rgba(42,86,154,.045);
+}
+.visitor-clock-icon{
+  width:38px;height:38px;
+  border-radius:11px;
+  background:#e1edff;
+  color:#1769e8;
+  font-size:1.65rem;
+}
+.visitor-eyebrow{font-size:.61rem;letter-spacing:.1em;color:#71819a}
+.visitor-time{font-size:1.25rem;line-height:1.25;color:#172747}
+.visitor-date{font-size:.75rem;color:#64748b}
+.visitor-location{padding-left:17px;border-left:1px solid #dce6f4}
+.visitor-location strong{font-size:.91rem;color:#172747}
+.visitor-location>span:last-child{font-size:.73rem;color:#64748b}
+.visitor-live{font-size:.72rem;color:#16866d}
+/* Editor left, compact statistic cards right */
+.tool{
+  display:grid;
+  grid-template-columns:minmax(0,1.22fr) minmax(310px,.9fr);
+  align-items:stretch;
+  gap:17px;
+  padding:17px 20px 20px;
+}
+.editor{min-width:0}
+.editor-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 10px;
+}
+.editor-top>label{font-size:.9rem;font-weight:800;color:#273b5a}
+.dirpick{gap:8px;color:#687995;font-size:.76rem}
+.dirpick select{
+  min-height:35px;
+  border:1px solid #d8e4f5;
+  border-radius:9px;
+  background:#fff;
+  color:#263b5c;
+  padding:5px 10px;
+}
+textarea{
+  display:block;
+  width:100%;
+  min-height:365px;
+  padding:16px;
+  border:2px solid #b8d4fa;
+  border-radius:13px;
+  outline:none;
+  background:#fff;
+  color:#243651;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:.97rem;
+  line-height:1.7;
+  box-shadow:0 4px 12px rgba(48,103,185,.07),inset 0 1px 2px rgba(48,103,185,.025);
+  transition:border-color .18s,box-shadow .18s;
+}
+textarea::placeholder{color:#9aa9bd}
+textarea:focus{border-color:#3785ed;box-shadow:0 0 0 3px rgba(55,133,237,.14),0 5px 16px rgba(48,103,185,.08)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid #d9e5f5;
+  border-radius:9px;
+  background:#fff;
+  color:#344a69;
+  font-size:.82rem;
+  font-weight:750;
+}
+.btn.primary{
+  border-color:#1769e8;
+  background:#1769e8;
+  color:#fff;
+  box-shadow:0 4px 10px rgba(23,105,232,.19);
+}
+.btn.primary:not(:disabled):hover{background:#1055c5;border-color:#1055c5}
+.btn:not(.primary):not(:disabled):hover{background:#f3f7ff;border-color:#a9c7f1}
+.toast{font-size:.8rem;color:#14836d}
+/* The statistic panel intentionally uses centered compact white cards. */
+.panel{display:flex;flex-direction:column;gap:9px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  min-height:76px;
+  padding:9px 8px;
+  border:1px solid #e0e9f7;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 11px rgba(40,81,144,.065);
+  text-align:center;
+}
+.tile .ico{display:none}
+.tile>div{width:100%;text-align:center}
+.tile strong{
+  display:block;
+  color:#172747;
+  font-size:1.55rem;
+  font-weight:850;
+  line-height:1.1;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+.tile .lbl{
+  display:block;
+  margin-top:4px;
+  color:#71809a;
+  font-size:.65rem;
+  font-weight:800;
+  letter-spacing:.055em;
+  line-height:1.2;
+  text-transform:uppercase;
+}
+.tile.big{
+  min-height:82px;
+  padding:11px 12px;
+  border:1px solid #d7e6fb;
+  background:linear-gradient(110deg,#f4f8ff,#edf4ff);
+}
+.tile.big strong{font-size:1.9rem;color:#1769e8}
+.t-words{--c:#1769e8}
+.t-chars{--c:#527bd1}
+.t-nospace{--c:#8162ce}
+.t-capitals{--c:#168d9a}
+.t-smallletters{--c:#c27b2b}
+.t-sentences{--c:#c78a31}
+.t-paragraphs{--c:#66984c}
+.t-lines{--c:#c45e7b}
+.t-spaces{--c:#2898b4}
+.t-reading{--c:#1769e8}
+/* Secondary content remains readable, restrained and SEO-friendly. */
+.band{max-width:1080px;padding:34px 24px 26px}
+.band h2,.prose h2{color:#172747}
+.features{gap:13px}
+.feat{
+  border:1px solid #e0e9f7;
+  border-top:3px solid #6da5f2;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 4px 13px rgba(40,81,144,.045);
+}
+.feat h3{color:#263b5a}
+.feat p,.prose p,.prose li{color:#65758e}
+.prose{max-width:850px}
+.prose h3,summary{color:#263b5a}
+details{border-color:#e1e9f5}
+footer{border-color:#e1e9f5;color:#74839a}
+.footer-links a{color:#155fc9}
+/* Ensure this redesign is genuinely light even if an old dark preference was saved. */
+[data-theme=dark] .app{background:linear-gradient(180deg,#f8fbff 0%,#edf3ff 100%) !important;color:#172747}
+[data-theme=dark] .nav,[data-theme=dark] .card.tool-shell,[data-theme=dark] .tile,[data-theme=dark] .feat{background:#fff;border-color:#dce7f7}
+[data-theme=dark] .wordmark,[data-theme=dark] .tile strong,[data-theme=dark] .visitor-time,[data-theme=dark] .visitor-location strong,[data-theme=dark] .hero h1,[data-theme=dark] h2,[data-theme=dark] .prose h3,[data-theme=dark] summary{color:#172747}
+[data-theme=dark] textarea{background:#fff;color:#243651;border-color:#b8d4fa}
+[data-theme=dark] .visitor-clock{background:linear-gradient(100deg,#f5f9ff,#edf4ff);border-color:#e0eaf8}
+[data-theme=dark] .tile .lbl,[data-theme=dark] .visitor-date,[data-theme=dark] .visitor-location>span:last-child{color:#64748b}
+@media(max-width:900px){
+  .tool{grid-template-columns:minmax(0,1fr);gap:15px}
+  textarea{min-height:285px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .toolwrap{padding:12px 10px 24px}
+  .nav{padding:10px 12px;gap:8px}
+  .logo img{width:35px;height:35px}
+  .wordmark{font-size:1.2rem}
+  .visitor-clock{margin:12px 11px 0;padding:10px;gap:9px;flex-wrap:wrap}
+  .visitor-clock-icon{width:34px;height:34px;font-size:1.45rem}
+  .visitor-time{font-size:1.1rem}
+  .visitor-location{margin-left:auto;padding-left:10px}
+  .visitor-live{margin-left:auto}
+  .tool{padding:13px;gap:14px}
+  .editor-top{align-items:flex-start;flex-direction:column;gap:7px}
+  .dirpick{width:100%;justify-content:space-between}
+  .dirpick select{flex:1;max-width:65%}
+  textarea{min-height:230px;padding:13px;font-size:.94rem}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .btn{width:100%;min-height:42px;padding:8px 5px;font-size:.78rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile{min-height:69px}
+  .tile strong{font-size:1.4rem}
+  .tile .lbl{font-size:.62rem}
+  .band{padding:26px 14px 20px}
+  .features{grid-template-columns:1fr}
+  .hero{padding:12px 20px 28px}
+}
