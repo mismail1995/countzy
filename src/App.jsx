@@ -6,8 +6,7 @@ import { analyze, formatReading } from './counter.js'
 function Logo() {
   return (
     <a href="/" className="logo" aria-label="Countzy home">
-      <img src="/favicon.svg" alt="" width="44" height="44" />
-      <span className="wordmark">COUNT<b>ZY</b></span>
+      <img src="/countzy-logo.svg" alt="COUNTZY" width="186" height="48" />
     </a>
   )
 }
