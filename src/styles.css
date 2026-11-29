@@ -1551,3 +1551,39 @@ main > #faq{order:5}
 @media(prefers-reduced-motion:reduce){
   .theme-segment,.card.tool-shell .nav nav a{transition:none}
 }
+
+
+/* Clear selected navigation pill: one button visibly ON, all others OFF */
+.card.tool-shell .nav nav a{
+  color:#d9eaf8 !important;
+  background:rgba(255,255,255,.025) !important;
+  border:1px solid transparent !important;
+  box-shadow:none !important;
+  opacity:.78;
+  transform:translateY(0);
+}
+.card.tool-shell .nav nav a.active,
+.card.tool-shell .nav nav a[aria-current="page"]{
+  color:#ffffff !important;
+  opacity:1;
+  background:linear-gradient(145deg,#20c6ed 0%,#0878e8 100%) !important;
+  border:1px solid rgba(174,244,255,.95) !important;
+  box-shadow:
+    0 0 0 2px rgba(35,177,255,.18),
+    0 0 13px rgba(0,190,255,.58),
+    0 5px 12px rgba(0,24,70,.28),
+    inset 0 1px 0 rgba(255,255,255,.48) !important;
+  font-weight:850 !important;
+  transform:translateY(-1px);
+}
+.card.tool-shell .nav nav a:not(.active):hover{
+  opacity:1;
+  background:rgba(255,255,255,.12) !important;
+  border-color:rgba(186,225,255,.24) !important;
+}
+[data-theme="dark"] .card.tool-shell .nav nav a.active,
+[data-theme="dark"] .card.tool-shell .nav nav a[aria-current="page"]{
+  background:linear-gradient(145deg,#16c9ed 0%,#0876db 100%) !important;
+  color:#fff !important;
+  box-shadow:0 0 0 2px rgba(24,198,255,.2),0 0 16px rgba(0,202,255,.68),inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
