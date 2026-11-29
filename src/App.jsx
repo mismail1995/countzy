@@ -137,30 +137,12 @@ export default function App() {
   return (
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
-      <header className="nav">
-        <Logo />
-        <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-          <a href="/essay-word-counter/">Essay</a>
-          <a href="/sentence-counter/">Sentences</a>
-          <a href="/character-counter/">Characters</a>
-          <a href="/read-time-calculator/">Read time</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div className="nav-tools">
-          <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-            <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
-          </button>
-          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
-        </div>
-      </header>
 
       <main>
         <section className="hero">
+          <div className="hero-mark">
+            <img src="/favicon.svg" alt="" width="58" height="58" />
+          </div>
           <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
           <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
           <ul className="pills">
@@ -169,7 +151,29 @@ export default function App() {
         </section>
 
         <section className="toolwrap">
-          <div className="card tool" id="counter">
+          <div className="card tool-shell">
+            <header className="nav">
+              <Logo />
+              <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
+                <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
+                <a href="/essay-word-counter/">Essay</a>
+                <a href="/sentence-counter/">Sentences</a>
+                <a href="/character-counter/">Characters</a>
+                <a href="/read-time-calculator/">Read time</a>
+                <a href="#faq">FAQ</a>
+              </nav>
+              <div className="nav-tools">
+                <button className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+                  <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+                </button>
+                <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+                  </svg>
+                </button>
+              </div>
+            </header>
+            <div className="tool" id="counter">
             <div className="editor">
               <div className="editor-top">
                 <label htmlFor="text">Your text</label>
@@ -204,6 +208,7 @@ export default function App() {
                 <Tile k="spaces" value={n(s.spaces)} label="Spaces" />
               </div>
               <Tile k="reading" big value={formatReading(s.readingSeconds)} label="Reading time" />
+            </div>
             </div>
           </div>
         </section>
