@@ -197,16 +197,11 @@ export default function App() {
           <a href="#faq">FAQ</a>
         </nav>
         <div className="nav-tools">
-          <div className={`theme-segmented ${dark ? 'is-night' : 'is-day'}`} role="group" aria-label="Color theme">
-            <button type="button" className={`theme-segment ${!dark ? 'active' : ''}`} onClick={() => setDark(false)} aria-pressed={!dark}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-              <span>DAY</span>
-            </button>
-            <button type="button" className={`theme-segment ${dark ? 'active' : ''}`} onClick={() => setDark(true)} aria-pressed={dark}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>
-              <span>NIGHT</span>
-            </button>
-          </div>
+          <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
+            {dark
+              ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
+          </button>
           <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -247,8 +242,6 @@ export default function App() {
               <div className="grid">
                 <Tile k="chars" value={n(s.chars)} label="Characters" />
                 <Tile k="nospace" value={n(s.charsNoSpace)} label="No spaces" />
-                <Tile k="capitals" value={n(s.capitalLetters)} label="Capital letters" />
-                <Tile k="smallletters" value={n(s.smallLetters)} label="Small letters" />
                 <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
                 <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
                 <Tile k="lines" value={n(s.lines)} label="Lines" />
