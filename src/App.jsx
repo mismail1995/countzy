@@ -54,6 +54,50 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
+function VisitorClock() {
+  const [country, setCountry] = useState('Detecting country…')
+  const [now, setNow] = useState(() => new Date())
+  const [zone, setZone] = useState('')
+
+  useEffect(() => {
+    let active = true
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time zone'
+    setZone(timezone.replaceAll('_', ' '))
+    fetch('/api/visitor', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then((response) => { if (!response.ok) throw new Error('Country lookup unavailable'); return response.json() })
+      .then(({ countryCode }) => {
+        if (!active) return
+        const code = typeof countryCode === 'string' ? countryCode : ''
+        const display = code && code !== 'XX'
+          ? new Intl.DisplayNames(['en'], { type: 'region' }).of(code)
+          : 'Country unavailable'
+        setCountry(display || 'Country unavailable')
+      })
+      .catch(() => { if (active) setCountry('Country unavailable') })
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [])
+
+  const date = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(now)
+  const time = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now)
+  return (
+    <section className="visitor-clock" aria-label="Visitor local date and time">
+      <div className="visitor-clock-icon" aria-hidden="true">◷</div>
+      <div className="visitor-clock-copy">
+        <span className="visitor-eyebrow">YOUR LOCAL DATE &amp; TIME</span>
+        <strong className="visitor-time" aria-live="off">{time}</strong>
+        <span className="visitor-date">{date}</span>
+      </div>
+      <div className="visitor-location">
+        <span className="visitor-eyebrow">VISITING FROM</span>
+        <strong>{country}</strong>
+        <span>{zone || 'Local time zone'}</span>
+      </div>
+      <span className="visitor-live"><i /> Live</span>
+    </section>
+  )
+}
+
 export default function App() {
   // Vite builds each tool as a separate .html file. Cloudflare is configured
   // to expose those files at trailing-slash URLs, so map both URL forms to the
@@ -172,6 +216,7 @@ export default function App() {
                 </button>
               </div>
             </header>
+            <VisitorClock />
             <div className="tool" id="counter">
             <div className="editor">
               <div className="editor-top">
