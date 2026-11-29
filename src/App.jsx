@@ -7,7 +7,7 @@ function Logo() {
   return (
     <a href="/" className="logo" aria-label="Countzy home">
       <img src="/favicon.svg" alt="" width="44" height="44" />
-      <span className="wordmark">Count<b>zy</b></span>
+      <span className="wordmark">COUNT<b>ZY</b></span>
     </a>
   )
 }
