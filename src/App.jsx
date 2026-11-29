@@ -53,24 +53,31 @@ const FEATURES = [
 const n = (v) => v.toLocaleString('en-US')
 
 export default function App() {
-  // Cloudflare serves essay-word-counter.html at /essay-word-counter (no trailing slash); Apache uses the slash.
-  // Normalise so both resolve to the same page and the same canonical URL (with the slash).
-  const path = window.location.pathname.replace(/\.html$/, '').replace(/\/?$/, '/')
-  const page = SEO_PAGES[path] || null
+  // Vite builds each tool as a separate .html file. Cloudflare is configured
+  // to expose those files at trailing-slash URLs, so map both URL forms to the
+  // matching SEO_PAGES key without changing the existing public URLs.
+  const pathname = window.location.pathname
+  const pageKey = pathname === '/'
+    ? '/'
+    : pathname.endsWith('.html')
+      ? pathname
+      : `${pathname.replace(/\/$/, '')}.html`
+  const page = SEO_PAGES[pageKey] || null
+  const canonicalPath = pageKey === '/' ? '/' : pageKey.replace(/\.html$/, '/')
   useEffect(() => {
     if (!page) return
     document.title = page.title
     const description = document.querySelector('meta[name=\"description\"]')
     if (description) description.content = page.description
     const canonical = document.querySelector('link[rel=\"canonical\"]')
-    if (canonical) canonical.href = `https://countzy.com${path}`
+    if (canonical) canonical.href = `https://countzy.com${canonicalPath}`
     const ogTitle = document.querySelector('meta[property=\"og:title\"]')
     if (ogTitle) ogTitle.content = page.title
     const ogDescription = document.querySelector('meta[property=\"og:description\"]')
     if (ogDescription) ogDescription.content = page.description
     const ogUrl = document.querySelector('meta[property=\"og:url\"]')
-    if (ogUrl) ogUrl.content = `https://countzy.com${path}`
-  }, [page, path])
+    if (ogUrl) ogUrl.content = `https://countzy.com${canonicalPath}`
+  }, [page, canonicalPath])
   const [text, setText] = useState('')
   const [dir, setDir] = useState('auto')
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
