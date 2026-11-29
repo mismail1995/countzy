@@ -195,8 +195,6 @@ export default function App() {
           <a href="#features">Features</a>
           <a href="#how">How it works</a>
           <a href="#faq">FAQ</a>
-          <a href="/read-time-calculator/" className={pageKey === '/read-time-calculator.html' ? 'active' : ''} aria-current={pageKey === '/read-time-calculator.html' ? 'page' : undefined}>Read time</a>
-          <a href="#faq" className={window.location.hash === '#faq' ? 'active' : ''} aria-current={window.location.hash === '#faq' ? 'location' : undefined}>FAQ</a>
         </nav>
         <div className="nav-tools">
           <div className={`theme-segmented ${dark ? 'is-night' : 'is-day'}`} role="group" aria-label="Color theme">
