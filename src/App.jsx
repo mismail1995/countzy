@@ -158,7 +158,7 @@ export default function App() {
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
-    const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth > 1000) setMenuOpen(false) }
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
