@@ -23,3 +23,21 @@ textarea{color:#172b49}
 @media(max-width:1000px){.visitor-clock{order:3;margin-left:auto}.app>header.nav{row-gap:8px}}
 @media(max-width:520px){.visitor-clock{gap:5px;padding:4px 5px;border-radius:8px}.visitor-clock-icon{display:none}.visitor-clock-copy{min-width:48px}.visitor-time{font-size:.72rem}.visitor-date{display:none}.visitor-country-label select{width:104px;padding:5px 3px;font-size:.58rem}.app>header.nav{column-gap:5px}}
 @media(max-width:360px){.visitor-clock{padding:3px}.visitor-time{font-size:.65rem}.visitor-country-label select{width:82px;font-size:.54rem}.logo img{width:94px}}
+
+/* Refined, compact world clock */
+.visitor-clock{display:flex;align-items:center;gap:11px;flex:0 1 auto;min-width:0;padding:7px 11px;border:1px solid #dce6f2;border-radius:12px;background:linear-gradient(135deg,#f8fbff 0%,#edf4ff 100%);box-shadow:0 3px 10px rgba(20,55,100,.07);color:#183052}
+.visitor-clock-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#145fc8,#2789d8);color:#fff;font-size:1.25rem;box-shadow:0 3px 8px rgba(20,95,200,.2)}
+.visitor-clock-copy{display:flex;flex-direction:column;min-width:82px;line-height:1.15}
+.visitor-time{font-size:.94rem;font-weight:850;letter-spacing:.015em;font-variant-numeric:tabular-nums;color:#16365f}
+.visitor-date{margin-top:4px;color:#667b98;font-size:.62rem;white-space:nowrap}
+.visitor-country-label{display:block;min-width:0;padding-left:9px;border-left:1px solid #d5e0ef}
+.visitor-country-label select{width:142px;max-width:100%;padding:7px 20px 7px 8px;border:1px solid #d6e1ef;border-radius:8px;background:#fff;color:#244568;font-size:.68rem;font-weight:750;cursor:pointer;outline:none}
+.visitor-country-label select:focus{border-color:#2878d1;box-shadow:0 0 0 3px rgba(40,120,209,.12)}
+[data-theme=dark] .visitor-clock{background:linear-gradient(135deg,#142b49,#10223b);border-color:#29435f;color:#edf5ff}
+[data-theme=dark] .visitor-time{color:#edf5ff}
+[data-theme=dark] .visitor-date{color:#afc1d7}
+[data-theme=dark] .visitor-country-label{border-color:#34516f}
+[data-theme=dark] .visitor-country-label select{background:#0d1d33;border-color:#34516f;color:#edf5ff}
+@media(max-width:1000px){.visitor-clock{order:3;margin-left:auto}.app>header.nav{row-gap:8px}}
+@media(max-width:520px){.visitor-clock{gap:6px;padding:5px 7px;border-radius:9px}.visitor-clock-icon{flex-basis:28px;width:28px;height:28px;font-size:1rem}.visitor-clock-copy{min-width:58px}.visitor-time{font-size:.77rem}.visitor-date{font-size:.55rem}.visitor-country-label{padding-left:6px}.visitor-country-label select{width:108px;padding:6px 3px;font-size:.59rem}.app>header.nav{column-gap:5px}}
+@media(max-width:360px){.visitor-clock{gap:4px;padding:4px}.visitor-clock-icon{display:none}.visitor-clock-copy{min-width:52px}.visitor-time{font-size:.69rem}.visitor-country-label select{width:88px;font-size:.55rem}}
