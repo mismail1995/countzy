@@ -41,3 +41,64 @@ textarea{color:#172b49}
 @media(max-width:1000px){.visitor-clock{order:3;margin-left:auto}.app>header.nav{row-gap:8px}}
 @media(max-width:520px){.visitor-clock{gap:6px;padding:5px 7px;border-radius:9px}.visitor-clock-icon{flex-basis:28px;width:28px;height:28px;font-size:1rem}.visitor-clock-copy{min-width:58px}.visitor-time{font-size:.77rem}.visitor-date{font-size:.55rem}.visitor-country-label{padding-left:6px}.visitor-country-label select{width:108px;padding:6px 3px;font-size:.59rem}.app>header.nav{column-gap:5px}}
 @media(max-width:360px){.visitor-clock{gap:4px;padding:4px}.visitor-clock-icon{display:none}.visitor-clock-copy{min-width:52px}.visitor-time{font-size:.69rem}.visitor-country-label select{width:88px;font-size:.55rem}}
+
+
+/* Balanced light/dark surfaces: keep every text label readable in both themes */
+:root{
+  --privacy-bg:#eef5ff;
+  --privacy-bg-end:#f8fbff;
+  --privacy-border:#dce8f8;
+  --privacy-ink:#26466f;
+  --privacy-muted:#60738e;
+  --reading-bg:#f5fbf5;
+  --reading-border:#d7e8db;
+  --clear-bg:#f1f8f3;
+  --clear-border:#cfe3d5;
+  --clear-ink:#246b43;
+  --placeholder:#718198;
+}
+[data-theme=dark]{
+  --privacy-bg:#142d4b;
+  --privacy-bg-end:#10243d;
+  --privacy-border:#315171;
+  --privacy-ink:#edf5ff;
+  --privacy-muted:#b7c9df;
+  --reading-bg:#142f36;
+  --reading-border:#315c55;
+  --clear-bg:#17372f;
+  --clear-border:#356b59;
+  --clear-ink:#b8f0d2;
+  --placeholder:#a8bad0;
+}
+.privacy-banner{
+  border-color:var(--privacy-border);
+  background:linear-gradient(100deg,var(--privacy-bg),var(--privacy-bg-end));
+  color:var(--privacy-ink);
+}
+.privacy-banner span{color:var(--privacy-muted)}
+.tile.t-reading{
+  border-color:var(--reading-border);
+  background:linear-gradient(100deg,var(--reading-bg),var(--surface));
+}
+.clear-btn{
+  background:var(--clear-bg);
+  border-color:var(--clear-border);
+  color:var(--clear-ink);
+}
+textarea::placeholder{color:var(--placeholder)}
+.visitor-clock{
+  background:linear-gradient(135deg,var(--soft),var(--surface));
+  border-color:var(--line);
+  color:var(--ink);
+}
+.visitor-time{color:var(--ink)}
+.visitor-date{color:var(--muted)}
+.visitor-country-label{border-color:var(--line)}
+.visitor-country-label select{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--ink);
+}
+@media(forced-colors:active){
+  .tile,.density-card,.privacy-banner,.visitor-clock,.btn{border:1px solid CanvasText}
+}
