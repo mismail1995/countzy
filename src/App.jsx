@@ -184,6 +184,9 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\\b[\\p{L}\\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
+  const cleanWhitespace = (value) => value.replace(/[ \\t]+/g, ' ').replace(/ *\\n */g, '\\n').trim()
+
   const density = useMemo(() => {
     const counts = new Map()
     const words = text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []
@@ -284,6 +287,16 @@ export default function App() {
                       <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
                     </div>
                   </> : <p className="density-empty">Your most-used words will appear here as you type.</p>}
+                </section>
+                <section className="quick-tools" aria-label="Quick text tools">
+                  <h2>Quick Text Tools</h2>
+                  <p>Clean and format your text in one click.</p>
+                  <div className="quick-tools-grid">
+                    <button type="button" onClick={() => setText((value) => value.toLocaleUpperCase())} disabled={!text}>UPPERCASE</button>
+                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase())} disabled={!text}>lowercase</button>
+                    <button type="button" onClick={() => setText((value) => toTitleCase(value))} disabled={!text}>Title Case</button>
+                    <button type="button" onClick={() => setText((value) => cleanWhitespace(value))} disabled={!text}>Remove Extra Spaces</button>
+                  </div>
                 </section>
               </aside>
             </div>
