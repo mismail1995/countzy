@@ -53,52 +53,47 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
-function VisitorClock({ toolName }) {
-  const [country, setCountry] = useState('Detecting country…')
+const CLOCK_COUNTRIES = [
+  ['Pakistan', 'Asia/Karachi'], ['United States (New York)', 'America/New_York'],
+  ['United States (Los Angeles)', 'America/Los_Angeles'], ['United Kingdom', 'Europe/London'],
+  ['United Arab Emirates', 'Asia/Dubai'], ['Saudi Arabia', 'Asia/Riyadh'],
+  ['India', 'Asia/Kolkata'], ['Canada (Toronto)', 'America/Toronto'],
+  ['Australia (Sydney)', 'Australia/Sydney'], ['Germany', 'Europe/Berlin'],
+  ['France', 'Europe/Paris'], ['Turkey', 'Europe/Istanbul'],
+  ['Japan', 'Asia/Tokyo'], ['China', 'Asia/Shanghai'], ['Singapore', 'Asia/Singapore'],
+  ['Malaysia', 'Asia/Kuala_Lumpur'], ['Bangladesh', 'Asia/Dhaka'],
+  ['South Africa', 'Africa/Johannesburg'], ['Brazil (São Paulo)', 'America/Sao_Paulo']
+]
+
+function VisitorClock() {
+  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Karachi'
+  const initial = CLOCK_COUNTRIES.find(([, zone]) => zone === localZone)?.[1] || localZone
+  const [zone, setZone] = useState(initial)
   const [now, setNow] = useState(() => new Date())
-  const [zone, setZone] = useState('')
 
   useEffect(() => {
-    let active = true
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time zone'
-    setZone(timezone.replaceAll('_', ' '))
-    fetch('/api/visitor', { headers: { Accept: 'application/json' }, cache: 'no-store' })
-      .then((response) => { if (!response.ok) throw new Error('Country lookup unavailable'); return response.json() })
-      .then(({ countryCode }) => {
-        if (!active) return
-        const code = typeof countryCode === 'string' ? countryCode : ''
-        const display = code && code !== 'XX'
-          ? new Intl.DisplayNames(['en'], { type: 'region' }).of(code)
-          : 'Country unavailable'
-        setCountry(display || 'Country unavailable')
-      })
-      .catch(() => { if (active) setCountry('Country unavailable') })
     const timer = window.setInterval(() => setNow(new Date()), 1000)
-    return () => { active = false; window.clearInterval(timer) }
+    return () => window.clearInterval(timer)
   }, [])
 
-  const date = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(now)
-  const time = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now)
+  const country = CLOCK_COUNTRIES.find(([, value]) => value === zone)?.[0] || 'Your local time'
+  const date = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(now)
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: true }).format(now)
   return (
-    <section className="visitor-clock" aria-label="Visitor local date and time">
-      <div className="visitor-clock-icon" aria-hidden="true">◷</div>
+    <div className="visitor-clock" aria-label="Country date and time">
+      <span className="visitor-clock-icon" aria-hidden="true">◷</span>
       <div className="visitor-clock-copy">
-        <span className="visitor-eyebrow">YOUR LOCAL DATE &amp; TIME</span>
         <strong className="visitor-time" aria-live="off">{time}</strong>
         <span className="visitor-date">{date}</span>
       </div>
-      <div className="visitor-current-tool">
-        <span className="visitor-eyebrow">CURRENT TOOL</span>
-        <strong>{toolName}</strong>
-        <span>Ready to count your text</span>
-      </div>
-      <div className="visitor-location">
-        <span className="visitor-eyebrow">VISITING FROM</span>
-        <strong>{country}</strong>
-        <span>{zone || 'Local time zone'}</span>
-      </div>
-      <span className="visitor-live"><i /> Live</span>
-    </section>
+      <label className="visitor-country-label">
+        <span className="sr">Select country for date and time</span>
+        <select value={zone} onChange={(event) => setZone(event.target.value)} aria-label="Select country for date and time">
+          {!CLOCK_COUNTRIES.some(([, value]) => value === zone) && <option value={zone}>{country}</option>}
+          {CLOCK_COUNTRIES.map(([name, value]) => <option key={value} value={value}>{name}</option>)}
+        </select>
+      </label>
+    </div>
   )
 }
 
@@ -208,11 +203,7 @@ export default function App() {
           <a href="#how">Blog</a>
           <a href="#contact">Contact Us</a>
         </nav>
-        <div className="nav-social" aria-label="Social links">
-          <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
-          <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
-          <a href="https://www.pinterest.com/" aria-label="Pinterest">p</a>
-        </div>
+        <VisitorClock />
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
             {dark
@@ -292,9 +283,10 @@ export default function App() {
                   <h2>Quick Text Tools</h2>
                   <p>Clean and format your text in one click.</p>
                   <div className="quick-tools-grid">
-                    <button type="button" onClick={() => setText((value) => value.toLocaleUpperCase())} disabled={!text}>UPPERCASE</button>
-                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase())} disabled={!text}>lowercase</button>
-                    <button type="button" onClick={() => setText((value) => toTitleCase(value))} disabled={!text}>Title Case</button>
+                    <button type="button" onClick={() => setText((value) => value.toLocaleUpperCase())} disabled={!text}>CAPITAL (A–Z)</button>
+                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase())} disabled={!text}>small (a–z)</button>
+                    <button type="button" onClick={() => setText((value) => value.replace(/\\b[\\p{L}\\p{N}]+/gu, (word) => word.charAt(0).toLocaleUpperCase() + word.slice(1).toLocaleLowerCase()))} disabled={!text}>Title Case</button>
+                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase().replace(/(^|[.!?؟۔]\\s+)([\\p{L}])/gu, (_, prefix, letter) => prefix + letter.toLocaleUpperCase()))} disabled={!text}>First Capital, rest small</button>
                     <button type="button" onClick={() => setText((value) => cleanWhitespace(value))} disabled={!text}>Remove Extra Spaces</button>
                   </div>
                 </section>
