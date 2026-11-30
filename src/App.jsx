@@ -279,17 +279,7 @@ export default function App() {
                     </div>
                   </> : <p className="density-empty">Your most-used words will appear here as you type.</p>}
                 </section>
-                <section className="quick-tools" aria-label="Quick text tools">
-                  <h2>Quick Text Tools</h2>
-                  <p>Clean and format your text in one click.</p>
-                  <div className="quick-tools-grid">
-                    <button type="button" onClick={() => setText((value) => value.toLocaleUpperCase())} disabled={!text}>CAPITAL (A–Z)</button>
-                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase())} disabled={!text}>small (a–z)</button>
-                    <button type="button" onClick={() => setText((value) => value.replace(/\b[\p{L}\p{N}]+/gu, (word) => word.charAt(0).toLocaleUpperCase() + word.slice(1).toLocaleLowerCase()))} disabled={!text}>Title Case</button>
-                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase().replace(/(^|[.!?؟۔]\s+)([\p{L}])/gu, (_, prefix, letter) => prefix + letter.toLocaleUpperCase()))} disabled={!text}>First Capital, rest small</button>
-                    <button type="button" onClick={() => setText((value) => cleanWhitespace(value))} disabled={!text}>Remove Extra Spaces</button>
-                  </div>
-                </section>
+
               </aside>
             </div>
           </div>
