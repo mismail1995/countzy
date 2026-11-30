@@ -179,8 +179,8 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\\b[\\p{L}\\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
-  const cleanWhitespace = (value) => value.replace(/[ \\t]+/g, ' ').replace(/ *\\n */g, '\\n').trim()
+  const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
+  const cleanWhitespace = (value) => value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()
 
   const density = useMemo(() => {
     const counts = new Map()
@@ -285,8 +285,8 @@ export default function App() {
                   <div className="quick-tools-grid">
                     <button type="button" onClick={() => setText((value) => value.toLocaleUpperCase())} disabled={!text}>CAPITAL (A–Z)</button>
                     <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase())} disabled={!text}>small (a–z)</button>
-                    <button type="button" onClick={() => setText((value) => value.replace(/\\b[\\p{L}\\p{N}]+/gu, (word) => word.charAt(0).toLocaleUpperCase() + word.slice(1).toLocaleLowerCase()))} disabled={!text}>Title Case</button>
-                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase().replace(/(^|[.!?؟۔]\\s+)([\\p{L}])/gu, (_, prefix, letter) => prefix + letter.toLocaleUpperCase()))} disabled={!text}>First Capital, rest small</button>
+                    <button type="button" onClick={() => setText((value) => value.replace(/\b[\p{L}\p{N}]+/gu, (word) => word.charAt(0).toLocaleUpperCase() + word.slice(1).toLocaleLowerCase()))} disabled={!text}>Title Case</button>
+                    <button type="button" onClick={() => setText((value) => value.toLocaleLowerCase().replace(/(^|[.!?؟۔]\s+)([\p{L}])/gu, (_, prefix, letter) => prefix + letter.toLocaleUpperCase()))} disabled={!text}>First Capital, rest small</button>
                     <button type="button" onClick={() => setText((value) => cleanWhitespace(value))} disabled={!text}>Remove Extra Spaces</button>
                   </div>
                 </section>
