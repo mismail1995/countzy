@@ -184,18 +184,29 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const density = useMemo(() => {
+    const counts = new Map()
+    const words = text.toLocaleLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []
+    words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+  }, [text])
+  const maxDensity = Math.max(1, ...density.map((item) => item[1]))
+
   return (
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
-
-            <header className="nav">
+      <header className="nav">
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <a href="#faq">FAQ</a>
+          <a href="#how">Blog</a>
+          <a href="#contact">Contact Us</a>
         </nav>
+        <div className="nav-social" aria-label="Social links">
+          <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+          <a href="https://www.pinterest.com/" aria-label="Pinterest">p</a>
+        </div>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
             {dark
@@ -210,45 +221,68 @@ export default function App() {
         </div>
       </header>
       <main>
-        <section className="toolwrap">
-          <div className="card tool-shell">
-
-            <div className="tool" id="counter">
-            <div className="editor">
-              <div className="editor-top">
-                <label htmlFor="text">Your text</label>
-                <span className="dirpick">
-                  <label htmlFor="dir">Text direction</label>
-                  <select id="dir" value={dir} onChange={(e) => setDir(e.target.value)}>
-                    <option value="auto">Auto</option>
-                    <option value="ltr">Left to right</option>
+        <section className="dashboard-wrap">
+          <div className="dashboard-card">
+            <div className="dashboard-tool" id="counter">
+              <div className="editor-column">
+                <div className="language-row">
+                  <label htmlFor="dir">◎ Select Language</label>
+                  <select id="dir" value={dir} onChange={(e) => setDir(e.target.value)} aria-label="Text direction">
+                    <option value="auto">Auto Detect</option>
+                    <option value="ltr">English (Left to right)</option>
                     <option value="rtl">Right to left</option>
                   </select>
-                </span>
+                </div>
+                <label className="sr" htmlFor="text">Your text</label>
+                <textarea id="text" ref={areaRef} dir={dir} value={text} onChange={(e) => setText(e.target.value)} placeholder="Start typing or paste your content here..." spellCheck="true" />
+                <div className="actions">
+                  <label className="btn upload-btn" htmlFor="countzy-upload">⇧ Upload File</label>
+                  <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,text/plain" onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (!file) return
+                    const reader = new FileReader()
+                    reader.onload = () => { setText(String(reader.result || '')); flash('File loaded') }
+                    reader.onerror = () => flash('Could not read this file')
+                    reader.readAsText(file)
+                    e.target.value = ''
+                  }} />
+                  <button className="btn copy-btn" onClick={copy} disabled={!text}>▣ Copy Text</button>
+                  <button className="btn clear-btn" onClick={clear} disabled={!text}>⌫ Clear</button>
+                  <button className="btn download-btn" onClick={download} disabled={!text}>↓ Download</button>
+                </div>
+                <p className="toast" role="status">{msg}</p>
+                <div className="privacy-banner">
+                  <div className="privacy-shield" aria-hidden="true">✓</div>
+                  <div><strong>Private. Fast. Accurate. Always.</strong><span>Your content is processed in your browser. We never store or share your data.</span></div>
+                </div>
+                <div className="mini-features">
+                  <div><span className="mini-icon blue">✓</span><strong>100% Private</strong><small>Your data is safe</small></div>
+                  <div><span className="mini-icon orange">ϟ</span><strong>Super Fast</strong><small>Instant results</small></div>
+                  <div><span className="mini-icon green">◎</span><strong>Accurate</strong><small>Highly accurate counting</small></div>
+                  <div><span className="mini-icon brown">▣</span><strong>No Sign Up</strong><small>No registration required</small></div>
+                  <div><span className="mini-icon teal">⌘</span><strong>Secure &amp; Safe</strong><small>Your privacy comes first</small></div>
+                </div>
               </div>
-              <textarea id="text" ref={areaRef} dir={dir} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text here…" spellCheck="true" />
-              <div className="actions">
-                <button className="btn primary" onClick={paste}>Paste text</button>
-                <button className="btn" onClick={copy} disabled={!text}>Copy</button>
-                <button className="btn" onClick={download} disabled={!text}>Download TXT</button>
-                <button className="btn" onClick={clear} disabled={!text}>Clear</button>
-              </div>
-              <p className="toast" role="status">{msg}</p>
-              <p className="sr" role="status">{announce}</p>
-            </div>
-
-            <div className="panel" aria-label="Live counts">
-              <Tile k="words" big value={n(s.words)} label="Words" />
-              <div className="grid">
-                <Tile k="chars" value={n(s.chars)} label="Characters" />
-                <Tile k="nospace" value={n(s.charsNoSpace)} label="No spaces" />
-                <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
-                <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
-                <Tile k="lines" value={n(s.lines)} label="Lines" />
-                <Tile k="spaces" value={n(s.spaces)} label="Spaces" />
-              </div>
-              <Tile k="reading" big value={formatReading(s.readingSeconds)} label="Reading time" />
-            </div>
+              <aside className="stats-column" aria-label="Live text statistics">
+                <div className="stats-grid">
+                  <Tile k="words" value={n(s.words)} label="Words" />
+                  <Tile k="chars" value={n(s.chars)} label="Characters" />
+                  <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
+                  <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
+                  <Tile k="lines" value={n(s.lines)} label="Lines" />
+                  <Tile k="spaces" value={n(s.spaces)} label="Spaces" />
+                </div>
+                <Tile k="reading" big value={formatReading(s.readingSeconds)} label="Reading time" />
+                <section className="density-card" aria-label="Top five word density">
+                  <h2>Top 5 Word Density</h2>
+                  {density.length ? <>
+                    <div className="density-content">
+                      <div className="density-donut" role="img" aria-label="Word frequency chart" />
+                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
+                    </div>
+                  </> : <p className="density-empty">Your most-used words will appear here as you type.</p>}
+                </section>
+              </aside>
             </div>
           </div>
         </section>
@@ -256,34 +290,25 @@ export default function App() {
         <section className="hero">
           <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
           <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
-          <ul className="pills">
-            {PILLS.map((p) => <li key={p} className="pill">{p}</li>)}
-          </ul>
         </section>
-
         <section id="features" className="band">
           <h2>{page ? `Why use this ${page.keyword}` : 'Why use this free word counter'}</h2>
           <div className="features">
             {FEATURES.map(([t, d]) => (<div key={t} className="feat"><h3>{t}</h3><p>{d}</p></div>))}
           </div>
         </section>
-
         <section id="how" className="prose">
           <h2>{page?.heading || 'A simple word counter for essays, emails and reports'}</h2>
           <p>{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
           <h3>{page ? `How to use this ${page.keyword}` : 'How to use the word counter'}</h3>
-          <ol>
-            {(page?.tips || ['Type or paste your text into the box.', 'Read your counts, which update as you type.', 'Copy the text, download it as a TXT file, or clear the box and start again.']).map((tip) => <li key={tip}>{tip}</li>)}
-          </ol>
-          {!page && <><h3>What this tool counts</h3>
-          <ul>
+          <ol>{(page?.tips || ['Type or paste your text into the box.', 'Read your counts, which update as you type.', 'Copy the text, download it as a TXT file, or clear the box and start again.']).map((tip) => <li key={tip}>{tip}</li>)}</ol>
+          {!page && <><h3>What this tool counts</h3><ul>
             <li><b>Words:</b> groups of letters or numbers separated by whitespace.</li>
             <li><b>Characters:</b> with spaces, plus a separate count without spaces.</li>
             <li><b>Sentences:</b> text ending in a period, question mark or exclamation mark (or the Urdu ۔ and ؟).</li>
             <li><b>Paragraphs:</b> every line of text, like Microsoft Word counts them.</li>
             <li><b>Lines and spaces:</b> the number of line breaks plus one, and the number of space characters.</li>
-          </ul>
-          <p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></>}
+          </ul><p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></>}
           <h3>Explore more free text tools</h3>
           <ul>
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
@@ -293,20 +318,14 @@ export default function App() {
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
           </ul>
         </section>
-
         <section id="faq" className="prose">
           <h2>Word counter questions</h2>
           {FAQ.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
         </section>
       </main>
-
-      <footer>
+      <footer id="contact">
         <nav className="footer-links" aria-label="Footer">
-          <a href="/">Word counter</a>
-          <a href="/essay-word-counter/">Essay word counter</a>
-          <a href="/sentence-counter/">Sentence counter</a>
-          <a href="/character-counter/">Character counter</a>
-          <a href="/read-time-calculator/">Read time calculator</a>
+          <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a>
         </nav>
         <p>© {new Date().getFullYear()} Countzy. Free online text tools.</p>
       </footer>
