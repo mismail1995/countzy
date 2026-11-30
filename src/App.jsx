@@ -186,11 +186,10 @@ export default function App() {
 
   const density = useMemo(() => {
     const counts = new Map()
-    const words = text.toLocaleLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []
+    const words = text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []
     words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
   }, [text])
-  const maxDensity = Math.max(1, ...density.map((item) => item[1]))
 
   return (
     <div className="app">
