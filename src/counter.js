@@ -4,6 +4,7 @@ const SPACE_ALL = /[\s\u200B\uFEFF]/gu
 const HAS_WORD_CHAR = /[\p{L}\p{N}]/u
 const UPPERCASE = /\p{Lu}/u
 const LOWERCASE = /\p{Ll}/u
+const PERIOD_MARKER = '\uE000'
 
 export function detectTextLanguage(text) {
   if (/[\u3040-\u30ff]/u.test(text)) return 'ja'
@@ -26,19 +27,24 @@ function countWords(text, locale) {
   return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part)).length
 }
 
+function protectNonTerminalPeriods(text) {
+  return text
+    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./giu, (match) => match.replace(/\./gu, PERIOD_MARKER))
+    .replace(/\b(?:[A-Za-z]\.){2,}/gu, (match) => match.replace(/\./gu, PERIOD_MARKER))
+    .replace(/(\d)\.(\d)/gu, (_match, left, right) => left + PERIOD_MARKER + right)
+}
+
 function countSentences(text, locale) {
   if (!text.trim()) return 0
+  const protectedText = protectNonTerminalPeriods(text)
 
-  // Protect periods that do not end a sentence (titles, abbreviations and decimals).
-  const protectedText = text
-    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc)\./giu, (match) => match.replace(/\./gu, '\uE000'))
-    .replace(/(\d)\.(\d)/gu, '$1\uE000$2')
-
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+  if (['zh', 'ja', 'ko'].includes(locale) && typeof Intl !== 'undefined' && Intl.Segmenter) {
     const segmenter = new Intl.Segmenter(locale, { granularity: 'sentence' })
     return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
   }
-  return protectedText.split(/(?<=[!?…۔؟。！？]|\.(?!\uE000))\s+/u).filter((part) => part.trim()).length
+
+  const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=\s|$)/gu)
+  return terminators ? terminators.length : 1
 }
 
 export function analyze(text, requestedLocale = 'auto') {
@@ -61,8 +67,8 @@ export function analyze(text, requestedLocale = 'auto') {
 
 export function formatReading(seconds) {
   if (seconds <= 0) return '0 sec'
-  if (seconds < 60) return `${seconds} sec`
+  if (seconds < 60) return seconds + ' sec'
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
-  return s ? `${m} min ${s} sec` : `${m} min`
+  return s ? m + ' min ' + s + ' sec' : m + ' min'
 }

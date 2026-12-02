@@ -37,6 +37,17 @@ test('does not split common abbreviations or decimal numbers', () => {
   assert.equal(result.sentences, 2)
 })
 
+test('does not count title and currency decimal as extra sentences', () => {
+  const result = analyze('Dr. Smith has $12.50.\n\nThis is a second paragraph! Is it working correctly?\n\nSEO, USA, and AI are useful.')
+  assert.equal(result.sentences, 4)
+  assert.equal(result.paragraphs, 3)
+})
+
+test('protects dotted initialisms and common Latin abbreviations', () => {
+  const result = analyze('The U.S.A. uses examples, e.g. short forms. This is another sentence.')
+  assert.equal(result.sentences, 2)
+})
+
 test('counts non-empty lines as paragraphs and preserves blank lines in line count', () => {
   const result = analyze('First line\n\nSecond line')
   assert.equal(result.paragraphs, 2)
@@ -50,7 +61,6 @@ test('returns zero reading time for empty text and formats durations', () => {
   assert.equal(formatReading(60), '1 min')
   assert.equal(formatReading(125), '2 min 5 sec')
 })
-
 
 test('segments Chinese words and sentences with locale-aware segmentation', () => {
   const result = analyze('我喜欢学习中文。今天天气很好！', 'zh')
