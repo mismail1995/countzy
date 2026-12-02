@@ -1,28 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" role="img" aria-labelledby="title">
-<title id="title">COUNTZY — online counting tools</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+<title id="title">Countzy</title>
+<desc id="desc">Countzy word counter and writing statistics logo</desc>
 <defs>
- <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087BFA"/><stop offset=".58" stop-color="#0753CE"/><stop offset="1" stop-color="#09265E"/></linearGradient>
- <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19BDEB"/><stop offset="1" stop-color="#1269D3"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD84A"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
+ <linearGradient id="brand" x1="8%" y1="0%" x2="92%" y2="100%">
+  <stop offset="0" stop-color="#35B8F4"/><stop offset=".48" stop-color="#1674E8"/><stop offset="1" stop-color="#1747B8"/>
+ </linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#31C5D9"/><stop offset="1" stop-color="#1680E8"/>
+ </linearGradient>
 </defs>
-<path d="M119 20a61 61 0 1 0 0 120" fill="none" stroke="url(#c)" stroke-width="22" stroke-linecap="round"/>
-<path d="M118 37a44 44 0 1 0 0 86" fill="none" stroke="url(#s)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-<path d="M77 47h39l20 20v48H77z" fill="#fff" stroke="#102C60" stroke-width="5" stroke-linejoin="round"/>
-<path d="M116 47v21h20" fill="none" stroke="#102C60" stroke-width="5" stroke-linejoin="round"/>
-<path d="M87 79h34M87 91h25M87 103h31" stroke="#155DC5" stroke-width="4.5" stroke-linecap="round"/>
-<circle cx="143" cy="112" r="21" fill="url(#s)" stroke="#fff" stroke-width="3"/>
-<text x="143" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#fff">123</text>
-<path d="M20 126c29 21 78 25 126 5" fill="none" stroke="url(#s)" stroke-width="7" stroke-linecap="round"/>
-<path d="M177 34v91" stroke="#16BDEB" stroke-width="2.5" stroke-linecap="round"/>
-<!-- Each character has its own position so T is never clipped or hidden -->
-<g font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900">
- <text x="202" y="105" fill="#102B59">C</text>
- <text x="260" y="105" fill="#102B59">O</text>
- <text x="324" y="105" fill="#102B59">U</text>
- <text x="384" y="105" fill="#102B59">N</text>
- <text x="450" y="105" fill="url(#gold)">T</text>
- <text x="510" y="105" fill="#1269D3">Z</text>
- <text x="572" y="105" fill="#1269D3">Y</text>
+<g transform="translate(8 8)">
+ <rect x="5" y="5" width="88" height="88" rx="25" fill="url(#brand)"/>
+ <path d="M29 25h29l13 13v35a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5V30a5 5 0 0 1 5-5Z" fill="#fff" opacity=".98"/>
+ <path d="M58 25v14h13" fill="none" stroke="#B7DDFE" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M34 48h25M34 58h25M34 68h16" stroke="#1972D8" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="77" cy="77" r="19" fill="#fff"/>
+ <circle cx="77" cy="77" r="15" fill="url(#accent)"/>
+ <path d="M77 68v18M68 77h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M18 99h57" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity=".8"/>
 </g>
-<path d="M207 126c116 17 254 16 377-2" fill="none" stroke="url(#s)" stroke-width="3.5" stroke-linecap="round"/>
+<text x="122" y="79" font-family="Rubik,Arial,sans-serif" font-size="67" font-weight="800" letter-spacing="-2.8" fill="#F3F7FF">Count<tspan fill="#1674E8">zy</tspan></text>
+<path d="M126 96h245" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="381" cy="96" r="3" fill="#31B9D6"/>
 </svg>
