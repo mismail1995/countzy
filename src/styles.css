@@ -569,3 +569,82 @@ footer{margin-top:24px}
 [dir=rtl] .language-row{flex-direction:row}
 [dir=rtl] .language-flag{right:12px;left:auto}
 [dir=rtl] .site-nav{direction:rtl}
+
+
+/* Responsive QA pass: prevent horizontal overflow and keep controls usable */
+html,body,#root,.app{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+.app>header.nav{width:100%;max-width:100%;min-width:0}
+.logo{min-width:0;flex:0 1 auto}
+.logo img{display:block;width:clamp(124px,15vw,188px);height:auto;max-width:100%}
+.nav-tools{flex:0 0 auto}
+.site-nav a{min-width:0}
+.app>main{min-width:0}
+.dashboard-wrap,.dashboard-card,.dashboard-tool,.editor-column,.stats-column,.band,.prose{min-width:0;max-width:100%}
+textarea{display:block;width:100%;max-width:100%;min-width:0;resize:vertical;overflow-wrap:anywhere}
+.actions{width:100%;min-width:0}
+.actions .btn{min-width:0;max-width:100%;padding-inline:8px;overflow:hidden;text-overflow:ellipsis}
+.tile{min-width:0;overflow:hidden}
+.tile>div{min-width:0}
+.tile .lbl{display:block;overflow-wrap:anywhere}
+.density-card,.density-content{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.band,.prose{overflow-wrap:anywhere}
+.prose pre,.prose code{max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+  .app>header.nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:8px 12px}
+  .logo img{width:clamp(118px,35vw,150px);max-height:44px}
+  .nav-tools{margin-left:auto;gap:7px}
+  .menu-btn{display:inline-flex!important;align-items:center;justify-content:center}
+  .site-nav{display:none}
+  .site-nav.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 5px);left:10px;right:10px;width:auto;max-width:none;z-index:50;padding:9px;background:var(--surface,#fff);border:1px solid var(--line,#dce5f2);border-radius:13px;box-shadow:0 12px 28px rgba(20,50,90,.16)}
+  .site-nav.open a{display:block;width:100%;padding:12px 13px;white-space:normal;font-size:.88rem}
+  .hero.hero-top{width:100%;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:17px 13px;margin:0 auto 12px;border-radius:0 0 16px 16px}
+  .hero-mark{width:52px;height:52px}
+  .hero-copy{min-width:0}
+  .hero-top h1{font-size:clamp(1.25rem,5.2vw,1.7rem);overflow-wrap:anywhere}
+  .hero-top .hero-copy>p:not(.eyebrow){font-size:.78rem}
+  .hero-pills span{white-space:normal;line-height:1.35}
+  .dashboard-wrap{width:calc(100% - 16px);margin-inline:auto}
+  .dashboard-card{padding:clamp(9px,2.5vw,14px)}
+  .dashboard-tool{grid-template-columns:minmax(0,1fr);gap:14px}
+  .editor-column,.stats-column{width:100%}
+  textarea{min-height:210px;padding:13px;font-size:16px;line-height:1.55}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .actions .btn{white-space:normal;min-height:44px;line-height:1.2;font-size:clamp(.66rem,2.6vw,.76rem)}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .tile{display:flex;align-items:center;gap:7px;padding:8px;min-height:62px}
+  .tile .ico{width:30px;height:30px;flex:0 0 30px}
+  .tile strong{font-size:clamp(.95rem,4vw,1.12rem)}
+  .tile .lbl{font-size:clamp(.52rem,2.2vw,.62rem);line-height:1.25}
+  .band,.prose{margin:13px 8px;padding:clamp(15px,4vw,22px)}
+}
+@media(max-width:380px){
+  .app>header.nav{padding-inline:9px}
+  .logo img{width:118px}
+  .theme-toggle,.menu-btn{width:36px;height:36px;min-width:36px}
+  .hero.hero-top{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 10px}
+  .hero-mark{width:42px;height:42px}
+  .hero-top .eyebrow{font-size:.49rem;letter-spacing:.07em}
+  .hero-top h1{font-size:1.24rem;letter-spacing:-.035em}
+  .hero-top .hero-copy>p:not(.eyebrow){font-size:.72rem}
+  .hero-pills{gap:2px}
+  .hero-pills span{font-size:.54rem;padding:2px 4px}
+  .dashboard-wrap{width:calc(100% - 12px)}
+  .dashboard-card{padding:8px}
+  .tile{gap:5px;padding:7px;min-height:58px}
+  .tile .ico{width:26px;height:26px;flex-basis:26px}
+  .tile .ico svg{width:17px;height:17px}
+  .tile .lbl{font-size:.51rem}
+  .actions .btn{padding-inline:5px;font-size:.65rem}
+}
+@media(max-width:340px){
+  .logo img{width:108px}
+  .nav-tools{gap:4px}
+  .hero-mark{width:38px;height:38px}
+  .hero-top h1{font-size:1.15rem}
+  .tile{padding:6px;gap:4px}
+  .tile .ico{width:23px;height:23px;flex-basis:23px}
+  .tile strong{font-size:.92rem}
+  .tile .lbl{font-size:.47rem}
+}
