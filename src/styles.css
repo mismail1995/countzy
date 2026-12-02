@@ -556,3 +556,16 @@ footer{margin-top:24px}
  .tile .lbl{font-size:.58rem}
  .privacy-banner{padding:10px;font-size:.72rem}
 }
+
+.header-language,.language-picker{position:relative;display:inline-flex;align-items:center}
+.header-language select{padding-left:42px!important;appearance:none}
+.language-picker select{padding-left:42px!important;appearance:none}
+.language-flag{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:1.15rem;line-height:1;pointer-events:none}
+[dir=rtl] .language-flag{left:auto;right:12px}
+[dir=rtl] .header-language select,[dir=rtl] .language-picker select{padding-left:12px!important;padding-right:42px!important}
+[dir=rtl] .hero.hero-top{text-align:right}
+[dir=rtl] .hero-pills{justify-content:flex-start}
+[dir=rtl] .dashboard-tool{direction:rtl}
+[dir=rtl] .language-row{flex-direction:row}
+[dir=rtl] .language-flag{right:12px;left:auto}
+[dir=rtl] .site-nav{direction:rtl}
