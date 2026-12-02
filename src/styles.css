@@ -362,3 +362,58 @@ footer a{color:var(--blue)}
   .hero-title-icon{width:38px;height:38px;border-radius:11px}
   .hero-title-icon svg{width:22px;height:22px}
 }
+
+
+/* Consistent Rubik typography across the complete Countzy experience */
+:root{
+  font-family:"Rubik",sans-serif;
+}
+html,body,#root,.app,
+button,input,select,textarea,
+h1,h2,h3,h4,h5,h6,p,a,label,small,strong,span,li{
+  font-family:"Rubik",sans-serif;
+}
+body{font-optical-sizing:auto}
+h1,h2,h3,h4,h5,h6{
+  font-weight:700;
+  letter-spacing:-.025em;
+}
+.tile strong{
+  font-size:1.22rem;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+.tile .lbl{
+  font-family:"Rubik",sans-serif;
+  font-size:.65rem;
+  font-weight:600;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+.tile .ico{
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 3px 9px rgba(20,48,80,.12);
+}
+.tile .ico svg{
+  width:21px;
+  height:21px;
+  stroke-width:1.9;
+}
+.tile.t-words .ico{background:#1767d2;color:#fff}
+.tile.t-chars .ico{background:#80522f;color:#fff}
+.tile.t-nospace .ico{background:#2563b9;color:#fff}
+.tile.t-sentences .ico{background:#21865b;color:#fff}
+.tile.t-paragraphs .ico{background:#806044;color:#fff}
+.tile.t-lines .ico{background:#2469bd;color:#fff}
+.tile.t-spaces .ico{background:#27845b;color:#fff}
+.tile.t-capitals .ico{background:#245fb7;color:#fff}
+.tile.t-smallletters .ico{background:#1767b9;color:#fff}
+.tile.t-reading .ico{background:#23875d;color:#fff}
+@media(max-width:520px){
+  .tile strong{font-size:1.08rem}
+  .tile .lbl{font-size:.57rem}
+  .tile .ico svg{width:19px;height:19px}
+}
