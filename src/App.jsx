@@ -264,10 +264,13 @@ export default function App() {
                 <div className="stats-grid">
                   <Tile k="words" value={n(s.words)} label="Words" />
                   <Tile k="chars" value={n(s.chars)} label="Characters" />
+                  <Tile k="nospace" value={n(s.charsNoSpace)} label="No spaces" />
                   <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
                   <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
                   <Tile k="lines" value={n(s.lines)} label="Lines" />
                   <Tile k="spaces" value={n(s.spaces)} label="Spaces" />
+                  <Tile k="capitals" value={n(s.capitalLetters)} label="Capital letters" />
+                  <Tile k="smallletters" value={n(s.smallLetters)} label="Small letters" />
                 </div>
                 <Tile k="reading" big value={formatReading(s.readingSeconds)} label="Reading time" />
                 <section className="density-card" aria-label="Top five word density">
