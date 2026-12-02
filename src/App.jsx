@@ -53,48 +53,26 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
-const CLOCK_COUNTRIES = [
-  ['Pakistan', 'Asia/Karachi'], ['United States (New York)', 'America/New_York'],
-  ['United States (Los Angeles)', 'America/Los_Angeles'], ['United Kingdom', 'Europe/London'],
-  ['United Arab Emirates', 'Asia/Dubai'], ['Saudi Arabia', 'Asia/Riyadh'],
-  ['India', 'Asia/Kolkata'], ['Canada (Toronto)', 'America/Toronto'],
-  ['Australia (Sydney)', 'Australia/Sydney'], ['Germany', 'Europe/Berlin'],
-  ['France', 'Europe/Paris'], ['Turkey', 'Europe/Istanbul'],
-  ['Japan', 'Asia/Tokyo'], ['China', 'Asia/Shanghai'], ['Singapore', 'Asia/Singapore'],
-  ['Malaysia', 'Asia/Kuala_Lumpur'], ['Bangladesh', 'Asia/Dhaka'],
-  ['South Africa', 'Africa/Johannesburg'], ['Brazil (São Paulo)', 'America/Sao_Paulo']
+const LANGUAGES = [
+  ['auto', '🌐', 'Auto Detect', 'auto'],
+  ['en', '🇺🇸', 'English', 'ltr'],
+  ['ur', '🇵🇰', 'Urdu', 'rtl'],
+  ['ar', '🇸🇦', 'Arabic', 'rtl'],
+  ['es', '🇪🇸', 'Spanish', 'ltr'],
+  ['fr', '🇫🇷', 'French', 'ltr'],
+  ['de', '🇩🇪', 'German', 'ltr'],
+  ['hi', '🇮🇳', 'Hindi', 'ltr'],
+  ['zh', '🇨🇳', 'Chinese', 'ltr'],
 ]
-
-function VisitorClock() {
-  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Karachi'
-  const initial = CLOCK_COUNTRIES.find(([, zone]) => zone === localZone)?.[1] || localZone
-  const [zone, setZone] = useState(initial)
-  const [now, setNow] = useState(() => new Date())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  const country = CLOCK_COUNTRIES.find(([, value]) => value === zone)?.[0] || 'Your local time'
-  const date = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(now)
-  const time = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: true }).format(now)
-  return (
-    <div className="visitor-clock" aria-label="Country date and time">
-      <span className="visitor-clock-icon" aria-hidden="true">◷</span>
-      <div className="visitor-clock-copy">
-        <strong className="visitor-time" aria-live="off">{time}</strong>
-        <span className="visitor-date">{date}</span>
-      </div>
-      <label className="visitor-country-label">
-        <span className="sr">Select country for date and time</span>
-        <select value={zone} onChange={(event) => setZone(event.target.value)} aria-label="Select country for date and time">
-          {!CLOCK_COUNTRIES.some(([, value]) => value === zone) && <option value={zone}>{country}</option>}
-          {CLOCK_COUNTRIES.map(([name, value]) => <option key={value} value={value}>{name}</option>)}
-        </select>
-      </label>
-    </div>
-  )
+function LanguageSelect({ value, onChange, compact = false }) {
+  return <label className={compact ? 'header-language' : 'language-picker'}>
+    <span className="sr">Select text language</span>
+    <select value={value} onChange={(event) => onChange(event.target.value)} aria-label="Select text language">
+      {LANGUAGES.filter(([code]) => compact ? code !== 'auto' : true).map(([code, flag, name]) =>
+        <option value={code} key={code}>{flag} {name}</option>
+      )}
+    </select>
+  </label>
 }
 
 export default function App() {
@@ -125,6 +103,12 @@ export default function App() {
   }, [page, canonicalPath])
   const [text, setText] = useState('')
   const [dir, setDir] = useState('auto')
+  const [language, setLanguage] = useState('en')
+  const changeLanguage = (code) => {
+    setLanguage(code)
+    const selected = LANGUAGES.find(([key]) => key === code)
+    setDir(selected?.[3] || 'auto')
+  }
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [msg, setMsg] = useState('')
   const [announce, setAnnounce] = useState('')
@@ -203,7 +187,7 @@ export default function App() {
           <a href="#how">Blog</a>
           <a href="#contact">Contact Us</a>
         </nav>
-        <VisitorClock />
+        <LanguageSelect value={language === 'auto' ? 'en' : language} onChange={changeLanguage} compact />
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
             {dark
@@ -219,24 +203,26 @@ export default function App() {
       </header>
       <main>
         <section className="hero hero-top">
-          <p className="eyebrow">A smarter way to check your writing</p>
-          <h1 className="hero-title"><span className="hero-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.75 3.75h7.1l4.4 4.4v12.1H6.75a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M13.5 4v4.5H18M8.5 12h7M8.5 15.5h7M8.5 9h1.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></span><span>{page?.h1 || 'Free Word Counter Online'}</span></h1>
-          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for essays, emails, articles and everyday writing.'}</p>
-          <div className="hero-pills" aria-label="Tool benefits">
-            {PILLS.map((pill) => <span key={pill}><i aria-hidden="true">✓</i>{pill}</span>)}
+          <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
+          <div className="hero-copy">
+            <p className="eyebrow">COUNT • ANALYZE • IMPROVE</p>
+            <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
+            <p>{page?.intro || 'Count words, characters and more with our fast, accurate and easy-to-use tool.'}</p>
+            <div className="hero-pills" aria-label="Tool benefits">
+              <span>⚡ Instant Results</span><span>🛡️ 100% Free</span><span>🔒 Your Privacy Matters</span><span>🌐 Works Worldwide</span>
+            </div>
           </div>
+          <p className="hero-slogan">Write Better,<br/>Achieve More!</p>
         </section>
         <section className="dashboard-wrap">
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
                 <div className="language-row">
-                  <label htmlFor="dir">◎ Select Language</label>
-                  <select id="dir" value={dir} onChange={(e) => setDir(e.target.value)} aria-label="Text direction">
-                    <option value="auto">Auto Detect</option>
-                    <option value="ltr">English (Left to right)</option>
-                    <option value="rtl">Right to left</option>
-                  </select>
+                  <LanguageSelect value={language} onChange={changeLanguage} />
+                  <button type="button" className="auto-detect-btn" onClick={() => changeLanguage('auto')} aria-pressed={language === 'auto'}>
+                    <span aria-hidden="true">✣</span> Auto Detect
+                  </button>
                 </div>
                 <label className="sr" htmlFor="text">Your text</label>
                 <textarea id="text" ref={areaRef} dir={dir} value={text} onChange={(e) => setText(e.target.value)} placeholder="Start typing or paste your content here..." spellCheck="true" />
@@ -256,10 +242,7 @@ export default function App() {
                   <button className="btn download-btn" onClick={download} disabled={!text}>↓ Download</button>
                 </div>
                 <p className="toast" role="status">{msg}</p>
-                <div className="privacy-banner">
-                  <div className="privacy-shield" aria-hidden="true">✓</div>
-                  <div><strong>Private. Fast. Accurate. Always.</strong><span>Your content is processed in your browser. We never store or share your data.</span></div>
-                </div>
+  
                 <div className="mini-features">
                   <div><span className="mini-icon blue">✓</span><strong>100% Private</strong><small>Your data is safe</small></div>
                   <div><span className="mini-icon orange">ϟ</span><strong>Super Fast</strong><small>Instant results</small></div>
