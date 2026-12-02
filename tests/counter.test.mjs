@@ -38,7 +38,7 @@ test('does not split common abbreviations or decimal numbers', () => {
 })
 
 test('does not count title and currency decimal as extra sentences', () => {
-  const result = analyze('Dr. Smith has $12.50.\\n\\nThis is a second paragraph! Is it working correctly?\\n\\nSEO, USA, and AI are useful.')
+  const result = analyze('Dr. Smith has $12.50.\n\nThis is a second paragraph! Is it working correctly?\n\nSEO, USA, and AI are useful.')
   assert.equal(result.sentences, 4)
   assert.equal(result.paragraphs, 3)
 })
@@ -49,7 +49,7 @@ test('protects dotted initialisms and common Latin abbreviations', () => {
 })
 
 test('counts non-empty lines as paragraphs and preserves blank lines in line count', () => {
-  const result = analyze('First line\\n\\nSecond line')
+  const result = analyze('First line\n\nSecond line')
   assert.equal(result.paragraphs, 2)
   assert.equal(result.lines, 3)
 })
