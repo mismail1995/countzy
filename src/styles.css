@@ -330,3 +330,35 @@ footer a{color:var(--blue)}
   .hero-top h1{font-size:1.65rem}
   .hero-pills span{font-size:.57rem}
 }
+
+
+/* Matching document-and-text icon for the word counter heading */
+.hero-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+}
+.hero-title-icon{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 auto;
+  width:48px;
+  height:48px;
+  border:1px solid #cfe0f7;
+  border-radius:14px;
+  background:linear-gradient(145deg,#edf5ff,#fff);
+  color:#1767d2;
+  box-shadow:0 5px 16px rgba(23,103,210,.10);
+}
+.hero-title-icon svg{width:27px;height:27px}
+[data-theme=dark] .hero-title-icon{
+  border-color:#31547a;
+  background:linear-gradient(145deg,#193654,#14283e);
+  color:#8fc0ff;
+}
+@media(max-width:520px){
+  .hero-title{gap:9px}
+  .hero-title-icon{width:38px;height:38px;border-radius:11px}
+  .hero-title-icon svg{width:22px;height:22px}
+}
