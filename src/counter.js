@@ -28,11 +28,17 @@ function countWords(text, locale) {
 
 function countSentences(text, locale) {
   if (!text.trim()) return 0
+
+  // Protect periods that do not end a sentence (titles, abbreviations and decimals).
+  const protectedText = text
+    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc)\./giu, (match) => match.replace(/\./gu, '\uE000'))
+    .replace(/(\d)\.(\d)/gu, '$1\uE000$2')
+
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
     const segmenter = new Intl.Segmenter(locale, { granularity: 'sentence' })
-    return [...segmenter.segment(text)].filter((part) => part.segment.trim()).length
+    return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
   }
-  return text.split(/(?<=[.!?…۔؟。！？])\s+/u).filter((part) => part.trim()).length
+  return protectedText.split(/(?<=[!?…۔؟。！？]|\.(?!\uE000))\s+/u).filter((part) => part.trim()).length
 }
 
 export function analyze(text, requestedLocale = 'auto') {
