@@ -68,6 +68,18 @@ const DICT = {
  hi:{home:'होम',essay:'निबंध काउंटर',sentence:'वाक्य काउंटर',character:'अक्षर काउंटर',reading:'पढ़ने का समय',blog:'ब्लॉग',contact:'संपर्क करें',hero:'मुफ़्त ऑनलाइन वर्ड काउंटर',intro:'शब्दों और अक्षरों की तेज़ और सटीक गिनती करें।',instant:'तुरंत परिणाम',free:'पूरी तरह मुफ़्त',privacy:'आपकी गोपनीयता महत्वपूर्ण है',world:'दुनिया भर में काम करता है',select:'भाषा चुनें',auto:'स्वचालित पहचान',placeholder:'यहाँ अपना टेक्स्ट लिखें या पेस्ट करें...',upload:'फ़ाइल अपलोड',copy:'टेक्स्ट कॉपी',clear:'साफ़ करें',download:'डाउनलोड',words:'शब्द',chars:'अक्षर',nospace:'स्पेस के बिना',sentences:'वाक्य',paragraphs:'अनुच्छेद',lines:'पंक्तियाँ',spaces:'स्पेस',caps:'बड़े अक्षर',small:'छोटे अक्षर',time:'पढ़ने का समय',density:'शीर्ष 5 शब्द',empty:'आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',faq:'वर्ड काउंटर के सवाल',footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।',private:'निजी। तेज़। सटीक। हमेशा।',privateText:'आपका टेक्स्ट ब्राउज़र में ही प्रोसेस होता है। हम इसे स्टोर या शेयर नहीं करते।'},
  zh:{home:'首页',essay:'论文字数统计',sentence:'句子计数器',character:'字符计数器',reading:'阅读时间',blog:'博客',contact:'联系我们',hero:'免费在线字数统计工具',intro:'快速、准确、轻松地统计单词、字符等内容。',instant:'即时结果',free:'完全免费',privacy:'隐私至关重要',world:'全球适用',select:'选择语言',auto:'自动检测',placeholder:'在此输入或粘贴文本...',upload:'上传文件',copy:'复制文本',clear:'清除',download:'下载',words:'单词',chars:'字符',nospace:'不含空格',sentences:'句子',paragraphs:'段落',lines:'行数',spaces:'空格',caps:'大写字母',small:'小写字母',time:'阅读时间',density:'前五个高频词',empty:'常用词语将在输入时显示。',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',faq:'字数统计常见问题',footer:'免费在线文本工具。',private:'私密、快速、准确。',privateText:'文本在浏览器中处理，我们不会存储或分享。'}
 }
+
+const EXTRA = {
+ en:{privateTitle:'100% Private',safe:'Your data is safe',fast:'Super Fast',instant:'Instant results',accurate:'Accurate',accuracy:'Highly accurate counting',signup:'No Sign Up',registration:'No registration required',secure:'Secure & Safe',privacyFirst:'Your privacy comes first',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',what:'What this tool counts',faq:'Word counter questions',empty:'Your most-used words will appear here as you type.',benefits:['Counts update in real time as you type or paste.','No signup, no limits and no hidden fees.','Counting runs in your browser. Your text is not uploaded.','Phone, tablet or desktop, with nothing to install.'],tips:['Type or paste your text into the box.','Read your counts, which update as you type.','Copy the text, download it as a TXT file, or clear the box and start again.'],footer:'Free online text tools.'},
+ ur:{privateTitle:'مکمل نجی',safe:'آپ کا ڈیٹا محفوظ ہے',fast:'انتہائی تیز',instant:'فوری نتائج',accurate:'درست',accuracy:'انتہائی درست گنتی',signup:'سائن اپ کی ضرورت نہیں',registration:'رجسٹریشن ضروری نہیں',secure:'محفوظ اور قابلِ اعتماد',privacyFirst:'آپ کی رازداری ہماری ترجیح ہے',why:'یہ مفت ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',what:'یہ ٹول کیا شمار کرتا ہے؟',faq:'ورڈ کاؤنٹر سے متعلق سوالات',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ ٹائپ کرتے ہی یہاں نظر آئیں گے۔',benefits:['ٹائپ یا پیسٹ کرتے ہی گنتی فوری اپ ڈیٹ ہوتی ہے۔','کوئی سائن اپ نہیں، کوئی حد نہیں اور کوئی پوشیدہ فیس نہیں۔','گنتی آپ کے براؤزر میں ہوتی ہے؛ متن اپ لوڈ نہیں کیا جاتا۔','موبائل، ٹیبلٹ اور کمپیوٹر پر بغیر انسٹالیشن کے استعمال کریں۔'],tips:['اپنا متن باکس میں لکھیں یا پیسٹ کریں۔','گنتی دیکھیں؛ یہ ٹائپ کرتے ہی اپ ڈیٹ ہوتی ہے۔','متن کاپی کریں، TXT فائل ڈاؤن لوڈ کریں یا باکس صاف کرکے دوبارہ شروع کریں۔'],footer:'مفت آن لائن ٹیکسٹ ٹولز۔'},
+ ar:{privateTitle:'خصوصية كاملة',safe:'بياناتك آمنة',fast:'سريع جدًا',instant:'نتائج فورية',accurate:'دقيق',accuracy:'عدّ عالي الدقة',signup:'لا حاجة للتسجيل',registration:'لا يلزم إنشاء حساب',secure:'آمن ومحمي',privacyFirst:'خصوصيتك أولويتنا',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',what:'ما الذي تحسبه هذه الأداة؟',faq:'أسئلة حول عداد الكلمات',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',benefits:['تتحدث النتائج فور الكتابة أو اللصق.','لا تسجيل ولا حدود ولا رسوم خفية.','تتم عملية العد في متصفحك ولا يتم رفع النص.','يعمل على الهاتف والجهاز اللوحي والكمبيوتر دون تثبيت.'],tips:['اكتب النص أو الصقه في المربع.','شاهد النتائج التي تتحدث أثناء الكتابة.','انسخ النص أو نزّله كملف TXT أو امسح المربع للبدء من جديد.'],footer:'أدوات نصية مجانية عبر الإنترنت.'},
+ es:{privateTitle:'100 % privado',safe:'Tus datos están seguros',fast:'Muy rápido',instant:'Resultados instantáneos',accurate:'Preciso',accuracy:'Conteo muy preciso',signup:'Sin registro',registration:'No necesitas registrarte',secure:'Seguro y protegido',privacyFirst:'Tu privacidad es lo primero',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',what:'Qué cuenta esta herramienta',faq:'Preguntas sobre el contador',empty:'Tus palabras más usadas aparecerán aquí mientras escribes.',benefits:['El conteo se actualiza al escribir o pegar texto.','Sin registro, límites ni cargos ocultos.','El conteo se realiza en tu navegador; el texto no se carga.','Funciona en móviles, tabletas y ordenadores sin instalar nada.'],tips:['Escribe o pega tu texto en el cuadro.','Consulta el conteo, que se actualiza mientras escribes.','Copia el texto, descárgalo como TXT o limpia el cuadro para empezar de nuevo.'],footer:'Herramientas de texto online gratuitas.'},
+ fr:{privateTitle:'100 % privé',safe:'Vos données sont protégées',fast:'Très rapide',instant:'Résultats instantanés',accurate:'Précis',accuracy:'Comptage très précis',signup:'Sans inscription',registration:'Aucune inscription requise',secure:'Sûr et sécurisé',privacyFirst:'Votre confidentialité est notre priorité',why:'Pourquoi utiliser ce compteur de mots gratuit',how:'Un compteur simple pour essais, e-mails et rapports',howto:'Comment utiliser le compteur',what:'Ce que cet outil compte',faq:'Questions sur le compteur',empty:'Vos mots les plus utilisés apparaîtront ici pendant la saisie.',benefits:['Le comptage se met à jour pendant la saisie ou le collage.','Sans inscription, sans limite et sans frais cachés.','Le comptage se fait dans votre navigateur ; le texte n’est pas envoyé.','Fonctionne sur mobile, tablette et ordinateur sans installation.'],tips:['Saisissez ou collez votre texte dans la zone.','Consultez les résultats qui se mettent à jour pendant la saisie.','Copiez le texte, téléchargez-le en TXT ou effacez la zone pour recommencer.'],footer:'Outils de texte gratuits en ligne.'},
+ de:{privateTitle:'100 % privat',safe:'Ihre Daten sind sicher',fast:'Blitzschnell',instant:'Sofortige Ergebnisse',accurate:'Genau',accuracy:'Sehr genaue Zählung',signup:'Keine Anmeldung',registration:'Keine Registrierung erforderlich',secure:'Sicher und geschützt',privacyFirst:'Ihre Privatsphäre hat Vorrang',why:'Warum diesen kostenlosen Wortzähler nutzen?',how:'Einfacher Wortzähler für Aufsätze, E-Mails und Berichte',howto:'So verwenden Sie den Wortzähler',what:'Was dieses Tool zählt',faq:'Fragen zum Wortzähler',empty:'Ihre meistverwendeten Wörter erscheinen hier während der Eingabe.',benefits:['Die Zählung wird beim Tippen oder Einfügen sofort aktualisiert.','Keine Anmeldung, keine Limits und keine versteckten Gebühren.','Die Zählung erfolgt im Browser; Ihr Text wird nicht hochgeladen.','Funktioniert auf Smartphone, Tablet und Desktop ohne Installation.'],tips:['Geben Sie Ihren Text ein oder fügen Sie ihn in das Feld ein.','Die Zählergebnisse werden während der Eingabe aktualisiert.','Kopieren Sie den Text, laden Sie ihn als TXT herunter oder leeren Sie das Feld.'],footer:'Kostenlose Online-Textwerkzeuge.'},
+ hi:{privateTitle:'100% निजी',safe:'आपका डेटा सुरक्षित है',fast:'बहुत तेज़',instant:'तुरंत परिणाम',accurate:'सटीक',accuracy:'बेहद सटीक गणना',signup:'साइन अप की आवश्यकता नहीं',registration:'पंजीकरण आवश्यक नहीं',secure:'सुरक्षित',privacyFirst:'आपकी गोपनीयता हमारी प्राथमिकता है',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',what:'यह टूल क्या गिनता है',faq:'वर्ड काउंटर के सवाल',empty:'टाइप करते ही आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',benefits:['टाइप या पेस्ट करते ही गिनती अपडेट होती है।','कोई साइन अप नहीं, कोई सीमा नहीं और कोई छिपा शुल्क नहीं।','गिनती आपके ब्राउज़र में होती है; टेक्स्ट अपलोड नहीं होता।','बिना इंस्टॉल किए मोबाइल, टैबलेट और डेस्कटॉप पर काम करता है।'],tips:['बॉक्स में अपना टेक्स्ट लिखें या पेस्ट करें।','टाइप करते समय अपडेट होने वाली गिनती देखें।','टेक्स्ट कॉपी करें, TXT डाउनलोड करें या बॉक्स साफ़ करके फिर शुरू करें।'],footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।'},
+ zh:{privateTitle:'100% 私密',safe:'您的数据安全',fast:'速度超快',instant:'即时结果',accurate:'准确',accuracy:'高精度统计',signup:'无需注册',registration:'无需创建账户',secure:'安全可靠',privacyFirst:'我们优先保护您的隐私',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',what:'此工具统计哪些内容',faq:'字数统计常见问题',empty:'输入时，您最常用的词语会显示在这里。',benefits:['输入或粘贴文本时，统计结果会实时更新。','无需注册、没有使用限制，也没有隐藏费用。','统计在浏览器中完成，文本不会上传。','无需安装，可在手机、平板和电脑上使用。'],tips:['在文本框中输入或粘贴内容。','查看输入时实时更新的统计结果。','复制文本、下载 TXT 文件，或清空文本框重新开始。'],footer:'免费在线文本工具。'}
+}
+
 function LanguageSelect({value,onChange,compact=false}) {
  const selected=LANGUAGES.find(([code])=>code===value)||LANGUAGES[0]
  return <div className={compact?'header-language':'language-picker'}>
@@ -110,6 +122,7 @@ export default function App() {
   const [language, setLanguage] = useState('en')
   const [textLanguage, setTextLanguage] = useState('auto')
   const t = DICT[language] || DICT.en
+  const x = EXTRA[language] || EXTRA.en
   const rtl = language === 'ur' || language === 'ar'
   useEffect(() => { document.documentElement.lang = language; document.documentElement.dir = rtl ? 'rtl' : 'ltr' }, [language, rtl])
   const changeLanguage = (code) => {
@@ -257,11 +270,11 @@ export default function App() {
                 <p className="toast" role="status">{msg}</p>
   
                 <div className="mini-features">
-                  <div><span className="mini-icon blue">✓</span><strong>100% Private</strong><small>Your data is safe</small></div>
-                  <div><span className="mini-icon orange">ϟ</span><strong>Super Fast</strong><small>Instant results</small></div>
-                  <div><span className="mini-icon green">◎</span><strong>Accurate</strong><small>Highly accurate counting</small></div>
-                  <div><span className="mini-icon brown">▣</span><strong>No Sign Up</strong><small>No registration required</small></div>
-                  <div><span className="mini-icon teal">⌘</span><strong>Secure &amp; Safe</strong><small>Your privacy comes first</small></div>
+                  <div><span className="mini-icon blue">✓</span><strong>{x.privateTitle}</strong><small>{x.safe}</small></div>
+                  <div><span className="mini-icon orange">ϟ</span><strong>{x.fast}</strong><small>{x.instant}</small></div>
+                  <div><span className="mini-icon green">◎</span><strong>{x.accurate}</strong><small>{x.accuracy}</small></div>
+                  <div><span className="mini-icon brown">▣</span><strong>{x.signup}</strong><small>{x.registration}</small></div>
+                  <div><span className="mini-icon teal">⌘</span><strong>{x.secure}</strong><small>{x.privacyFirst}</small></div>
                 </div>
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
@@ -284,7 +297,7 @@ export default function App() {
                       <div className="density-donut" role="img" aria-label="Word frequency chart" />
                       <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
                     </div>
-                  </> : <p className="density-empty">Your most-used words will appear here as you type.</p>}
+                  </> : <p className="density-empty">{x.empty}</p>}
                 </section>
 
               </aside>
@@ -293,17 +306,17 @@ export default function App() {
         </section>
 
         <section id="features" className="band">
-          <h2>{page ? `Why use this ${page.keyword}` : 'Why use this free word counter'}</h2>
+          <h2>{x.why}</h2>
           <div className="features">
-            {FEATURES.map(([t, d]) => (<div key={t} className="feat"><h3>{t}</h3><p>{d}</p></div>))}
+            {x.benefits.map((d, i) => (<div key={i} className="feat"><h3>{[x.instant, t.free, t.privacy, t.world][i]}</h3><p>{d}</p></div>))}
           </div>
         </section>
         <section id="how" className="prose">
-          <h2>{page?.heading || 'A simple word counter for essays, emails and reports'}</h2>
+          <h2>{x.how}</h2>
           <p>{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
-          <h3>{page ? `How to use this ${page.keyword}` : 'How to use the word counter'}</h3>
-          <ol>{(page?.tips || ['Type or paste your text into the box.', 'Read your counts, which update as you type.', 'Copy the text, download it as a TXT file, or clear the box and start again.']).map((tip) => <li key={tip}>{tip}</li>)}</ol>
-          {!page && <><h3>What this tool counts</h3><ul>
+          <h3>{x.howto}</h3>
+          <ol>{x.tips.map((tip) => <li key={tip}>{tip}</li>)}</ol>
+          {!page && <><h3>{x.what}</h3><ul>
             <li><b>Words:</b> groups of letters or numbers separated by whitespace.</li>
             <li><b>Characters:</b> with spaces, plus a separate count without spaces.</li>
             <li><b>Sentences:</b> text ending in a period, question mark or exclamation mark (or the Urdu ۔ and ؟).</li>
@@ -320,7 +333,7 @@ export default function App() {
           </ul>
         </section>
         <section id="faq" className="prose">
-          <h2>Word counter questions</h2>
+          <h2>{x.faq}</h2>
           {FAQ.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
         </section>
       </main>
@@ -328,7 +341,7 @@ export default function App() {
         <nav className="footer-links" aria-label="Footer">
           <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a>
         </nav>
-        <p>© {new Date().getFullYear()} Countzy. {t.footer}</p>
+        <p>© {new Date().getFullYear()} Countzy. {x.footer}</p>
       </footer>
     </div>
   )
