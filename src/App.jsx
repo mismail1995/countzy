@@ -218,6 +218,14 @@ export default function App() {
         </div>
       </header>
       <main>
+        <section className="hero hero-top">
+          <p className="eyebrow">A smarter way to check your writing</p>
+          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
+          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for essays, emails, articles and everyday writing.'}</p>
+          <div className="hero-pills" aria-label="Tool benefits">
+            {PILLS.map((pill) => <span key={pill}><i aria-hidden="true">✓</i>{pill}</span>)}
+          </div>
+        </section>
         <section className="dashboard-wrap">
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
@@ -288,10 +296,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="hero">
-          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
-          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
-        </section>
         <section id="features" className="band">
           <h2>{page ? `Why use this ${page.keyword}` : 'Why use this free word counter'}</h2>
           <div className="features">
