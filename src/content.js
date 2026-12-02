@@ -22,7 +22,7 @@ export const FAQ = [
     `We divide your word count by ${WPM} words per minute, a commonly used average for adult silent reading. Your own pace may differ.`,
   ],
   [
-    'Does it work for Urdu, Arabic or other languages?',
-    'Yes, for languages that put spaces between words, including Urdu, Arabic, Hindi and most European languages. Languages written without spaces, such as Chinese and Japanese, are not counted accurately yet.',
+    'Does it work with Chinese, Japanese, Urdu, Arabic and other languages?',
+    'Yes. Countzy uses the browser’s Unicode-aware Intl.Segmenter word and sentence segmentation where supported. This handles languages with spaces and languages such as Chinese and Japanese that do not normally separate words with spaces. Character, whitespace and line counts are calculated independently of the selected website language. Automatic script detection is a best-effort convenience; for mixed-language text, select the text language manually when needed.',
   ],
 ]
