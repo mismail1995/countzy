@@ -13,16 +13,16 @@ function Logo({ dark }) {
 
 // Small original line icons (24x24), drawn for Countzy.
 const ICONS = {
-  words: <path d="M4 7h16M4 12h10M4 17h13" />,
-  chars: <path d="M5 6h14M12 6v13" />,
-  nospace: <path d="M8 5H5v14h3M16 5h3v14h-3" />,
-  capitals: <path d="M4 18L10 5l6 13M6.5 14h7" />,
-  smallletters: <path d="M17 11a5 5 0 1 0 0 6M17 8v10" />,
-  sentences: <><path d="M4 12h12" /><circle cx="19.5" cy="12" r="1.3" fill="currentColor" stroke="none" /></>,
-  paragraphs: <path d="M13 4v16M17 4v16M13 4H9.5a4.5 4.5 0 0 0 0 9H13" />,
-  lines: <path d="M20 5v7a2 2 0 0 1-2 2H5M9 10l-4 4 4 4" />,
-  spaces: <path d="M4 11v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />,
-  reading: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  words: <><path d="M4 6h16M4 10h16M4 14h11M4 18h8" /></>,
+  chars: <><path d="M7 5 3.5 12 7 19M17 5l3.5 7-3.5 7M14.5 4l-5 16" /></>,
+  nospace: <><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" /><path d="m9 9 6 6m0-6-6 6" /></>,
+  capitals: <><path d="m3.5 19 7-15 7 15M6.2 13.5h8.6" /><path d="M19 10v9m0-9h2" /></>,
+  smallletters: <><path d="M17.5 11.5a4.5 4.5 0 1 0 0 5.5M17.5 9v10" /><path d="M20.5 14.5h-6" /></>,
+  sentences: <><path d="M4 6h13M4 11h10M4 16h8" /><circle cx="18.5" cy="16" r="2.2" /></>,
+  paragraphs: <><path d="M8 5h12M8 9h12M8 13h8M8 17h8" /><path d="M4 5v14" strokeWidth="2.6" /></>,
+  lines: <><path d="M4 6h16M4 12h16M4 18h16" /><path d="M8 4 6 6l2 2M16 10l2 2-2 2" /></>,
+  spaces: <><path d="M3 12h5m8 0h5" /><path d="M8 8v8m8-8v8" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /></>,
+  reading: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
 }
 
 function Icon({ name }) {
