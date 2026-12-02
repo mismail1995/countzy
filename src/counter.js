@@ -36,7 +36,6 @@ function protectNonTerminalPeriods(text) {
 
 function countSentences(text, locale) {
   if (!text.trim()) return 0
-
   const protectedText = protectNonTerminalPeriods(text)
 
   if (['zh', 'ja', 'ko'].includes(locale) && typeof Intl !== 'undefined' && Intl.Segmenter) {
@@ -68,8 +67,8 @@ export function analyze(text, requestedLocale = 'auto') {
 
 export function formatReading(seconds) {
   if (seconds <= 0) return '0 sec'
-  if (seconds < 60) return \`${seconds} sec\`
+  if (seconds < 60) return seconds + ' sec'
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
-  return s ? \`${m} min \`${s} sec\` : \`${m} min\`
+  return s ? m + ' min ' + s + ' sec' : m + ' min'
 }
