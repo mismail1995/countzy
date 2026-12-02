@@ -13,16 +13,16 @@ function Logo({ dark }) {
 
 // Small original line icons (24x24), drawn for Countzy.
 const ICONS = {
-  words: <path d="M4 7h16M4 12h10M4 17h13" />,
-  chars: <path d="M5 6h14M12 6v13" />,
-  nospace: <path d="M8 5H5v14h3M16 5h3v14h-3" />,
-  capitals: <path d="M4 18L10 5l6 13M6.5 14h7" />,
-  smallletters: <path d="M17 11a5 5 0 1 0 0 6M17 8v10" />,
-  sentences: <><path d="M4 12h12" /><circle cx="19.5" cy="12" r="1.3" fill="currentColor" stroke="none" /></>,
-  paragraphs: <path d="M13 4v16M17 4v16M13 4H9.5a4.5 4.5 0 0 0 0 9H13" />,
-  lines: <path d="M20 5v7a2 2 0 0 1-2 2H5M9 10l-4 4 4 4" />,
-  spaces: <path d="M4 11v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />,
-  reading: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  words: <><path d="M4 6h16M4 10h16M4 14h11M4 18h8" /></>,
+  chars: <><path d="M7 5 3.5 12 7 19M17 5l3.5 7-3.5 7M14.5 4l-5 16" /></>,
+  nospace: <><path d="M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M16 5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" /><path d="m9 9 6 6m0-6-6 6" /></>,
+  capitals: <><path d="m3.5 19 7-15 7 15M6.2 13.5h8.6" /><path d="M19 10v9m0-9h2" /></>,
+  smallletters: <><path d="M17.5 11.5a4.5 4.5 0 1 0 0 5.5M17.5 9v10" /><path d="M20.5 14.5h-6" /></>,
+  sentences: <><path d="M4 6h13M4 11h10M4 16h8" /><circle cx="18.5" cy="16" r="2.2" /></>,
+  paragraphs: <><path d="M8 5h12M8 9h12M8 13h8M8 17h8" /><path d="M4 5v14" strokeWidth="2.6" /></>,
+  lines: <><path d="M4 6h16M4 12h16M4 18h16" /><path d="M8 4 6 6l2 2M16 10l2 2-2 2" /></>,
+  spaces: <><path d="M3 12h5m8 0h5" /><path d="M8 8v8m8-8v8" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /></>,
+  reading: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
 }
 
 function Icon({ name }) {
@@ -53,53 +53,31 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
-function VisitorClock({ toolName }) {
-  const [country, setCountry] = useState('Detecting country…')
-  const [now, setNow] = useState(() => new Date())
-  const [zone, setZone] = useState('')
+const LANGUAGES = [
+  ['auto','🌐','Auto Detect','auto'],['en','🇺🇸','English','ltr'],['ur','🇵🇰','اردو','rtl'],['ar','🇸🇦','العربية','rtl'],
+  ['es','🇪🇸','Español','ltr'],['fr','🇫🇷','Français','ltr'],['de','🇩🇪','Deutsch','ltr'],
+  ['hi','🇮🇳','हिन्दी','ltr'],['zh','🇨🇳','中文','ltr']
+]
+const DICT = {
+ en:{home:'Home',essay:'Essay Counter',sentence:'Sentence Counter',character:'Character Counter',reading:'Reading Time',blog:'Blog',contact:'Contact Us',hero:'Free Word Counter Online',intro:'Count words, characters and more with our fast, accurate and easy-to-use tool.',instant:'Instant Results',free:'100% Free',privacy:'Your Privacy Matters',world:'Works Worldwide',select:'Select Language',auto:'Auto Detect',placeholder:'Start typing or paste your text here...',upload:'Upload File',copy:'Copy Text',clear:'Clear',download:'Download',words:'Words',chars:'Characters',nospace:'No spaces',sentences:'Sentences',paragraphs:'Paragraphs',lines:'Lines',spaces:'Spaces',caps:'Capital Letters',small:'Small Letters',time:'Reading Time',density:'Top 5 Word Density',empty:'Your most-used words will appear here as you type.',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',faq:'Word counter questions',footer:'Free online text tools.',private:'Private. Fast. Accurate. Always.',privateText:'Your content is processed in your browser. We never store or share your data.'},
+ ur:{home:'ہوم',essay:'مضمون کاؤنٹر',sentence:'جملوں کا کاؤنٹر',character:'حروف کا کاؤنٹر',reading:'مطالعے کا وقت',blog:'بلاگ',contact:'رابطہ',hero:'مفت آن لائن ورڈ کاؤنٹر',intro:'الفاظ، حروف اور مزید اعدادوشمار تیزی سے اور درست گنیں۔',instant:'فوری نتائج',free:'بالکل مفت',privacy:'آپ کی رازداری اہم ہے',world:'دنیا بھر میں دستیاب',select:'زبان منتخب کریں',auto:'خودکار شناخت',placeholder:'یہاں اپنا متن لکھیں یا پیسٹ کریں...',upload:'فائل اپ لوڈ',copy:'متن کاپی کریں',clear:'صاف کریں',download:'ڈاؤن لوڈ',words:'الفاظ',chars:'حروف',nospace:'اسپیس کے بغیر',sentences:'جملے',paragraphs:'پیراگراف',lines:'لائنیں',spaces:'اسپیس',caps:'بڑے حروف',small:'چھوٹے حروف',time:'مطالعے کا وقت',density:'زیادہ استعمال ہونے والے 5 الفاظ',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ یہاں نظر آئیں گے۔',why:'یہ ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',faq:'ورڈ کاؤنٹر سے متعلق سوالات',footer:'مفت آن لائن ٹیکسٹ ٹولز۔',private:'محفوظ، تیز اور درست',privateText:'آپ کا متن اسی براؤزر میں پراسیس ہوتا ہے، ہم اسے محفوظ یا شیئر نہیں کرتے۔'},
+ ar:{home:'الرئيسية',essay:'عداد المقالات',sentence:'عداد الجمل',character:'عداد الأحرف',reading:'وقت القراءة',blog:'المدونة',contact:'اتصل بنا',hero:'عداد الكلمات المجاني عبر الإنترنت',intro:'احسب الكلمات والأحرف والمزيد بسرعة ودقة وسهولة.',instant:'نتائج فورية',free:'مجاني تمامًا',privacy:'خصوصيتك مهمة',world:'يعمل حول العالم',select:'اختر اللغة',auto:'كشف تلقائي',placeholder:'ابدأ الكتابة أو الصق النص هنا...',upload:'رفع ملف',copy:'نسخ النص',clear:'مسح',download:'تنزيل',words:'الكلمات',chars:'الأحرف',nospace:'بدون مسافات',sentences:'الجمل',paragraphs:'الفقرات',lines:'الأسطر',spaces:'المسافات',caps:'أحرف كبيرة',small:'أحرف صغيرة',time:'وقت القراءة',density:'أكثر 5 كلمات تكرارًا',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',faq:'أسئلة حول عداد الكلمات',footer:'أدوات نصية مجانية عبر الإنترنت.',private:'خاص وسريع ودقيق دائمًا',privateText:'تتم معالجة النص في متصفحك. لا نقوم بتخزين بياناتك أو مشاركتها.'},
+ es:{home:'Inicio',essay:'Contador de ensayos',sentence:'Contador de frases',character:'Contador de caracteres',reading:'Tiempo de lectura',blog:'Blog',contact:'Contacto',hero:'Contador de palabras gratis online',intro:'Cuenta palabras, caracteres y más con una herramienta rápida, precisa y fácil de usar.',instant:'Resultados instantáneos',free:'100 % gratis',privacy:'Tu privacidad importa',world:'Funciona en todo el mundo',select:'Seleccionar idioma',auto:'Detección automática',placeholder:'Escribe o pega tu texto aquí...',upload:'Subir archivo',copy:'Copiar texto',clear:'Borrar',download:'Descargar',words:'Palabras',chars:'Caracteres',nospace:'Sin espacios',sentences:'Oraciones',paragraphs:'Párrafos',lines:'Líneas',spaces:'Espacios',caps:'Mayúsculas',small:'Minúsculas',time:'Tiempo de lectura',density:'5 palabras más frecuentes',empty:'Tus palabras más usadas aparecerán aquí.',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',faq:'Preguntas sobre el contador',footer:'Herramientas de texto online gratuitas.',private:'Privado. Rápido. Preciso. Siempre.',privateText:'Tu texto se procesa en el navegador. Nunca lo guardamos ni compartimos.'},
+ fr:{home:'Accueil',essay:'Compteur de dissertations',sentence:'Compteur de phrases',character:'Compteur de caractères',reading:'Temps de lecture',blog:'Blog',contact:'Contact',hero:'Compteur de mots gratuit en ligne',intro:'Comptez mots, caractères et plus avec un outil rapide, précis et facile.',instant:'Résultats instantanés',free:'100 % gratuit',privacy:'Votre confidentialité compte',world:'Disponible partout',select:'Choisir la langue',auto:'Détection automatique',placeholder:'Saisissez ou collez votre texte ici...',upload:'Importer un fichier',copy:'Copier le texte',clear:'Effacer',download:'Télécharger',words:'Mots',chars:'Caractères',nospace:'Sans espaces',sentences:'Phrases',paragraphs:'Paragraphes',lines:'Lignes',spaces:'Espaces',caps:'Majuscules',small:'Minuscules',time:'Temps de lecture',density:'Top 5 des mots fréquents',empty:'Vos mots les plus utilisés apparaîtront ici.',why:'Pourquoi utiliser ce compteur de mots gratuit',how:'Un compteur simple pour essais, e-mails et rapports',howto:'Comment utiliser le compteur',faq:'Questions sur le compteur',footer:'Outils de texte gratuits en ligne.',private:'Privé. Rapide. Précis. Toujours.',privateText:'Votre texte est traité dans votre navigateur. Nous ne le stockons ni ne le partageons.'},
+ de:{home:'Startseite',essay:'Aufsatzzähler',sentence:'Satzzähler',character:'Zeichenzähler',reading:'Lesezeit',blog:'Blog',contact:'Kontakt',hero:'Kostenloser Online-Wortzähler',intro:'Zählen Sie Wörter, Zeichen und mehr schnell, genau und einfach.',instant:'Sofortige Ergebnisse',free:'100 % kostenlos',privacy:'Ihre Privatsphäre zählt',world:'Weltweit nutzbar',select:'Sprache auswählen',auto:'Automatisch erkennen',placeholder:'Text hier eingeben oder einfügen...',upload:'Datei hochladen',copy:'Text kopieren',clear:'Leeren',download:'Herunterladen',words:'Wörter',chars:'Zeichen',nospace:'Ohne Leerzeichen',sentences:'Sätze',paragraphs:'Absätze',lines:'Zeilen',spaces:'Leerzeichen',caps:'Großbuchstaben',small:'Kleinbuchstaben',time:'Lesezeit',density:'Top 5 Wortdichte',empty:'Häufig verwendete Wörter erscheinen hier.',why:'Warum diesen kostenlosen Wortzähler nutzen?',how:'Einfacher Wortzähler für Aufsätze, E-Mails und Berichte',howto:'So verwenden Sie den Wortzähler',faq:'Fragen zum Wortzähler',footer:'Kostenlose Online-Textwerkzeuge.',private:'Privat. Schnell. Genau. Immer.',privateText:'Ihr Text wird im Browser verarbeitet. Wir speichern oder teilen ihn nicht.'},
+ hi:{home:'होम',essay:'निबंध काउंटर',sentence:'वाक्य काउंटर',character:'अक्षर काउंटर',reading:'पढ़ने का समय',blog:'ब्लॉग',contact:'संपर्क करें',hero:'मुफ़्त ऑनलाइन वर्ड काउंटर',intro:'शब्दों और अक्षरों की तेज़ और सटीक गिनती करें।',instant:'तुरंत परिणाम',free:'पूरी तरह मुफ़्त',privacy:'आपकी गोपनीयता महत्वपूर्ण है',world:'दुनिया भर में काम करता है',select:'भाषा चुनें',auto:'स्वचालित पहचान',placeholder:'यहाँ अपना टेक्स्ट लिखें या पेस्ट करें...',upload:'फ़ाइल अपलोड',copy:'टेक्स्ट कॉपी',clear:'साफ़ करें',download:'डाउनलोड',words:'शब्द',chars:'अक्षर',nospace:'स्पेस के बिना',sentences:'वाक्य',paragraphs:'अनुच्छेद',lines:'पंक्तियाँ',spaces:'स्पेस',caps:'बड़े अक्षर',small:'छोटे अक्षर',time:'पढ़ने का समय',density:'शीर्ष 5 शब्द',empty:'आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',faq:'वर्ड काउंटर के सवाल',footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।',private:'निजी। तेज़। सटीक। हमेशा।',privateText:'आपका टेक्स्ट ब्राउज़र में ही प्रोसेस होता है। हम इसे स्टोर या शेयर नहीं करते।'},
+ zh:{home:'首页',essay:'论文字数统计',sentence:'句子计数器',character:'字符计数器',reading:'阅读时间',blog:'博客',contact:'联系我们',hero:'免费在线字数统计工具',intro:'快速、准确、轻松地统计单词、字符等内容。',instant:'即时结果',free:'完全免费',privacy:'隐私至关重要',world:'全球适用',select:'选择语言',auto:'自动检测',placeholder:'在此输入或粘贴文本...',upload:'上传文件',copy:'复制文本',clear:'清除',download:'下载',words:'单词',chars:'字符',nospace:'不含空格',sentences:'句子',paragraphs:'段落',lines:'行数',spaces:'空格',caps:'大写字母',small:'小写字母',time:'阅读时间',density:'前五个高频词',empty:'常用词语将在输入时显示。',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',faq:'字数统计常见问题',footer:'免费在线文本工具。',private:'私密、快速、准确。',privateText:'文本在浏览器中处理，我们不会存储或分享。'}
+}
 
-  useEffect(() => {
-    let active = true
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time zone'
-    setZone(timezone.replaceAll('_', ' '))
-    fetch('/api/visitor', { headers: { Accept: 'application/json' }, cache: 'no-store' })
-      .then((response) => { if (!response.ok) throw new Error('Country lookup unavailable'); return response.json() })
-      .then(({ countryCode }) => {
-        if (!active) return
-        const code = typeof countryCode === 'string' ? countryCode : ''
-        const display = code && code !== 'XX'
-          ? new Intl.DisplayNames(['en'], { type: 'region' }).of(code)
-          : 'Country unavailable'
-        setCountry(display || 'Country unavailable')
-      })
-      .catch(() => { if (active) setCountry('Country unavailable') })
-    const timer = window.setInterval(() => setNow(new Date()), 1000)
-    return () => { active = false; window.clearInterval(timer) }
-  }, [])
-
-  const date = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(now)
-  const time = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now)
-  return (
-    <section className="visitor-clock" aria-label="Visitor local date and time">
-      <div className="visitor-clock-icon" aria-hidden="true">◷</div>
-      <div className="visitor-clock-copy">
-        <span className="visitor-eyebrow">YOUR LOCAL DATE &amp; TIME</span>
-        <strong className="visitor-time" aria-live="off">{time}</strong>
-        <span className="visitor-date">{date}</span>
-      </div>
-      <div className="visitor-current-tool">
-        <span className="visitor-eyebrow">CURRENT TOOL</span>
-        <strong>{toolName}</strong>
-        <span>Ready to count your text</span>
-      </div>
-      <div className="visitor-location">
-        <span className="visitor-eyebrow">VISITING FROM</span>
-        <strong>{country}</strong>
-        <span>{zone || 'Local time zone'}</span>
-      </div>
-      <span className="visitor-live"><i /> Live</span>
-    </section>
-  )
+const EXTRA = {
+ en:{privateTitle:'100% Private',safe:'Your data is safe',fast:'Super Fast',instant:'Instant results',accurate:'Accurate',accuracy:'Highly accurate counting',signup:'No Sign Up',registration:'No registration required',secure:'Secure & Safe',privacyFirst:'Your privacy comes first',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',what:'What this tool counts',faq:'Word counter questions',empty:'Your most-used words will appear here as you type.',benefits:['Counts update in real time as you type or paste.','No signup, no limits and no hidden fees.','Counting runs in your browser. Your text is not uploaded.','Phone, tablet or desktop, with nothing to install.'],tips:['Type or paste your text into the box.','Read your counts, which update as you type.','Copy the text, download it as a TXT file, or clear the box and start again.'],footer:'Free online text tools.'},
+ ur:{privateTitle:'مکمل نجی',safe:'آپ کا ڈیٹا محفوظ ہے',fast:'انتہائی تیز',instant:'فوری نتائج',accurate:'درست',accuracy:'انتہائی درست گنتی',signup:'سائن اپ کی ضرورت نہیں',registration:'رجسٹریشن ضروری نہیں',secure:'محفوظ اور قابلِ اعتماد',privacyFirst:'آپ کی رازداری ہماری ترجیح ہے',why:'یہ مفت ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',what:'یہ ٹول کیا شمار کرتا ہے؟',faq:'ورڈ کاؤنٹر سے متعلق سوالات',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ ٹائپ کرتے ہی یہاں نظر آئیں گے۔',benefits:['ٹائپ یا پیسٹ کرتے ہی گنتی فوری اپ ڈیٹ ہوتی ہے۔','کوئی سائن اپ نہیں، کوئی حد نہیں اور کوئی پوشیدہ فیس نہیں۔','گنتی آپ کے براؤزر میں ہوتی ہے؛ متن اپ لوڈ نہیں کیا جاتا۔','موبائل، ٹیبلٹ اور کمپیوٹر پر بغیر انسٹالیشن کے استعمال کریں۔'],tips:['اپنا متن باکس میں لکھیں یا پیسٹ کریں۔','گنتی دیکھیں؛ یہ ٹائپ کرتے ہی اپ ڈیٹ ہوتی ہے۔','متن کاپی کریں، TXT فائل ڈاؤن لوڈ کریں یا باکس صاف کرکے دوبارہ شروع کریں۔'],footer:'مفت آن لائن ٹیکسٹ ٹولز۔'},
+ ar:{privateTitle:'خصوصية كاملة',safe:'بياناتك آمنة',fast:'سريع جدًا',instant:'نتائج فورية',accurate:'دقيق',accuracy:'عدّ عالي الدقة',signup:'لا حاجة للتسجيل',registration:'لا يلزم إنشاء حساب',secure:'آمن ومحمي',privacyFirst:'خصوصيتك أولويتنا',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',what:'ما الذي تحسبه هذه الأداة؟',faq:'أسئلة حول عداد الكلمات',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',benefits:['تتحدث النتائج فور الكتابة أو اللصق.','لا تسجيل ولا حدود ولا رسوم خفية.','تتم عملية العد في متصفحك ولا يتم رفع النص.','يعمل على الهاتف والجهاز اللوحي والكمبيوتر دون تثبيت.'],tips:['اكتب النص أو الصقه في المربع.','شاهد النتائج التي تتحدث أثناء الكتابة.','انسخ النص أو نزّله كملف TXT أو امسح المربع للبدء من جديد.'],footer:'أدوات نصية مجانية عبر الإنترنت.'},
+ es:{privateTitle:'100 % privado',safe:'Tus datos están seguros',fast:'Muy rápido',instant:'Resultados instantáneos',accurate:'Preciso',accuracy:'Conteo muy preciso',signup:'Sin registro',registration:'No necesitas registrarte',secure:'Seguro y protegido',privacyFirst:'Tu privacidad es lo primero',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',what:'Qué cuenta esta herramienta',faq:'Preguntas sobre el contador',empty:'Tus palabras más usadas aparecerán aquí mientras escribes.',benefits:['El conteo se actualiza al escribir o pegar texto.','Sin registro, límites ni cargos ocultos.','El conteo se realiza en tu navegador; el texto no se carga.','Funciona en móviles, tabletas y ordenadores sin instalar nada.'],tips:['Escribe o pega tu texto en el cuadro.','Consulta el conteo, que se actualiza mientras escribes.','Copia el texto, descárgalo como TXT o limpia el cuadro para empezar de nuevo.'],footer:'Herramientas de texto online gratuitas.'},
+ fr:{privateTitle:'100 % privé',safe:'Vos données sont protégées',fast:'Très rapide',instant:'Résultats instantanés',accurate:'Précis',accuracy:'Comptage très précis',signup:'Sans inscription',registration:'Aucune inscription requise',secure:'Sûr et sécurisé',privacyFirst:'Votre confidentialité est notre priorité',why:'Pourquoi utiliser ce compteur de mots gratuit',how:'Un compteur simple pour essais, e-mails et rapports',howto:'Comment utiliser le compteur',what:'Ce que cet outil compte',faq:'Questions sur le compteur',empty:'Vos mots les plus utilisés apparaîtront ici pendant la saisie.',benefits:['Le comptage se met à jour pendant la saisie ou le collage.','Sans inscription, sans limite et sans frais cachés.','Le comptage se fait dans votre navigateur ; le texte n’est pas envoyé.','Fonctionne sur mobile, tablette et ordinateur sans installation.'],tips:['Saisissez ou collez votre texte dans la zone.','Consultez les résultats qui se mettent à jour pendant la saisie.','Copiez le texte, téléchargez-le en TXT ou effacez la zone pour recommencer.'],footer:'Outils de texte gratuits en ligne.'},
+ de:{privateTitle:'100 % privat',safe:'Ihre Daten sind sicher',fast:'Blitzschnell',instant:'Sofortige Ergebnisse',accurate:'Genau',accuracy:'Sehr genaue Zählung',signup:'Keine Anmeldung',registration:'Keine Registrierung erforderlich',secure:'Sicher und geschützt',privacyFirst:'Ihre Privatsphäre hat Vorrang',why:'Warum diesen kostenlosen Wortzähler nutzen?',how:'Einfacher Wortzähler für Aufsätze, E-Mails und Berichte',howto:'So verwenden Sie den Wortzähler',what:'Was dieses Tool zählt',faq:'Fragen zum Wortzähler',empty:'Ihre meistverwendeten Wörter erscheinen hier während der Eingabe.',benefits:['Die Zählung wird beim Tippen oder Einfügen sofort aktualisiert.','Keine Anmeldung, keine Limits und keine versteckten Gebühren.','Die Zählung erfolgt im Browser; Ihr Text wird nicht hochgeladen.','Funktioniert auf Smartphone, Tablet und Desktop ohne Installation.'],tips:['Geben Sie Ihren Text ein oder fügen Sie ihn in das Feld ein.','Die Zählergebnisse werden während der Eingabe aktualisiert.','Kopieren Sie den Text, laden Sie ihn als TXT herunter oder leeren Sie das Feld.'],footer:'Kostenlose Online-Textwerkzeuge.'},
+ hi:{privateTitle:'100% निजी',safe:'आपका डेटा सुरक्षित है',fast:'बहुत तेज़',instant:'तुरंत परिणाम',accurate:'सटीक',accuracy:'बेहद सटीक गणना',signup:'साइन अप की आवश्यकता नहीं',registration:'पंजीकरण आवश्यक नहीं',secure:'सुरक्षित',privacyFirst:'आपकी गोपनीयता हमारी प्राथमिकता है',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',what:'यह टूल क्या गिनता है',faq:'वर्ड काउंटर के सवाल',empty:'टाइप करते ही आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',benefits:['टाइप या पेस्ट करते ही गिनती अपडेट होती है।','कोई साइन अप नहीं, कोई सीमा नहीं और कोई छिपा शुल्क नहीं।','गिनती आपके ब्राउज़र में होती है; टेक्स्ट अपलोड नहीं होता।','बिना इंस्टॉल किए मोबाइल, टैबलेट और डेस्कटॉप पर काम करता है।'],tips:['बॉक्स में अपना टेक्स्ट लिखें या पेस्ट करें।','टाइप करते समय अपडेट होने वाली गिनती देखें।','टेक्स्ट कॉपी करें, TXT डाउनलोड करें या बॉक्स साफ़ करके फिर शुरू करें।'],footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।'},
+ zh:{privateTitle:'100% 私密',safe:'您的数据安全',fast:'速度超快',instant:'即时结果',accurate:'准确',accuracy:'高精度统计',signup:'无需注册',registration:'无需创建账户',secure:'安全可靠',privacyFirst:'我们优先保护您的隐私',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',what:'此工具统计哪些内容',faq:'字数统计常见问题',empty:'输入时，您最常用的词语会显示在这里。',benefits:['输入或粘贴文本时，统计结果会实时更新。','无需注册、没有使用限制，也没有隐藏费用。','统计在浏览器中完成，文本不会上传。','无需安装，可在手机、平板和电脑上使用。'],tips:['在文本框中输入或粘贴内容。','查看输入时实时更新的统计结果。','复制文本、下载 TXT 文件，或清空文本框重新开始。'],footer:'免费在线文本工具。'}
 }
 
 export default function App() {
@@ -129,7 +107,9 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://countzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
-  const [dir, setDir] = useState('auto')
+  const t = DICT.en
+  const x = EXTRA.en
+  useEffect(() => { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr' }, [])
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [msg, setMsg] = useState('')
   const [announce, setAnnounce] = useState('')
@@ -137,7 +117,7 @@ export default function App() {
   const menuBtnRef = useRef(null)
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
-  const s = useMemo(() => analyze(text), [text])
+  const s = useMemo(() => analyze(text, 'auto'), [text])
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -158,7 +138,7 @@ export default function App() {
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
-    const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth > 1000) setMenuOpen(false) }
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
@@ -184,115 +164,138 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
+  const cleanWhitespace = (value) => value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()
+
+  const density = useMemo(() => {
+    const counts = new Map()
+    const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter(s.detectedLanguage, { granularity: 'word' })
+      : null
+    const words = segmenter
+      ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment.toLocaleLowerCase())
+      : (text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
+    words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+  }, [text, s.detectedLanguage])
+
   return (
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
-
+      <header className="nav">
+        <Logo dark={dark} />
+        <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
+          <a href="/" className={pageKey === '/' ? "active" : ""} aria-current={pageKey === '/' ? "page" : undefined}>{t.home}</a>
+          <a href="/essay-word-counter/" className={pageKey === '/essay-word-counter.html' ? "active" : ""} aria-current={pageKey === '/essay-word-counter.html' ? "page" : undefined}>{t.essay}</a>
+          <a href="/sentence-counter/" className={pageKey === '/sentence-counter.html' ? "active" : ""} aria-current={pageKey === '/sentence-counter.html' ? "page" : undefined}>{t.sentence}</a>
+          <a href="/character-counter/" className={pageKey === '/character-counter.html' ? "active" : ""} aria-current={pageKey === '/character-counter.html' ? "page" : undefined}>{t.character}</a>
+          <a href="/read-time-calculator/" className={pageKey === '/read-time-calculator.html' ? "active" : ""} aria-current={pageKey === '/read-time-calculator.html' ? "page" : undefined}>{t.reading}</a>
+          <a href="#how">{t.blog}</a>
+          <a href="#contact">{t.contact}</a>
+        </nav>
+        <div className="nav-tools">
+          <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
+            {dark
+              ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
+          </button>
+          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </header>
       <main>
-        <section className="hero">
-          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
-          <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for writers, students and professionals.'}</p>
-          <ul className="pills">
-            {PILLS.map((p) => <li key={p} className="pill">{p}</li>)}
-          </ul>
+        <section className="hero hero-top">
+          <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
+          <div className="hero-copy">
+            <p className="eyebrow">{t.hero}</p>
+            <h1>{page?.h1 || t.hero}</h1>
+            <p>{page?.intro || t.intro}</p>
+            <div className="hero-pills" aria-label="Tool benefits">
+              <span>⚡ {t.instant}</span><span>🛡️ {t.free}</span><span>🔒 {t.privacy}</span><span>🌐 {t.world}</span>
+            </div>
+          </div>
+          <p className="hero-slogan">Write Better,<br/>Achieve More!</p>
         </section>
-
-        <section className="toolwrap">
-          <div className="card tool-shell">
-            <header className="nav">
-              <Logo dark={dark} />
-              <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-                <a href="/" className={!page ? "active" : ""} aria-current={!page ? "page" : undefined}>Home</a>
-                <a href="/essay-word-counter/" className={pageKey === '/essay-word-counter.html' ? 'active' : ''} aria-current={pageKey === '/essay-word-counter.html' ? 'page' : undefined}>Essay</a>
-                <a href="/sentence-counter/" className={pageKey === '/sentence-counter.html' ? 'active' : ''} aria-current={pageKey === '/sentence-counter.html' ? 'page' : undefined}>Sentences</a>
-                <a href="/character-counter/" className={pageKey === '/character-counter.html' ? 'active' : ''} aria-current={pageKey === '/character-counter.html' ? 'page' : undefined}>Characters</a>
-                <a href="/read-time-calculator/" className={pageKey === '/read-time-calculator.html' ? 'active' : ''} aria-current={pageKey === '/read-time-calculator.html' ? 'page' : undefined}>Read time</a>
-                <a href="#faq" className={window.location.hash === '#faq' ? 'active' : ''} aria-current={window.location.hash === '#faq' ? 'location' : undefined}>FAQ</a>
-              </nav>
-              <div className="nav-tools">
-                <div className={`theme-segmented ${dark ? 'is-night' : 'is-day'}`} role="group" aria-label="Color theme">
-                  <button type="button" className={`theme-segment ${!dark ? 'active' : ''}`} onClick={() => setDark(false)} aria-pressed={!dark}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-                    <span>DAY</span>
-                  </button>
-                  <button type="button" className={`theme-segment ${dark ? 'active' : ''}`} onClick={() => setDark(true)} aria-pressed={dark}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>
-                    <span>NIGHT</span>
-                  </button>
+        <section className="dashboard-wrap">
+          <div className="dashboard-card">
+            <div className="dashboard-tool" id="counter">
+              <div className="editor-column">
+                <label className="sr" htmlFor="text">Your text</label>
+                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
+                <div className="actions">
+                  <label className="btn upload-btn" htmlFor="countzy-upload">⇧ {t.upload}</label>
+                  <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,text/plain" onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (!file) return
+                    const reader = new FileReader()
+                    reader.onload = () => { setText(String(reader.result || '')); flash('File loaded') }
+                    reader.onerror = () => flash('Could not read this file')
+                    reader.readAsText(file)
+                    e.target.value = ''
+                  }} />
+                  <button className="btn copy-btn" onClick={copy} disabled={!text}>▣ {t.copy}</button>
+                  <button className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
+                  <button className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
                 </div>
-                <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                    {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                  </svg>
-                </button>
+                <p className="toast" role="status">{msg}</p>
+  
+                <div className="mini-features">
+                  <div><span className="mini-icon blue">✓</span><strong>{x.privateTitle}</strong><small>{x.safe}</small></div>
+                  <div><span className="mini-icon orange">ϟ</span><strong>{x.fast}</strong><small>{x.instant}</small></div>
+                  <div><span className="mini-icon green">◎</span><strong>{x.accurate}</strong><small>{x.accuracy}</small></div>
+                  <div><span className="mini-icon brown">▣</span><strong>{x.signup}</strong><small>{x.registration}</small></div>
+                  <div><span className="mini-icon teal">⌘</span><strong>{x.secure}</strong><small>{x.privacyFirst}</small></div>
+                </div>
               </div>
-            </header>
-            <VisitorClock toolName={page?.h1 || 'Free Word Counter'} />
-            <div className="tool" id="counter">
-            <div className="editor">
-              <div className="editor-top">
-                <label htmlFor="text">Your text</label>
-                <span className="dirpick">
-                  <label htmlFor="dir">Text direction</label>
-                  <select id="dir" value={dir} onChange={(e) => setDir(e.target.value)}>
-                    <option value="auto">Auto</option>
-                    <option value="ltr">Left to right</option>
-                    <option value="rtl">Right to left</option>
-                  </select>
-                </span>
-              </div>
-              <textarea id="text" ref={areaRef} dir={dir} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text here…" spellCheck="true" />
-              <div className="actions">
-                <button className="btn primary" onClick={paste}>Paste text</button>
-                <button className="btn" onClick={copy} disabled={!text}>Copy</button>
-                <button className="btn" onClick={download} disabled={!text}>Download TXT</button>
-                <button className="btn" onClick={clear} disabled={!text}>Clear</button>
-              </div>
-              <p className="toast" role="status">{msg}</p>
-              <p className="sr" role="status">{announce}</p>
-            </div>
+              <aside className="stats-column" aria-label="Live text statistics">
+                <div className="stats-grid">
+                  <Tile k="words" value={n(s.words)} label={t.words} />
+                  <Tile k="chars" value={n(s.chars)} label={t.chars} />
+                  <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
+                  <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
+                  <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
+                  <Tile k="lines" value={n(s.lines)} label={t.lines} />
+                  <Tile k="spaces" value={n(s.spaces)} label={t.spaces} />
+                  <Tile k="capitals" value={n(s.capitalLetters)} label={t.caps} />
+                  <Tile k="smallletters" value={n(s.smallLetters)} label={t.small} />
+                </div>
+                <Tile k="reading" big value={formatReading(s.readingSeconds)} label={t.time} />
+                <section className="density-card" aria-label="Top five word density">
+                  <h2>{t.density}</h2>
+                  {density.length ? <>
+                    <div className="density-content">
+                      <div className="density-donut" role="img" aria-label="Word frequency chart" />
+                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
+                    </div>
+                  </> : <p className="density-empty">{x.empty}</p>}
+                </section>
 
-            <div className="panel" aria-label="Live counts">
-              <Tile k="words" big value={n(s.words)} label="Words" />
-              <div className="grid">
-                <Tile k="chars" value={n(s.chars)} label="Characters" />
-                <Tile k="nospace" value={n(s.charsNoSpace)} label="No spaces" />
-                <Tile k="capitals" value={n(s.capitalLetters)} label="Capital letters" />
-                <Tile k="smallletters" value={n(s.smallLetters)} label="Small letters" />
-                <Tile k="sentences" value={n(s.sentences)} label="Sentences" />
-                <Tile k="paragraphs" value={n(s.paragraphs)} label="Paragraphs" />
-                <Tile k="lines" value={n(s.lines)} label="Lines" />
-                <Tile k="spaces" value={n(s.spaces)} label="Spaces" />
-              </div>
-              <Tile k="reading" big value={formatReading(s.readingSeconds)} label="Reading time" />
-            </div>
+              </aside>
             </div>
           </div>
         </section>
 
         <section id="features" className="band">
-          <h2>{page ? `Why use this ${page.keyword}` : 'Why use this free word counter'}</h2>
+          <h2>{x.why}</h2>
           <div className="features">
-            {FEATURES.map(([t, d]) => (<div key={t} className="feat"><h3>{t}</h3><p>{d}</p></div>))}
+            {x.benefits.map((d, i) => (<div key={i} className="feat"><h3>{[x.instant, t.free, t.privacy, t.world][i]}</h3><p>{d}</p></div>))}
           </div>
         </section>
-
         <section id="how" className="prose">
-          <h2>{page?.heading || 'A simple word counter for essays, emails and reports'}</h2>
+          <h2>{x.how}</h2>
           <p>{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
-          <h3>{page ? `How to use this ${page.keyword}` : 'How to use the word counter'}</h3>
-          <ol>
-            {(page?.tips || ['Type or paste your text into the box.', 'Read your counts, which update as you type.', 'Copy the text, download it as a TXT file, or clear the box and start again.']).map((tip) => <li key={tip}>{tip}</li>)}
-          </ol>
-          {!page && <><h3>What this tool counts</h3>
-          <ul>
+          <h3>{x.howto}</h3>
+          <ol>{x.tips.map((tip) => <li key={tip}>{tip}</li>)}</ol>
+          {!page && <><h3>{x.what}</h3><ul>
             <li><b>Words:</b> groups of letters or numbers separated by whitespace.</li>
             <li><b>Characters:</b> with spaces, plus a separate count without spaces.</li>
             <li><b>Sentences:</b> text ending in a period, question mark or exclamation mark (or the Urdu ۔ and ؟).</li>
             <li><b>Paragraphs:</b> every line of text, like Microsoft Word counts them.</li>
             <li><b>Lines and spaces:</b> the number of line breaks plus one, and the number of space characters.</li>
-          </ul>
-          <p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></>}
+          </ul><p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></>}
           <h3>Explore more free text tools</h3>
           <ul>
             <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
@@ -302,22 +305,16 @@ export default function App() {
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
           </ul>
         </section>
-
         <section id="faq" className="prose">
-          <h2>Word counter questions</h2>
+          <h2>{x.faq}</h2>
           {FAQ.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
         </section>
       </main>
-
-      <footer>
+      <footer id="contact">
         <nav className="footer-links" aria-label="Footer">
-          <a href="/">Word counter</a>
-          <a href="/essay-word-counter/">Essay word counter</a>
-          <a href="/sentence-counter/">Sentence counter</a>
-          <a href="/character-counter/">Character counter</a>
-          <a href="/read-time-calculator/">Read time calculator</a>
+          <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a>
         </nav>
-        <p>© {new Date().getFullYear()} Countzy. Free online text tools.</p>
+        <p>© {new Date().getFullYear()} Countzy. {x.footer}</p>
       </footer>
     </div>
   )
