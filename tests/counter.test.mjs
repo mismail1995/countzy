@@ -50,3 +50,32 @@ test('returns zero reading time for empty text and formats durations', () => {
   assert.equal(formatReading(60), '1 min')
   assert.equal(formatReading(125), '2 min 5 sec')
 })
+
+
+test('segments Chinese words and sentences with locale-aware segmentation', () => {
+  const result = analyze('我喜欢学习中文。今天天气很好！', 'zh')
+  assert.ok(result.words >= 4)
+  assert.equal(result.sentences, 2)
+  assert.equal(result.detectedLanguage, 'zh')
+})
+
+test('detects Japanese text and counts it without requiring spaces', () => {
+  const result = analyze('今日は良い天気です。明日も晴れます。')
+  assert.equal(result.detectedLanguage, 'ja')
+  assert.equal(result.sentences, 2)
+  assert.ok(result.words > 1)
+})
+
+test('counts Arabic and Urdu text using Unicode-aware segmentation', () => {
+  const ar = analyze('مرحبا كيف حالك؟ أنا بخير.', 'ar')
+  const ur = analyze('آپ کیسے ہیں؟ میں ٹھیک ہوں۔', 'ur')
+  assert.ok(ar.words >= 4)
+  assert.ok(ur.words >= 5)
+  assert.equal(ar.sentences, 2)
+  assert.equal(ur.sentences, 2)
+})
+
+test('website language does not alter explicit text-language analysis', () => {
+  const source = 'This is a simple English sentence.'
+  assert.equal(analyze(source, 'en').words, analyze(source, 'zh').words)
+})
