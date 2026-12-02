@@ -23,7 +23,6 @@ function countWords(text, locale) {
     const segmenter = new Intl.Segmenter(locale, { granularity: 'word' })
     return [...segmenter.segment(text)].filter((part) => part.isWordLike).length
   }
-  // Whitespace fallback is useful for space-delimited scripts. CJK needs Segmenter support.
   return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part)).length
 }
 
@@ -48,7 +47,7 @@ export function analyze(text, requestedLocale = 'auto') {
   const paragraphs = text.split(/\r\n|\r|\n/u).filter((line) => line.trim()).length
   const lines = text === '' ? 0 : text.split(/\r\n|\r|\n/u).length
   const spaces = (text.match(/[ \u00a0]/gu) || []).length
-  const readingSeconds = words === 0 ? 0 : ['zh','ja','ko'].includes(locale)
+  const readingSeconds = words === 0 ? 0 : ['zh', 'ja', 'ko'].includes(locale)
     ? Math.max(1, Math.round((charsNoSpace / 500) * 60))
     : Math.max(1, Math.round((words / WPM) * 60))
   return { words, chars, charsNoSpace, capitalLetters, smallLetters, sentences, paragraphs, lines, spaces, readingSeconds, detectedLanguage: locale }
@@ -56,8 +55,8 @@ export function analyze(text, requestedLocale = 'auto') {
 
 export function formatReading(seconds) {
   if (seconds <= 0) return '0 sec'
-  if (seconds < 60) return \`${seconds} sec\`
+  if (seconds < 60) return `${seconds} sec`
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
-  return s ? \`${m} min \`${s}\` sec\` : \`${m} min\`
+  return s ? `${m} min ${s} sec` : `${m} min`
 }
