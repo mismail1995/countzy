@@ -80,17 +80,6 @@ const EXTRA = {
  zh:{privateTitle:'100% 私密',safe:'您的数据安全',fast:'速度超快',instant:'即时结果',accurate:'准确',accuracy:'高精度统计',signup:'无需注册',registration:'无需创建账户',secure:'安全可靠',privacyFirst:'我们优先保护您的隐私',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',what:'此工具统计哪些内容',faq:'字数统计常见问题',empty:'输入时，您最常用的词语会显示在这里。',benefits:['输入或粘贴文本时，统计结果会实时更新。','无需注册、没有使用限制，也没有隐藏费用。','统计在浏览器中完成，文本不会上传。','无需安装，可在手机、平板和电脑上使用。'],tips:['在文本框中输入或粘贴内容。','查看输入时实时更新的统计结果。','复制文本、下载 TXT 文件，或清空文本框重新开始。'],footer:'免费在线文本工具。'}
 }
 
-function LanguageSelect({value,onChange,compact=false}) {
- const selected=LANGUAGES.find(([code])=>code===value)||LANGUAGES[0]
- return <div className={compact?'header-language':'language-picker'}>
-  <label className="sr" htmlFor={compact?'header-lang':'editor-lang'}>Select website language</label>
-  <select id={compact?'header-lang':'editor-lang'} value={value} onChange={e=>onChange(e.target.value)} aria-label="Select website language">
-   {LANGUAGES.filter(([code])=>!compact || code!=='auto').map(([code,flag,name])=><option value={code} key={code}>{name}</option>)}
-  </select>
-  <span className="language-flag" aria-hidden="true">{selected[1]}</span>
- </div>
-}
-
 export default function App() {
   // Vite builds each tool as a separate .html file. Cloudflare is configured
   // to expose those files at trailing-slash URLs, so map both URL forms to the
@@ -118,18 +107,9 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://countzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
-  const [dir, setDir] = useState('auto')
-  const [language, setLanguage] = useState('en')
-  const [textLanguage, setTextLanguage] = useState('auto')
-  const t = DICT[language] || DICT.en
-  const x = EXTRA[language] || EXTRA.en
-  const rtl = language === 'ur' || language === 'ar'
-  useEffect(() => { document.documentElement.lang = language; document.documentElement.dir = rtl ? 'rtl' : 'ltr' }, [language, rtl])
-  const changeLanguage = (code) => {
-    setLanguage(code)
-    const selected = LANGUAGES.find(([key]) => key === code)
-    setDir(selected?.[3] || 'auto')
-  }
+  const t = DICT.en
+  const x = EXTRA.en
+  useEffect(() => { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr' }, [])
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [msg, setMsg] = useState('')
   const [announce, setAnnounce] = useState('')
@@ -137,7 +117,7 @@ export default function App() {
   const menuBtnRef = useRef(null)
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
-  const s = useMemo(() => analyze(text, textLanguage), [text, textLanguage])
+  const s = useMemo(() => analyze(text, 'auto'), [text])
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -213,7 +193,6 @@ export default function App() {
           <a href="#how">{t.blog}</a>
           <a href="#contact">{t.contact}</a>
         </nav>
-        <LanguageSelect value={language === 'auto' ? 'en' : language} onChange={changeLanguage} compact />
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
             {dark
@@ -232,8 +211,8 @@ export default function App() {
           <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
           <div className="hero-copy">
             <p className="eyebrow">{t.hero}</p>
-            <h1>{language === 'en' ? (page?.h1 || t.hero) : t.hero}</h1>
-            <p>{language === 'en' ? (page?.intro || t.intro) : t.intro}</p>
+            <h1>{page?.h1 || t.hero}</h1>
+            <p>{page?.intro || t.intro}</p>
             <div className="hero-pills" aria-label="Tool benefits">
               <span>⚡ {t.instant}</span><span>🛡️ {t.free}</span><span>🔒 {t.privacy}</span><span>🌐 {t.world}</span>
             </div>
@@ -244,14 +223,8 @@ export default function App() {
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
-                <div className="language-row">
-                  <LanguageSelect value={textLanguage} onChange={setTextLanguage} />
-                  <button type="button" className="auto-detect-btn" onClick={() => changeLanguage('auto')} aria-pressed={language === 'auto'}>
-                    <span aria-hidden="true">✣</span> {t.auto}
-                  </button>
-                </div>
                 <label className="sr" htmlFor="text">Your text</label>
-                <textarea id="text" ref={areaRef} dir={dir} value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
+                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
                 <div className="actions">
                   <label className="btn upload-btn" htmlFor="countzy-upload">⇧ {t.upload}</label>
                   <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,text/plain" onChange={(e) => {
