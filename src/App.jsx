@@ -220,7 +220,7 @@ export default function App() {
       <main>
         <section className="hero hero-top">
           <p className="eyebrow">A smarter way to check your writing</p>
-          <h1>{page?.h1 || 'Free Word Counter Online'}</h1>
+          <h1 className="hero-title"><span className="hero-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.75 3.75h7.1l4.4 4.4v12.1H6.75a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M13.5 4v4.5H18M8.5 12h7M8.5 15.5h7M8.5 9h1.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></span><span>{page?.h1 || 'Free Word Counter Online'}</span></h1>
           <p>{page?.intro || 'Count words, characters, sentences and paragraphs instantly. Made for essays, emails, articles and everyday writing.'}</p>
           <div className="hero-pills" aria-label="Tool benefits">
             {PILLS.map((pill) => <span key={pill}><i aria-hidden="true">✓</i>{pill}</span>)}
