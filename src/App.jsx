@@ -176,7 +176,7 @@ export default function App() {
       ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment.toLocaleLowerCase())
       : (text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
     words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10)
   }, [text, s.detectedLanguage])
 
   return (
