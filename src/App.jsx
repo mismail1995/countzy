@@ -268,7 +268,7 @@ export default function App() {
                   {density.length ? <>
                     <div className="density-content">
                       <div className="density-donut" role="img" aria-label="Word frequency chart" />
-                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
+                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{count}× · {Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
                     </div>
                   </> : <p className="density-empty">{x.empty}</p>}
                 </section>
