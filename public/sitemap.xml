@@ -1,1 +1,18 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://countzy.mismailfgei2015.workers.dev/</loc>
+  </url>
+  <url>
+    <loc>https://countzy.mismailfgei2015.workers.dev/essay-word-counter/</loc>
+  </url>
+  <url>
+    <loc>https://countzy.mismailfgei2015.workers.dev/sentence-counter/</loc>
+  </url>
+  <url>
+    <loc>https://countzy.mismailfgei2015.workers.dev/character-counter/</loc>
+  </url>
+  <url>
+    <loc>https://countzy.mismailfgei2015.workers.dev/read-time-calculator/</loc>
+  </url>
+</urlset>
