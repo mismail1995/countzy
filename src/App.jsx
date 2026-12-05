@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { OfficeParser } from 'officeparser'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
