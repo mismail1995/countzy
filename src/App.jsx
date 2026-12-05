@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { OfficeParser } from 'officeparser'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
@@ -59,7 +60,7 @@ const LANGUAGES = [
   ['hi','🇮🇳','हिन्दी','ltr'],['zh','🇨🇳','中文','ltr']
 ]
 const DICT = {
- en:{home:'Home',essay:'Essay Counter',sentence:'Sentence Counter',character:'Character Counter',reading:'Reading Time',blog:'Blog',contact:'Contact Us',hero:'Free Word Counter Online',intro:'Count words, characters and more with our fast, accurate and easy-to-use tool.',instant:'Instant Results',free:'100% Free',privacy:'Your Privacy Matters',world:'Works Worldwide',select:'Select Language',auto:'Auto Detect',placeholder:'Start typing or paste your text here...',upload:'Upload File',copy:'Copy Text',clear:'Clear',download:'Download',words:'Words',chars:'Characters',nospace:'No spaces',sentences:'Sentences',paragraphs:'Paragraphs',lines:'Lines',spaces:'Spaces',caps:'Capital Letters',small:'Small Letters',time:'Reading Time',density:'Top 10 Word Density',empty:'Your most-used words will appear here as you type.',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',faq:'Word counter questions',footer:'Free online text tools.',private:'Private. Fast. Accurate. Always.',privateText:'Your content is processed in your browser. We never store or share your data.'},
+ en:{home:'Home',essay:'Essay Counter',sentence:'Sentence Counter',character:'Character Counter',reading:'Reading Time',blog:'Blog',contact:'Contact Us',hero:'Free Word Counter Online',intro:'Count words, characters and more with our fast, accurate and easy-to-use tool.',instant:'Instant Results',free:'100% Free',privacy:'Your Privacy Matters',world:'Works Worldwide',select:'Select Language',auto:'Auto Detect',placeholder:'Start typing or paste your text here...',upload:'Upload File',copy:'Copy Text',clear:'Clear',download:'Download',words:'Words',chars:'Characters',nospace:'No spaces',sentences:'Sentences',paragraphs:'Paragraphs',lines:'Lines',spaces:'Spaces',caps:'Capital Letters',small:'Small Letters',time:'Reading Time',density:'Top 5 Word Density',empty:'Your most-used words will appear here as you type.',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',faq:'Word counter questions',footer:'Free online text tools.',private:'Private. Fast. Accurate. Always.',privateText:'Your content is processed in your browser. We never store or share your data.'},
  ur:{home:'ہوم',essay:'مضمون کاؤنٹر',sentence:'جملوں کا کاؤنٹر',character:'حروف کا کاؤنٹر',reading:'مطالعے کا وقت',blog:'بلاگ',contact:'رابطہ',hero:'مفت آن لائن ورڈ کاؤنٹر',intro:'الفاظ، حروف اور مزید اعدادوشمار تیزی سے اور درست گنیں۔',instant:'فوری نتائج',free:'بالکل مفت',privacy:'آپ کی رازداری اہم ہے',world:'دنیا بھر میں دستیاب',select:'زبان منتخب کریں',auto:'خودکار شناخت',placeholder:'یہاں اپنا متن لکھیں یا پیسٹ کریں...',upload:'فائل اپ لوڈ',copy:'متن کاپی کریں',clear:'صاف کریں',download:'ڈاؤن لوڈ',words:'الفاظ',chars:'حروف',nospace:'اسپیس کے بغیر',sentences:'جملے',paragraphs:'پیراگراف',lines:'لائنیں',spaces:'اسپیس',caps:'بڑے حروف',small:'چھوٹے حروف',time:'مطالعے کا وقت',density:'زیادہ استعمال ہونے والے 5 الفاظ',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ یہاں نظر آئیں گے۔',why:'یہ ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',faq:'ورڈ کاؤنٹر سے متعلق سوالات',footer:'مفت آن لائن ٹیکسٹ ٹولز۔',private:'محفوظ، تیز اور درست',privateText:'آپ کا متن اسی براؤزر میں پراسیس ہوتا ہے، ہم اسے محفوظ یا شیئر نہیں کرتے۔'},
  ar:{home:'الرئيسية',essay:'عداد المقالات',sentence:'عداد الجمل',character:'عداد الأحرف',reading:'وقت القراءة',blog:'المدونة',contact:'اتصل بنا',hero:'عداد الكلمات المجاني عبر الإنترنت',intro:'احسب الكلمات والأحرف والمزيد بسرعة ودقة وسهولة.',instant:'نتائج فورية',free:'مجاني تمامًا',privacy:'خصوصيتك مهمة',world:'يعمل حول العالم',select:'اختر اللغة',auto:'كشف تلقائي',placeholder:'ابدأ الكتابة أو الصق النص هنا...',upload:'رفع ملف',copy:'نسخ النص',clear:'مسح',download:'تنزيل',words:'الكلمات',chars:'الأحرف',nospace:'بدون مسافات',sentences:'الجمل',paragraphs:'الفقرات',lines:'الأسطر',spaces:'المسافات',caps:'أحرف كبيرة',small:'أحرف صغيرة',time:'وقت القراءة',density:'أكثر 5 كلمات تكرارًا',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',faq:'أسئلة حول عداد الكلمات',footer:'أدوات نصية مجانية عبر الإنترنت.',private:'خاص وسريع ودقيق دائمًا',privateText:'تتم معالجة النص في متصفحك. لا نقوم بتخزين بياناتك أو مشاركتها.'},
  es:{home:'Inicio',essay:'Contador de ensayos',sentence:'Contador de frases',character:'Contador de caracteres',reading:'Tiempo de lectura',blog:'Blog',contact:'Contacto',hero:'Contador de palabras gratis online',intro:'Cuenta palabras, caracteres y más con una herramienta rápida, precisa y fácil de usar.',instant:'Resultados instantáneos',free:'100 % gratis',privacy:'Tu privacidad importa',world:'Funciona en todo el mundo',select:'Seleccionar idioma',auto:'Detección automática',placeholder:'Escribe o pega tu texto aquí...',upload:'Subir archivo',copy:'Copiar texto',clear:'Borrar',download:'Descargar',words:'Palabras',chars:'Caracteres',nospace:'Sin espacios',sentences:'Oraciones',paragraphs:'Párrafos',lines:'Líneas',spaces:'Espacios',caps:'Mayúsculas',small:'Minúsculas',time:'Tiempo de lectura',density:'5 palabras más frecuentes',empty:'Tus palabras más usadas aparecerán aquí.',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',faq:'Preguntas sobre el contador',footer:'Herramientas de texto online gratuitas.',private:'Privado. Rápido. Preciso. Siempre.',privateText:'Tu texto se procesa en el navegador. Nunca lo guardamos ni compartimos.'},
@@ -167,36 +168,17 @@ export default function App() {
   const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
   const cleanWhitespace = (value) => value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()
 
-  
-const density = useMemo(() => {
+  const density = useMemo(() => {
     const counts = new Map()
-    const stopWords = new Set([
-      'a', 'an', 'the', 'is', 'am', 'are', 'was', 'were',
-      'be', 'been', 'being', 'has', 'have', 'had',
-      'do', 'does', 'did', 'and', 'or', 'but', 'if',
-      'in', 'on', 'at', 'to', 'of', 'for', 'with',
-      'by', 'from', 'as', 'it', 'its', 'this', 'that'
-    ])
-
     const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
       ? new Intl.Segmenter(s.detectedLanguage, { granularity: 'word' })
       : null
-
     const words = segmenter
-      ? [...segmenter.segment(text)]
-          .filter((part) => part.isWordLike)
-          .map((part) => part.segment.toLocaleLowerCase())
+      ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment.toLocaleLowerCase())
       : (text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
-
-    words
-      .filter((word) => !stopWords.has(word))
-      .forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
-
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
+    words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
   }, [text, s.detectedLanguage])
-
 
   return (
     <div className="app">
@@ -246,15 +228,45 @@ const density = useMemo(() => {
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
                 <div className="actions">
                   <label className="btn upload-btn" htmlFor="countzy-upload">⇧ {t.upload}</label>
-                  <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,.docx,.pdf,.pptx,.xlsx,.odt,.ods,.odp,.rtf,.epub,.tex,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => {
-                    const file = e.target.files?.[0]
-                    if (!file) return
-                    const reader = new FileReader()
-                    reader.onload = () => { setText(String(reader.result || '')); flash('File loaded') }
-                    reader.onerror = () => flash('Could not read this file')
-                    reader.readAsText(file)
-                    e.target.value = ''
-                  }} />
+                  <input
+                    id="countzy-upload"
+                    className="file-input"
+                    type="file"
+                    accept=".txt,.md,.csv,.html,.json,.docx,.pdf,.pptx,.xlsx,.odt,.ods,.odp,.rtf,.epub,.tex,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0]
+                      if (!file) return
+
+                      try {
+                        const extension = file.name.split('.').pop()?.toLowerCase()
+                        const officeExtensions = [
+                          'docx', 'pdf', 'pptx', 'xlsx',
+                          'odt', 'ods', 'odp', 'rtf', 'epub'
+                        ]
+
+                        if (officeExtensions.includes(extension)) {
+                          const ast = await OfficeParser.parseOffice(file)
+                          const result = await ast.to('text')
+                          setText(result.value || '')
+                        } else {
+                          const content = await new Promise((resolve, reject) => {
+                            const reader = new FileReader()
+                            reader.onload = () => resolve(String(reader.result || ''))
+                            reader.onerror = () => reject(new Error('File read failed'))
+                            reader.readAsText(file)
+                          })
+                          setText(content)
+                        }
+
+                        flash('File loaded')
+                      } catch (error) {
+                        console.error('File extraction error:', error)
+                        flash('Could not extract text from this file')
+                      } finally {
+                        e.target.value = ''
+                      }
+                    }}
+                  />
                   <button className="btn copy-btn" onClick={copy} disabled={!text}>▣ {t.copy}</button>
                   <button className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
                   <button className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
@@ -287,7 +299,7 @@ const density = useMemo(() => {
                   {density.length ? <>
                     <div className="density-content">
                       <div className="density-donut" role="img" aria-label="Word frequency chart" />
-                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{count}× · {Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
+                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
                     </div>
                   </> : <p className="density-empty">{x.empty}</p>}
                 </section>
