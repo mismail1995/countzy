@@ -167,17 +167,36 @@ export default function App() {
   const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
   const cleanWhitespace = (value) => value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()
 
-  const density = useMemo(() => {
+  
+const density = useMemo(() => {
     const counts = new Map()
+    const stopWords = new Set([
+      'a', 'an', 'the', 'is', 'am', 'are', 'was', 'were',
+      'be', 'been', 'being', 'has', 'have', 'had',
+      'do', 'does', 'did', 'and', 'or', 'but', 'if',
+      'in', 'on', 'at', 'to', 'of', 'for', 'with',
+      'by', 'from', 'as', 'it', 'its', 'this', 'that'
+    ])
+
     const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
       ? new Intl.Segmenter(s.detectedLanguage, { granularity: 'word' })
       : null
+
     const words = segmenter
-      ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment.toLocaleLowerCase())
+      ? [...segmenter.segment(text)]
+          .filter((part) => part.isWordLike)
+          .map((part) => part.segment.toLocaleLowerCase())
       : (text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
-    words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10)
+
+    words
+      .filter((word) => !stopWords.has(word))
+      .forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
+
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
   }, [text, s.detectedLanguage])
+
 
   return (
     <div className="app">
