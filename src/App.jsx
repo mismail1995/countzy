@@ -246,7 +246,7 @@ const density = useMemo(() => {
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
                 <div className="actions">
                   <label className="btn upload-btn" htmlFor="countzy-upload">⇧ {t.upload}</label>
-                  <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,text/plain" onChange={(e) => {
+                  <input id="countzy-upload" className="file-input" type="file" accept=".txt,.md,.csv,.html,.json,.docx,.pdf,.pptx,.xlsx,.odt,.ods,.odp,.rtf,.epub,.tex,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => {
                     const file = e.target.files?.[0]
                     if (!file) return
                     const reader = new FileReader()
