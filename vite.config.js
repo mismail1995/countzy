@@ -1,10 +1,10 @@
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { FAQ } from './src/content.js'
+import { FAQ } from './content.js'
 import { resolve } from 'node:path'
 
-// Copies the FAQ from src/content.js into the search-engine data (JSON-LD) in index.html.
-// This keeps the visible FAQ and the FAQ data for Google identical.
+// Copies the FAQ from content.js into the search-engine data (JSON-LD) in index.html.
 function faqSchema() {
   return {
     name: 'countzy-faq-schema',
@@ -21,5 +21,15 @@ function faqSchema() {
 
 export default defineConfig({
   plugins: [react(), faqSchema()],
-  build: { rollupOptions: { input: { main: resolve(process.cwd(), 'index.html'), essay: resolve(process.cwd(), 'essay-word-counter.html'), sentence: resolve(process.cwd(), 'sentence-counter.html'), character: resolve(process.cwd(), 'character-counter.html'), readingTime: resolve(process.cwd(), 'read-time-calculator.html') } } }
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(process.cwd(), 'index.html'),
+        essay: resolve(process.cwd(), 'essay-word-counter.html'),
+        sentence: resolve(process.cwd(), 'sentence-counter.html'),
+        character: resolve(process.cwd(), 'character-counter.html'),
+        readingTime: resolve(process.cwd(), 'read-time-calculator.html'),
+      },
+    },
+  },
 })
