@@ -1,7 +1,7 @@
 
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { FAQ } from './content.js'
+import { FAQ } from './src/content.js
 import { resolve } from 'node:path'
 
 // Copies the FAQ from content.js into the search-engine data (JSON-LD) in index.html.
