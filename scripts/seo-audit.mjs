@@ -107,6 +107,21 @@ for (const page of pages) {
 for (const url of sitemapUrls) {
   if (!url.startsWith(expectedOrigin + '/')) errors.push(`Sitemap URL uses an unexpected domain: ${url}`)
 }
+
+// Audit literal internal links in the React-rendered application, not only HTML shells.
+const appSourcePath = resolve('src/App.jsx')
+if (existsSync(appSourcePath)) {
+  const appSource = readFileSync(appSourcePath, 'utf8')
+  for (const [, href] of appSource.matchAll(/href\\s*=\\s*["'`]([^"'`]+)["'`]/g)) {
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
+    const pathname = href.split(/[?#]/)[0]
+    if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
+    const route = pathname.endsWith('/') ? pathname : pathname + '/'
+    if (!pageRoutes.has(route)) errors.push(`src/App.jsx: internal link target is not an audited page: ${href}`)
+  }
+} else {
+  errors.push('Missing src/App.jsx for internal-link audit')
+}
 for (const canonical of canonicalOwners.keys()) {
   if (!sitemapUrls.has(canonical)) errors.push(`Canonical missing from sitemap: ${canonical}`)
 }
