@@ -10,6 +10,7 @@ const pages = [
   'urdu-pdf-ocr.html',
   'privacy-policy.html',
   'terms-of-use.html',
+  'contact.html',
 ]
 const errors = []
 const canonicals = new Set()
