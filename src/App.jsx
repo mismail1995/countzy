@@ -343,6 +343,7 @@ export default function App() {
                           let ocrWorker = null
                           try {
                             const pages = []
+                            const failedOcrPages = []
                             for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
                               const page = await pdf.getPage(pageNumber)
                               try {
@@ -360,12 +361,13 @@ export default function App() {
                                   .map((style) => String(style.fontFamily || ''))
                                   .join(' ')
                                 const hasUrduFont = /(urdu|arabic|nastaleeq|nastaliq|jameel|noori|nafees|alvi|naskh)/i.test(fontNames)
-                                const needsOcr = !hasUrdu && (
+                                // Always OCR pages containing unmapped/private-use glyphs, even if
+                                // a few valid Urdu characters were also extracted from the PDF.
+                                const needsOcr = hasCorruptGlyphs || (!hasUrdu && (
                                   !pageText ||
-                                  hasCorruptGlyphs ||
                                   hasNonLatinGlyphsWithoutUrdu ||
                                   hasUrduFont
-                                )
+                                ))
                                 let finalPageText = pageText
                                 if (needsOcr) {
                                   const viewport = page.getViewport({ scale: 2 })
@@ -376,18 +378,24 @@ export default function App() {
                                   if (!context) throw new Error('Could not prepare PDF page for OCR')
                                   await page.render({ canvas, canvasContext: context, viewport }).promise
                                   try {
-                                    // OCR is best-effort: one failed page (common on very large PDFs
-                                    // when the OCR service is busy) must not cancel the whole document.
-                                    finalPageText = await recognizeUrduPage(canvas) || pageText
+                                    const ocrText = await recognizeUrduPage(canvas)
+                                    // Never return the original PDF text when its font mapping is
+                                    // corrupt: that is the source of the boxes and private-use symbols.
+                                    if (!ocrText || /[\\uE000-\\uF8FF\\uFFFD]/u.test(ocrText)) {
+                                      throw new Error('OCR returned empty or unreadable text')
+                                    }
+                                    finalPageText = ocrText
                                   } catch (ocrError) {
-                                    console.warn(`Urdu OCR skipped on PDF page ${pageNumber}:`, ocrError)
-                                    finalPageText = pageText
+                                    console.warn(`Urdu OCR failed on PDF page ${pageNumber}:`, ocrError)
+                                    if (hasCorruptGlyphs || !pageText) failedOcrPages.push(pageNumber)
+                                    else finalPageText = pageText
                                   } finally {
                                     canvas.width = 0
                                     canvas.height = 0
                                   }
                                 }
-                                if (finalPageText) pages.push(finalPageText)
+                                if (finalPageText && !hasCorruptGlyphs) pages.push(finalPageText)
+                                else if (finalPageText && needsOcr && !failedOcrPages.includes(pageNumber)) pages.push(finalPageText)
                               } finally {
                                 page.cleanup()
                               }
@@ -396,6 +404,9 @@ export default function App() {
                                 setProcessingMessage('Reading PDF: ' + pageNumber + ' / ' + pdf.numPages + ' pages')
                                 await new Promise((resolve) => setTimeout(resolve, 0))
                               }
+                            }
+                            if (failedOcrPages.length) {
+                              throw new Error('Urdu OCR could not read PDF page(s): ' + failedOcrPages.join(', ') + '. Please try a clearer PDF or upload page images.')
                             }
                             extractedText = pages.join('\n\n')
                           } finally {
