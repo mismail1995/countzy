@@ -2,14 +2,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { FAQ } from './src/content.js'
+import { SEO_PAGES } from './src/seoPages.js'
 import { resolve } from 'node:path'
 
 // Copies the FAQ from content.js into the search-engine data (JSON-LD) in index.html.
 function faqSchema() {
   return {
     name: 'countzy-faq-schema',
-    transformIndexHtml(html) {
-      const items = FAQ.map(([q, a]) => ({
+    transformIndexHtml(html, ctx) {
+      const filename = ctx?.filename?.split(/[\\/]/).pop() || 'index.html'
+      const page = filename === 'index.html' ? null : SEO_PAGES['/' + filename]
+      const pageFaq = page?.faq || FAQ
+      const items = pageFaq.map(([q, a]) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
