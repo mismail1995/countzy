@@ -38,5 +38,15 @@ export const SEO_PAGES = {
     body: 'Countzy estimates silent reading time using an average pace of 238 words per minute. The estimate is a guide rather than a promise: actual reading speed changes with the reader, subject, vocabulary and formatting.',
     tips: ['Paste the article or passage into the editor.', 'Find the Reading time result in the statistics panel.', 'Use the word count to compare drafts of different lengths.', 'Allow more time for technical or unfamiliar material.'],
     keyword: 'read time calculator',
-  },
+  },,
+  '/urdu-pdf-ocr.html': {
+    title: 'Urdu PDF OCR – Extract Urdu Text from Scanned PDFs | Countzy',
+    description: 'Extract Urdu text from scanned PDF pages with Countzy. Run Urdu OCR, then count words, characters and paragraphs in the online text counter.',
+    h1: 'Urdu PDF OCR – Extract Urdu Text',
+    intro: 'Turn scanned Urdu PDF pages into editable text with Countzy. Upload a clear PDF, extract recognized Urdu text, and review its word and character counts.',
+    heading: 'How to extract Urdu text from a PDF',
+    body: 'Many Urdu PDFs contain scanned page images rather than selectable text. Countzy can recognize Urdu writing on supported scanned PDF pages and place the extracted text in the editor, where you can review and count words, characters, sentences and paragraphs. OCR accuracy depends on scan quality, page orientation, print clarity and the Urdu font used. Always proofread the extracted text, especially names, numbers and punctuation.',
+    tips: ['Choose a clear, readable Urdu PDF using the Upload File button.', 'Allow the page images to be processed by Countzy’s Urdu OCR service.', 'Review the extracted Urdu text in the editor and correct recognition mistakes.', 'Use the statistics panel to count words, characters, sentences and paragraphs.'],
+    keyword: 'Urdu PDF OCR',
+  }
 }
