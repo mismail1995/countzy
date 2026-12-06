@@ -10,7 +10,8 @@
     "test": "node tests/counter.test.mjs",
     "seo:check": "node scripts/seo-audit.mjs",
     "perf:check": "node scripts/performance-audit.mjs",
-    "deployment:check": "node scripts/deployment-audit.mjs"
+    "deployment:check": "node scripts/deployment-audit.mjs",
+    "file:check": "node scripts/file-processing-audit.mjs"
   },
   "dependencies": {
     "officeparser": "^8.9.0",
