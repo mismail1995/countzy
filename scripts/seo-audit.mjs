@@ -111,6 +111,29 @@ for (const canonical of canonicalOwners.keys()) {
   if (!sitemapUrls.has(canonical)) errors.push(`Canonical missing from sitemap: ${canonical}`)
 }
 
+// Validate dedicated landing-page content before it reaches production.
+const { SEO_PAGES } = await import('../src/seoPages.js')
+const faqQuestionOwners = new Map()
+for (const [route, page] of Object.entries(SEO_PAGES)) {
+  const label = route.replace(/^\\//, '').replace(/\\.html$/, '')
+  if (!page.keyword || !page.title.toLowerCase().includes(page.keyword.toLowerCase())) errors.push(label + ': primary keyword is missing from the SEO title')
+  if (!page.h1 || !page.h1.toLowerCase().includes(page.keyword.toLowerCase())) warnings.push(label + ': primary keyword is not present in the H1')
+  if (!page.body || page.body.trim().length < 300) errors.push(label + ': landing-page body content is missing or too short')
+  if (!Array.isArray(page.faq) || page.faq.length < 3) {
+    errors.push(label + ': add at least three useful page-specific FAQs')
+    continue
+  }
+  for (const [question, answer] of page.faq) {
+    const normalizedQuestion = String(question || '').trim().toLowerCase()
+    if (!normalizedQuestion || !answer || String(answer).trim().length < 40) {
+      errors.push(label + ': FAQ question or answer is missing or too short')
+      continue
+    }
+    if (faqQuestionOwners.has(normalizedQuestion)) errors.push(label + ': duplicate FAQ question also used by ' + faqQuestionOwners.get(normalizedQuestion))
+    else faqQuestionOwners.set(normalizedQuestion, label)
+  }
+}
+
 if (errors.length) {
   console.error('SEO audit failed:')
   for (const error of errors) console.error(`- ${error}`)
