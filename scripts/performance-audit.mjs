@@ -10,6 +10,10 @@ function gzipSize(path) {
   return gzipSync(readFileSync(path)).length
 }
 
+function assetPath(asset) {
+  return resolve(dist, asset.startsWith('/') ? asset.slice(1) : asset)
+}
+
 let html
 try {
   html = readFileSync(htmlPath, 'utf8')
@@ -18,13 +22,14 @@ try {
   process.exit(1)
 }
 
-const entryScripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)].map((match) => match[1])
-const stylesheets = [...html.matchAll(/<link\b[^>]*>/gi)].filter((match) => /\brel="stylesheet"/i.test(match[0])).map((match) => match[0].match(/\bhref="([^"]+)"/i)?.[1]).filter(Boolean)
+const entryScripts = [...html.matchAll(new RegExp('<script[^>]*src="([^"]+)"[^>]*>', 'gi'))].map((match) => match[1])
+const linkTags = [...html.matchAll(new RegExp('<link[^>]*>', 'gi'))].map((match) => match[0])
+const stylesheets = linkTags.filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(new RegExp('href="([^"]+)"', 'i'))?.[1]).filter(Boolean)
 const initial = { js: 0, css: 0 }
 const failures = []
 
 for (const asset of entryScripts) {
-  const path = resolve(dist, asset.replace(/^\//, ''))
+  const path = assetPath(asset)
   if (!path.startsWith(dist) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
     failures.push(`Missing initial JavaScript asset: ${asset}`)
     continue
@@ -32,7 +37,7 @@ for (const asset of entryScripts) {
   initial.js += gzipSize(path)
 }
 for (const asset of stylesheets) {
-  const path = resolve(dist, asset.replace(/^\//, ''))
+  const path = assetPath(asset)
   if (!path.startsWith(dist) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
     failures.push(`Missing initial CSS asset: ${asset}`)
     continue
