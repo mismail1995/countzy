@@ -54,6 +54,30 @@ const FEATURES = [
 
 const n = (v) => v.toLocaleString('en-US')
 
+async function recognizeUrduPage(sourceCanvas) {
+  const maxDimension = 1800
+  const ratio = Math.min(1, maxDimension / Math.max(sourceCanvas.width, sourceCanvas.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(sourceCanvas.width * ratio))
+  canvas.height = Math.max(1, Math.round(sourceCanvas.height * ratio))
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Could not prepare page image for Urdu OCR')
+  context.fillStyle = '#ffffff'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.drawImage(sourceCanvas, 0, 0, canvas.width, canvas.height)
+  const image = canvas.toDataURL('image/jpeg', 0.88)
+  canvas.width = 0
+  canvas.height = 0
+  const response = await fetch('/api/urdu-ocr', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ image })
+  })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(result.error || 'Urdu OCR request failed')
+  return String(result.text || '').trim()
+}
+
 const LANGUAGES = [
   ['auto','🌐','Auto Detect','auto'],['en','🇺🇸','English','ltr'],['ur','🇵🇰','اردو','rtl'],['ar','🇸🇦','العربية','rtl'],
   ['es','🇪🇸','Español','ltr'],['fr','🇫🇷','Français','ltr'],['de','🇩🇪','Deutsch','ltr'],
@@ -279,13 +303,14 @@ export default function App() {
                                 // Some Urdu PDFs use legacy/custom font maps instead of Unicode.
                                 // PDF.js then returns private-use glyph codes, which a web font
                                 // cannot repair. OCR the rendered page in that case.
-                                const needsOcr = !pageText || /[\uE000-\uF8FF\uFFFD]/u.test(pageText)
+                                const hasUrdu = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/u.test(pageText)
+                                const hasCorruptGlyphs = /[\\uE000-\\uF8FF\\uFFFD]/u.test(pageText)
+                                // Legacy Urdu font encodings can extract as unrelated symbols,
+                                // even when PDF.js returns a non-empty text layer.
+                                const hasNonLatinGlyphsWithoutUrdu = !hasUrdu && /[^\\x00-\\x7F]/u.test(pageText)
+                                const needsOcr = !pageText || hasCorruptGlyphs || hasNonLatinGlyphsWithoutUrdu
                                 let finalPageText = pageText
                                 if (needsOcr) {
-                                  if (!ocrWorker) {
-                                    const { createWorker } = await import('tesseract.js')
-                                    ocrWorker = await createWorker('eng+urd')
-                                  }
                                   const viewport = page.getViewport({ scale: 2 })
                                   const canvas = document.createElement('canvas')
                                   canvas.width = Math.ceil(viewport.width)
@@ -293,10 +318,12 @@ export default function App() {
                                   const context = canvas.getContext('2d')
                                   if (!context) throw new Error('Could not prepare PDF page for OCR')
                                   await page.render({ canvas, canvasContext: context, viewport }).promise
-                                  const result = await ocrWorker.recognize(canvas)
-                                  finalPageText = result.data.text || pageText
-                                  canvas.width = 0
-                                  canvas.height = 0
+                                  try {
+                                    finalPageText = await recognizeUrduPage(canvas) || pageText
+                                  } finally {
+                                    canvas.width = 0
+                                    canvas.height = 0
+                                  }
                                 }
                                 if (finalPageText) pages.push(finalPageText)
                               } finally {
@@ -309,14 +336,25 @@ export default function App() {
                             await loadingTask.destroy()
                           }
                         } else if (imageExtensions.includes(extension)) {
-                          // Images are binary files: use OCR instead of decoding them as text.
-                          const { createWorker } = await import('tesseract.js')
-                          const worker = await createWorker('eng+urd')
+                          // Convert uploaded image to a canvas and use the same Urdu Nastaleeq OCR.
+                          const objectUrl = URL.createObjectURL(file)
                           try {
-                            const result = await worker.recognize(file)
-                            extractedText = result.data.text || ''
+                            const image = new Image()
+                            image.src = objectUrl
+                            await image.decode()
+                            const canvas = document.createElement('canvas')
+                            canvas.width = image.naturalWidth
+                            canvas.height = image.naturalHeight
+                            const context = canvas.getContext('2d')
+                            if (!context) throw new Error('Could not prepare image for Urdu OCR')
+                            context.fillStyle = '#ffffff'
+                            context.fillRect(0, 0, canvas.width, canvas.height)
+                            context.drawImage(image, 0, 0)
+                            extractedText = await recognizeUrduPage(canvas)
+                            canvas.width = 0
+                            canvas.height = 0
                           } finally {
-                            await worker.terminate()
+                            URL.revokeObjectURL(objectUrl)
                           }
                         } else if (officeExtensions.includes(extension)) {
                           // Pass bytes and the explicit extension so ZIP-based Office files
