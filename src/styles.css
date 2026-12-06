@@ -648,3 +648,15 @@ textarea{display:block;width:100%;max-width:100%;min-width:0;resize:vertical;ove
   .tile strong{font-size:.92rem}
   .tile .lbl{font-size:.47rem}
 }
+
+
+/* Urdu and Arabic text support: Rubik does not contain Urdu glyphs. */
+textarea,
+textarea[dir="rtl"],
+textarea:lang(ur),
+textarea:lang(ar) {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", serif !important;
+  line-height: 2.2;
+  font-feature-settings: "kern", "liga", "calt";
+  text-align: start;
+}
