@@ -256,11 +256,12 @@ export default function App() {
                           // Vite must emit the PDF.js worker as an asset URL for Cloudflare Pages/Workers.
                           pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
                           const data = new Uint8Array(await file.arrayBuffer())
-                          const pdf = await pdfjs.getDocument({
+                          const loadingTask = pdfjs.getDocument({
                             data,
                             useSystemFonts: true,
                             isEvalSupported: false
-                          }).promise
+                          })
+                          const pdf = await loadingTask.promise
                           let ocrWorker = null
                           try {
                             const pages = []
@@ -305,7 +306,7 @@ export default function App() {
                             extractedText = pages.join('\n\n')
                           } finally {
                             if (ocrWorker) await ocrWorker.terminate()
-                            await pdf.destroy()
+                            await loadingTask.destroy()
                           }
                         } else if (imageExtensions.includes(extension)) {
                           // Images are binary files: use OCR instead of decoding them as text.
