@@ -82,10 +82,27 @@ for (const page of pages) {
   if (!twitterCard || !twitterTitle || !twitterDescription) errors.push(`${page}: incomplete Twitter card metadata`)
   if (!/<h1\b/i.test(html)) errors.push(`${page}: missing fallback H1`)
 
-  const schemaBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+  const schemaBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
   for (const [index, block] of schemaBlocks.entries()) {
     try {
-      JSON.parse(block[1].replace(/__FAQ_ENTITIES__/g, '[]'))
+      const schema = JSON.parse(block[1].replace(/__FAQ_ENTITIES__/g, '[]'))
+      const entities = schema?.['@graph'] || [schema]
+      for (const entity of entities) {
+        if (['WebPage', 'ContactPage', 'AboutPage'].includes(entity?.['@type']) && entity.url && canonical && entity.url !== canonical) {
+          errors.push(`${page}: structured-data page URL does not match canonical`)
+        }
+        if (entity?.['@type'] === 'WebApplication' && entity.url && canonical && entity.url !== canonical) {
+          errors.push(`${page}: WebApplication URL does not match canonical`)
+        }
+        if (entity?.['@type'] === 'BreadcrumbList' && Array.isArray(entity.itemListElement)) {
+          const lastItem = entity.itemListElement.at(-1)
+          const lastUrl = typeof lastItem?.item === 'string' ? lastItem.item : lastItem?.item?.['@id']
+          if (lastUrl && canonical && lastUrl !== canonical) errors.push(`${page}: breadcrumb final URL does not match canonical`)
+          entity.itemListElement.forEach((item, position) => {
+            if (item.position !== position + 1) errors.push(`${page}: breadcrumb positions must be sequential starting at 1`)
+          })
+        }
+      }
     } catch {
       errors.push(`${page}: invalid JSON-LD structured data block ${index + 1}`)
     }
