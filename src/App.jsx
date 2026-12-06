@@ -262,11 +262,12 @@ export default function App() {
                           // Pass bytes and the explicit extension so ZIP-based Office files
                           // are never mistaken for plain text or raw archive contents.
                           const { OfficeParser } = await import('officeparser')
-                          const bytes = new Uint8Array(await file.arrayBuffer())
+                          // Pass the original File so OfficeParser can use its filename
+                          // and detect ZIP-based DOCX/XLSX/PPTX files reliably in browsers.
                           const options = extension === 'pdf'
-                            ? { fileType: extension, ocr: true, extractAttachments: true, ocrConfig: { language: 'eng+urd' } }
-                            : { fileType: extension }
-                          const ast = await OfficeParser.parseOffice(bytes, options)
+                            ? { ocr: true, extractAttachments: true, ocrConfig: { language: 'eng+urd' } }
+                            : { extractAttachments: true }
+                          const ast = await OfficeParser.parseOffice(file, options)
                           const result = await ast.to('text')
                           extractedText = result.value || ''
                         } else if (['txt', 'md', 'csv', 'json', 'html', 'xml', 'tex'].includes(extension)) {
@@ -274,7 +275,7 @@ export default function App() {
                             const reader = new FileReader()
                             reader.onload = () => resolve(String(reader.result || ''))
                             reader.onerror = () => reject(new Error('File read failed'))
-                            reader.readAsText(file)
+                            reader.readAsText(file, 'UTF-8')
                           })
                         } else {
                           throw new Error('Unsupported file type')
@@ -288,7 +289,13 @@ export default function App() {
                         flash('File text extracted successfully')
                       } catch (error) {
                         console.error('File extraction error:', error)
-                        flash('Could not extract text from this file')
+                        if (error.message === 'Unsupported file type') {
+                          flash('This file format is not supported. Try DOCX, XLSX, PPTX, PDF, or an image.')
+                        } else if (error.message?.includes('No readable text')) {
+                          flash('No text found. Scanned PDFs and images need clear, high-resolution text.')
+                        } else {
+                          flash('Could not read this file. It may be damaged, password-protected, or unsupported.')
+                        }
                       } finally {
                         e.target.value = ''
                       }
