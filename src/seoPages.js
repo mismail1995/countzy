@@ -7,6 +7,11 @@ export const SEO_PAGES = {
     heading: 'Check the word count of an essay',
     body: 'An essay word limit helps set the expected scope of an assignment, but the exact counting rules can vary by school, instructor and submission platform. Paste the text of your introduction, body and conclusion into the counter to check the complete draft, then compare the total with the required minimum and maximum. You can also review characters, sentences and paragraphs while revising. Countzy analyzes typed or pasted text in your browser. If you upload a scanned Urdu page that requires OCR, its page image is sent to Countzy’s OCR service for recognition. Check whether your assignment includes headings, quotations, footnotes or references in its official word limit; this tool reports the text you provide and does not apply a school-specific rule.',
     tips: ['Paste the complete essay into the text box.', 'Check the Words total against your required word range.', 'Review characters, paragraphs and reading time while editing.', 'Copy your revised essay or download a TXT copy.'],
+    faq: [
+      ['Should I include the title in my essay word count?', 'Follow the instructions from your school or submission platform. Some rules include the title and headings, while others exclude them. Countzy counts the text you paste and does not apply institution-specific rules.'],
+      ['Can I check an essay against a minimum and maximum word limit?', 'Yes. Paste your essay and compare the displayed word total with the required range. The counter reports the number; you decide whether it meets your assignment requirements.'],
+      ['Does the essay counter change my writing?', 'No. It measures the text in the editor. You can revise your essay yourself and watch the word, character and sentence totals update.'],
+    ],
     keyword: 'essay word counter',
   },
   '/sentence-counter.html': {
@@ -17,6 +22,11 @@ export const SEO_PAGES = {
     heading: 'How the sentence counter works',
     body: 'A sentence is usually a group of words that expresses a complete thought and ends with punctuation. Countzy estimates sentence boundaries using periods, question marks, exclamation marks and common equivalents in Urdu and other supported scripts. It protects several common abbreviations, initials and decimal numbers from being mistaken for sentence endings. For Chinese, Japanese and Korean text, the counter uses the browser’s sentence segmentation support when available. Sentence counting is still an estimate: headings, bullet fragments, quotations, missing punctuation and unusual abbreviations can affect the total. For a more useful result, paste a complete passage with its original punctuation rather than a fragment of each line.',
     tips: ['Paste or type your text in the editor.', 'Read the Sentences total in the results panel.', 'Use the word and character totals for additional context.', 'Review punctuation if your writing uses unusual abbreviations.'],
+    faq: [
+      ['Does every full stop count as a sentence ending?', 'Not always. Countzy protects common abbreviations and decimal numbers, but unusual names, formatting and punctuation can still affect an estimate.'],
+      ['Can I count Urdu sentences?', 'Countzy recognizes Urdu sentence-ending marks such as the Urdu full stop (۔) and question mark (؟). Review the text if punctuation is missing or inconsistent.'],
+      ['Why might a sentence count be an estimate?', 'Headings, bullet fragments, quotations and missing punctuation do not always follow standard sentence patterns, so automated counting may differ from a human editor.'],
+    ],
     keyword: 'sentence counter',
   },
   '/character-counter.html': {
@@ -27,6 +37,11 @@ export const SEO_PAGES = {
     heading: 'Count characters with or without spaces',
     body: 'Character limits are common in social media posts, application forms, page titles, meta descriptions and short messages. Countzy displays the character total including spaces and a separate total with whitespace removed, so you can compare your text with the limit used by a form or platform. The count is based on Unicode characters rather than bytes, which is useful when text contains emoji or characters from non-Latin scripts. Different platforms may count line breaks, emoji sequences or combined characters according to their own rules, so use the destination platform’s final counter when one is provided. Your typed or pasted text is analyzed locally in your browser.',
     tips: ['Paste the text you want to measure.', 'Use Characters for the total including spaces.', 'Use No spaces to see the count excluding spaces.', 'Edit your text and watch both totals update instantly.'],
+    faq: [
+      ['What is the difference between characters and characters without spaces?', 'Characters includes whitespace, while No spaces removes whitespace before counting. Use the figure that matches the limit you need to meet.'],
+      ['Are spaces and line breaks included?', 'The full character total includes spaces and line breaks present in your text. The separate No spaces figure excludes whitespace.'],
+      ['Will emoji have the same count on every platform?', 'Not necessarily. Platforms may count combined emoji sequences differently. Use Countzy as a quick estimate and check the destination platform before submitting.'],
+    ],
     keyword: 'online character count',
   },
   '/read-time-calculator.html': {
@@ -37,6 +52,11 @@ export const SEO_PAGES = {
     heading: 'How reading time is estimated',
     body: 'Countzy estimates silent reading time by dividing the detected word total by an average pace of 238 words per minute. For Chinese, Japanese and Korean text, it uses a character-based estimate instead because these languages do not normally separate every word with spaces. The result is a planning guide, not a stopwatch prediction. Readers may need more time for technical material, unfamiliar vocabulary, dense paragraphs, tables or careful study, while familiar and easy-to-scan content may take less time. Use the estimate to compare drafts or add a reading-time indication to an article, and adjust it when you know your audience’s reading pace.',
     tips: ['Paste the article or passage into the editor.', 'Find the Reading time result in the statistics panel.', 'Use the word count to compare drafts of different lengths.', 'Allow more time for technical or unfamiliar material.'],
+    faq: [
+      ['How does Countzy calculate reading time?', 'For most languages, Countzy divides the word count by an average pace of 238 words per minute. Chinese, Japanese and Korean use a character-based estimate.'],
+      ['Is the reading time exact?', 'No. It is an estimate. Reading speed changes with familiarity, vocabulary, subject complexity and whether someone is skimming or studying.'],
+      ['Can I estimate the reading time of an article before publishing?', 'Yes. Paste the article text into the editor and use the Reading Time result as a planning guide. Exclude navigation or other page elements that readers will not read if you want a closer estimate.'],
+    ],
     keyword: 'read time calculator',
   },
   '/urdu-pdf-ocr.html': {
@@ -47,6 +67,11 @@ export const SEO_PAGES = {
     heading: 'How to extract Urdu text from a PDF',
     body: 'Some Urdu PDFs contain page images instead of selectable text, so ordinary text extraction cannot read their contents. Countzy can send supported scanned page images to its Urdu OCR service and place the recognized text in the editor for review. Clear, straight scans with sharp Nastaleeq or Naskh printing generally give OCR a better chance than blurred, skewed, faint or heavily compressed pages. Handwriting, unusual ligatures, decorative fonts, stamps and multi-column layouts can reduce accuracy. Review the extracted result against the original PDF, especially names, dates, numbers and punctuation, before copying or relying on it. Once the text is in the editor, you can use the counter to inspect words, characters, sentences and paragraphs.',
     tips: ['Choose a clear, readable Urdu PDF using the Upload File button.', 'Allow the page images to be processed by Countzy’s Urdu OCR service.', 'Review the extracted Urdu text in the editor and correct recognition mistakes.', 'Use the statistics panel to count words, characters, sentences and paragraphs.'],
+    faq: [
+      ['Can Countzy extract Urdu text from a scanned PDF?', 'Countzy can send supported scanned Urdu PDF page images to its OCR service and place recognized text in the editor. Results depend on scan quality and document layout.'],
+      ['Why does Urdu OCR sometimes produce broken or incorrect words?', 'Low resolution, skewed pages, faint ink, unusual Nastaleeq ligatures, columns and decorative fonts can reduce recognition quality. Proofread the extracted text against the original PDF.'],
+      ['Is my scanned Urdu PDF processed in the browser?', 'Scanned page images that need OCR are sent to Countzy’s OCR service. Avoid uploading confidential documents unless you are comfortable with that processing.'],
+    ],
     keyword: 'Urdu PDF OCR',
   }
 }
