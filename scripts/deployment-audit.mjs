@@ -18,6 +18,20 @@ const required = [
   'worker.js',
   'wrangler.jsonc',
 ]
+const worker = existsSync(resolve('worker.js')) ? (await import('node:fs')).readFileSync(resolve('worker.js'), 'utf8') : ''
+const requiredHeaders = [
+  ['X-Content-Type-Options', /headers\.set\(["']X-Content-Type-Options["'],\s*["']nosniff["']\)/],
+  ['X-Frame-Options', /headers\.set\(["']X-Frame-Options["'],\s*["']DENY["']\)/],
+  ['Referrer-Policy', /headers\.set\(["']Referrer-Policy["']/],
+  ['Permissions-Policy', /headers\.set\(["']Permissions-Policy["']/],
+  ['Strict-Transport-Security', /headers\.set\(["']Strict-Transport-Security["']/],
+]
+const missingHeaders = requiredHeaders.filter(([, pattern]) => !pattern.test(worker)).map(([name]) => name)
+if (missingHeaders.length) {
+  console.error('Deployment audit failed. Missing Worker security headers:')
+  missingHeaders.forEach((name) => console.error('- ' + name))
+  process.exit(1)
+}
 const missing = required.filter((file) => !existsSync(resolve(file)))
 if (missing.length) {
   console.error('Deployment audit failed. Missing required files:')
