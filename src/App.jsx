@@ -300,15 +300,23 @@ export default function App() {
                                   .replace(/[ \t]+\n/g, '\n')
                                   .trim()
 
-                                // Some Urdu PDFs use legacy/custom font maps instead of Unicode.
-                                // PDF.js then returns private-use glyph codes, which a web font
-                                // cannot repair. OCR the rendered page in that case.
-                                const hasUrdu = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/u.test(pageText)
-                                const hasCorruptGlyphs = /[\\uE000-\\uF8FF\\uFFFD]/u.test(pageText)
-                                // Legacy Urdu font encodings can extract as unrelated symbols,
-                                // even when PDF.js returns a non-empty text layer.
-                                const hasNonLatinGlyphsWithoutUrdu = !hasUrdu && /[^\\x00-\\x7F]/u.test(pageText)
-                                const needsOcr = !pageText || hasCorruptGlyphs || hasNonLatinGlyphsWithoutUrdu
+                                // Detect real Unicode Urdu correctly. Older revisions escaped
+                                // these ranges twice, so the test never matched Urdu characters.
+                                const hasUrdu = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/u.test(pageText)
+                                const hasCorruptGlyphs = /[\uE000-\uF8FF\uFFFD]/u.test(pageText)
+                                const hasNonLatinGlyphsWithoutUrdu = !hasUrdu && /[^\x00-\x7F]/u.test(pageText)
+                                // Some legacy Nastaleeq PDFs map Urdu letters to ordinary ASCII.
+                                // Check the PDF.js font metadata as well as the extracted text.
+                                const fontNames = Object.values(content.styles || {})
+                                  .map((style) => String(style.fontFamily || ''))
+                                  .join(' ')
+                                const hasUrduFont = /(urdu|arabic|nastaleeq|nastaliq|jameel|noori|nafees|alvi|naskh)/i.test(fontNames)
+                                const needsOcr = !hasUrdu && (
+                                  !pageText ||
+                                  hasCorruptGlyphs ||
+                                  hasNonLatinGlyphsWithoutUrdu ||
+                                  hasUrduFont
+                                )
                                 let finalPageText = pageText
                                 if (needsOcr) {
                                   const viewport = page.getViewport({ scale: 2 })
