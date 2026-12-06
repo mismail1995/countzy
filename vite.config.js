@@ -33,6 +33,7 @@ export default defineConfig({
         privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
         termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
         contact: resolve(process.cwd(), 'contact.html'),
+        about: resolve(process.cwd(), 'about.html'),
       },
     },
   },
