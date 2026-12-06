@@ -385,7 +385,7 @@ export default function App() {
                         } else if (officeExtensions.includes(extension)) {
                           // Pass bytes and the explicit extension so ZIP-based Office files
                           // are never mistaken for plain text or raw archive contents.
-                          const { OfficeParser } = await import('officeparser')
+                          const { OfficeParser } = await import('officeparser/slim')
                           // Pass the original File so OfficeParser can use its filename
                           // and detect ZIP-based DOCX/XLSX/PPTX files reliably in browsers.
                           const options = extension === 'pdf'
