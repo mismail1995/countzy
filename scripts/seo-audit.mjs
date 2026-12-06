@@ -99,8 +99,12 @@ for (const page of pages) {
           })
         }
         if (types.includes('FAQPage')) {
-          if (!Array.isArray(entity.mainEntity) || entity.mainEntity.length < 3) errors.push(page + ': FAQPage should contain at least three question entities')
-          else entity.mainEntity.forEach((item, position) => {
+          const faqIsBuildPlaceholder = block[1].includes('__FAQ_ENTITIES__')
+          const faqSource = readFileSync(resolve('src/content.js'), 'utf8')
+          const sourceFaqCount = [...faqSource.matchAll(/^\s*\[\s*['"`]/gm)].length
+          if ((!Array.isArray(entity.mainEntity) || entity.mainEntity.length < 3) && !faqIsBuildPlaceholder) errors.push(page + ': FAQPage should contain at least three question entities')
+          if (faqIsBuildPlaceholder && sourceFaqCount < 3) errors.push(page + ': FAQ source must contain at least three questions')
+          if (Array.isArray(entity.mainEntity)) entity.mainEntity.forEach((item, position) => {
             if (item?.['@type'] !== 'Question' || !item.name || item.acceptedAnswer?.['@type'] !== 'Answer' || !item.acceptedAnswer.text) errors.push(page + ': FAQPage question ' + (position + 1) + ' is incomplete')
           })
         }
