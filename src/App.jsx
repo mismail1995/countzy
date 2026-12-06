@@ -372,7 +372,7 @@ export default function App() {
                             await loadingTask.destroy()
                           }
                         } else if (imageExtensions.includes(extension)) {
-                          // Convert uploaded image to a canvas and use the same Urdu Nastaleeq OCR.
+                          // Convert uploaded image to a canvas for local English text recognition.
                           const objectUrl = URL.createObjectURL(file)
                           try {
                             const image = new Image()
