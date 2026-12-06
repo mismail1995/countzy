@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { OfficeParser } from 'officeparser'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
@@ -245,6 +244,7 @@ export default function App() {
                         ]
 
                         if (officeExtensions.includes(extension)) {
+                          const { OfficeParser } = await import('officeparser')
                           const ast = await OfficeParser.parseOffice(file)
                           const result = await ast.to('text')
                           setText(result.value || '')
