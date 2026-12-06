@@ -7,7 +7,6 @@ const required = [
   'dist/sentence-counter.html',
   'dist/character-counter.html',
   'dist/read-time-calculator.html',
-  'dist/urdu-pdf-ocr.html',
   'dist/privacy-policy.html',
   'dist/terms-of-use.html',
   'dist/contact.html',
@@ -43,7 +42,7 @@ for (const [label, pattern] of cacheChecks) {
   if (!pattern.test(worker)) failures.push('Worker is missing cache policy: ' + label)
 }
 const noStoreCount = [...worker.matchAll(/["']Cache-Control["']\s*:\s*["']no-store["']/g)].length
-if (noStoreCount < 2) failures.push('Both API endpoints must explicitly use Cache-Control: no-store.')
+if (noStoreCount < 1) failures.push('The visitor API must explicitly use Cache-Control: no-store.')
 
 const missing = required.filter((file) => !existsSync(resolve(file)))
 if (missing.length) {
