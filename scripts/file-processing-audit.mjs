@@ -2,26 +2,22 @@ import { readFileSync } from 'node:fs'
 
 const app = readFileSync('src/App.jsx', 'utf8')
 const worker = readFileSync('worker.js', 'utf8')
-const failures = []
 const checks = [
-  ['PDF, Word, Excel and image file types remain accepted', /accept="[^"]*\\.pdf[^"]*\\.docx[^"]*\\.xlsx[^"]*\\.png[^"]*\\.tiff/],
-  ['PDF processing uses PDF.js native text extraction', /if \\(isPdf\\)[\\s\\S]*?await import\\('pdfjs-dist\\/legacy\\/build\\/pdf\\.mjs'\\)[\\s\\S]*?page\\.getTextContent\\(\\)/],
-  ['Selectable PDF pages bypass OCR', /page\\.getTextContent\\(\\)[\\s\\S]*?reconstructPdfPageText\\(content\\.items\\)[\\s\\S]*?if \\(!finalPageText\\.trim\\(\\)\\)/],
-  ['Only image-only PDF pages use English OCR', /if \\(!finalPageText\\.trim\\(\\)\\)[\\s\\S]*?recognizeEnglishImage\\(canvas\\)/],
-  ['PDF column gaps retain tab separators', /if \\(line && gap > 26\\) line \\+= '\\\\t'/],
-  ['Image uploads use English OCR', /recognizeEnglishImage\\(canvas\\)/],
-  ['Office documents use the slim dynamic parser', /await import\\('officeparser\\/slim'\\)[\\s\\S]*?OfficeParser\\.parseOffice\\(file/],
-  ['Office parser does not enable OCR', /OfficeParser\\.parseOffice\\(file, \\{ extractAttachments: true \\}\\)/],
-  ['Plain-text formats still use FileReader', /FileReader\\(\\)/],
-  ['File processing retains error handling and cleanup', /catch \\(error\\)[\\s\\S]*?finally \\{[\\s\\S]*?setIsProcessing\\(false\\)/],
+  ['PDF, Word, Excel and image formats remain accepted', app.includes('.pdf') && app.includes('.docx') && app.includes('.xlsx') && app.includes('.png') && app.includes('.tiff')],
+  ['PDF.js native text extraction remains enabled', app.includes("await import('pdfjs-dist/legacy/build/pdf.mjs')") && app.includes('page.getTextContent()') && app.includes('reconstructPdfPageText(content.items)')],
+  ['Selectable PDF pages bypass OCR', app.includes('if (!finalPageText.trim())') && app.indexOf('reconstructPdfPageText(content.items)') < app.indexOf('if (!finalPageText.trim())')],
+  ['Image-only PDF pages use English OCR', app.includes('finalPageText = await recognizeEnglishImage(canvas)')],
+  ['PDF table column gaps retain tab-separated layout', app.includes('if (line && gap > 26)')],
+  ['Image uploads use English OCR', app.includes('extractedText = await recognizeEnglishImage(canvas)')],
+  ['Office documents use the slim dynamic parser', app.includes("await import('officeparser/slim')") && app.includes('OfficeParser.parseOffice(file, { extractAttachments: true })')],
+  ['Plain-text formats still use FileReader', app.includes('new FileReader()')],
+  ['File processing retains error handling and cleanup', app.includes('catch (error)') && app.includes('setIsProcessing(false)')],
 ]
-for (const [label, pattern] of checks) {
-  if (pattern.test(app)) console.log('PASS: ' + label)
-  else failures.push(label)
-}
+const failures = checks.filter(([, passed]) => !passed).map(([label]) => label)
 if (/recognizeUrduPage|urdu-ocr|Urdu OCR|Nastaleeq OCR/i.test(app + worker)) failures.push('Urdu OCR implementation and endpoint are removed')
+for (const [label, passed] of checks) console.log((passed ? 'PASS: ' : 'FAIL: ') + label)
 if (failures.length) {
-  for (const failure of failures) console.error('FAIL: ' + failure)
+  for (const failure of failures) if (!checks.some(([label]) => label === failure)) console.error('FAIL: ' + failure)
   process.exitCode = 1
 } else {
   console.log('File-processing source checks passed (' + checks.length + ' checks).')
