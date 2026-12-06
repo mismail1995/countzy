@@ -550,7 +550,7 @@ export default function App() {
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
             <li><a href="/character-counter/">Online character count</a> for character limits.</li>
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
-            <li><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a> to extract selectable text from scanned Urdu PDF pages.</li>
+            <li> to extract selectable text from scanned Urdu PDF pages.</li>
           </ul>
         </section>
         <section id="about-word-counts" className="prose">
@@ -572,7 +572,7 @@ export default function App() {
       </main>
       <footer id="contact">
         <nav className="footer-links" aria-label="Footer">
-          <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
+          <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
         </nav>
         <p>© {new Date().getFullYear()} Countzy. {x.footer}</p>
       </footer>
