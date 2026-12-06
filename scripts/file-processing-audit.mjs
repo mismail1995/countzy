@@ -4,8 +4,8 @@ const app = readFileSync('src/App.jsx', 'utf8')
 const worker = readFileSync('worker.js', 'utf8')
 const checks = [
   ['PDF, Word, Excel and image formats remain accepted', app.includes('.pdf') && app.includes('.docx') && app.includes('.xlsx') && app.includes('.png') && app.includes('.tiff')],
-  ['PDF.js native text extraction remains enabled', app.includes("await import('pdfjs-dist/legacy/build/pdf.mjs')") && app.includes('page.getTextContent()') && app.includes('reconstructPdfPageText(content.items)')],
-  ['Selectable PDF pages bypass OCR', app.includes('if (!finalPageText.trim())') && app.indexOf('reconstructPdfPageText(content.items)') < app.indexOf('if (!finalPageText.trim())')],
+  ['PDF.js native text extraction remains enabled', app.includes("await import('pdfjs-dist/legacy/build/pdf.mjs')") && app.includes('page.getTextContent()') && app.includes('reconstructPdfPageText(content.items, page.getViewport({ scale: 1 }).width)')],
+  ['Selectable PDF pages bypass OCR', app.includes('if (!finalPageText.trim())') && app.indexOf('reconstructPdfPageText(content.items, page.getViewport({ scale: 1 }).width)') < app.indexOf('if (!finalPageText.trim())')],
   ['Image-only PDF pages use English OCR', app.includes('finalPageText = await recognizeEnglishImage(canvas)')],
   ['PDF table column gaps retain tab-separated layout', app.includes('if (line && gap > 26)')],
   ['Image uploads use English OCR', app.includes('extractedText = await recognizeEnglishImage(canvas)')],
