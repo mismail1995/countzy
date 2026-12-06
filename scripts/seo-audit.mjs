@@ -46,8 +46,9 @@ for (const page of pages) {
   if (!/<h1\b/i.test(html)) errors.push(`${page}: missing fallback H1`)
 }
 
-if (sitemap && sitemapUrls.size !== new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim())).size) {
-  errors.push('Sitemap contains duplicate URLs')
+if (sitemap) {
+  const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim())
+  if (sitemapEntries.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs')
 }
 
 if (errors.length) {
