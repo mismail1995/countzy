@@ -661,3 +661,13 @@ textarea[dir="rtl"] {
   line-height: 2;
   text-align: start;
 }
+
+
+/* Clear upload/reading feedback, including page-by-page progress for large PDFs. */
+.upload-btn.is-processing{opacity:.82;cursor:wait;pointer-events:none;gap:9px}
+.upload-spinner,.upload-progress-spinner{display:inline-block;width:15px;height:15px;flex:0 0 15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:countzy-spin .75s linear infinite}
+.upload-progress{display:flex;align-items:center;gap:10px;margin:10px 0 5px;padding:11px 13px;border:1px solid #b9d5fb;border-radius:11px;background:linear-gradient(100deg,#eff6ff,#f7fbff);color:#1559b4;font-size:.78rem;font-weight:750;box-shadow:0 3px 12px rgba(23,103,210,.07)}
+.upload-progress-spinner{width:19px;height:19px;flex-basis:19px;border-width:2.5px}
+[data-theme=dark] .upload-progress{border-color:#315d91;background:#102b4b;color:#a9ceff}
+@keyframes countzy-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.upload-spinner,.upload-progress-spinner{animation:none;border-right-color:currentColor}}
