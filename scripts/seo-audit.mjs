@@ -11,6 +11,7 @@ const pages = [
   'privacy-policy.html',
   'terms-of-use.html',
   'contact.html',
+  'about.html',
 ]
 const errors = []
 const canonicals = new Set()
