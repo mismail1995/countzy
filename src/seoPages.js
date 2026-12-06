@@ -5,7 +5,7 @@ export const SEO_PAGES = {
     h1: 'Essay Word Counter',
     intro: 'Check your essay word count instantly before submitting an assignment, application or academic paper. Paste your draft below to see your total words and other useful text statistics.',
     heading: 'Check the word count of an essay',
-    body: 'An essay word limit helps set the expected scope of an assignment, but the exact counting rules can vary by school, instructor and submission platform. Paste the text of your introduction, body and conclusion into the counter to check the complete draft, then compare the total with the required minimum and maximum. You can also review characters, sentences and paragraphs while revising. Countzy analyzes typed or pasted text in your browser. If you upload a scanned Urdu page that requires OCR, its page image is sent to Countzy’s OCR service for recognition. Check whether your assignment includes headings, quotations, footnotes or references in its official word limit; this tool reports the text you provide and does not apply a school-specific rule.',
+    body: 'An essay word limit helps set the expected scope of an assignment, but the exact counting rules can vary by school, instructor and submission platform. Paste the text of your introduction, body and conclusion into the counter to check the complete draft, then compare the total with the required minimum and maximum. You can also review characters, sentences and paragraphs while revising. Countzy analyzes typed or pasted text in your browser. Uploaded document text is extracted locally in your browser. Check whether your assignment includes headings, quotations, footnotes or references in its official word limit; this tool reports the text you provide and does not apply a school-specific rule.',
     tips: ['Paste the complete essay into the text box.', 'Check the Words total against your required word range.', 'Review characters, paragraphs and reading time while editing.', 'Copy your revised essay or download a TXT copy.'],
     faq: [
       ['Should I include the title in my essay word count?', 'Follow the instructions from your school or submission platform. Some rules include the title and headings, while others exclude them. Countzy counts the text you paste and does not apply institution-specific rules.'],
@@ -59,19 +59,4 @@ export const SEO_PAGES = {
     ],
     keyword: 'read time calculator',
   },
-  '/urdu-pdf-ocr.html': {
-    title: 'Urdu PDF OCR – Extract Urdu Text from Scanned PDFs | Countzy',
-    description: 'Extract Urdu text from scanned PDF pages with Countzy. Run Urdu OCR, then count words, characters and paragraphs in the online text counter.',
-    h1: 'Urdu PDF OCR – Extract Urdu Text',
-    intro: 'Turn scanned Urdu PDF pages into editable text with Countzy. Upload a clear PDF, extract recognized Urdu text, and review its word and character counts.',
-    heading: 'How to extract Urdu text from a PDF',
-    body: 'Some Urdu PDFs contain page images instead of selectable text, so ordinary text extraction cannot read their contents. Countzy can send supported scanned page images to its Urdu OCR service and place the recognized text in the editor for review. Clear, straight scans with sharp Nastaleeq or Naskh printing generally give OCR a better chance than blurred, skewed, faint or heavily compressed pages. Handwriting, unusual ligatures, decorative fonts, stamps and multi-column layouts can reduce accuracy. Review the extracted result against the original PDF, especially names, dates, numbers and punctuation, before copying or relying on it. Once the text is in the editor, you can use the counter to inspect words, characters, sentences and paragraphs.',
-    tips: ['Choose a clear, readable Urdu PDF using the Upload File button.', 'Allow the page images to be processed by Countzy’s Urdu OCR service.', 'Review the extracted Urdu text in the editor and correct recognition mistakes.', 'Use the statistics panel to count words, characters, sentences and paragraphs.'],
-    faq: [
-      ['Can Countzy extract Urdu text from a scanned PDF?', 'Countzy can send supported scanned Urdu PDF page images to its OCR service and place recognized text in the editor. Results depend on scan quality and document layout.'],
-      ['Why does Urdu OCR sometimes produce broken or incorrect words?', 'Low resolution, skewed pages, faint ink, unusual Nastaleeq ligatures, columns and decorative fonts can reduce recognition quality. Proofread the extracted text against the original PDF.'],
-      ['Is my scanned Urdu PDF processed in the browser?', 'Scanned page images that need OCR are sent to Countzy’s OCR service. Avoid uploading confidential documents unless you are comfortable with that processing.'],
-    ],
-    keyword: 'Urdu PDF OCR',
-  }
 }
