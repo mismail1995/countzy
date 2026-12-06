@@ -15,6 +15,7 @@ const required = [
   'dist/sitemap.xml',
   'dist/robots.txt',
   'dist/favicon.svg',
+  'dist/og-image.svg',
   'worker.js',
   'wrangler.jsonc',
 ]
