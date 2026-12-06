@@ -11,6 +11,16 @@ const pages = [
 ]
 const errors = []
 const canonicals = new Set()
+const sitemapPath = resolve('public/sitemap.xml')
+const robotsPath = resolve('public/robots.txt')
+const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
+const robots = existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : ''
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim()))
+
+if (!sitemap) errors.push('Missing public/sitemap.xml')
+if (!robots) errors.push('Missing public/robots.txt')
+if (sitemap && !sitemap.includes('<urlset')) errors.push('Sitemap is missing a urlset root')
+if (robots && !/Sitemap:\\s*https:\\/\\//i.test(robots)) errors.push('robots.txt is missing an absolute Sitemap directive')
 
 for (const page of pages) {
   const path = resolve(page)
@@ -26,11 +36,18 @@ for (const page of pages) {
   if (!description || description.length < 50 || description.length > 170) errors.push(`${page}: missing or unsuitable meta description length`)
   if (!canonical) errors.push(`${page}: missing canonical URL`)
   else if (canonicals.has(canonical)) errors.push(`${page}: duplicate canonical URL ${canonical}`)
-  else canonicals.add(canonical)
+  else {
+    canonicals.add(canonical)
+    if (sitemap && !sitemapUrls.has(canonical)) errors.push(`${page}: canonical URL missing from sitemap: ${canonical}`)
+  }
   if (!/<meta\s+name="robots"/i.test(html)) errors.push(`${page}: missing robots directive`)
   if (!/<meta\s+property="og:title"/i.test(html)) errors.push(`${page}: missing Open Graph title`)
   if (!/<meta\s+name="twitter:card"/i.test(html)) errors.push(`${page}: missing Twitter card`)
   if (!/<h1\b/i.test(html)) errors.push(`${page}: missing fallback H1`)
+}
+
+if (sitemap && sitemapUrls.size !== new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim())).size) {
+  errors.push('Sitemap contains duplicate URLs')
 }
 
 if (errors.length) {
