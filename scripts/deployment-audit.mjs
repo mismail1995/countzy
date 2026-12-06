@@ -22,11 +22,11 @@ const required = [
 const worker = existsSync(resolve('worker.js')) ? readFileSync(resolve('worker.js'), 'utf8') : ''
 const failures = []
 const requiredHeaders = [
-  ['X-Content-Type-Options', /headers\\.set\\(["']X-Content-Type-Options["'],\\s*["']nosniff["']\\)/],
-  ['X-Frame-Options', /headers\\.set\\(["']X-Frame-Options["'],\\s*["']DENY["']\\)/],
-  ['Referrer-Policy', /headers\\.set\\(["']Referrer-Policy["']/],
-  ['Permissions-Policy', /headers\\.set\\(["']Permissions-Policy["']/],
-  ['Strict-Transport-Security', /headers\\.set\\(["']Strict-Transport-Security["']/],
+  ['X-Content-Type-Options', /headers\.set\(["']X-Content-Type-Options["'],\s*["']nosniff["']\)/],
+  ['X-Frame-Options', /headers\.set\(["']X-Frame-Options["'],\s*["']DENY["']\)/],
+  ['Referrer-Policy', /headers\.set\(["']Referrer-Policy["']/],
+  ['Permissions-Policy', /headers\.set\(["']Permissions-Policy["']/],
+  ['Strict-Transport-Security', /headers\.set\(["']Strict-Transport-Security["']/],
 ]
 const missingHeaders = requiredHeaders.filter(([, pattern]) => !pattern.test(worker)).map(([name]) => name)
 if (missingHeaders.length) {
@@ -36,13 +36,13 @@ if (missingHeaders.length) {
 }
 
 const cacheChecks = [
-  ['immutable one-year cache for fingerprinted assets', /headers\\.set\\(["']Cache-Control["'],\\s*["']public,\\s*max-age=31536000,\\s*immutable["']\\)/],
-  ['HTML revalidation cache policy', /headers\\.set\\(["']Cache-Control["'],\\s*["']no-cache,\\s*max-age=0,\\s*must-revalidate["']\\)/],
+  ['immutable one-year cache for fingerprinted assets', /headers\.set\(["']Cache-Control["'],\s*["']public,\s*max-age=31536000,\s*immutable["']\)/],
+  ['HTML revalidation cache policy', /headers\.set\(["']Cache-Control["'],\s*["']no-cache,\s*max-age=0,\s*must-revalidate["']\)/],
 ]
 for (const [label, pattern] of cacheChecks) {
   if (!pattern.test(worker)) failures.push('Worker is missing cache policy: ' + label)
 }
-const noStoreCount = [...worker.matchAll(/["']Cache-Control["']\\s*:\\s*["']no-store["']/g)].length
+const noStoreCount = [...worker.matchAll(/["']Cache-Control["']\s*:\s*["']no-store["']/g)].length
 if (noStoreCount < 2) failures.push('Both API endpoints must explicitly use Cache-Control: no-store.')
 
 const missing = required.filter((file) => !existsSync(resolve(file)))
@@ -56,10 +56,10 @@ if (!existsSync(assets) || !statSync(assets).isDirectory()) {
   failures.push('dist/assets directory is missing.')
 } else {
   const assetFiles = readdirSync(assets)
-  const fingerprintedAssets = assetFiles.filter((file) => /-[A-Za-z0-9_-]{8,}\\.(?:js|css)$/.test(file))
+  const fingerprintedAssets = assetFiles.filter((file) => /-[A-Za-z0-9_-]{8,}\.(?:js|css)$/.test(file))
   if (!fingerprintedAssets.length) failures.push('No fingerprinted JS/CSS assets found to validate immutable caching.')
   for (const file of fingerprintedAssets) {
-    if (!/-[A-Za-z0-9_-]{8,}\\./.test('/assets/' + file)) {
+    if (!/-[A-Za-z0-9_-]{8,}\./.test('/assets/' + file)) {
       failures.push('Fingerprint cache matcher does not recognize built asset: ' + file)
     }
   }
