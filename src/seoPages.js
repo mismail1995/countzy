@@ -11,7 +11,7 @@ export const SEO_PAGES = {
   },
   '/sentence-counter.html': {
     title: 'Sentence Counter – Count Sentences Online | Countzy',
-    description: 'Count sentences online with Countzy. Get an instant sentence count plus words, characters and paragraphs. Free, private and no signup.',
+    description: 'Count sentences online with Countzy. Get an instant sentence count plus words, characters and paragraphs. Free to use with no signup.',
     h1: 'Sentence Counter',
     intro: 'Count the sentences in an article, essay, email or any other text. Paste or type your writing below and Countzy will update the sentence count instantly.',
     heading: 'How the sentence counter works',
