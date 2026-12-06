@@ -32,6 +32,7 @@ export default defineConfig({
         urduPdfOcr: resolve(process.cwd(), 'urdu-pdf-ocr.html'),
         privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
         termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
+        contact: resolve(process.cwd(), 'contact.html'),
       },
     },
   },
