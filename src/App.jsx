@@ -381,7 +381,7 @@ export default function App() {
                                     const ocrText = await recognizeUrduPage(canvas)
                                     // Never return the original PDF text when its font mapping is
                                     // corrupt: that is the source of the boxes and private-use symbols.
-                                    if (!ocrText || /[\\uE000-\\uF8FF\\uFFFD]/u.test(ocrText)) {
+                                    if (!ocrText || /[\uE000-\uF8FF\uFFFD]/u.test(ocrText)) {
                                       throw new Error('OCR returned empty or unreadable text')
                                     }
                                     finalPageText = ocrText
