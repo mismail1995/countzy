@@ -20,7 +20,7 @@ const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m
 if (!sitemap) errors.push('Missing public/sitemap.xml')
 if (!robots) errors.push('Missing public/robots.txt')
 if (sitemap && !sitemap.includes('<urlset')) errors.push('Sitemap is missing a urlset root')
-if (robots && !/Sitemap:\\s*https:\\/\\//i.test(robots)) errors.push('robots.txt is missing an absolute Sitemap directive')
+if (robots && !robots.split(/\\r?\\n/).some((line) => line.trim().toLowerCase().startsWith('sitemap: https://'))) errors.push('robots.txt is missing an absolute Sitemap directive')
 
 for (const page of pages) {
   const path = resolve(page)
