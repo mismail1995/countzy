@@ -192,6 +192,21 @@ if (existsSync(appSourcePath)) {
 } else {
   errors.push('Missing src/App.jsx for internal-link audit')
 }
+// Ensure every audited route is reachable through application navigation.
+if (existsSync(resolve('src/App.jsx'))) {
+  const appSource = readFileSync(resolve('src/App.jsx'), 'utf8')
+  const linkedRoutes = new Set()
+  for (const [, href] of appSource.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
+    const pathname = href.split(/[?#]/)[0]
+    if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
+    const route = pathname.endsWith('/') ? pathname : pathname + '/'
+    if (pageRoutes.has(route)) linkedRoutes.add(route)
+  }
+  for (const route of pageRoutes) {
+    if (!linkedRoutes.has(route)) errors.push('src/App.jsx: audited page has no internal navigation link: ' + route)
+  }
+}
 for (const canonical of canonicalOwners.keys()) {
   if (!sitemapUrls.has(canonical)) errors.push(`Canonical missing from sitemap: ${canonical}`)
 }
