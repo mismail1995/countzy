@@ -46,7 +46,7 @@ export const SEO_PAGES = {
   },
   '/read-time-calculator.html': {
     title: 'Read Time Calculator – Estimate Text Reading Time | Countzy',
-    description: 'Estimate reading time with Countzy’s free reading time calculator. Paste text to see reading time, word count and character count instantly.',
+    description: 'Estimate reading time with Countzy’s free read time calculator. Paste text to see reading time, word count and character count instantly.',
     h1: 'Read Time Calculator',
     intro: 'Estimate how long it may take someone to read an article, essay or other text. Paste your content below to see an estimated reading time alongside its word count.',
     heading: 'How reading time is estimated',
