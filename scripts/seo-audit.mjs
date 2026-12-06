@@ -111,6 +111,12 @@ for (const canonical of canonicalOwners.keys()) {
   if (!sitemapUrls.has(canonical)) errors.push(`Canonical missing from sitemap: ${canonical}`)
 }
 
+// Reject sitemap entries that do not belong to one of the audited canonical pages.
+for (const url of sitemapUrls) {
+  if (!canonicalOwners.has(url)) errors.push(`Sitemap URL has no matching audited page canonical: ${url}`)
+}
+if (sitemapUrls.size !== canonicalOwners.size) errors.push(`Sitemap URL count (${sitemapUrls.size}) does not match audited page count (${canonicalOwners.size})`)
+
 // Validate dedicated landing-page content before it reaches production.
 const { SEO_PAGES } = await import('../src/seoPages.js')
 // Keep each landing page's initial HTML metadata and H1 aligned with its SEO content source.
