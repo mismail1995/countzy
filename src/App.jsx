@@ -515,7 +515,7 @@ export default function App() {
         </section>
         <section id="faq" className="prose">
           <h2>{x.faq}</h2>
-          {FAQ.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+          {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
         </section>
       </main>
       <footer id="contact">
