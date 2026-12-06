@@ -15,7 +15,7 @@ const sitemapPath = resolve('public/sitemap.xml')
 const robotsPath = resolve('public/robots.txt')
 const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
 const robots = existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : ''
-const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim()))
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim()))
 
 if (!sitemap) errors.push('Missing public/sitemap.xml')
 if (!robots) errors.push('Missing public/robots.txt')
@@ -47,7 +47,7 @@ for (const page of pages) {
 }
 
 if (sitemap) {
-  const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim())
+  const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
   if (sitemapEntries.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs')
 }
 
