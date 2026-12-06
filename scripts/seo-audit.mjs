@@ -65,8 +65,13 @@ for (const page of pages) {
   const twitterDescription = meta(html, 'twitter:description', 'content')
 
   if (!title) errors.push(`${page}: missing title`)
-  else recordDuplicate(titleOwners, title.toLowerCase(), page, 'title')
+  else {
+    recordDuplicate(titleOwners, title.toLowerCase(), page, 'title')
+    if (title.length < 25) warnings.push(`${page}: title may be too short (${title.length} characters)`)
+    if (title.length > 60) warnings.push(`${page}: title may be truncated in search results (${title.length} characters)`)
+  }
   if (!description || description.length < 50 || description.length > 170) errors.push(`${page}: missing or unsuitable meta description length`)
+  else if (description.length > 160) warnings.push(`${page}: meta description may be truncated on some search displays (${description.length} characters)`)
   else recordDuplicate(descriptionOwners, description.toLowerCase(), page, 'meta description')
   if (!canonical) errors.push(`${page}: missing canonical URL`)
   else {
