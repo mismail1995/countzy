@@ -14,17 +14,37 @@ const pages = [
   'about.html',
 ]
 const errors = []
-const canonicals = new Set()
+const warnings = []
+const canonicalOwners = new Map()
+const titleOwners = new Map()
+const descriptionOwners = new Map()
+const pageRoutes = new Set(pages.map((page) => page === 'index.html' ? '/' : '/' + page.replace(/\.html$/, '') + '/'))
 const sitemapPath = resolve('public/sitemap.xml')
 const robotsPath = resolve('public/robots.txt')
 const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
 const robots = existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : ''
-const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim()))
+const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
+const sitemapUrls = new Set(sitemapEntries)
+const expectedOrigin = 'https://countzy.mismailfgei2015.workers.dev'
+
+function meta(html, key, value) {
+  const tag = html.match(/<meta\b[^>]*>/gi)?.find((item) =>
+    new RegExp('(?:name|property)\\s*=\\s*["\\']' + key + '["\\']', 'i').test(item)
+  )
+  return tag?.match(new RegExp(value + '\\s*=\\s*["\\']([^"\\']*)["\\']', 'i'))?.[1]?.trim() || ''
+}
+
+function recordDuplicate(map, value, page, label) {
+  if (!value) return
+  if (map.has(value)) errors.push(`${page}: duplicate ${label} also used by ${map.get(value)}`)
+  else map.set(value, page)
+}
 
 if (!sitemap) errors.push('Missing public/sitemap.xml')
 if (!robots) errors.push('Missing public/robots.txt')
-if (sitemap && !sitemap.includes('<urlset')) errors.push('Sitemap is missing a urlset root')
-if (robots && !robots.split('\n').some((line) => line.trim().toLowerCase().startsWith('sitemap: https://'))) errors.push('robots.txt is missing an absolute Sitemap directive')
+if (sitemap && !/<urlset\b[^>]*xmlns=["']https?:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/i.test(sitemap)) errors.push('Sitemap is missing the standard sitemap namespace')
+if (robots && !robots.split('\n').some((line) => line.trim().toLowerCase() === `sitemap: ${expectedOrigin}/sitemap.xml`.toLowerCase())) errors.push('robots.txt Sitemap directive does not match the canonical sitemap URL')
+if (sitemapEntries.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs')
 
 for (const page of pages) {
   const path = resolve(page)
@@ -33,32 +53,70 @@ for (const page of pages) {
     continue
   }
   const html = readFileSync(path, 'utf8')
-  const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim()
-  const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]
-  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1]
+  const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || ''
+  const description = meta(html, 'description', 'content')
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i)?.[1] || ''
+  const robotsMeta = meta(html, 'robots', 'content')
+  const ogTitle = meta(html, 'og:title', 'content')
+  const ogDescription = meta(html, 'og:description', 'content')
+  const ogUrl = meta(html, 'og:url', 'content')
+  const twitterCard = meta(html, 'twitter:card', 'content')
+  const twitterTitle = meta(html, 'twitter:title', 'content')
+  const twitterDescription = meta(html, 'twitter:description', 'content')
+
   if (!title) errors.push(`${page}: missing title`)
+  else recordDuplicate(titleOwners, title.toLowerCase(), page, 'title')
   if (!description || description.length < 50 || description.length > 170) errors.push(`${page}: missing or unsuitable meta description length`)
+  else recordDuplicate(descriptionOwners, description.toLowerCase(), page, 'meta description')
   if (!canonical) errors.push(`${page}: missing canonical URL`)
-  else if (canonicals.has(canonical)) errors.push(`${page}: duplicate canonical URL ${canonical}`)
   else {
-    canonicals.add(canonical)
+    if (canonicalOwners.has(canonical)) errors.push(`${page}: duplicate canonical URL also used by ${canonicalOwners.get(canonical)}`)
+    else canonicalOwners.set(canonical, page)
+    if (!canonical.startsWith(expectedOrigin + '/')) errors.push(`${page}: canonical uses an unexpected domain: ${canonical}`)
     if (sitemap && !sitemapUrls.has(canonical)) errors.push(`${page}: canonical URL missing from sitemap: ${canonical}`)
   }
-  if (!/<meta\s+name="robots"/i.test(html)) errors.push(`${page}: missing robots directive`)
-  if (!/<meta\s+property="og:title"/i.test(html)) errors.push(`${page}: missing Open Graph title`)
-  if (!/<meta\s+name="twitter:card"/i.test(html)) errors.push(`${page}: missing Twitter card`)
+  if (!robotsMeta) errors.push(`${page}: missing robots directive`)
+  else if (/noindex/i.test(robotsMeta)) warnings.push(`${page}: page is marked noindex`)
+  if (!ogTitle || !ogDescription || !ogUrl) errors.push(`${page}: incomplete Open Graph title, description or URL`)
+  if (ogUrl && canonical && ogUrl !== canonical) errors.push(`${page}: og:url does not match canonical URL`)
+  if (!twitterCard || !twitterTitle || !twitterDescription) errors.push(`${page}: incomplete Twitter card metadata`)
   if (!/<h1\b/i.test(html)) errors.push(`${page}: missing fallback H1`)
+
+  const schemaBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+  for (const [index, block] of schemaBlocks.entries()) {
+    try {
+      JSON.parse(block[1].replace(/__FAQ_ENTITIES__/g, '[]'))
+    } catch {
+      errors.push(`${page}: invalid JSON-LD structured data block ${index + 1}`)
+    }
+  }
+  if (!schemaBlocks.length) warnings.push(`${page}: no JSON-LD structured data found`)
+
+  for (const [, href] of html.matchAll(/\bhref=["']([^"'#]+)["']/gi)) {
+    if (/^(?:https?:|mailto:|tel:|javascript:|data:|\/\/)/i.test(href)) continue
+    const pathname = href.split(/[?#]/)[0]
+    if (!pathname || pathname.startsWith('/api/')) continue
+    const normalized = pathname.startsWith('/') ? pathname : '/' + pathname
+    const route = normalized.endsWith('/') ? normalized : normalized + '/'
+    if (!pageRoutes.has(route) && !pathname.startsWith('/src/') && !pathname.startsWith('/assets/') && !pathname.startsWith('/favicon')) {
+      warnings.push(`${page}: internal link target not in audited page list: ${href}`)
+    }
+  }
 }
 
-if (sitemap) {
-  const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
-  if (sitemapEntries.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs')
+for (const url of sitemapUrls) {
+  if (!url.startsWith(expectedOrigin + '/')) errors.push(`Sitemap URL uses an unexpected domain: ${url}`)
+}
+for (const canonical of canonicalOwners.keys()) {
+  if (!sitemapUrls.has(canonical)) errors.push(`Canonical missing from sitemap: ${canonical}`)
 }
 
 if (errors.length) {
   console.error('SEO audit failed:')
   for (const error of errors) console.error(`- ${error}`)
+  for (const warning of warnings) console.warn(`WARN - ${warning}`)
   process.exitCode = 1
 } else {
-  console.log(`SEO audit passed: ${pages.length} pages checked, unique canonicals and required metadata present.`)
+  console.log(`SEO audit passed: ${pages.length} pages checked for unique titles/descriptions/canonicals, indexing directives, social metadata, sitemap coverage and JSON-LD validity.`)
+  for (const warning of warnings) console.warn(`WARN - ${warning}`)
 }
