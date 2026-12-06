@@ -29,6 +29,7 @@ export default defineConfig({
         sentence: resolve(process.cwd(), 'sentence-counter.html'),
         character: resolve(process.cwd(), 'character-counter.html'),
         readingTime: resolve(process.cwd(), 'read-time-calculator.html'),
+        urduPdfOcr: resolve(process.cwd(), 'urdu-pdf-ocr.html'),
       },
     },
   },
