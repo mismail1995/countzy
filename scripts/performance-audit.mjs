@@ -19,7 +19,7 @@ try {
 }
 
 const entryScripts = [...html.matchAll(/<script\\b[^>]*\\bsrc="([^"]+)"[^>]*>/gi)].map((match) => match[1])
-const stylesheets = [...html.matchAll(/<link\\b[^>]*\\bhref="([^"]+)"[^>]*\\brel="stylesheet"[^>]*>/gi)].map((match) => match[1])
+const stylesheets = [...html.matchAll(/<link\\b[^>]*>/gi)].filter((match) => /\\brel="stylesheet"/i.test(match[0])).map((match) => match[0].match(/\\bhref="([^"]+)"/i)?.[1]).filter(Boolean)
 const initial = { js: 0, css: 0 }
 const failures = []
 
