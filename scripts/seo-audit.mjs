@@ -165,7 +165,12 @@ for (const [route, page] of Object.entries(SEO_PAGES)) {
 }
 
 const faqQuestionOwners = new Map()
-const primaryKeywordOwners = new Map()
+const primaryKeywordOwners = new Map([['word counter', 'homepage']])
+const homepageHtml = readFileSync(resolve('index.html'), 'utf8')
+const homepageTitle = homepageHtml.match(/<title>([^<]+)<\/title>/i)?.[1]?.replace(/&amp;/g, '&') || ''
+const homepageH1 = homepageHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]*>/g, '').trim() || ''
+if (!homepageTitle.toLowerCase().includes('word counter')) errors.push('homepage: primary keyword "word counter" is missing from the title')
+if (!homepageH1.toLowerCase().includes('word counter')) errors.push('homepage: primary keyword "word counter" is missing from the H1')
 for (const [route, page] of Object.entries(SEO_PAGES)) {
   const label = route.slice(1).replace('.html', '')
   const normalizedKeyword = String(page.keyword || '').trim().toLowerCase()
