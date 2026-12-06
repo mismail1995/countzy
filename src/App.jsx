@@ -263,6 +263,7 @@ export default function App() {
 
                       try {
                         const extension = file.name.split('.').pop()?.toLowerCase()
+                        const isPdf = extension === 'pdf' || file.type === 'application/pdf'
                         const officeExtensions = [
                           'docx', 'docm', 'pdf', 'pptx', 'pptm', 'xlsx', 'xlsm',
                           'odt', 'ods', 'odp', 'rtf', 'epub'
@@ -273,7 +274,7 @@ export default function App() {
 
                         let extractedText = ''
 
-                        if (extension === 'pdf') {
+                        if (isPdf) {
                           // PDF.js extracts embedded Unicode text independent of the document language.
                           // This handles searchable PDFs; scanned/image-only PDFs need OCR separately.
                           const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
@@ -327,7 +328,12 @@ export default function App() {
                                   if (!context) throw new Error('Could not prepare PDF page for OCR')
                                   await page.render({ canvas, canvasContext: context, viewport }).promise
                                   try {
+                                    // OCR is best-effort: one failed page (common on very large PDFs
+                                    // when the OCR service is busy) must not cancel the whole document.
                                     finalPageText = await recognizeUrduPage(canvas) || pageText
+                                  } catch (ocrError) {
+                                    console.warn(`Urdu OCR skipped on PDF page ${pageNumber}:`, ocrError)
+                                    finalPageText = pageText
                                   } finally {
                                     canvas.width = 0
                                     canvas.height = 0
@@ -336,6 +342,10 @@ export default function App() {
                                 if (finalPageText) pages.push(finalPageText)
                               } finally {
                                 page.cleanup()
+                              }
+                              // Yield periodically so the browser stays responsive on 500+ page PDFs.
+                              if (pageNumber % 5 === 0) {
+                                await new Promise((resolve) => setTimeout(resolve, 0))
                               }
                             }
                             extractedText = pages.join('\n\n')
