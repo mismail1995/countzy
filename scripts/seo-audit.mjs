@@ -82,7 +82,7 @@ for (const page of pages) {
   if (!twitterCard || !twitterTitle || !twitterDescription) errors.push(`${page}: incomplete Twitter card metadata`)
   if (!/<h1\b/i.test(html)) errors.push(`${page}: missing fallback H1`)
 
-  const schemaBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const schemaBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
   for (const [index, block] of schemaBlocks.entries()) {
     try {
       const schema = JSON.parse(block[1].replace(/__FAQ_ENTITIES__/g, '[]'))
