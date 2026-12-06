@@ -115,7 +115,7 @@ for (const canonical of canonicalOwners.keys()) {
 const { SEO_PAGES } = await import('../src/seoPages.js')
 const faqQuestionOwners = new Map()
 for (const [route, page] of Object.entries(SEO_PAGES)) {
-  const label = route.replace(/^\\//, '').replace(/\\.html$/, '')
+  const label = route.slice(1).replace('.html', '')
   if (!page.keyword || !page.title.toLowerCase().includes(page.keyword.toLowerCase())) errors.push(label + ': primary keyword is missing from the SEO title')
   if (!page.h1 || !page.h1.toLowerCase().includes(page.keyword.toLowerCase())) warnings.push(label + ': primary keyword is not present in the H1')
   if (!page.body || page.body.trim().length < 300) errors.push(label + ': landing-page body content is missing or too short')
