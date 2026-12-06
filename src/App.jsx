@@ -137,6 +137,8 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr' }, [])
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [msg, setMsg] = useState('')
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [processingMessage, setProcessingMessage] = useState('')
   const [announce, setAnnounce] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuBtnRef = useRef(null)
@@ -251,17 +253,21 @@ export default function App() {
                 <label className="sr" htmlFor="text">Your text</label>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
                 <div className="actions">
-                  <label className="btn upload-btn" htmlFor="countzy-upload">⇧ {t.upload}</label>
+                  <label className={`btn upload-btn${isProcessing ? " is-processing" : ""}`} htmlFor="countzy-upload" aria-disabled={isProcessing}>{isProcessing ? <><span className="upload-spinner" aria-hidden="true" /> Processing...</> : <>⇧ {t.upload}</>}</label>
                   <input
                     id="countzy-upload"
                     className="file-input"
                     type="file"
+                    disabled={isProcessing}
                     accept=".txt,.md,.csv,.html,.json,.xml,.docx,.docm,.pdf,.pptx,.pptm,.xlsx,.xlsm,.odt,.ods,.odp,.rtf,.epub,.tex,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff,text/plain,application/pdf,image/*"
                     onChange={async (e) => {
                       const file = e.target.files?.[0]
-                      if (!file) return
+                      if (!file || isProcessing) return
 
+                      setIsProcessing(true)
+                      setProcessingMessage('Preparing your file...')
                       try {
+                        await new Promise((resolve) => setTimeout(resolve, 0))
                         const extension = file.name.split('.').pop()?.toLowerCase()
                         const isPdf = extension === 'pdf' || file.type === 'application/pdf'
                         const officeExtensions = [
@@ -287,6 +293,7 @@ export default function App() {
                             isEvalSupported: false
                           })
                           const pdf = await loadingTask.promise
+                          setProcessingMessage('Reading PDF: 0 / ' + pdf.numPages + ' pages')
                           let ocrWorker = null
                           try {
                             const pages = []
@@ -343,8 +350,9 @@ export default function App() {
                               } finally {
                                 page.cleanup()
                               }
-                              // Yield periodically so the browser stays responsive on 500+ page PDFs.
-                              if (pageNumber % 5 === 0) {
+                              // Show real page progress and keep the browser responsive on long PDFs.
+                              if (pageNumber % 2 === 0 || pageNumber === pdf.numPages) {
+                                setProcessingMessage('Reading PDF: ' + pageNumber + ' / ' + pdf.numPages + ' pages')
                                 await new Promise((resolve) => setTimeout(resolve, 0))
                               }
                             }
@@ -417,6 +425,8 @@ export default function App() {
                         }
                       } finally {
                         e.target.value = ''
+                        setIsProcessing(false)
+                        setProcessingMessage('')
                       }
                     }}
                   />
@@ -424,6 +434,7 @@ export default function App() {
                   <button className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
                   <button className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
                 </div>
+                {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                 <p className="toast" role="status">{msg}</p>
   
                 <div className="mini-features">
