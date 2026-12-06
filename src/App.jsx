@@ -387,7 +387,7 @@ export default function App() {
                                     finalPageText = ocrText
                                   } catch (ocrError) {
                                     console.warn(`Urdu OCR failed on PDF page ${pageNumber}:`, ocrError)
-                                    if (hasCorruptGlyphs || !pageText) failedOcrPages.push(pageNumber)
+                                    if (hasCorruptGlyphs || hasUrduFont || !pageText) failedOcrPages.push(pageNumber)
                                     else finalPageText = pageText
                                   } finally {
                                     canvas.width = 0
