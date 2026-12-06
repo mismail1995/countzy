@@ -118,9 +118,9 @@ for (const [route, page] of Object.entries(SEO_PAGES)) {
   const sourcePath = resolve(route.slice(1))
   if (!existsSync(sourcePath)) continue
   const html = readFileSync(sourcePath, 'utf8')
-  const sourceTitle = html.match(/<title>([^<]+)<\\/title>/i)?.[1]?.trim() || ''
+  const sourceTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || ''
   const sourceDescription = meta(html, 'description', 'content')
-  const sourceH1 = html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1]?.replace(/<[^>]*>/g, '').trim() || ''
+  const sourceH1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]*>/g, '').trim() || ''
   if (sourceTitle !== page.title) errors.push(route + ': initial HTML title does not match SEO_PAGES title')
   if (sourceDescription !== page.description) errors.push(route + ': initial HTML description does not match SEO_PAGES description')
   if (sourceH1 !== page.h1) errors.push(route + ': initial HTML H1 does not match SEO_PAGES H1')
