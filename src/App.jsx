@@ -497,7 +497,7 @@ export default function App() {
             <li><a href="/essay-word-counter/">Essay word counter</a> for checking assignment length.</li>
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
             <li><a href="/character-counter/">Online character count</a> for character limits.</li>
-            <li><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/contact/">Contact</a><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a> for estimated reading duration.</li>
+            <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
             <li><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a> to extract selectable text from scanned Urdu PDF pages.</li>
           </ul>
         </section>
