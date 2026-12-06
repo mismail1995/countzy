@@ -130,6 +130,13 @@ const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
   const appIds = new Set([...appSource.matchAll(/\bid\s*=\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]))
+  const imageTags = [...appSource.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0])
+  for (const [index, imageTag] of imageTags.entries()) {
+    if (!/\balt\s*=\s*["'][^"']+["']/i.test(imageTag)) errors.push(`src/App.jsx: image ${index + 1} is missing descriptive alternative text`)
+    if (!/\bwidth\s*=\s*\{?["']?\d+["']?\}?/i.test(imageTag) || !/\bheight\s*=\s*\{?["']?\d+["']?\}?/i.test(imageTag)) {
+      warnings.push(`src/App.jsx: image ${index + 1} should declare width and height to reduce layout shift`)
+    }
+  }
   for (const [, href] of appSource.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
     if (href.startsWith('#')) {
       const fragment = href.slice(1)
