@@ -32,13 +32,13 @@ const failures = []
 
 // Guard against accidentally pulling large document parsers into the initial bundle.
 const deferredParserImports = [
-  { label: 'PDF.js', expression: /await\\s+import\\(\\s*['"]pdfjs-dist\\/legacy\\/build\\/pdf\\.mjs['"]\\s*\\)/ },
-  { label: 'OfficeParser', expression: /await\\s+import\\(\\s*['"]officeparser\\/slim['"]\\s*\\)/ },
+  { label: 'PDF.js', expression: /await\s+import\(\s*['"]pdfjs-dist\/legacy\/build\/pdf\.mjs['"]\s*\)/ },
+  { label: 'OfficeParser', expression: /await\s+import\(\s*['"]officeparser\/slim['"]\s*\)/ },
 ]
 for (const parser of deferredParserImports) {
   if (!parser.expression.test(appSource)) failures.push(`${parser.label} must remain dynamically imported on file processing.`)
 }
-if (/^\\s*import\\s+.*from\\s+['"](?:pdfjs-dist\\/legacy\\/build\\/pdf\\.mjs|officeparser\\/slim)['"]/m.test(appSource)) {
+if (/^\s*import\s+.*from\s+['"](?:pdfjs-dist\/legacy\/build\/pdf\.mjs|officeparser\/slim)['"]/m.test(appSource)) {
   failures.push('A heavy document parser was added as a static import in src/App.jsx')
 }
 
@@ -70,7 +70,7 @@ function collectAssets(directory) {
   })
 }
 const deferredAssets = collectAssets(join(dist, 'assets'))
-  .filter((path) => /\\.(?:js|mjs|wasm|worker\\.js)$/i.test(path))
+  .filter((path) => /\.(?:js|mjs|wasm|worker\.js)$/i.test(path))
   .map((path) => ({ name: path.slice(dist.length + 1), raw: statSync(path).size, gzip: gzipSize(path) }))
   .filter((asset) => asset.gzip >= 100 * 1024)
   .sort((a, b) => b.gzip - a.gzip)
