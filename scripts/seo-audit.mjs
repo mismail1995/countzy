@@ -112,7 +112,7 @@ for (const url of sitemapUrls) {
 const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
-  for (const [, href] of appSource.matchAll(/href\\s*=\\s*["'`]([^"'`]+)["'`]/g)) {
+  for (const [, href] of appSource.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
     if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
     const pathname = href.split(/[?#]/)[0]
     if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
