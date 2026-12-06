@@ -61,6 +61,17 @@ for (const asset of stylesheets) {
 
 const total = initial.js + initial.css
 
+// Check key document-level performance foundations without claiming real-user CWV scores.
+const performanceChecks = [
+  { label: 'responsive viewport meta tag', test: /<meta\\s+name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i },
+  { label: 'Google Fonts preconnect', test: /<link[^>]*rel=["']preconnect["'][^>]*href=["']https:\\/\\/fonts\\.googleapis\\.com["']/i },
+  { label: 'Google Fonts cross-origin preconnect', test: /<link[^>]*rel=["']preconnect["'][^>]*href=["']https:\\/\\/fonts\\.gstatic\\.com["'][^>]*crossorigin/i },
+  { label: 'font-display swap strategy', test: /fonts\\.googleapis\\.com\\/css2\\?[^"']*display=swap/i },
+]
+for (const check of performanceChecks) {
+  if (!check.test.test(html)) failures.push(`Built HTML is missing ${check.label}.`)
+}
+
 // Report large emitted assets separately so deferred file parsers remain visible
 // without incorrectly charging them to the initial page-load budget.
 function collectAssets(directory) {
