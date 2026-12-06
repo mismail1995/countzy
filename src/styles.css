@@ -671,3 +671,7 @@ textarea[dir="rtl"] {
 [data-theme=dark] .upload-progress{border-color:#315d91;background:#102b4b;color:#a9ceff}
 @keyframes countzy-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.upload-spinner,.upload-progress-spinner{animation:none;border-right-color:currentColor}}
+
+
+/* Keep the visually-hidden file input's keyboard focus visible on its upload label. */
+.actions:has(.file-input:focus-visible) .upload-btn{outline:3px solid var(--teal);outline-offset:3px}
