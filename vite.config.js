@@ -30,6 +30,8 @@ export default defineConfig({
         character: resolve(process.cwd(), 'character-counter.html'),
         readingTime: resolve(process.cwd(), 'read-time-calculator.html'),
         urduPdfOcr: resolve(process.cwd(), 'urdu-pdf-ocr.html'),
+        privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
+        termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
       },
     },
   },
