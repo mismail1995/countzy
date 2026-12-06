@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
+import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 
 function Logo({ dark }) {
   return (
@@ -252,10 +253,8 @@ export default function App() {
                           // PDF.js extracts embedded Unicode text independent of the document language.
                           // This handles searchable PDFs; scanned/image-only PDFs need OCR separately.
                           const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
-                          pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-                            'pdfjs-dist/legacy/build/pdf.worker.mjs',
-                            import.meta.url
-                          ).toString()
+                          // Vite must emit the PDF.js worker as an asset URL for Cloudflare Pages/Workers.
+                          pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
                           const data = new Uint8Array(await file.arrayBuffer())
                           const pdf = await pdfjs.getDocument({
                             data,
@@ -269,14 +268,14 @@ export default function App() {
                               const content = await page.getTextContent()
                               const pageText = content.items
                                 .filter((item) => typeof item.str === 'string')
-                                .map((item) => item.str + (item.hasEOL ? '\\n' : ' '))
+                                .map((item) => item.str + (item.hasEOL ? '\n' : ' '))
                                 .join('')
-                                .replace(/[ \\t]+\\n/g, '\\n')
+                                .replace(/[ \t]+\n/g, '\n')
                                 .trim()
                               if (pageText) pages.push(pageText)
                               page.cleanup()
                             }
-                            extractedText = pages.join('\\n\\n')
+                            extractedText = pages.join('\n\n')
                           } finally {
                             await pdf.destroy()
                           }
