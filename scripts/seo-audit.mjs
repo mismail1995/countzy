@@ -87,14 +87,32 @@ for (const page of pages) {
     try {
       const schema = JSON.parse(block[1].replace(/__FAQ_ENTITIES__/g, '[]'))
       const entities = schema?.['@graph'] || [schema]
+      if (!Array.isArray(entities) || entities.length === 0) errors.push(page + ': structured-data graph must contain at least one entity')
+      const typedEntities = entities.filter((entity) => entity && typeof entity === 'object' && entity['@type'])
+      if (!typedEntities.length) errors.push(page + ': structured data has no typed schema entities')
       for (const entity of entities) {
-        if (['WebPage', 'ContactPage', 'AboutPage'].includes(entity?.['@type']) && entity.url && canonical && entity.url !== canonical) {
+        const types = Array.isArray(entity?.['@type']) ? entity['@type'] : [entity?.['@type']]
+        if (types.includes('BreadcrumbList')) {
+          if (!Array.isArray(entity.itemListElement) || entity.itemListElement.length < 2) errors.push(page + ': BreadcrumbList must contain at least Home and current page')
+          else entity.itemListElement.forEach((item, position) => {
+            if (item?.['@type'] !== 'ListItem' || item.position !== position + 1 || !item.name || !item.item) errors.push(page + ': BreadcrumbList item ' + (position + 1) + ' is incomplete')
+          })
+        }
+        if (types.includes('FAQPage')) {
+          if (!Array.isArray(entity.mainEntity) || entity.mainEntity.length < 3) errors.push(page + ': FAQPage should contain at least three question entities')
+          else entity.mainEntity.forEach((item, position) => {
+            if (item?.['@type'] !== 'Question' || !item.name || item.acceptedAnswer?.['@type'] !== 'Answer' || !item.acceptedAnswer.text) errors.push(page + ': FAQPage question ' + (position + 1) + ' is incomplete')
+          })
+        }
+        if (types.includes('WebApplication') && (!entity.name || !entity.url || !entity.applicationCategory || !entity.offers)) errors.push(page + ': WebApplication schema is missing required fields')
+        if (['WebPage', 'ContactPage', 'AboutPage'].some((type) => types.includes(type)) && (!entity.name || !entity.url)) errors.push(page + ': WebPage schema is missing name or URL')
+        if (types.includes('WebPage') && entity.url && canonical && entity.url !== canonical) {
           errors.push(`${page}: structured-data page URL does not match canonical`)
         }
-        if (entity?.['@type'] === 'WebApplication' && entity.url && canonical && entity.url !== canonical) {
+        if (types.includes('WebApplication') && entity.url && canonical && entity.url !== canonical) {
           errors.push(`${page}: WebApplication URL does not match canonical`)
         }
-        if (entity?.['@type'] === 'BreadcrumbList' && Array.isArray(entity.itemListElement)) {
+        if (types.includes('BreadcrumbList') && Array.isArray(entity.itemListElement)) {
           const lastItem = entity.itemListElement.at(-1)
           const lastUrl = typeof lastItem?.item === 'string' ? lastItem.item : lastItem?.item?.['@id']
           if (lastUrl && canonical && lastUrl !== canonical) errors.push(`${page}: breadcrumb final URL does not match canonical`)
