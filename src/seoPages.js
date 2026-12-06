@@ -5,7 +5,7 @@ export const SEO_PAGES = {
     h1: 'Essay Word Counter',
     intro: 'Check your essay word count instantly before submitting an assignment, application or academic paper. Paste your draft below to see your total words and other useful text statistics.',
     heading: 'Check the word count of an essay',
-    body: 'An essay word limit can affect how clearly you explain an argument. Countzy helps you check the length of a draft while you write or revise. Your text stays in your browser and is not uploaded to Countzy.',
+    body: 'An essay word limit can affect how clearly you explain an argument. Countzy helps you check the length of a draft while you write or revise. Typed or pasted text is analyzed in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.',
     tips: ['Paste the complete essay into the text box.', 'Check the Words total against your required word range.', 'Review characters, paragraphs and reading time while editing.', 'Copy your revised essay or download a TXT copy.'],
     keyword: 'essay word counter',
   },
