@@ -129,7 +129,13 @@ for (const url of sitemapUrls) {
 const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
+  const appIds = new Set([...appSource.matchAll(/\bid\s*=\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]))
   for (const [, href] of appSource.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
+    if (href.startsWith('#')) {
+      const fragment = href.slice(1)
+      if (!appIds.has(fragment)) errors.push(`src/App.jsx: fragment link has no matching id: ${href}`)
+      continue
+    }
     if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
     const pathname = href.split(/[?#]/)[0]
     if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
