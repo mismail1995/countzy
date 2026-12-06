@@ -38,7 +38,7 @@ export const SEO_PAGES = {
     body: 'Countzy estimates silent reading time using an average pace of 238 words per minute. The estimate is a guide rather than a promise: actual reading speed changes with the reader, subject, vocabulary and formatting.',
     tips: ['Paste the article or passage into the editor.', 'Find the Reading time result in the statistics panel.', 'Use the word count to compare drafts of different lengths.', 'Allow more time for technical or unfamiliar material.'],
     keyword: 'read time calculator',
-  },,
+  },
   '/urdu-pdf-ocr.html': {
     title: 'Urdu PDF OCR – Extract Urdu Text from Scanned PDFs | Countzy',
     description: 'Extract Urdu text from scanned PDF pages with Countzy. Run Urdu OCR, then count words, characters and paragraphs in the online text counter.',
