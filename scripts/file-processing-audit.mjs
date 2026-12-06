@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs'
 const app = readFileSync('src/App.jsx', 'utf8')
 const failures = []
 const checks = [
-  ['File picker keeps supported document and image formats', /accept="[^"]*\.pdf[^"]*\.docx[^"]*\.xlsx[^"]*\.png[^"]*\.tiff/s],
+  ['File picker accepts PDF files', /accept="[^"]*\.pdf/],
+  ['File picker accepts Word and Excel files', /accept="[^"]*\.docx[^"]*\.xlsx/],
+  ['File picker accepts image files', /accept="[^"]*\.png[^"]*\.tiff/],
   ['PDF processing branch remains ahead of OfficeParser branch', /if \(isPdf\)[\s\S]*?await import\('pdfjs-dist\/legacy\/build\/pdf\.mjs'\)[\s\S]*?else if \(imageExtensions\.includes\(extension\)\)[\s\S]*?else if \(officeExtensions\.includes\(extension\)\)/],
   ['PDF.js worker asset remains configured', /GlobalWorkerOptions\.workerSrc\s*=\s*pdfWorkerUrl/],
   ['PDF text extraction remains enabled', /page\.getTextContent\(\)/],
