@@ -7,6 +7,7 @@ const pages = [
   'sentence-counter.html',
   'character-counter.html',
   'read-time-calculator.html',
+  'urdu-pdf-ocr.html',
 ]
 const errors = []
 const canonicals = new Set()
