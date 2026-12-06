@@ -95,7 +95,7 @@ const EXTRA = {
 // Rebuild searchable PDF text using its actual page coordinates instead of
 // flattening PDF.js items in their internal order. Large horizontal gaps become
 // tab stops, which keeps fee-table columns and side-by-side challan copies readable.
-function reconstructPdfPageText(items) {
+function reconstructPdfPageText(items, pageWidth) {
   const positioned = items
     .filter((item) => typeof item.str === 'string' && item.str.length > 0)
     .map((item) => ({
@@ -103,9 +103,7 @@ function reconstructPdfPageText(items) {
       x: Number(item.transform?.[4] ?? 0),
       y: Number(item.transform?.[5] ?? 0),
       width: Number(item.width ?? 0),
-      hasEOL: Boolean(item.hasEOL),
     }))
-    .sort((a, b) => Math.abs(b.y - a.y) > 2.5 ? b.y - a.y : a.x - b.x)
 
   const rows = []
   for (const item of positioned) {
@@ -116,25 +114,43 @@ function reconstructPdfPageText(items) {
     }
     row.items.push(item)
   }
+  rows.sort((a, b) => b.y - a.y)
 
-  return rows
-    .sort((a, b) => b.y - a.y)
-    .map((row) => {
-      const cells = row.items.sort((a, b) => a.x - b.x)
-      let line = ''
-      let previousRight = null
-      for (const cell of cells) {
-        const gap = previousRight === null ? 0 : cell.x - previousRight
-        if (line && gap > 26) line += '\t'
-        else if (line && gap > 2) line += ' '
-        line += cell.text
-        previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
-      }
-      return line.trimEnd()
-    })
-    .filter(Boolean)
-    .join('\n')
-    .trim()
+  const renderLine = (cells) => {
+    let line = ''
+    let previousRight = null
+    for (const cell of cells.sort((a, b) => a.x - b.x)) {
+      const gap = previousRight === null ? 0 : cell.x - previousRight
+      if (line && gap > 26) line += '\t'
+      else if (line && gap > 2) line += ' '
+      line += cell.text
+      previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
+    }
+    return line.trimEnd()
+  }
+
+  // Detect genuinely side-by-side page columns only when several text rows
+  // occupy both halves. Ordinary single-column pages retain their old flow.
+  const midpoint = Number(pageWidth) / 2
+  const splitRows = rows.map((row) => ({
+    y: row.y,
+    left: row.items.filter((item) => item.x + item.width <= midpoint + 2),
+    right: row.items.filter((item) => item.x >= midpoint - 2),
+    spanning: row.items.filter((item) => item.x < midpoint - 2 && item.x + item.width > midpoint + 2),
+  }))
+  const pairedRowCount = splitRows.filter((row) => row.left.length && row.right.length).length
+  if (Number.isFinite(midpoint) && midpoint > 0 && pairedRowCount >= 3) {
+    const leftText = splitRows.map((row) => renderLine([...row.left, ...row.spanning])).filter(Boolean).join('\n')
+    const rightText = splitRows.map((row) => renderLine([...row.right])).filter(Boolean).join('\n')
+    const sharedText = splitRows
+      .filter((row) => row.spanning.length && !row.left.length && !row.right.length)
+      .map((row) => renderLine(row.spanning))
+      .filter(Boolean)
+      .join('\n')
+    return [sharedText, leftText, rightText].filter(Boolean).join('\n\n').trim()
+  }
+
+  return rows.map((row) => renderLine(row.items)).filter(Boolean).join('\n').trim()
 }
 
 export default function App() {
@@ -335,7 +351,7 @@ export default function App() {
                               try {
                                 const content = await page.getTextContent()
                                 // Searchable PDFs (including English tables) stay on native text extraction.
-                                let finalPageText = reconstructPdfPageText(content.items)
+                                let finalPageText = reconstructPdfPageText(content.items, page.getViewport({ scale: 1 }).width)
                                 // OCR is only for image-only pages with no selectable text.
                                 if (!finalPageText.trim()) {
                                   const viewport = page.getViewport({ scale: 2 })
