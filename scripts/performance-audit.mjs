@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync, statSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
@@ -46,8 +46,29 @@ for (const asset of stylesheets) {
 }
 
 const total = initial.js + initial.css
+
+// Report large emitted assets separately so deferred file parsers remain visible
+// without incorrectly charging them to the initial page-load budget.
+function collectAssets(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name)
+    return entry.isDirectory() ? collectAssets(path) : [path]
+  })
+}
+const deferredAssets = collectAssets(join(dist, 'assets'))
+  .filter((path) => /\\.(?:js|mjs|wasm|worker\\.js)$/i.test(path))
+  .map((path) => ({ name: path.slice(dist.length + 1), raw: statSync(path).size, gzip: gzipSize(path) }))
+  .filter((asset) => asset.gzip >= 100 * 1024)
+  .sort((a, b) => b.gzip - a.gzip)
+
 console.log(`Initial page assets (gzip) — JS: ${(initial.js / 1024).toFixed(1)} KB; CSS: ${(initial.css / 1024).toFixed(1)} KB; combined: ${(total / 1024).toFixed(1)} KB`)
-console.log('Deferred file-processing assets are loaded only when the user selects a supported file; they are excluded from the initial-page budget.')
+console.log('Large emitted assets (gzip), reported separately from initial-page budget:')
+if (deferredAssets.length) {
+  deferredAssets.forEach((asset) => console.log(`  ${asset.name}: ${(asset.raw / 1024).toFixed(1)} KB raw / ${(asset.gzip / 1024).toFixed(1)} KB gzip`))
+} else {
+  console.log('  None above 100 KB gzip.')
+}
+console.log('This report does not prove runtime loading behavior; deferred imports are verified in application source and build output.')
 
 if (initial.js > budgets.js) failures.push('Initial JavaScript exceeds 100 KB')
 if (initial.css > budgets.css) failures.push('Initial CSS exceeds 50 KB')
