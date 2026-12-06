@@ -24,7 +24,7 @@ try {
 
 const entryScripts = [...html.matchAll(new RegExp('<script[^>]*src="([^"]+)"[^>]*>', 'gi'))].map((match) => match[1])
 const linkTags = [...html.matchAll(new RegExp('<link[^>]*>', 'gi'))].map((match) => match[0])
-const stylesheets = linkTags.filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(new RegExp('href="([^"]+)"', 'i'))?.[1]).filter(Boolean)
+const stylesheets = linkTags.filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(new RegExp('href="([^"]+)"', 'i'))?.[1]).filter((asset) => asset && asset.startsWith('/'))
 const initial = { js: 0, css: 0 }
 const failures = []
 
