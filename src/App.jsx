@@ -261,22 +261,50 @@ export default function App() {
                             useSystemFonts: true,
                             isEvalSupported: false
                           }).promise
+                          let ocrWorker = null
                           try {
                             const pages = []
                             for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
                               const page = await pdf.getPage(pageNumber)
-                              const content = await page.getTextContent()
-                              const pageText = content.items
-                                .filter((item) => typeof item.str === 'string')
-                                .map((item) => item.str + (item.hasEOL ? '\n' : ' '))
-                                .join('')
-                                .replace(/[ \t]+\n/g, '\n')
-                                .trim()
-                              if (pageText) pages.push(pageText)
-                              page.cleanup()
+                              try {
+                                const content = await page.getTextContent()
+                                const pageText = content.items
+                                  .filter((item) => typeof item.str === 'string')
+                                  .map((item) => item.str + (item.hasEOL ? '\n' : ' '))
+                                  .join('')
+                                  .replace(/[ \t]+\n/g, '\n')
+                                  .trim()
+
+                                // Some Urdu PDFs use legacy/custom font maps instead of Unicode.
+                                // PDF.js then returns private-use glyph codes, which a web font
+                                // cannot repair. OCR the rendered page in that case.
+                                const needsOcr = !pageText || /[\uE000-\uF8FF\uFFFD]/u.test(pageText)
+                                let finalPageText = pageText
+                                if (needsOcr) {
+                                  if (!ocrWorker) {
+                                    const { createWorker } = await import('tesseract.js')
+                                    ocrWorker = await createWorker('eng+urd')
+                                  }
+                                  const viewport = page.getViewport({ scale: 2 })
+                                  const canvas = document.createElement('canvas')
+                                  canvas.width = Math.ceil(viewport.width)
+                                  canvas.height = Math.ceil(viewport.height)
+                                  const context = canvas.getContext('2d')
+                                  if (!context) throw new Error('Could not prepare PDF page for OCR')
+                                  await page.render({ canvas, canvasContext: context, viewport }).promise
+                                  const result = await ocrWorker.recognize(canvas)
+                                  finalPageText = result.data.text || pageText
+                                  canvas.width = 0
+                                  canvas.height = 0
+                                }
+                                if (finalPageText) pages.push(finalPageText)
+                              } finally {
+                                page.cleanup()
+                              }
                             }
                             extractedText = pages.join('\n\n')
                           } finally {
+                            if (ocrWorker) await ocrWorker.terminate()
                             await pdf.destroy()
                           }
                         } else if (imageExtensions.includes(extension)) {
