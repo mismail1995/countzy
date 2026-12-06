@@ -3,9 +3,6 @@
   "name": "countzy",
   "main": "worker.js",
   "compatibility_date": "2026-11-29",
-  "ai": {
-    "binding": "AI"
-  },
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",
