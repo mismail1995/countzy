@@ -76,7 +76,7 @@ for (const page of pages) {
     if (sitemap && !sitemapUrls.has(canonical)) errors.push(`${page}: canonical URL missing from sitemap: ${canonical}`)
   }
   if (!robotsMeta) errors.push(`${page}: missing robots directive`)
-  else if (/noindex/i.test(robotsMeta)) warnings.push(`${page}: page is marked noindex`)
+  else if (/noindex/i.test(robotsMeta)) errors.push(`${page}: sitemap-listed page is marked noindex and cannot be indexed`)
   if (!ogTitle || !ogDescription || !ogUrl) errors.push(`${page}: incomplete Open Graph title, description or URL`)
   if (ogUrl && canonical && ogUrl !== canonical) errors.push(`${page}: og:url does not match canonical URL`)
   if (!twitterCard || !twitterTitle || !twitterDescription) errors.push(`${page}: incomplete Twitter card metadata`)
