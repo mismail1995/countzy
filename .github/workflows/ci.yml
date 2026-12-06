@@ -20,6 +20,8 @@ jobs:
         run: npm ci
       - name: Build website
         run: npm run build
+      - name: Check Cloudflare deployment package
+        run: npm run deployment:check
       - name: Check initial asset budgets
         run: npm run perf:check
       - name: Check file-processing safeguards
