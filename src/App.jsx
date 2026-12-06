@@ -43,39 +43,26 @@ function Tile({ k, value, label, big }) {
   )
 }
 
-const PILLS = ['Instant results', 'Privacy-conscious OCR', 'Free, no signup']
+const PILLS = ['Instant results', 'Private text processing', 'Free, no signup']
 
 const FEATURES = [
   ['Instant results', 'Counts update in real time as you type or paste.'],
   ['100% free', 'No signup, no limits and no hidden fees.'],
-  ['Privacy-conscious processing', 'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy’s OCR service for recognition.'],
+  ['Privacy-conscious processing', 'Text in supported documents is extracted in your browser. Image recognition is available for English text.'],
   ['Works everywhere', 'Phone, tablet or desktop, with nothing to install.'],
 ]
 
 const n = (v) => v.toLocaleString('en-US')
 
-async function recognizeUrduPage(sourceCanvas) {
-  const maxDimension = 1800
-  const ratio = Math.min(1, maxDimension / Math.max(sourceCanvas.width, sourceCanvas.height))
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.max(1, Math.round(sourceCanvas.width * ratio))
-  canvas.height = Math.max(1, Math.round(sourceCanvas.height * ratio))
-  const context = canvas.getContext('2d')
-  if (!context) throw new Error('Could not prepare page image for Urdu OCR')
-  context.fillStyle = '#ffffff'
-  context.fillRect(0, 0, canvas.width, canvas.height)
-  context.drawImage(sourceCanvas, 0, 0, canvas.width, canvas.height)
-  const image = canvas.toDataURL('image/jpeg', 0.88)
-  canvas.width = 0
-  canvas.height = 0
-  const response = await fetch('/api/urdu-ocr', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ image })
-  })
-  const result = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(result.error || 'Urdu OCR request failed')
-  return String(result.text || '').trim()
+async function recognizeEnglishImage(sourceCanvas) {
+  const { createWorker } = await import('tesseract.js')
+  const worker = await createWorker('eng')
+  try {
+    const result = await worker.recognize(sourceCanvas)
+    return String(result.data?.text || '').trim()
+  } finally {
+    await worker.terminate()
+  }
 }
 
 const LANGUAGES = [
@@ -84,18 +71,18 @@ const LANGUAGES = [
   ['hi','🇮🇳','हिन्दी','ltr'],['zh','🇨🇳','中文','ltr']
 ]
 const DICT = {
- en:{home:'Home',essay:'Essay Counter',sentence:'Sentence Counter',character:'Character Counter',reading:'Reading Time',blog:'Blog',contact:'Contact Us',hero:'Free Word Counter Online',intro:'Paste or type your text to count words, characters, sentences and paragraphs, check word frequency, and estimate reading time. Free to use on desktop and mobile.',instant:'Instant Results',free:'100% Free',privacy:'Your Privacy Matters',world:'Works Worldwide',select:'Select Language',auto:'Auto Detect',placeholder:'Start typing or paste your text here...',upload:'Upload File',copy:'Copy Text',clear:'Clear',download:'Download',words:'Words',chars:'Characters',nospace:'No spaces',sentences:'Sentences',paragraphs:'Paragraphs',lines:'Lines',spaces:'Spaces',caps:'Capital Letters',small:'Small Letters',time:'Reading Time',density:'Top 5 Word Density',empty:'Your most-used words will appear here as you type.',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',faq:'Word counter questions',footer:'Free online text tools.',private:'Private. Fast. Accurate. Always.',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- ur:{home:'ہوم',essay:'مضمون کاؤنٹر',sentence:'جملوں کا کاؤنٹر',character:'حروف کا کاؤنٹر',reading:'مطالعے کا وقت',blog:'بلاگ',contact:'رابطہ',hero:'مفت آن لائن ورڈ کاؤنٹر',intro:'الفاظ، حروف اور مزید اعدادوشمار تیزی سے اور درست گنیں۔',instant:'فوری نتائج',free:'بالکل مفت',privacy:'آپ کی رازداری اہم ہے',world:'دنیا بھر میں دستیاب',select:'زبان منتخب کریں',auto:'خودکار شناخت',placeholder:'یہاں اپنا متن لکھیں یا پیسٹ کریں...',upload:'فائل اپ لوڈ',copy:'متن کاپی کریں',clear:'صاف کریں',download:'ڈاؤن لوڈ',words:'الفاظ',chars:'حروف',nospace:'اسپیس کے بغیر',sentences:'جملے',paragraphs:'پیراگراف',lines:'لائنیں',spaces:'اسپیس',caps:'بڑے حروف',small:'چھوٹے حروف',time:'مطالعے کا وقت',density:'زیادہ استعمال ہونے والے 5 الفاظ',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ یہاں نظر آئیں گے۔',why:'یہ ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',faq:'ورڈ کاؤنٹر سے متعلق سوالات',footer:'مفت آن لائن ٹیکسٹ ٹولز۔',private:'محفوظ، تیز اور درست',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- ar:{home:'الرئيسية',essay:'عداد المقالات',sentence:'عداد الجمل',character:'عداد الأحرف',reading:'وقت القراءة',blog:'المدونة',contact:'اتصل بنا',hero:'عداد الكلمات المجاني عبر الإنترنت',intro:'احسب الكلمات والأحرف والمزيد بسرعة ودقة وسهولة.',instant:'نتائج فورية',free:'مجاني تمامًا',privacy:'خصوصيتك مهمة',world:'يعمل حول العالم',select:'اختر اللغة',auto:'كشف تلقائي',placeholder:'ابدأ الكتابة أو الصق النص هنا...',upload:'رفع ملف',copy:'نسخ النص',clear:'مسح',download:'تنزيل',words:'الكلمات',chars:'الأحرف',nospace:'بدون مسافات',sentences:'الجمل',paragraphs:'الفقرات',lines:'الأسطر',spaces:'المسافات',caps:'أحرف كبيرة',small:'أحرف صغيرة',time:'وقت القراءة',density:'أكثر 5 كلمات تكرارًا',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',faq:'أسئلة حول عداد الكلمات',footer:'أدوات نصية مجانية عبر الإنترنت.',private:'خاص وسريع ودقيق دائمًا',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- es:{home:'Inicio',essay:'Contador de ensayos',sentence:'Contador de frases',character:'Contador de caracteres',reading:'Tiempo de lectura',blog:'Blog',contact:'Contacto',hero:'Contador de palabras gratis online',intro:'Cuenta palabras, caracteres y más con una herramienta rápida, precisa y fácil de usar.',instant:'Resultados instantáneos',free:'100 % gratis',privacy:'Tu privacidad importa',world:'Funciona en todo el mundo',select:'Seleccionar idioma',auto:'Detección automática',placeholder:'Escribe o pega tu texto aquí...',upload:'Subir archivo',copy:'Copiar texto',clear:'Borrar',download:'Descargar',words:'Palabras',chars:'Caracteres',nospace:'Sin espacios',sentences:'Oraciones',paragraphs:'Párrafos',lines:'Líneas',spaces:'Espacios',caps:'Mayúsculas',small:'Minúsculas',time:'Tiempo de lectura',density:'5 palabras más frecuentes',empty:'Tus palabras más usadas aparecerán aquí.',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',faq:'Preguntas sobre el contador',footer:'Herramientas de texto online gratuitas.',private:'Privado. Rápido. Preciso. Siempre.',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- fr:{home:'Accueil',essay:'Compteur de dissertations',sentence:'Compteur de phrases',character:'Compteur de caractères',reading:'Temps de lecture',blog:'Blog',contact:'Contact',hero:'Compteur de mots gratuit en ligne',intro:'Comptez mots, caractères et plus avec un outil rapide, précis et facile.',instant:'Résultats instantanés',free:'100 % gratuit',privacy:'Votre confidentialité compte',world:'Disponible partout',select:'Choisir la langue',auto:'Détection automatique',placeholder:'Saisissez ou collez votre texte ici...',upload:'Importer un fichier',copy:'Copier le texte',clear:'Effacer',download:'Télécharger',words:'Mots',chars:'Caractères',nospace:'Sans espaces',sentences:'Phrases',paragraphs:'Paragraphes',lines:'Lignes',spaces:'Espaces',caps:'Majuscules',small:'Minuscules',time:'Temps de lecture',density:'Top 5 des mots fréquents',empty:'Vos mots les plus utilisés apparaîtront ici.',why:'Pourquoi utiliser ce compteur de mots gratuit',how:'Un compteur simple pour essais, e-mails et rapports',howto:'Comment utiliser le compteur',faq:'Questions sur le compteur',footer:'Outils de texte gratuits en ligne.',private:'Privé. Rapide. Précis. Toujours.',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- de:{home:'Startseite',essay:'Aufsatzzähler',sentence:'Satzzähler',character:'Zeichenzähler',reading:'Lesezeit',blog:'Blog',contact:'Kontakt',hero:'Kostenloser Online-Wortzähler',intro:'Zählen Sie Wörter, Zeichen und mehr schnell, genau und einfach.',instant:'Sofortige Ergebnisse',free:'100 % kostenlos',privacy:'Ihre Privatsphäre zählt',world:'Weltweit nutzbar',select:'Sprache auswählen',auto:'Automatisch erkennen',placeholder:'Text hier eingeben oder einfügen...',upload:'Datei hochladen',copy:'Text kopieren',clear:'Leeren',download:'Herunterladen',words:'Wörter',chars:'Zeichen',nospace:'Ohne Leerzeichen',sentences:'Sätze',paragraphs:'Absätze',lines:'Zeilen',spaces:'Leerzeichen',caps:'Großbuchstaben',small:'Kleinbuchstaben',time:'Lesezeit',density:'Top 5 Wortdichte',empty:'Häufig verwendete Wörter erscheinen hier.',why:'Warum diesen kostenlosen Wortzähler nutzen?',how:'Einfacher Wortzähler für Aufsätze, E-Mails und Berichte',howto:'So verwenden Sie den Wortzähler',faq:'Fragen zum Wortzähler',footer:'Kostenlose Online-Textwerkzeuge.',private:'Privat. Schnell. Genau. Immer.',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- hi:{home:'होम',essay:'निबंध काउंटर',sentence:'वाक्य काउंटर',character:'अक्षर काउंटर',reading:'पढ़ने का समय',blog:'ब्लॉग',contact:'संपर्क करें',hero:'मुफ़्त ऑनलाइन वर्ड काउंटर',intro:'शब्दों और अक्षरों की तेज़ और सटीक गिनती करें।',instant:'तुरंत परिणाम',free:'पूरी तरह मुफ़्त',privacy:'आपकी गोपनीयता महत्वपूर्ण है',world:'दुनिया भर में काम करता है',select:'भाषा चुनें',auto:'स्वचालित पहचान',placeholder:'यहाँ अपना टेक्स्ट लिखें या पेस्ट करें...',upload:'फ़ाइल अपलोड',copy:'टेक्स्ट कॉपी',clear:'साफ़ करें',download:'डाउनलोड',words:'शब्द',chars:'अक्षर',nospace:'स्पेस के बिना',sentences:'वाक्य',paragraphs:'अनुच्छेद',lines:'पंक्तियाँ',spaces:'स्पेस',caps:'बड़े अक्षर',small:'छोटे अक्षर',time:'पढ़ने का समय',density:'शीर्ष 5 शब्द',empty:'आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',faq:'वर्ड काउंटर के सवाल',footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।',private:'निजी। तेज़। सटीक। हमेशा।',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'},
- zh:{home:'首页',essay:'论文字数统计',sentence:'句子计数器',character:'字符计数器',reading:'阅读时间',blog:'博客',contact:'联系我们',hero:'免费在线字数统计工具',intro:'快速、准确、轻松地统计单词、字符等内容。',instant:'即时结果',free:'完全免费',privacy:'隐私至关重要',world:'全球适用',select:'选择语言',auto:'自动检测',placeholder:'在此输入或粘贴文本...',upload:'上传文件',copy:'复制文本',clear:'清除',download:'下载',words:'单词',chars:'字符',nospace:'不含空格',sentences:'句子',paragraphs:'段落',lines:'行数',spaces:'空格',caps:'大写字母',small:'小写字母',time:'阅读时间',density:'前五个高频词',empty:'常用词语将在输入时显示。',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',faq:'字数统计常见问题',footer:'免费在线文本工具。',private:'私密、快速、准确。',privateText:'Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy OCR service for recognition.'}
+ en:{home:'Home',essay:'Essay Counter',sentence:'Sentence Counter',character:'Character Counter',reading:'Reading Time',blog:'Blog',contact:'Contact Us',hero:'Free Word Counter Online',intro:'Paste or type your text to count words, characters, sentences and paragraphs, check word frequency, and estimate reading time. Free to use on desktop and mobile.',instant:'Instant Results',free:'100% Free',privacy:'Your Privacy Matters',world:'Works Worldwide',select:'Select Language',auto:'Auto Detect',placeholder:'Start typing or paste your text here...',upload:'Upload File',copy:'Copy Text',clear:'Clear',download:'Download',words:'Words',chars:'Characters',nospace:'No spaces',sentences:'Sentences',paragraphs:'Paragraphs',lines:'Lines',spaces:'Spaces',caps:'Capital Letters',small:'Small Letters',time:'Reading Time',density:'Top 5 Word Density',empty:'Your most-used words will appear here as you type.',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',faq:'Word counter questions',footer:'Free online text tools.',private:'Private. Fast. Accurate. Always.',privateText:'Typed or uploaded document text is processed in your browser.'},
+ ur:{home:'ہوم',essay:'مضمون کاؤنٹر',sentence:'جملوں کا کاؤنٹر',character:'حروف کا کاؤنٹر',reading:'مطالعے کا وقت',blog:'بلاگ',contact:'رابطہ',hero:'مفت آن لائن ورڈ کاؤنٹر',intro:'الفاظ، حروف اور مزید اعدادوشمار تیزی سے اور درست گنیں۔',instant:'فوری نتائج',free:'بالکل مفت',privacy:'آپ کی رازداری اہم ہے',world:'دنیا بھر میں دستیاب',select:'زبان منتخب کریں',auto:'خودکار شناخت',placeholder:'یہاں اپنا متن لکھیں یا پیسٹ کریں...',upload:'فائل اپ لوڈ',copy:'متن کاپی کریں',clear:'صاف کریں',download:'ڈاؤن لوڈ',words:'الفاظ',chars:'حروف',nospace:'اسپیس کے بغیر',sentences:'جملے',paragraphs:'پیراگراف',lines:'لائنیں',spaces:'اسپیس',caps:'بڑے حروف',small:'چھوٹے حروف',time:'مطالعے کا وقت',density:'زیادہ استعمال ہونے والے 5 الفاظ',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ یہاں نظر آئیں گے۔',why:'یہ ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',faq:'ورڈ کاؤنٹر سے متعلق سوالات',footer:'مفت آن لائن ٹیکسٹ ٹولز۔',private:'محفوظ، تیز اور درست',privateText:'Typed or uploaded document text is processed in your browser.'},
+ ar:{home:'الرئيسية',essay:'عداد المقالات',sentence:'عداد الجمل',character:'عداد الأحرف',reading:'وقت القراءة',blog:'المدونة',contact:'اتصل بنا',hero:'عداد الكلمات المجاني عبر الإنترنت',intro:'احسب الكلمات والأحرف والمزيد بسرعة ودقة وسهولة.',instant:'نتائج فورية',free:'مجاني تمامًا',privacy:'خصوصيتك مهمة',world:'يعمل حول العالم',select:'اختر اللغة',auto:'كشف تلقائي',placeholder:'ابدأ الكتابة أو الصق النص هنا...',upload:'رفع ملف',copy:'نسخ النص',clear:'مسح',download:'تنزيل',words:'الكلمات',chars:'الأحرف',nospace:'بدون مسافات',sentences:'الجمل',paragraphs:'الفقرات',lines:'الأسطر',spaces:'المسافات',caps:'أحرف كبيرة',small:'أحرف صغيرة',time:'وقت القراءة',density:'أكثر 5 كلمات تكرارًا',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',faq:'أسئلة حول عداد الكلمات',footer:'أدوات نصية مجانية عبر الإنترنت.',private:'خاص وسريع ودقيق دائمًا',privateText:'Typed or uploaded document text is processed in your browser.'},
+ es:{home:'Inicio',essay:'Contador de ensayos',sentence:'Contador de frases',character:'Contador de caracteres',reading:'Tiempo de lectura',blog:'Blog',contact:'Contacto',hero:'Contador de palabras gratis online',intro:'Cuenta palabras, caracteres y más con una herramienta rápida, precisa y fácil de usar.',instant:'Resultados instantáneos',free:'100 % gratis',privacy:'Tu privacidad importa',world:'Funciona en todo el mundo',select:'Seleccionar idioma',auto:'Detección automática',placeholder:'Escribe o pega tu texto aquí...',upload:'Subir archivo',copy:'Copiar texto',clear:'Borrar',download:'Descargar',words:'Palabras',chars:'Caracteres',nospace:'Sin espacios',sentences:'Oraciones',paragraphs:'Párrafos',lines:'Líneas',spaces:'Espacios',caps:'Mayúsculas',small:'Minúsculas',time:'Tiempo de lectura',density:'5 palabras más frecuentes',empty:'Tus palabras más usadas aparecerán aquí.',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',faq:'Preguntas sobre el contador',footer:'Herramientas de texto online gratuitas.',private:'Privado. Rápido. Preciso. Siempre.',privateText:'Typed or uploaded document text is processed in your browser.'},
+ fr:{home:'Accueil',essay:'Compteur de dissertations',sentence:'Compteur de phrases',character:'Compteur de caractères',reading:'Temps de lecture',blog:'Blog',contact:'Contact',hero:'Compteur de mots gratuit en ligne',intro:'Comptez mots, caractères et plus avec un outil rapide, précis et facile.',instant:'Résultats instantanés',free:'100 % gratuit',privacy:'Votre confidentialité compte',world:'Disponible partout',select:'Choisir la langue',auto:'Détection automatique',placeholder:'Saisissez ou collez votre texte ici...',upload:'Importer un fichier',copy:'Copier le texte',clear:'Effacer',download:'Télécharger',words:'Mots',chars:'Caractères',nospace:'Sans espaces',sentences:'Phrases',paragraphs:'Paragraphes',lines:'Lignes',spaces:'Espaces',caps:'Majuscules',small:'Minuscules',time:'Temps de lecture',density:'Top 5 des mots fréquents',empty:'Vos mots les plus utilisés apparaîtront ici.',why:'Pourquoi utiliser ce compteur de mots gratuit',how:'Un compteur simple pour essais, e-mails et rapports',howto:'Comment utiliser le compteur',faq:'Questions sur le compteur',footer:'Outils de texte gratuits en ligne.',private:'Privé. Rapide. Précis. Toujours.',privateText:'Typed or uploaded document text is processed in your browser.'},
+ de:{home:'Startseite',essay:'Aufsatzzähler',sentence:'Satzzähler',character:'Zeichenzähler',reading:'Lesezeit',blog:'Blog',contact:'Kontakt',hero:'Kostenloser Online-Wortzähler',intro:'Zählen Sie Wörter, Zeichen und mehr schnell, genau und einfach.',instant:'Sofortige Ergebnisse',free:'100 % kostenlos',privacy:'Ihre Privatsphäre zählt',world:'Weltweit nutzbar',select:'Sprache auswählen',auto:'Automatisch erkennen',placeholder:'Text hier eingeben oder einfügen...',upload:'Datei hochladen',copy:'Text kopieren',clear:'Leeren',download:'Herunterladen',words:'Wörter',chars:'Zeichen',nospace:'Ohne Leerzeichen',sentences:'Sätze',paragraphs:'Absätze',lines:'Zeilen',spaces:'Leerzeichen',caps:'Großbuchstaben',small:'Kleinbuchstaben',time:'Lesezeit',density:'Top 5 Wortdichte',empty:'Häufig verwendete Wörter erscheinen hier.',why:'Warum diesen kostenlosen Wortzähler nutzen?',how:'Einfacher Wortzähler für Aufsätze, E-Mails und Berichte',howto:'So verwenden Sie den Wortzähler',faq:'Fragen zum Wortzähler',footer:'Kostenlose Online-Textwerkzeuge.',private:'Privat. Schnell. Genau. Immer.',privateText:'Typed or uploaded document text is processed in your browser.'},
+ hi:{home:'होम',essay:'निबंध काउंटर',sentence:'वाक्य काउंटर',character:'अक्षर काउंटर',reading:'पढ़ने का समय',blog:'ब्लॉग',contact:'संपर्क करें',hero:'मुफ़्त ऑनलाइन वर्ड काउंटर',intro:'शब्दों और अक्षरों की तेज़ और सटीक गिनती करें।',instant:'तुरंत परिणाम',free:'पूरी तरह मुफ़्त',privacy:'आपकी गोपनीयता महत्वपूर्ण है',world:'दुनिया भर में काम करता है',select:'भाषा चुनें',auto:'स्वचालित पहचान',placeholder:'यहाँ अपना टेक्स्ट लिखें या पेस्ट करें...',upload:'फ़ाइल अपलोड',copy:'टेक्स्ट कॉपी',clear:'साफ़ करें',download:'डाउनलोड',words:'शब्द',chars:'अक्षर',nospace:'स्पेस के बिना',sentences:'वाक्य',paragraphs:'अनुच्छेद',lines:'पंक्तियाँ',spaces:'स्पेस',caps:'बड़े अक्षर',small:'छोटे अक्षर',time:'पढ़ने का समय',density:'शीर्ष 5 शब्द',empty:'आपके सबसे अधिक उपयोग किए गए शब्द यहाँ दिखेंगे।',why:'इस मुफ़्त वर्ड काउंटर का उपयोग क्यों करें',how:'निबंध, ईमेल और रिपोर्ट के लिए आसान वर्ड काउंटर',howto:'वर्ड काउंटर का उपयोग कैसे करें',faq:'वर्ड काउंटर के सवाल',footer:'मुफ़्त ऑनलाइन टेक्स्ट टूल।',private:'निजी। तेज़। सटीक। हमेशा।',privateText:'Typed or uploaded document text is processed in your browser.'},
+ zh:{home:'首页',essay:'论文字数统计',sentence:'句子计数器',character:'字符计数器',reading:'阅读时间',blog:'博客',contact:'联系我们',hero:'免费在线字数统计工具',intro:'快速、准确、轻松地统计单词、字符等内容。',instant:'即时结果',free:'完全免费',privacy:'隐私至关重要',world:'全球适用',select:'选择语言',auto:'自动检测',placeholder:'在此输入或粘贴文本...',upload:'上传文件',copy:'复制文本',clear:'清除',download:'下载',words:'单词',chars:'字符',nospace:'不含空格',sentences:'句子',paragraphs:'段落',lines:'行数',spaces:'空格',caps:'大写字母',small:'小写字母',time:'阅读时间',density:'前五个高频词',empty:'常用词语将在输入时显示。',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',faq:'字数统计常见问题',footer:'免费在线文本工具。',private:'私密、快速、准确。',privateText:'Typed or uploaded document text is processed in your browser.'}
 }
 
 const EXTRA = {
- en:{privateTitle:'Privacy-conscious',safe:'Your data is safe',fast:'Super Fast',instant:'Instant results',accurate:'Accurate',accuracy:'Highly accurate counting',signup:'No Sign Up',registration:'No registration required',secure:'Secure & Safe',privacyFirst:'Your privacy comes first',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',what:'What this tool counts',faq:'Word counter questions',empty:'Your most-used words will appear here as you type.',benefits:['Counts update in real time as you type or paste.','No signup, no limits and no hidden fees.','Typed text is counted in your browser. Scanned Urdu page images are sent to Countzy’s OCR service for recognition.','Phone, tablet or desktop, with nothing to install.'],tips:['Type or paste your text into the box.','Read your counts, which update as you type.','Copy the text, download it as a TXT file, or clear the box and start again.'],footer:'Free online text tools.'},
+ en:{privateTitle:'Privacy-conscious',safe:'Your data is safe',fast:'Super Fast',instant:'Instant results',accurate:'Accurate',accuracy:'Highly accurate counting',signup:'No Sign Up',registration:'No registration required',secure:'Secure & Safe',privacyFirst:'Your privacy comes first',why:'Why use this free word counter',how:'A simple word counter for essays, emails and reports',howto:'How to use the word counter',what:'What this tool counts',faq:'Word counter questions',empty:'Your most-used words will appear here as you type.',benefits:['Counts update in real time as you type or paste.','No signup, no limits and no hidden fees.','Typed or uploaded document text is processed in your browser.','Phone, tablet or desktop, with nothing to install.'],tips:['Type or paste your text into the box.','Read your counts, which update as you type.','Copy the text, download it as a TXT file, or clear the box and start again.'],footer:'Free online text tools.'},
  ur:{privateTitle:'متن کی رازداری',safe:'آپ کا ڈیٹا محفوظ ہے',fast:'انتہائی تیز',instant:'فوری نتائج',accurate:'درست',accuracy:'انتہائی درست گنتی',signup:'سائن اپ کی ضرورت نہیں',registration:'رجسٹریشن ضروری نہیں',secure:'محفوظ اور قابلِ اعتماد',privacyFirst:'آپ کی رازداری ہماری ترجیح ہے',why:'یہ مفت ورڈ کاؤنٹر کیوں استعمال کریں؟',how:'مضامین، ای میلز اور رپورٹس کے لیے آسان ورڈ کاؤنٹر',howto:'ورڈ کاؤنٹر استعمال کرنے کا طریقہ',what:'یہ ٹول کیا شمار کرتا ہے؟',faq:'ورڈ کاؤنٹر سے متعلق سوالات',empty:'آپ کے زیادہ استعمال ہونے والے الفاظ ٹائپ کرتے ہی یہاں نظر آئیں گے۔',benefits:['ٹائپ یا پیسٹ کرتے ہی گنتی فوری اپ ڈیٹ ہوتی ہے۔','کوئی سائن اپ نہیں، کوئی حد نہیں اور کوئی پوشیدہ فیس نہیں۔','ٹائپ شدہ متن براؤزر میں شمار ہوتا ہے؛ اسکین شدہ اردو صفحات کی تصاویر OCR کے لیے Countzy سروس کو بھیجی جاتی ہیں۔','موبائل، ٹیبلٹ اور کمپیوٹر پر بغیر انسٹالیشن کے استعمال کریں۔'],tips:['اپنا متن باکس میں لکھیں یا پیسٹ کریں۔','گنتی دیکھیں؛ یہ ٹائپ کرتے ہی اپ ڈیٹ ہوتی ہے۔','متن کاپی کریں، TXT فائل ڈاؤن لوڈ کریں یا باکس صاف کرکے دوبارہ شروع کریں۔'],footer:'مفت آن لائن ٹیکسٹ ٹولز۔'},
  ar:{privateTitle:'معالجة النص',safe:'بياناتك آمنة',fast:'سريع جدًا',instant:'نتائج فورية',accurate:'دقيق',accuracy:'عدّ عالي الدقة',signup:'لا حاجة للتسجيل',registration:'لا يلزم إنشاء حساب',secure:'آمن ومحمي',privacyFirst:'خصوصيتك أولويتنا',why:'لماذا تستخدم عداد الكلمات المجاني؟',how:'عداد كلمات بسيط للمقالات والبريد والتقارير',howto:'كيفية استخدام عداد الكلمات',what:'ما الذي تحسبه هذه الأداة؟',faq:'أسئلة حول عداد الكلمات',empty:'ستظهر الكلمات الأكثر استخدامًا هنا أثناء الكتابة.',benefits:['تتحدث النتائج فور الكتابة أو اللصق.','لا تسجيل ولا حدود ولا رسوم خفية.','تتم عملية العد في متصفحك ولا يتم رفع النص.','يعمل على الهاتف والجهاز اللوحي والكمبيوتر دون تثبيت.'],tips:['اكتب النص أو الصقه في المربع.','شاهد النتائج التي تتحدث أثناء الكتابة.','انسخ النص أو نزّله كملف TXT أو امسح المربع للبدء من جديد.'],footer:'أدوات نصية مجانية عبر الإنترنت.'},
  es:{privateTitle:'Procesamiento claro',safe:'Tus datos están seguros',fast:'Muy rápido',instant:'Resultados instantáneos',accurate:'Preciso',accuracy:'Conteo muy preciso',signup:'Sin registro',registration:'No necesitas registrarte',secure:'Seguro y protegido',privacyFirst:'Tu privacidad es lo primero',why:'Por qué usar este contador de palabras gratis',how:'Un contador sencillo para ensayos, correos e informes',howto:'Cómo usar el contador de palabras',what:'Qué cuenta esta herramienta',faq:'Preguntas sobre el contador',empty:'Tus palabras más usadas aparecerán aquí mientras escribes.',benefits:['El conteo se actualiza al escribir o pegar texto.','Sin registro, límites ni cargos ocultos.','El conteo se realiza en tu navegador; el texto no se carga.','Funciona en móviles, tabletas y ordenadores sin instalar nada.'],tips:['Escribe o pega tu texto en el cuadro.','Consulta el conteo, que se actualiza mientras escribes.','Copia el texto, descárgalo como TXT o limpia el cuadro para empezar de nuevo.'],footer:'Herramientas de texto online gratuitas.'},
@@ -317,7 +304,7 @@ export default function App() {
                       try {
                         await new Promise((resolve) => setTimeout(resolve, 0))
                         const officeExtensions = [
-                          'docx', 'docm', 'pdf', 'pptx', 'pptm', 'xlsx', 'xlsm',
+                          'docx', 'docm', 'pptx', 'pptm', 'xlsx', 'xlsm',
                           'odt', 'ods', 'odp', 'rtf', 'epub'
                         ]
                         const imageExtensions = [
@@ -340,7 +327,6 @@ export default function App() {
                           })
                           const pdf = await loadingTask.promise
                           setProcessingMessage('Reading PDF: 0 / ' + pdf.numPages + ' pages')
-                          let ocrWorker = null
                           try {
                             const pages = []
                             const failedOcrPages = []
@@ -348,69 +334,41 @@ export default function App() {
                               const page = await pdf.getPage(pageNumber)
                               try {
                                 const content = await page.getTextContent()
-                                const pageText = reconstructPdfPageText(content.items)
-
-                                // Detect real Unicode Urdu correctly. Older revisions escaped
-                                // these ranges twice, so the test never matched Urdu characters.
-                                const hasUrdu = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/u.test(pageText)
-                                const hasCorruptGlyphs = /[\uE000-\uF8FF\uFFFD]/u.test(pageText)
-                                const hasNonLatinGlyphsWithoutUrdu = !hasUrdu && /[^\x00-\x7F]/u.test(pageText)
-                                // Some legacy Nastaleeq PDFs map Urdu letters to ordinary ASCII.
-                                // Check the PDF.js font metadata as well as the extracted text.
-                                const fontNames = Object.values(content.styles || {})
-                                  .map((style) => String(style.fontFamily || ''))
-                                  .join(' ')
-                                const hasUrduFont = /(urdu|arabic|nastaleeq|nastaliq|jameel|noori|nafees|alvi|naskh)/i.test(fontNames)
-                                // Always OCR pages containing unmapped/private-use glyphs, even if
-                                // a few valid Urdu characters were also extracted from the PDF.
-                                const needsOcr = hasCorruptGlyphs || (!hasUrdu && (
-                                  !pageText ||
-                                  hasNonLatinGlyphsWithoutUrdu ||
-                                  hasUrduFont
-                                ))
-                                let finalPageText = pageText
-                                if (needsOcr) {
+                                // Searchable PDFs (including English tables) stay on native text extraction.
+                                let finalPageText = reconstructPdfPageText(content.items)
+                                // OCR is only for image-only pages with no selectable text.
+                                if (!finalPageText.trim()) {
                                   const viewport = page.getViewport({ scale: 2 })
                                   const canvas = document.createElement('canvas')
                                   canvas.width = Math.ceil(viewport.width)
                                   canvas.height = Math.ceil(viewport.height)
                                   const context = canvas.getContext('2d')
-                                  if (!context) throw new Error('Could not prepare PDF page for OCR')
-                                  await page.render({ canvas, canvasContext: context, viewport }).promise
+                                  if (!context) throw new Error('Could not prepare scanned PDF page')
                                   try {
-                                    const ocrText = await recognizeUrduPage(canvas)
-                                    // Never return the original PDF text when its font mapping is
-                                    // corrupt: that is the source of the boxes and private-use symbols.
-                                    if (!ocrText || /[\uE000-\uF8FF\uFFFD]/u.test(ocrText)) {
-                                      throw new Error('OCR returned empty or unreadable text')
-                                    }
-                                    finalPageText = ocrText
+                                    await page.render({ canvas, canvasContext: context, viewport }).promise
+                                    finalPageText = await recognizeEnglishImage(canvas)
                                   } catch (ocrError) {
-                                    console.warn(`Urdu OCR failed on PDF page ${pageNumber}:`, ocrError)
-                                    if (hasCorruptGlyphs || hasUrduFont || !pageText) failedOcrPages.push(pageNumber)
-                                    else finalPageText = pageText
+                                    console.warn('English OCR failed on PDF page ' + pageNumber + ':', ocrError)
+                                    failedOcrPages.push(pageNumber)
                                   } finally {
                                     canvas.width = 0
                                     canvas.height = 0
                                   }
                                 }
-                                if (finalPageText && !hasCorruptGlyphs) pages.push(finalPageText)
-                                else if (finalPageText && needsOcr && !failedOcrPages.includes(pageNumber)) pages.push(finalPageText)
+                                if (finalPageText) pages.push(finalPageText)
                               } finally {
                                 page.cleanup()
                               }
-                              // Show real page progress and keep the browser responsive on long PDFs.
                               if (pageNumber % 2 === 0 || pageNumber === pdf.numPages) {
                                 setProcessingMessage('Reading PDF: ' + pageNumber + ' / ' + pdf.numPages + ' pages')
                                 await new Promise((resolve) => setTimeout(resolve, 0))
                               }
                             }
                             if (failedOcrPages.length) {
-                              throw new Error('Urdu OCR could not read PDF page(s): ' + failedOcrPages.join(', ') + '. Please try a clearer PDF or upload page images.')
+                              throw new Error('English OCR could not read scanned PDF page(s): ' + failedOcrPages.join(', ') + '. Please use a clearer scan.')
                             }
                             extractedText = pages.join('\n\n')
                           } finally {
-                            if (ocrWorker) await ocrWorker.terminate()
                             await loadingTask.destroy()
                           }
                         } else if (imageExtensions.includes(extension)) {
@@ -424,11 +382,11 @@ export default function App() {
                             canvas.width = image.naturalWidth
                             canvas.height = image.naturalHeight
                             const context = canvas.getContext('2d')
-                            if (!context) throw new Error('Could not prepare image for Urdu OCR')
+                            if (!context) throw new Error('Could not prepare image for text recognition')
                             context.fillStyle = '#ffffff'
                             context.fillRect(0, 0, canvas.width, canvas.height)
                             context.drawImage(image, 0, 0)
-                            extractedText = await recognizeUrduPage(canvas)
+                            extractedText = await recognizeEnglishImage(canvas)
                             canvas.width = 0
                             canvas.height = 0
                           } finally {
@@ -440,10 +398,7 @@ export default function App() {
                           const { OfficeParser } = await import('officeparser/slim')
                           // Pass the original File so OfficeParser can use its filename
                           // and detect ZIP-based DOCX/XLSX/PPTX files reliably in browsers.
-                          const options = extension === 'pdf'
-                            ? { ocr: true, extractAttachments: true, ocrConfig: { language: 'eng+urd' } }
-                            : { extractAttachments: true }
-                          const ast = await OfficeParser.parseOffice(file, options)
+                          const ast = await OfficeParser.parseOffice(file, { extractAttachments: true })
                           const result = await ast.to('text')
                           extractedText = result.value || ''
                         } else if (['txt', 'md', 'csv', 'json', 'html', 'xml', 'tex'].includes(extension)) {
@@ -561,7 +516,7 @@ export default function App() {
           <h3>Check writing length before you submit</h3>
           <p>Use the word total to review essays, applications, articles, emails and reports against a requested length. Character counts can help when a form, title or social post has a character limit. The reading-time figure is an estimate based on an average reading pace, not a measurement of your personal speed. Always follow the counting rules supplied by your school, publisher or submission platform if they differ.</p>
           <h3>Paste text or extract text from a file</h3>
-          <p>You can type or paste text, or use the upload control to extract text from supported documents and images. Text typed or pasted into the counter is analyzed in your browser. For scanned Urdu pages that need optical character recognition (OCR), the page image is sent to Countzy's OCR service for text recognition. Do not upload confidential or sensitive documents unless you are comfortable using that service.</p>
+          <p>You can type or paste text, or use the upload control to extract text from supported documents and images. Text typed or pasted into the counter is analyzed in your browser. For image-only documents, English text recognition runs in your browser. Searchable PDF text and tables are extracted directly without OCR.</p>
           <h3>Designed for everyday writing tasks</h3>
           <p>Countzy works in a modern mobile or desktop browser and does not require an account or software installation. When you finish, you can copy the extracted text, download it as a text file, or clear the editor and start another count. Explore the dedicated essay, sentence, character and reading-time tools for guidance focused on each task.</p>
         </section>
