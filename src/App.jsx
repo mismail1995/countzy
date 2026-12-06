@@ -123,13 +123,13 @@ export default function App() {
     const description = document.querySelector('meta[name="description"]')
     if (description) description.content = page.description
     const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.href = `https://countzy.com${canonicalPath}`
+    if (canonical) canonical.href = `https://countzy.mismailfgei2015.workers.dev${canonicalPath}`
     const ogTitle = document.querySelector('meta[property="og:title"]')
     if (ogTitle) ogTitle.content = page.title
     const ogDescription = document.querySelector('meta[property="og:description"]')
     if (ogDescription) ogDescription.content = page.description
     const ogUrl = document.querySelector('meta[property="og:url"]')
-    if (ogUrl) ogUrl.content = `https://countzy.com${canonicalPath}`
+    if (ogUrl) ogUrl.content = `https://countzy.mismailfgei2015.workers.dev${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
   const t = DICT.en
@@ -498,6 +498,7 @@ export default function App() {
             <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
             <li><a href="/character-counter/">Online character count</a> for character limits.</li>
             <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
+            <li><a href="/urdu-pdf-ocr/">Urdu PDF OCR</a> to extract selectable text from scanned Urdu PDF pages.</li>
           </ul>
         </section>
         <section id="about-word-counts" className="prose">
