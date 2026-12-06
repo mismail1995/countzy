@@ -1,39 +1,56 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { resolve, join, extname } from 'node:path'
+import { readFileSync, statSync } from 'node:fs'
+import { resolve, join, basename } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const root = resolve('dist/assets')
-const budgets = { js: 200 * 1024, css: 50 * 1024, total: 250 * 1024 }
-const totals = { js: 0, css: 0 }
+const dist = resolve('dist')
+const htmlPath = join(dist, 'index.html')
+const budgets = { js: 100 * 1024, css: 50 * 1024, total: 150 * 1024 }
 
-function walk(dir) {
-  for (const entry of readdirSync(dir)) {
-    const path = join(dir, entry)
-    if (statSync(path).isDirectory()) walk(path)
-    else {
-      const ext = extname(path)
-      if (ext === '.js' || ext === '.css') {
-        const size = gzipSync(readFileSync(path)).length
-        totals[ext === '.js' ? 'js' : 'css'] += size
-      }
-    }
-  }
+function gzipSize(path) {
+  return gzipSync(readFileSync(path)).length
 }
 
+let html
 try {
-  walk(root)
+  html = readFileSync(htmlPath, 'utf8')
 } catch {
-  console.error('Performance audit could not find dist/assets. Run npm run build first.')
+  console.error('Performance audit could not find dist/index.html. Run npm run build first.')
   process.exit(1)
 }
 
-const total = totals.js + totals.css
-console.log(`Gzip estimates — JS: ${(totals.js / 1024).toFixed(1)} KB; CSS: ${(totals.css / 1024).toFixed(1)} KB; combined: ${(total / 1024).toFixed(1)} KB`)
+const entryScripts = [...html.matchAll(/<script\\b[^>]*\\bsrc="([^"]+)"[^>]*>/gi)].map((match) => match[1])
+const stylesheets = [...html.matchAll(/<link\\b[^>]*\\bhref="([^"]+)"[^>]*\\brel="stylesheet"[^>]*>/gi)].map((match) => match[1])
+const initial = { js: 0, css: 0 }
 const failures = []
-if (totals.js > budgets.js) failures.push('JavaScript exceeds 200 KB')
-if (totals.css > budgets.css) failures.push('CSS exceeds 50 KB')
-if (total > budgets.total) failures.push('Combined assets exceed 250 KB')
+
+for (const asset of entryScripts) {
+  const path = resolve(dist, asset.replace(/^\\//, ''))
+  if (!path.startsWith(dist) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
+    failures.push(`Missing initial JavaScript asset: ${asset}`)
+    continue
+  }
+  initial.js += gzipSize(path)
+}
+for (const asset of stylesheets) {
+  const path = resolve(dist, asset.replace(/^\\//, ''))
+  if (!path.startsWith(dist) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
+    failures.push(`Missing initial CSS asset: ${asset}`)
+    continue
+  }
+  initial.css += gzipSize(path)
+}
+
+const total = initial.js + initial.css
+console.log(`Initial page assets (gzip) — JS: ${(initial.js / 1024).toFixed(1)} KB; CSS: ${(initial.css / 1024).toFixed(1)} KB; combined: ${(total / 1024).toFixed(1)} KB`)
+console.log('Deferred file-processing assets are loaded only when the user selects a supported file; they are excluded from the initial-page budget.')
+
+if (initial.js > budgets.js) failures.push('Initial JavaScript exceeds 100 KB')
+if (initial.css > budgets.css) failures.push('Initial CSS exceeds 50 KB')
+if (total > budgets.total) failures.push('Combined initial assets exceed 150 KB')
+
 if (failures.length) {
   failures.forEach((message) => console.error(`FAIL: ${message}`))
   process.exitCode = 1
-} else console.log('Performance asset budgets passed. This is not a Lighthouse or Core Web Vitals score.')
+} else {
+  console.log('Initial-page performance asset budgets passed. This is a bundle-size check, not a Lighthouse or Core Web Vitals score.')
+}
