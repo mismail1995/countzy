@@ -185,7 +185,7 @@ for (const [route, page] of Object.entries(SEO_PAGES)) {
   else primaryKeywordOwners.set(normalizedKeyword, label)
   if (!page.keyword || !page.title.toLowerCase().includes(page.keyword.toLowerCase())) errors.push(label + ': primary keyword is missing from the SEO title')
   if (!page.h1 || !page.h1.toLowerCase().includes(page.keyword.toLowerCase())) warnings.push(label + ': primary keyword is not present in the H1')
-  const bodyWords = String(page.body || '').trim().split(/\\s+/u).filter(Boolean)
+  const bodyWords = String(page.body || '').trim().split(/\s+/u).filter(Boolean)
   if (bodyWords.length < 70) errors.push(label + ': landing-page body should contain at least 70 useful words')
   if (!Array.isArray(page.tips) || page.tips.length < 3 || page.tips.some((tip) => String(tip).trim().length < 12)) {
     errors.push(label + ': add at least three practical, descriptive usage tips')
