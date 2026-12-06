@@ -15,7 +15,7 @@ export const FAQ = [
   ],
   [
     'Is my text saved or uploaded?',
-    'No. All counting happens in your browser. Countzy does not send your text to a server.',
+    'Text that you type or paste into the counter is analyzed in your browser. Some file-processing features are different: scanned Urdu pages that need optical character recognition (OCR) send the page image to Countzy’s OCR service so it can recognize the text. Do not upload confidential or sensitive documents unless you are comfortable using that service.',
   ],
   [
     'How is reading time estimated?',
