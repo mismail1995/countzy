@@ -252,6 +252,7 @@ export default function App() {
               <div className="editor-column">
                 <label className="sr" htmlFor="text">Your text</label>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
+                <p className="sr" aria-live="polite" aria-atomic="true">{announce}</p>
                 <div className="actions">
                   <label className={`btn upload-btn${isProcessing ? " is-processing" : ""}`} htmlFor="countzy-upload" aria-disabled={isProcessing}>{isProcessing ? <><span className="upload-spinner" aria-hidden="true" /> Processing...</> : <>⇧ {t.upload}</>}</label>
                   <input
