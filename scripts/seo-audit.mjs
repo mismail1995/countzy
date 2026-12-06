@@ -146,6 +146,19 @@ for (const page of pages) {
 for (const url of sitemapUrls) {
   if (!url.startsWith(expectedOrigin + '/')) errors.push(`Sitemap URL uses an unexpected domain: ${url}`)
 }
+const expectedSitemapUrls = new Set([...pageRoutes].map((route) => expectedOrigin + route))
+for (const url of expectedSitemapUrls) if (!sitemapUrls.has(url)) errors.push(`Sitemap is missing an audited page: ${url}`)
+for (const url of sitemapUrls) if (!expectedSitemapUrls.has(url)) warnings.push(`Sitemap contains a URL outside the audited page list: ${url}`)
+if (robots) {
+  const wildcardGroup = robots.split(/\r?\n/).reduce((groups, line) => {
+    const value = line.trim()
+    if (/^user-agent:/i.test(value)) groups.push({ agents: [value.split(':').slice(1).join(':').trim()], rules: [] })
+    else if (groups.length && /^(?:allow|disallow):/i.test(value)) groups[groups.length - 1].rules.push(value)
+    return groups
+  }, []).filter((group) => group.agents.some((agent) => agent === '*'))
+  if (!wildcardGroup.length) errors.push('robots.txt must include a wildcard User-agent group')
+  if (wildcardGroup.some((group) => group.rules.some((rule) => /^disallow:\s*\/$/i.test(rule)))) errors.push('robots.txt blocks the entire site for all crawlers')
+}
 
 // Audit literal internal links in the React-rendered application, not only HTML shells.
 const appSourcePath = resolve('src/App.jsx')
