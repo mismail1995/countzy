@@ -231,7 +231,7 @@ export default function App() {
                     id="countzy-upload"
                     className="file-input"
                     type="file"
-                    accept=".txt,.md,.csv,.html,.json,.docx,.pdf,.pptx,.xlsx,.odt,.ods,.odp,.rtf,.epub,.tex,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    accept=".txt,.md,.csv,.html,.json,.xml,.docx,.docm,.pdf,.pptx,.pptm,.xlsx,.xlsm,.odt,.ods,.odp,.rtf,.epub,.tex,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff,text/plain,application/pdf,image/*"
                     onChange={async (e) => {
                       const file = e.target.files?.[0]
                       if (!file) return
@@ -239,26 +239,53 @@ export default function App() {
                       try {
                         const extension = file.name.split('.').pop()?.toLowerCase()
                         const officeExtensions = [
-                          'docx', 'pdf', 'pptx', 'xlsx',
+                          'docx', 'docm', 'pdf', 'pptx', 'pptm', 'xlsx', 'xlsm',
                           'odt', 'ods', 'odp', 'rtf', 'epub'
                         ]
+                        const imageExtensions = [
+                          'png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'tif', 'tiff'
+                        ]
 
-                        if (officeExtensions.includes(extension)) {
+                        let extractedText = ''
+
+                        if (imageExtensions.includes(extension)) {
+                          // Images are binary files: use OCR instead of decoding them as text.
+                          const { createWorker } = await import('tesseract.js')
+                          const worker = await createWorker('eng+urd')
+                          try {
+                            const result = await worker.recognize(file)
+                            extractedText = result.data.text || ''
+                          } finally {
+                            await worker.terminate()
+                          }
+                        } else if (officeExtensions.includes(extension)) {
+                          // Pass bytes and the explicit extension so ZIP-based Office files
+                          // are never mistaken for plain text or raw archive contents.
                           const { OfficeParser } = await import('officeparser')
-                          const ast = await OfficeParser.parseOffice(file)
+                          const bytes = new Uint8Array(await file.arrayBuffer())
+                          const options = extension === 'pdf'
+                            ? { fileType: extension, ocr: true, extractAttachments: true, ocrConfig: { language: 'eng+urd' } }
+                            : { fileType: extension }
+                          const ast = await OfficeParser.parseOffice(bytes, options)
                           const result = await ast.to('text')
-                          setText(result.value || '')
-                        } else {
-                          const content = await new Promise((resolve, reject) => {
+                          extractedText = result.value || ''
+                        } else if (['txt', 'md', 'csv', 'json', 'html', 'xml', 'tex'].includes(extension)) {
+                          extractedText = await new Promise((resolve, reject) => {
                             const reader = new FileReader()
                             reader.onload = () => resolve(String(reader.result || ''))
                             reader.onerror = () => reject(new Error('File read failed'))
                             reader.readAsText(file)
                           })
-                          setText(content)
+                        } else {
+                          throw new Error('Unsupported file type')
                         }
 
-                        flash('File loaded')
+                        if (!extractedText.trim()) {
+                          throw new Error('No readable text found. This may be a scanned or image-only document.')
+                        }
+
+                        setText(extractedText)
+                        flash('File text extracted successfully')
                       } catch (error) {
                         console.error('File extraction error:', error)
                         flash('Could not extract text from this file')
