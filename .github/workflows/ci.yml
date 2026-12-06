@@ -22,5 +22,7 @@ jobs:
         run: npm run build
       - name: Check initial asset budgets
         run: npm run perf:check
+      - name: Check file-processing safeguards
+        run: npm run file:check
       - name: Run tests
         run: npm test
