@@ -264,12 +264,12 @@ export default function App() {
                       const file = e.target.files?.[0]
                       if (!file || isProcessing) return
 
+                      const extension = file.name.split('.').pop()?.toLowerCase()
+                      const isPdf = extension === 'pdf' || file.type === 'application/pdf'
                       setIsProcessing(true)
                       setProcessingMessage('Preparing your file...')
                       try {
                         await new Promise((resolve) => setTimeout(resolve, 0))
-                        const extension = file.name.split('.').pop()?.toLowerCase()
-                        const isPdf = extension === 'pdf' || file.type === 'application/pdf'
                         const officeExtensions = [
                           'docx', 'docm', 'pdf', 'pptx', 'pptm', 'xlsx', 'xlsm',
                           'odt', 'ods', 'odp', 'rtf', 'epub'
