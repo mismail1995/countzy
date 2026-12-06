@@ -125,7 +125,7 @@ function reconstructPdfPageText(items) {
       let previousRight = null
       for (const cell of cells) {
         const gap = previousRight === null ? 0 : cell.x - previousRight
-        if (line && gap > 26) line += '\\t'
+        if (line && gap > 26) line += '\t'
         else if (line && gap > 2) line += ' '
         line += cell.text
         previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
@@ -133,7 +133,7 @@ function reconstructPdfPageText(items) {
       return line.trimEnd()
     })
     .filter(Boolean)
-    .join('\\n')
+    .join('\n')
     .trim()
 }
 
