@@ -248,7 +248,39 @@ export default function App() {
 
                         let extractedText = ''
 
-                        if (imageExtensions.includes(extension)) {
+                        if (extension === 'pdf') {
+                          // PDF.js extracts embedded Unicode text independent of the document language.
+                          // This handles searchable PDFs; scanned/image-only PDFs need OCR separately.
+                          const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+                          pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+                            'pdfjs-dist/legacy/build/pdf.worker.mjs',
+                            import.meta.url
+                          ).toString()
+                          const data = new Uint8Array(await file.arrayBuffer())
+                          const pdf = await pdfjs.getDocument({
+                            data,
+                            useSystemFonts: true,
+                            isEvalSupported: false
+                          }).promise
+                          try {
+                            const pages = []
+                            for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+                              const page = await pdf.getPage(pageNumber)
+                              const content = await page.getTextContent()
+                              const pageText = content.items
+                                .filter((item) => typeof item.str === 'string')
+                                .map((item) => item.str + (item.hasEOL ? '\\n' : ' '))
+                                .join('')
+                                .replace(/[ \\t]+\\n/g, '\\n')
+                                .trim()
+                              if (pageText) pages.push(pageText)
+                              page.cleanup()
+                            }
+                            extractedText = pages.join('\\n\\n')
+                          } finally {
+                            await pdf.destroy()
+                          }
+                        } else if (imageExtensions.includes(extension)) {
                           // Images are binary files: use OCR instead of decoding them as text.
                           const { createWorker } = await import('tesseract.js')
                           const worker = await createWorker('eng+urd')
