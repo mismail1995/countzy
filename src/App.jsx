@@ -405,7 +405,10 @@ export default function App() {
                         flash('File text extracted successfully')
                       } catch (error) {
                         console.error('File extraction error:', error)
-                        if (error.message === 'Unsupported file type') {
+                        if (isPdf) {
+                          const reason = String(error?.message || 'Unknown PDF error').slice(0, 180)
+                          flash(`PDF error: ${reason}`)
+                        } else if (error.message === 'Unsupported file type') {
                           flash('This file format is not supported. Try DOCX, XLSX, PPTX, PDF, or an image.')
                         } else if (error.message?.includes('No readable text')) {
                           flash('No text found. Scanned PDFs and images need clear, high-resolution text.')
