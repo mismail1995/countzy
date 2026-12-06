@@ -129,25 +129,43 @@ function reconstructPdfPageText(items, pageWidth) {
     return line.trimEnd()
   }
 
-  // Detect genuinely side-by-side page columns only when several text rows
-  // occupy both halves. Ordinary single-column pages retain their old flow.
-  const midpoint = Number(pageWidth) / 2
-  const splitRows = rows.map((row) => ({
-    y: row.y,
-    left: row.items.filter((item) => item.x + item.width <= midpoint + 2),
-    right: row.items.filter((item) => item.x >= midpoint - 2),
-    spanning: row.items.filter((item) => item.x < midpoint - 2 && item.x + item.width > midpoint + 2),
+  // Find the real divider between repeated side-by-side copies. Some forms
+  // have a notes/instructions column on the far left, so pageWidth / 2 is
+  // not necessarily the boundary between the two duplicated documents.
+  const width = Number(pageWidth)
+  const boundaryCandidates = []
+  if (Number.isFinite(width) && width > 0) {
+    for (const row of rows) {
+      const cells = [...row.items].sort((a, b) => a.x - b.x)
+      for (let i = 0; i < cells.length; i += 1) {
+        const first = cells[i]
+        const normalized = first.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+        if (!normalized) continue
+        for (let j = i + 1; j < cells.length; j += 1) {
+          const second = cells[j]
+          const secondText = second.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+          if (secondText !== normalized) continue
+          const separation = second.x - (first.x + first.width)
+          if (separation < 4 || second.x - first.x < width * 0.18) continue
+          const candidate = (first.x + first.width + second.x) / 2
+          if (candidate > width * 0.35 && candidate < width * 0.9) boundaryCandidates.push(candidate)
+        }
+      }
+    }
+  }
+  boundaryCandidates.sort((a, b) => a - b)
+  const boundary = boundaryCandidates.length
+    ? boundaryCandidates[Math.floor(boundaryCandidates.length / 2)]
+    : null
+  const splitRows = boundary === null ? [] : rows.map((row) => ({
+    left: row.items.filter((item) => item.x + item.width / 2 < boundary),
+    right: row.items.filter((item) => item.x + item.width / 2 >= boundary),
   }))
   const pairedRowCount = splitRows.filter((row) => row.left.length && row.right.length).length
-  if (Number.isFinite(midpoint) && midpoint > 0 && pairedRowCount >= 3) {
-    const leftText = splitRows.map((row) => renderLine([...row.left, ...row.spanning])).filter(Boolean).join('\n')
+  if (boundary !== null && boundaryCandidates.length >= 3 && pairedRowCount >= 3) {
+    const leftText = splitRows.map((row) => renderLine([...row.left])).filter(Boolean).join('\n')
     const rightText = splitRows.map((row) => renderLine([...row.right])).filter(Boolean).join('\n')
-    const sharedText = splitRows
-      .filter((row) => row.spanning.length && !row.left.length && !row.right.length)
-      .map((row) => renderLine(row.spanning))
-      .filter(Boolean)
-      .join('\n')
-    return [sharedText, leftText, rightText].filter(Boolean).join('\n\n').trim()
+    return [leftText, rightText].filter(Boolean).join('\n\n').trim()
   }
 
   return rows.map((row) => renderLine(row.items)).filter(Boolean).join('\n').trim()
