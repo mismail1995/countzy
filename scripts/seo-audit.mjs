@@ -165,8 +165,13 @@ for (const [route, page] of Object.entries(SEO_PAGES)) {
 }
 
 const faqQuestionOwners = new Map()
+const primaryKeywordOwners = new Map()
 for (const [route, page] of Object.entries(SEO_PAGES)) {
   const label = route.slice(1).replace('.html', '')
+  const normalizedKeyword = String(page.keyword || '').trim().toLowerCase()
+  if (!normalizedKeyword) errors.push(label + ': primary keyword is missing')
+  else if (primaryKeywordOwners.has(normalizedKeyword)) errors.push(label + ': duplicate primary keyword also targeted by ' + primaryKeywordOwners.get(normalizedKeyword))
+  else primaryKeywordOwners.set(normalizedKeyword, label)
   if (!page.keyword || !page.title.toLowerCase().includes(page.keyword.toLowerCase())) errors.push(label + ': primary keyword is missing from the SEO title')
   if (!page.h1 || !page.h1.toLowerCase().includes(page.keyword.toLowerCase())) warnings.push(label + ': primary keyword is not present in the H1')
   if (!page.body || page.body.trim().length < 300) errors.push(label + ': landing-page body content is missing or too short')
