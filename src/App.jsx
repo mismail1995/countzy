@@ -105,6 +105,51 @@ const EXTRA = {
  zh:{privateTitle:'透明的文本处理',safe:'您的数据安全',fast:'速度超快',instant:'即时结果',accurate:'准确',accuracy:'高精度统计',signup:'无需注册',registration:'无需创建账户',secure:'安全可靠',privacyFirst:'我们优先保护您的隐私',why:'为什么使用免费字数统计工具',how:'适用于论文、邮件和报告的简单字数统计工具',howto:'如何使用字数统计工具',what:'此工具统计哪些内容',faq:'字数统计常见问题',empty:'输入时，您最常用的词语会显示在这里。',benefits:['输入或粘贴文本时，统计结果会实时更新。','无需注册、没有使用限制，也没有隐藏费用。','统计在浏览器中完成，文本不会上传。','无需安装，可在手机、平板和电脑上使用。'],tips:['在文本框中输入或粘贴内容。','查看输入时实时更新的统计结果。','复制文本、下载 TXT 文件，或清空文本框重新开始。'],footer:'免费在线文本工具。'}
 }
 
+// Rebuild searchable PDF text using its actual page coordinates instead of
+// flattening PDF.js items in their internal order. Large horizontal gaps become
+// tab stops, which keeps fee-table columns and side-by-side challan copies readable.
+function reconstructPdfPageText(items) {
+  const positioned = items
+    .filter((item) => typeof item.str === 'string' && item.str.length > 0)
+    .map((item) => ({
+      text: item.str,
+      x: Number(item.transform?.[4] ?? 0),
+      y: Number(item.transform?.[5] ?? 0),
+      width: Number(item.width ?? 0),
+      hasEOL: Boolean(item.hasEOL),
+    }))
+    .sort((a, b) => Math.abs(b.y - a.y) > 2.5 ? b.y - a.y : a.x - b.x)
+
+  const rows = []
+  for (const item of positioned) {
+    let row = rows.find((candidate) => Math.abs(candidate.y - item.y) <= 2.5)
+    if (!row) {
+      row = { y: item.y, items: [] }
+      rows.push(row)
+    }
+    row.items.push(item)
+  }
+
+  return rows
+    .sort((a, b) => b.y - a.y)
+    .map((row) => {
+      const cells = row.items.sort((a, b) => a.x - b.x)
+      let line = ''
+      let previousRight = null
+      for (const cell of cells) {
+        const gap = previousRight === null ? 0 : cell.x - previousRight
+        if (line && gap > 26) line += '\\t'
+        else if (line && gap > 2) line += ' '
+        line += cell.text
+        previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
+      }
+      return line.trimEnd()
+    })
+    .filter(Boolean)
+    .join('\\n')
+    .trim()
+}
+
 export default function App() {
   // Vite builds each tool as a separate .html file. Cloudflare is configured
   // to expose those files at trailing-slash URLs, so map both URL forms to the
@@ -302,12 +347,7 @@ export default function App() {
                               const page = await pdf.getPage(pageNumber)
                               try {
                                 const content = await page.getTextContent()
-                                const pageText = content.items
-                                  .filter((item) => typeof item.str === 'string')
-                                  .map((item) => item.str + (item.hasEOL ? '\n' : ' '))
-                                  .join('')
-                                  .replace(/[ \t]+\n/g, '\n')
-                                  .trim()
+                                const pageText = reconstructPdfPageText(content.items)
 
                                 // Detect real Unicode Urdu correctly. Older revisions escaped
                                 // these ranges twice, so the test never matched Urdu characters.
