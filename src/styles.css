@@ -675,3 +675,10 @@ textarea[dir="rtl"] {
 
 /* Keep the visually-hidden file input's keyboard focus visible on its upload label. */
 .actions:has(.file-input:focus-visible) .upload-btn{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Accessibility: maintain a strong focus indicator in both color themes. */
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
