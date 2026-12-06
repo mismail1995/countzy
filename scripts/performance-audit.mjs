@@ -3,6 +3,8 @@ import { resolve, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
 const dist = resolve('dist')
+const appSourcePath = resolve('src/App.jsx')
+const appSource = readFileSync(appSourcePath, 'utf8')
 const htmlPath = join(dist, 'index.html')
 const budgets = { js: 100 * 1024, css: 50 * 1024, total: 150 * 1024 }
 
@@ -27,6 +29,18 @@ const linkTags = [...html.matchAll(new RegExp('<link[^>]*>', 'gi'))].map((match)
 const stylesheets = linkTags.filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(new RegExp('href="([^"]+)"', 'i'))?.[1]).filter((asset) => asset && asset.startsWith('/'))
 const initial = { js: 0, css: 0 }
 const failures = []
+
+// Guard against accidentally pulling large document parsers into the initial bundle.
+const deferredParserImports = [
+  { label: 'PDF.js', expression: /await\\s+import\\(\\s*['"]pdfjs-dist\\/legacy\\/build\\/pdf\\.mjs['"]\\s*\\)/ },
+  { label: 'OfficeParser', expression: /await\\s+import\\(\\s*['"]officeparser\\/slim['"]\\s*\\)/ },
+]
+for (const parser of deferredParserImports) {
+  if (!parser.expression.test(appSource)) failures.push(`${parser.label} must remain dynamically imported on file processing.`)
+}
+if (/^\\s*import\\s+.*from\\s+['"](?:pdfjs-dist\\/legacy\\/build\\/pdf\\.mjs|officeparser\\/slim)['"]/m.test(appSource)) {
+  failures.push('A heavy document parser was added as a static import in src/App.jsx')
+}
 
 for (const asset of entryScripts) {
   const path = assetPath(asset)
@@ -62,6 +76,7 @@ const deferredAssets = collectAssets(join(dist, 'assets'))
   .sort((a, b) => b.gzip - a.gzip)
 
 console.log(`Initial page assets (gzip) — JS: ${(initial.js / 1024).toFixed(1)} KB; CSS: ${(initial.css / 1024).toFixed(1)} KB; combined: ${(total / 1024).toFixed(1)} KB`)
+console.log('Parser loading safeguards: PDF.js and OfficeParser must remain dynamically imported.')
 console.log('Large emitted assets (gzip), reported separately from initial-page budget:')
 if (deferredAssets.length) {
   deferredAssets.forEach((asset) => console.log(`  ${asset.name}: ${(asset.raw / 1024).toFixed(1)} KB raw / ${(asset.gzip / 1024).toFixed(1)} KB gzip`))
