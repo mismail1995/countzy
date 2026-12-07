@@ -682,3 +682,110 @@ textarea[dir="rtl"] {
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Countzy typography and color system refresh — December 2026 */
+:root{
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --soft:#f0f4fa;
+  --ink:#17263d;
+  --muted:#63728a;
+  --blue:#2563eb;
+  --line:#dce4ef;
+  --teal:#0f9b83;
+  --privacy-bg:#eef5ff;
+  --privacy-bg-end:#f8fbff;
+  --privacy-border:#d8e6fa;
+  --privacy-ink:#203b60;
+  --privacy-muted:#5e718d;
+  --reading-bg:#eff8f3;
+  --reading-border:#cfe6d8;
+  --clear-bg:#f0f4f8;
+  --clear-border:#d8e1eb;
+  --clear-ink:#34465e;
+  --placeholder:#8492a6;
+}
+[data-theme=dark]{
+  --bg:#0d1728;
+  --surface:#142238;
+  --soft:#1a2b43;
+  --ink:#edf3fc;
+  --muted:#a9b8cc;
+  --blue:#78a9ff;
+  --line:#2b405c;
+  --teal:#49d2b3;
+  --privacy-bg:#172e4b;
+  --privacy-bg-end:#14263e;
+  --privacy-border:#345273;
+  --privacy-ink:#edf4ff;
+  --privacy-muted:#b6c8df;
+  --reading-bg:#17352f;
+  --reading-border:#356454;
+  --clear-bg:#1c3048;
+  --clear-border:#3a526e;
+  --clear-ink:#d9e6f6;
+  --placeholder:#a9b8cc;
+}
+html,body,.app{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body,button,select,input,textarea{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,h5,h6,.logo,.site-nav,.btn,.tile strong,.quick-tools-grid button{
+  font-family:"Manrope","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+h1,h2,h3,h4,h5,h6{color:var(--ink);letter-spacing:-.025em}
+p,li,label,summary,small{color:inherit}
+a{color:var(--blue)}
+.site-nav a{color:var(--ink);font-weight:700}
+.site-nav a:hover,.site-nav a.active{background:var(--blue);color:#fff}
+.hero.hero-top{background:linear-gradient(110deg,#edf4ff 0%,#f8faff 52%,#eaf2ff 100%)}
+.hero-top h1{color:#172b49}
+.hero-top .eyebrow,.hero-slogan{color:#2563eb}
+.hero-top .hero-copy>p:not(.eyebrow){color:#53657f}
+.hero-pills span{color:#344a68}
+.dashboard-card,.band,.prose,.density-card,.quick-tools{background:var(--surface);border-color:var(--line)}
+.dashboard-card{box-shadow:0 14px 38px rgba(22,45,80,.10)}
+textarea{
+  font-family:"DM Sans","Noto Nastaliq Urdu","Noto Sans Arabic","Noto Sans Devanagari",
+    "Noto Sans Bengali","Noto Sans Hebrew","Noto Sans Thai","Noto Sans CJK SC",
+    "Segoe UI","Arial Unicode MS",sans-serif!important;
+  color:var(--ink);
+  border-color:var(--line);
+  background:var(--surface);
+}
+textarea::placeholder{color:var(--placeholder)}
+.language-picker select,.header-language select{
+  font-family:"DM Sans",sans-serif;
+}
+.btn,.actions .btn{
+  font-family:"Manrope","DM Sans",sans-serif;
+  border-radius:11px;
+  font-weight:750;
+}
+.upload-btn{background:#2563eb;border-color:#2563eb;color:#fff}
+.copy-btn{background:#edf4ff;border-color:#c8daf7;color:#2456a2}
+.clear-btn{background:var(--clear-bg);border-color:var(--clear-border);color:var(--clear-ink)}
+.download-btn{background:#0f927d;border-color:#0f927d;color:#fff}
+.btn:hover:not(:disabled),.quick-tools-grid button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.privacy-banner{border-color:var(--privacy-border);background:linear-gradient(100deg,var(--privacy-bg),var(--privacy-bg-end));color:var(--privacy-ink)}
+.privacy-banner span{color:var(--privacy-muted)}
+.tile{background:var(--surface);border-color:var(--line)}
+.tile .lbl,.density-content li,.quick-tools p,.feat p,.prose p,.prose li{color:var(--muted)}
+.tile.t-reading{background:linear-gradient(100deg,var(--reading-bg),var(--surface));border-color:var(--reading-border)}
+.visitor-clock{background:linear-gradient(135deg,var(--soft),var(--surface));border-color:var(--line);color:var(--ink)}
+.visitor-time{color:var(--ink)}
+.visitor-date{color:var(--muted)}
+.visitor-country-label{border-color:var(--line)}
+.visitor-country-label select{background:var(--surface);border-color:var(--line);color:var(--ink)}
+footer{color:var(--muted)}
+.footer-links a{color:var(--muted)}
+[data-theme=dark] .hero.hero-top{background:linear-gradient(110deg,#172d49,#1a2b43 52%,#172b46)}
+[data-theme=dark] .hero-top h1{color:#f1f5fc}
+[data-theme=dark] .hero-top .hero-copy>p:not(.eyebrow),[data-theme=dark] .hero-pills span{color:#c2d0e2}
+[data-theme=dark] .dashboard-card{background:var(--surface)}
+[data-theme=dark] .tile{background:var(--surface);border-color:var(--line)}
+[data-theme=dark] .copy-btn{background:#1d3659;border-color:#345783;color:#d9e8ff}
+[data-theme=dark] .download-btn{background:#087b6b;border-color:#087b6b;color:#fff}
+[data-theme=dark] .language-picker option{background:var(--surface);color:var(--ink)}
+@media(max-width:760px){
+  .prose,.band{color:var(--ink)}
+}
