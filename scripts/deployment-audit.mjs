@@ -34,6 +34,19 @@ if (missingHeaders.length) {
   failures.push('Required static security headers are incomplete.')
 }
 
+const visitorApiBlock = worker.match(/if \(url\.pathname === ["']\/api\/visitor["']\) \{([\s\S]*?)\n    \}/)?.[1] || ''
+const requiredApiHeaders = [
+  ['Cache-Control: no-store', /["']Cache-Control["']\s*:\s*["']no-store["']/],
+  ['X-Content-Type-Options: nosniff', /["']X-Content-Type-Options["']\s*:\s*["']nosniff["']/],
+  ['X-Frame-Options: DENY', /["']X-Frame-Options["']\s*:\s*["']DENY["']/],
+  ['Referrer-Policy', /["']Referrer-Policy["']\s*:/],
+  ['Permissions-Policy', /["']Permissions-Policy["']\s*:/],
+  ['Strict-Transport-Security', /["']Strict-Transport-Security["']\s*:/],
+]
+for (const [label, pattern] of requiredApiHeaders) {
+  if (!pattern.test(visitorApiBlock)) failures.push('Visitor API is missing security header: ' + label)
+}
+
 const cacheChecks = [
   ['immutable one-year cache for fingerprinted assets', /headers\.set\(["']Cache-Control["'],\s*["']public,\s*max-age=31536000,\s*immutable["']\)/],
   ['HTML revalidation cache policy', /headers\.set\(["']Cache-Control["'],\s*["']no-cache,\s*max-age=0,\s*must-revalidate["']\)/],
