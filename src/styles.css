@@ -1044,3 +1044,18 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
   .dashboard-card{padding:9px;border-radius:16px}
   textarea{min-height:190px}
 }
+
+
+/* Fix homepage visual order: counter must appear before long-form SEO copy. */
+.app>main>.hero.hero-top{order:1!important}
+.app>main>.dashboard-wrap{order:2!important;margin-top:8px!important}
+.app>main>.band,
+.app>main>.features,
+.app>main>.how-steps,
+.app>main>.count-details,
+.app>main>.prose{order:10!important}
+@media(max-width:760px){
+  .app>main>.hero.hero-top{margin-bottom:8px!important}
+  .app>main>.dashboard-wrap{margin-top:0!important}
+  .app>main>.prose{margin-top:18px!important}
+}
