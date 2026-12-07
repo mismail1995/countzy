@@ -1059,3 +1059,42 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
   .app>main>.dashboard-wrap{margin-top:0!important}
   .app>main>.prose{margin-top:18px!important}
 }
+
+
+/* Repair narrow hero text column on mobile after decorative columns are hidden. */
+@media(max-width:760px){
+  .app>main>.hero.hero-top{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    text-align:center!important;
+    padding:14px 16px!important;
+    min-height:0!important;
+  }
+  .app>main>.hero.hero-top>.hero-copy{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    grid-column:1/-1!important;
+  }
+  .app>main>.hero.hero-top .hero-copy h1{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    font-size:clamp(1.55rem,6vw,2rem)!important;
+    line-height:1.15!important;
+  }
+  .app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:8px auto 0!important;
+    font-size:.86rem!important;
+    line-height:1.5!important;
+  }
+}
