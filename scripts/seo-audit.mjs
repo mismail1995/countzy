@@ -168,6 +168,21 @@ if (robots) {
 const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
+  // Privacy regression guard: browser storage is reserved for the theme preference, never user text.
+  const storageSources = [
+    { label: 'src/App.jsx', source: appSource },
+    { label: 'index.html', source: readFileSync(resolve('index.html'), 'utf8') },
+  ]
+  for (const item of storageSources) {
+    if (/\\bsessionStorage\\b/.test(item.source)) {
+      errors.push(item.label + ': sessionStorage is not documented and must not be used for user content')
+    }
+    for (const [, method, key] of item.source.matchAll(/\\blocalStorage\\.(getItem|setItem)\\(\\s*['"]([^'"]+)['"]/g)) {
+      if (key !== 'countzy-theme') {
+        errors.push(item.label + ': localStorage may only store the documented theme preference; found key ' + key)
+      }
+    }
+  }
   // Keep navigation labels and destinations honest and aligned with real pages.
   if (!/blog\s*:\s*['"]How it works['"]/.test(appSource)) {
     errors.push('src/App.jsx: navigation label should describe the How it works section, not an unavailable Blog page')
