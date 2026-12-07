@@ -184,16 +184,16 @@ if (existsSync(appSourcePath)) {
     }
   }
   // Accessibility regression guards for the interactive counter controls.
-  for (const imageTag of appSource.matchAll(/<img\\b[^>]*>/gi)) {
-    if (!/\\balt\\s*=/.test(imageTag[0])) errors.push('src/App.jsx: every content image must provide an alt attribute')
+  for (const imageTag of appSource.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt\s*=/.test(imageTag[0])) errors.push('src/App.jsx: every content image must provide an alt attribute')
   }
-  for (const buttonTag of appSource.matchAll(/<button\\b[^>]*>/gi)) {
-    if (!/\\btype=["']button["']/.test(buttonTag[0])) errors.push('src/App.jsx: interactive buttons must declare type="button"')
+  for (const buttonTag of appSource.matchAll(/<button\b[^>]*>/gi)) {
+    if (!/\btype=["']button["']/.test(buttonTag[0])) errors.push('src/App.jsx: interactive buttons must declare type="button"')
   }
-  if (!/<label\\b[^>]*htmlFor=["']text["']/.test(appSource) || !/<textarea\\b[^>]*id=["']text["']/.test(appSource)) {
+  if (!/<label\b[^>]*htmlFor=["']text["']/.test(appSource) || !/<textarea\b[^>]*id=["']text["']/.test(appSource)) {
     errors.push('src/App.jsx: main text editor must have a programmatically associated label')
   }
-  if (!/<label\\b[^>]*htmlFor=["']countzy-upload["']/.test(appSource) || !/<input\\b[^>]*id=["']countzy-upload["']/.test(appSource)) {
+  if (!/<label\b[^>]*htmlFor=["']countzy-upload["']/.test(appSource) || !/<input\b[^>]*id=["']countzy-upload["']/.test(appSource)) {
     errors.push('src/App.jsx: file upload control must have a programmatically associated label')
   }
   // Keep navigation labels and destinations honest and aligned with real pages.
