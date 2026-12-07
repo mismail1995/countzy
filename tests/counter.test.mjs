@@ -15,6 +15,11 @@ test('does not count standalone punctuation as words', () => {
   assert.equal(result.words, 2)
 })
 
+test('documents browser-aware segmentation of hyphenated compounds', () => {
+  const expected = typeof Intl !== 'undefined' && Intl.Segmenter ? 2 : 1
+  assert.equal(analyze('well-known').words, expected)
+})
+
 test('counts uppercase and lowercase Unicode letters', () => {
   const result = analyze('ABC abc Ää')
   assert.equal(result.capitalLetters, 4)
