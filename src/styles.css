@@ -1098,3 +1098,54 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
     line-height:1.5!important;
   }
 }
+
+
+/* Mobile tool-page hero: full-width, left-aligned readable copy. */
+@media(max-width:760px){
+  .app>main>.hero.hero-top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    justify-items:stretch!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding:18px 20px 20px!important;
+    margin:2px 0 10px!important;
+    text-align:left!important;
+    overflow:hidden!important;
+  }
+  .app>main>.hero.hero-top>.hero-copy{
+    display:block!important;
+    grid-column:1!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    text-align:left!important;
+    justify-self:stretch!important;
+  }
+  .app>main>.hero.hero-top .hero-copy .eyebrow{
+    width:100%!important;
+    text-align:left!important;
+    line-height:1.35!important;
+  }
+  .app>main>.hero.hero-top .hero-copy h1{
+    width:100%!important;
+    max-width:none!important;
+    margin:0 0 8px!important;
+    text-align:left!important;
+    font-size:clamp(1.7rem,7vw,2.25rem)!important;
+    line-height:1.12!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+  }
+  .app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+    width:100%!important;
+    max-width:none!important;
+    margin:8px 0 0!important;
+    text-align:left!important;
+    font-size:.9rem!important;
+    line-height:1.5!important;
+  }
+}
