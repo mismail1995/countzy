@@ -27,7 +27,7 @@ class AppErrorBoundary extends React.Component {
             <h1 id="app-error-title">Something went wrong</h1>
             <p>The counter could not load correctly. Your text is not sent to our servers. Please reload the page and try again.</p>
             <button type="button" onClick={() => window.location.reload()}>Reload Countzy</button>
-            <p><a href="mailto:support@countzy.com">Contact support</a></p>
+            <p><a href="https://github.com/mismail1995/countzy/issues" target="_blank" rel="noopener noreferrer">Report this issue on GitHub</a></p>
           </div>
         </main>
       )
