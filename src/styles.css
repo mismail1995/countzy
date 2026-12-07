@@ -1003,3 +1003,23 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
 [data-theme=dark] .tool-teal .related-tool-icon{background:#204b48}
 [data-theme=dark] .tool-orange .related-tool-icon{background:#513a2d}
 [data-theme=dark] .tool-green .related-tool-icon{background:#244a3c}
+
+
+/* Premium emphasis for the main Word Counter navigation link */
+.site-nav a.primary-nav-link{
+  padding:10px 15px;border:1px solid #e4defe;border-radius:11px;
+  background:linear-gradient(135deg,#f2efff 0%,#e8e4ff 100%);
+  color:#5542c8;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:.82rem;font-weight:900;letter-spacing:-.018em;
+  box-shadow:0 3px 10px rgba(101,82,223,.09);
+}
+.site-nav a.primary-nav-link:hover,.site-nav a.primary-nav-link.active{
+  color:#fff;border-color:#6552df;
+  background:linear-gradient(135deg,#6552df 0%,#8b65e8 100%);
+  box-shadow:0 5px 14px rgba(101,82,223,.24);
+}
+@media(max-width:1100px) and (min-width:861px){
+  .app>header.nav{gap:12px}.logo img{width:155px}.site-nav{gap:3px}
+  .site-nav a{padding:8px 8px;font-size:.75rem}
+  .site-nav a.primary-nav-link{padding:9px 10px;font-size:.75rem}
+}
