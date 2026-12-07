@@ -18,7 +18,7 @@ function faqSchema() {
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
       }))
-      const withFaq = html.replace('__FAQ_ENTITIES__', JSON.stringify(items).replace(/</g, '\u003c'))
+      const withFaq = html.replace('__FAQ_ENTITIES__', JSON.stringify(items).replace(/</g, '\\u003c'))
       // Load Google Fonts without blocking the first render; keep a no-JavaScript fallback.
       return withFaq.replace(
         /<link\b(?=[^>]*href=["']https:\/\/fonts\.googleapis\.com\/css2\?)[^>]*rel=["']stylesheet["'][^>]*\/?>/i,
