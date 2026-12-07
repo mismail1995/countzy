@@ -7,7 +7,7 @@ import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 function Logo({ dark }) {
   return (
     <a href="/" className="logo" aria-label="Countzy home">
-      <img src={dark ? "/countzy-logo-dark.svg" : "/countzy-logo.svg"} alt="COUNTZY" width="186" height="48" />
+      <img src={dark ? "/countzy-logo-dark.svg?v=20261207" : "/countzy-logo.svg?v=20261207"} alt="COUNTZY" width="186" height="48" />
     </a>
   )
 }
