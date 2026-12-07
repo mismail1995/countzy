@@ -7,7 +7,7 @@ export const WPM = 238
 export const FAQ = [
   [
     'How does this word counter count words?',
-    'Any group of letters or numbers separated by spaces, tabs or line breaks counts as one word. Hyphenated words such as “well-known” count as one, and stand-alone symbols such as “–” or “&” are not counted.',
+    'Countzy uses your browser’s Unicode-aware word segmentation to count words. Spaces and line breaks usually separate words; hyphenated compounds such as “well-known” may count as more than one word depending on browser segmentation. Stand-alone symbols such as “–” or “&” are not counted.',
   ],
   [
     'How are sentences counted?',
