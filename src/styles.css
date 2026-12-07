@@ -1253,3 +1253,10 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
     font-size:.9rem!important;
   }
 }
+
+
+/* Desktop header spacing polish: keep navigation close to the brand. */
+@media (min-width:1001px){
+  .app>header.nav{gap:14px;}
+  .app>header.nav>.site-nav{margin:0 auto 0 14px;}
+}
