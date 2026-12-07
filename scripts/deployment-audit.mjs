@@ -55,7 +55,7 @@ const { FAQ } = await import('../src/content.js')
 const homepagePath = resolve('dist/index.html')
 if (existsSync(homepagePath)) {
   const homepageHtml = readFileSync(homepagePath, 'utf8')
-  const schemaBlocks = [...homepageHtml.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const schemaBlocks = [...homepageHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
   if (!schemaBlocks.length) {
     failures.push('Built homepage is missing JSON-LD structured data.')
   } else {
