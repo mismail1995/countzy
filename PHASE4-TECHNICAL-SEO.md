@@ -10,21 +10,29 @@
 ## Run checks
 ```cmd
 npm run seo:check
-npm run test
+npm test
 npm run build
 ```
 
-## Deployment checklist
-1. Upload the complete `dist` folder contents to the website document root.
-2. Confirm `https://countzy.com/robots.txt` and `https://countzy.com/sitemap.xml` load publicly.
-3. Open each canonical URL and verify it returns HTTP 200 (not a redirect loop or 404).
-4. Add the domain property in Google Search Console and verify domain ownership.
-5. Submit `https://countzy.com/sitemap.xml` in Search Console.
-6. Use URL Inspection to request indexing for the homepage and four landing pages.
-7. Recheck Page Indexing and Core Web Vitals after Google has crawled the site.
+## Current production deployment
+Countzy is configured for Cloudflare Workers static assets. The current production origin is:
+
+`https://countzy.mismailfgei2015.workers.dev`
+
+The custom `countzy.com` domain is not configured for this project and must not be used as a canonical or sitemap URL unless the owner explicitly chooses to connect it later.
+
+1. Build the project with `npm run build`.
+2. Deploy using the configured Cloudflare Worker and Wrangler environment when Cloudflare credentials/access are available.
+3. Confirm the homepage and every canonical route return HTTP 200 on the workers.dev origin.
+4. Confirm `/robots.txt` and `/sitemap.xml` load from the same origin.
+5. In Google Search Console, add/verify the URL-prefix property `https://countzy.mismailfgei2015.workers.dev/`.
+6. Submit `https://countzy.mismailfgei2015.workers.dev/sitemap.xml`.
+7. Use URL Inspection to request indexing for the homepage and important tool pages.
+8. Recheck Page Indexing and Core Web Vitals after Google has crawled the site.
 
 ## Important
+- GitHub CI checks do not deploy the Cloudflare Worker. Confirm a successful Cloudflare deployment separately.
 - No ranking or indexing guarantee is implied by metadata or schema.
 - Google may choose not to show FAQ rich results; structured data does not guarantee a rich result.
 - `hreflang` is included for the current en-US version only. Add more language versions only when real translated pages exist.
-- The existing counter UI and counting logic have not been changed.
+- The existing counter UI and counting logic have not been changed by this SEO phase.
