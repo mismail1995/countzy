@@ -177,7 +177,7 @@ if (existsSync(appSourcePath)) {
     if (/\bsessionStorage\b/.test(item.source)) {
       errors.push(item.label + ': sessionStorage is not documented and must not be used for user content')
     }
-    for (const [, method, key] of item.source.matchAll(/\blocalStorage\\.(getItem|setItem)\\(\s*['"]([^'"]+)['"]/g)) {
+    for (const [, method, key] of item.source.matchAll(/\blocalStorage\.(getItem|setItem)\(\s*['"]([^'"]+)['"]/g)) {
       if (key !== 'countzy-theme') {
         errors.push(item.label + ': localStorage may only store the documented theme preference; found key ' + key)
       }
