@@ -471,9 +471,9 @@ export default function App() {
                       }
                     }}
                   />
-                  <button className="btn copy-btn" onClick={copy} disabled={!text}>▣ {t.copy}</button>
-                  <button className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
-                  <button className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
+                  <button type="button" className="btn copy-btn" onClick={copy} disabled={!text}>▣ {t.copy}</button>
+                  <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
+                  <button type="button" className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
                 </div>
                 {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                 <p className="toast" role="status">{msg}</p>
