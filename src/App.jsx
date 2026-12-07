@@ -520,26 +520,35 @@ export default function App() {
             {x.benefits.map((d, i) => (<div key={i} className="feat"><h3>{[x.instant, t.free, t.privacy, t.world][i]}</h3><p>{d}</p></div>))}
           </div>
         </section>
-        <section id="how" className="prose">
-          <h2>{x.how}</h2>
-          <p>{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
-          <h3>{x.howto}</h3>
-          <ol>{x.tips.map((tip) => <li key={tip}>{tip}</li>)}</ol>
-          {!page && <><h3>{x.what}</h3><ul>
+        <section id="how" className="prose how-section">
+          <div className="how-intro">
+            <span className="section-kicker">COUNTZY GUIDE</span>
+            <h2>{x.how}</h2>
+            <p className="how-intro-copy">{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
+          </div>
+          <div className="how-steps">
+            <h3>{x.howto}</h3>
+            <ol className="step-cards">{x.tips.map((tip, index) => (
+              <li key={tip}><span className="step-number" aria-hidden="true">{index + 1}</span><span>{tip}</span></li>
+            ))}</ol>
+          </div>
+          {!page && <div className="count-details"><h3>{x.what}</h3><ul>
             <li><b>Words:</b> groups of letters or numbers separated by whitespace.</li>
             <li><b>Characters:</b> with spaces, plus a separate count without spaces.</li>
             <li><b>Sentences:</b> text ending in a period, question mark or exclamation mark (or the Urdu ۔ and ؟).</li>
             <li><b>Paragraphs:</b> every line of text, like Microsoft Word counts them.</li>
             <li><b>Lines and spaces:</b> the number of line breaks plus one, and the number of space characters.</li>
-          </ul><p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></>}
-          <h3>Explore more free text tools</h3>
-          <ul>
-            <li><a href="/">Free word counter online</a> for words and overall text statistics.</li>
-            <li><a href="/essay-word-counter/">Essay word counter</a> for checking assignment length.</li>
-            <li><a href="/sentence-counter/">Sentence counter</a> for sentence totals.</li>
-            <li><a href="/character-counter/">Online character count</a> for character limits.</li>
-            <li><a href="/read-time-calculator/">Read time calculator</a> for estimated reading duration.</li>
-          </ul>
+          </ul><p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></div>}
+          <div className="related-tools">
+            <div className="related-tools-heading"><span className="section-kicker">MORE TO EXPLORE</span><h3>Explore more free text tools</h3><p>Choose another free tool to check a different part of your writing.</p></div>
+            <div className="related-tools-grid">
+              <a className="related-tool-card tool-blue" href="/"><span className="related-tool-icon" aria-hidden="true">✍️</span><span><b>Free word counter online</b><small>Words and overall text statistics</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-purple" href="/essay-word-counter/"><span className="related-tool-icon" aria-hidden="true">📝</span><span><b>Essay word counter</b><small>Check assignment length</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-teal" href="/sentence-counter/"><span className="related-tool-icon" aria-hidden="true">📑</span><span><b>Sentence counter</b><small>Count sentences in your text</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-orange" href="/character-counter/"><span className="related-tool-icon" aria-hidden="true">🔤</span><span><b>Online character count</b><small>Check character limits</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-green" href="/read-time-calculator/"><span className="related-tool-icon" aria-hidden="true">⏱️</span><span><b>Read time calculator</b><small>Estimate reading duration</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </section>
         <section id="about-word-counts" className="prose">
           <h2>More than a basic word count</h2>
