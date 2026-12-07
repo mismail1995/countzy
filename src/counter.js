@@ -5,6 +5,14 @@ const HAS_WORD_CHAR = /[\p{L}\p{N}]/u
 const UPPERCASE = /\p{Lu}/u
 const LOWERCASE = /\p{Ll}/u
 const PERIOD_MARKER = '\uE000'
+const SEGMENTERS = new Map()
+
+function getSegmenter(locale, granularity) {
+  if (typeof Intl === 'undefined' || !Intl.Segmenter) return null
+  const key = `${locale}:${granularity}`
+  if (!SEGMENTERS.has(key)) SEGMENTERS.set(key, new Intl.Segmenter(locale, { granularity }))
+  return SEGMENTERS.get(key)
+}
 
 export function detectTextLanguage(text) {
   if (/[\u3040-\u30ff]/u.test(text)) return 'ja'
@@ -20,10 +28,8 @@ export function detectTextLanguage(text) {
 
 function countWords(text, locale) {
   if (!text.trim()) return 0
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter(locale, { granularity: 'word' })
-    return [...segmenter.segment(text)].filter((part) => part.isWordLike).length
-  }
+  const segmenter = getSegmenter(locale, 'word')
+  if (segmenter) return [...segmenter.segment(text)].filter((part) => part.isWordLike).length
   return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part)).length
 }
 
@@ -39,8 +45,8 @@ function countSentences(text, locale) {
   const protectedText = protectNonTerminalPeriods(text)
 
   if (['zh', 'ja', 'ko'].includes(locale) && typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter(locale, { granularity: 'sentence' })
-    return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
+    const segmenter = getSegmenter(locale, 'sentence')
+    if (segmenter) return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
   }
 
   const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=\s|$)/gu)
