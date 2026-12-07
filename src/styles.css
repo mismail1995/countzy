@@ -1260,3 +1260,23 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
   .app>header.nav{gap:14px;}
   .app>header.nav>.site-nav{margin:0 auto 0 14px;}
 }
+
+
+/* Navigation interaction polish: clear hover, active and keyboard states. */
+.site-nav a{
+  transition:color .18s ease,background-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.site-nav a:not(.primary-nav-link):hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 11px rgba(79,70,229,.12);
+}
+.site-nav a.active:not(.primary-nav-link){
+  box-shadow:0 4px 12px rgba(79,70,229,.18);
+}
+.site-nav a:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce){.site-nav a{transition:none}.site-nav a:hover{transform:none}}
