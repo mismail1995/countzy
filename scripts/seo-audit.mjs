@@ -229,6 +229,34 @@ for (const [route, page] of Object.entries(SEO_PAGES)) {
   if (sourceTitle !== page.title) errors.push(route + ': initial HTML title does not match SEO_PAGES title')
   if (sourceDescription !== page.description) errors.push(route + ': initial HTML description does not match SEO_PAGES description')
   if (sourceH1 !== page.h1) errors.push(route + ': initial HTML H1 does not match SEO_PAGES H1')
+
+  // Check that each dedicated landing page has useful content before JavaScript runs.
+  const fallbackMain = html.match(/<main\\b[^>]*class=["']pre["'][^>]*>([\\s\\S]*?)<\\/main>/i)?.[1] || ''
+  if (!fallbackMain) {
+    errors.push(route + ': initial HTML is missing its readable fallback main content')
+  } else {
+    const fallbackText = fallbackMain
+      .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&#39;/g, "'")
+    const fallbackWords = fallbackText.trim().split(/\\s+/u).filter(Boolean)
+    if (fallbackWords.length < 150) errors.push(route + ': initial HTML fallback should contain at least 150 useful words')
+    if (page.intro && !fallbackText.includes(page.intro)) errors.push(route + ': initial HTML fallback intro does not match SEO_PAGES intro')
+
+    const fallbackLinks = [...fallbackMain.matchAll(/\\bhref=["']([^"'#]+)["']/gi)]
+      .map((match) => match[1])
+      .filter((href) => href.startsWith('/') && !href.startsWith('//'))
+    const uniqueFallbackLinks = new Set(fallbackLinks)
+    if (uniqueFallbackLinks.size < 2) errors.push(route + ': add at least two contextual internal links to the initial HTML')
+    for (const href of uniqueFallbackLinks) {
+      const pathname = href.split(/[?#]/)[0]
+      const linkedRoute = pathname.endsWith('/') ? pathname : pathname + '/'
+      if (!pageRoutes.has(linkedRoute)) errors.push(route + ': initial HTML links to an unaudited internal route: ' + href)
+      if (linkedRoute === route.replace(/\\.html$/, '/')) errors.push(route + ': initial HTML contains a self-link in its related-tools links')
+    }
+  }
 }
 
 const faqQuestionOwners = new Map()
