@@ -28,9 +28,9 @@ const expectedOrigin = 'https://countzy.mismailfgei2015.workers.dev'
 
 function meta(html, key, value) {
   const tag = html.match(/<meta\b[^>]*>/gi)?.find((item) =>
-    new RegExp('(?:name|property)\s*=\s*"' + key + '"', 'i').test(item)
+    new RegExp('(?:name|property)\\s*=\\s*"' + key + '"', 'i').test(item)
   )
-  return tag?.match(new RegExp(value + '\s*=\s*"([^"]*)"', 'i'))?.[1]?.trim() || ''
+  return tag?.match(new RegExp(value + '\\s*=\\s*"([^"]*)"', 'i'))?.[1]?.trim() || ''
 }
 
 function recordDuplicate(map, value, page, label) {
