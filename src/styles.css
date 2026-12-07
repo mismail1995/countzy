@@ -1149,3 +1149,49 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
     line-height:1.5!important;
   }
 }
+
+ 
+/* Final mobile hero polish: center the copy and avoid repeating the homepage keyword title. */
+.home-hero .eyebrow{display:none!important}
+@media(max-width:760px){
+  .app>main>.hero.hero-top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    justify-items:center!important;
+    align-items:center!important;
+    padding:20px 18px 22px!important;
+    margin:2px 0 12px!important;
+    text-align:center!important;
+  }
+  .app>main>.hero.hero-top>.hero-copy{
+    grid-column:1!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    text-align:center!important;
+  }
+  .app>main>.hero.hero-top .hero-copy .eyebrow{
+    text-align:center!important;
+  }
+  .app>main>.hero.hero-top .hero-copy h1{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto 10px!important;
+    text-align:center!important;
+    font-size:clamp(1.8rem,7vw,2.3rem)!important;
+    line-height:1.12!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  .app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+    width:100%!important;
+    max-width:560px!important;
+    margin:8px auto 0!important;
+    text-align:center!important;
+    font-size:.9rem!important;
+    line-height:1.5!important;
+  }
+}
