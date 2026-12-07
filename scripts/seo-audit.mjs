@@ -168,6 +168,16 @@ if (robots) {
 const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
+  // Keep navigation labels and destinations honest and aligned with real pages.
+  if (!/blog\s*:\s*['"]How it works['"]/.test(appSource)) {
+    errors.push('src/App.jsx: navigation label should describe the How it works section, not an unavailable Blog page')
+  }
+  if (!/href=["']#how["'][^>]*>\s*\{t\.blog\}/.test(appSource)) {
+    errors.push('src/App.jsx: How it works navigation link must point to the matching #how section')
+  }
+  if (!/href=["']\/contact\/["'][^>]*>\s*\{t\.contact\}/.test(appSource)) {
+    errors.push('src/App.jsx: Contact Us navigation link must open the dedicated Contact page')
+  }
   const appIds = new Set([...appSource.matchAll(/\bid\s*=\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]))
   const imageTags = [...appSource.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0])
   for (const [index, imageTag] of imageTags.entries()) {
