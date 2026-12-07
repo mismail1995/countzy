@@ -15,7 +15,7 @@ export const FAQ = [
   ],
   [
     'Is my text saved or uploaded?',
-    'Text that you type or paste into the counter is analyzed in your browser. Some file-processing features are different: scanned Urdu pages that need optical character recognition (OCR) send the page image to Countzy’s OCR service so it can recognize the text. Do not upload confidential or sensitive documents unless you are comfortable using that service.',
+    'Text that you type or paste into the counter is analyzed in your browser. Supported document text is extracted in your browser. Scanned image recognition is limited to English and may process the page image using the browser-based OCR engine. Do not upload confidential or sensitive documents unless you are comfortable with the applicable processing.',
   ],
   [
     'How is reading time estimated?',
@@ -24,5 +24,17 @@ export const FAQ = [
   [
     'Does it work with Chinese, Japanese, Urdu, Arabic and other languages?',
     'Yes. Countzy uses the browser’s Unicode-aware Intl.Segmenter word and sentence segmentation where supported. This handles languages with spaces and languages such as Chinese and Japanese that do not normally separate words with spaces. Character, whitespace and line counts are calculated independently of the selected website language. Automatic script detection is a best-effort convenience; for mixed-language text, select the text language manually when needed.',
+  ],
+  [
+    'Can I check characters without spaces?',
+    'Yes. Countzy shows the total character count including whitespace and a separate count with whitespace removed. Different platforms may treat line breaks and emoji sequences differently, so use the destination platform’s own counter for final submission.',
+  ],
+  [
+    'Can I use Countzy on a phone?',
+    'Yes. Countzy is designed to work in modern mobile, tablet and desktop browsers. Open the page, type or paste your text, and review the statistics as you edit.',
+  ],
+  [
+    'Can I upload a PDF or Word document?',
+    'Countzy supports text extraction from several document formats in your browser. The result can differ when a document contains scanned pages, complex tables, multiple columns or unusual fonts. Always compare extracted text with the original document before relying on it.',
   ],
 ]
