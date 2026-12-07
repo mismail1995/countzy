@@ -50,6 +50,46 @@ if (missing.length) {
   missing.forEach((file) => console.error(`- ${file}`))
   failures.push('Required deployment files are missing.')
 }
+// Verify the generated homepage JSON-LD after Vite has expanded its FAQ placeholder.
+const { FAQ } = await import('../src/content.js')
+const homepagePath = resolve('dist/index.html')
+if (existsSync(homepagePath)) {
+  const homepageHtml = readFileSync(homepagePath, 'utf8')
+  const schemaBlocks = [...homepageHtml.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  if (!schemaBlocks.length) {
+    failures.push('Built homepage is missing JSON-LD structured data.')
+  } else {
+    let homepageGraph = null
+    for (const [, rawSchema] of schemaBlocks) {
+      if (rawSchema.includes('__FAQ_ENTITIES__')) failures.push('Built homepage still contains an unexpanded FAQ schema placeholder.')
+      try {
+        const parsed = JSON.parse(rawSchema)
+        if (parsed && Array.isArray(parsed['@graph'])) homepageGraph = [...(homepageGraph || []), ...parsed['@graph']]
+        else if (parsed && parsed['@type']) homepageGraph = [...(homepageGraph || []), parsed]
+      } catch {
+        failures.push('Built homepage contains invalid JSON-LD structured data.')
+      }
+    }
+    const appSchema = homepageGraph?.find((entity) => entity?.['@type'] === 'WebApplication')
+    const faqSchema = homepageGraph?.find((entity) => entity?.['@type'] === 'FAQPage')
+    if (!appSchema) failures.push('Built homepage JSON-LD is missing WebApplication schema.')
+    if (!faqSchema) failures.push('Built homepage JSON-LD is missing FAQPage schema.')
+    else {
+      const questions = faqSchema.mainEntity
+      if (!Array.isArray(questions) || questions.length !== FAQ.length) {
+        failures.push('Built homepage FAQ schema question count does not match src/content.js.')
+      } else {
+        for (const [index, [question, answer]] of FAQ.entries()) {
+          const item = questions[index]
+          if (item?.['@type'] !== 'Question' || item.name !== question || item.acceptedAnswer?.['@type'] !== 'Answer' || item.acceptedAnswer.text !== answer) {
+            failures.push('Built homepage FAQ schema item ' + (index + 1) + ' does not match its visible FAQ source.')
+          }
+        }
+      }
+    }
+  }
+}
+
 const assets = resolve('dist/assets')
 if (!existsSync(assets) || !statSync(assets).isDirectory()) {
   failures.push('dist/assets directory is missing.')
