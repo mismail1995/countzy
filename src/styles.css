@@ -1023,3 +1023,24 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
   .site-nav a{padding:8px 8px;font-size:.75rem}
   .site-nav a.primary-nav-link{padding:9px 10px;font-size:.75rem}
 }
+
+
+/* Above-the-fold tool priority: keep the H1, then bring the counter directly into view. */
+.app>main{margin-top:10px}
+.hero.hero-top{margin:4px auto 10px;padding:5px 14px 0;min-height:0;gap:8px}
+.hero-mark,.hero-slogan,.hero-pills{display:none!important}
+.hero-copy{min-width:0}
+.hero-top .eyebrow{margin:0 0 3px;font-size:.62rem;letter-spacing:.09em}
+.hero-top h1{margin:0 auto 5px;font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.12}
+.hero-top .hero-copy>p:not(.eyebrow){max-width:760px;font-size:.88rem;line-height:1.45}
+.dashboard-wrap{margin-top:0}
+.dashboard-card{padding:clamp(10px,1.5vw,16px)}
+@media(max-width:760px){
+  .app>main{width:calc(100% - 16px);margin-top:7px}
+  .hero.hero-top{width:100%;margin:2px auto 8px;padding:4px 5px 0;text-align:center}
+  .hero-top h1{font-size:clamp(1.35rem,5.5vw,1.75rem);line-height:1.12}
+  .hero-top .hero-copy>p:not(.eyebrow){max-width:560px;font-size:.76rem;line-height:1.4}
+  .dashboard-wrap{width:100%;margin:0 auto}
+  .dashboard-card{padding:9px;border-radius:16px}
+  textarea{min-height:190px}
+}
