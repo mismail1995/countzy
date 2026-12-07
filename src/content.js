@@ -23,7 +23,7 @@ export const FAQ = [
   ],
   [
     'Does it work with Chinese, Japanese, Urdu, Arabic and other languages?',
-    'Yes. Countzy uses the browser’s Unicode-aware Intl.Segmenter word and sentence segmentation where supported. This handles languages with spaces and languages such as Chinese and Japanese that do not normally separate words with spaces. Character, whitespace and line counts are calculated independently of the selected website language. Automatic script detection is a best-effort convenience; for mixed-language text, select the text language manually when needed.',
+    'Yes. Countzy uses Unicode-aware word and sentence segmentation through your browser where supported. It automatically detects a likely language from the text’s writing system, including languages such as Urdu, Arabic, Chinese and Japanese. Mixed-language passages may be estimated using the dominant detected script, and results can vary by browser. There is currently no manual text-language selector.',
   ],
   [
     'Can I check characters without spaces?',
