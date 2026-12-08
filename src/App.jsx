@@ -571,7 +571,7 @@ export default function App() {
         <nav className="footer-links" aria-label="Footer">
           <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
         </nav>
-        <p>© {new Date().getFullYear()} Countzy. {x.footer}</p>
+        <p className="copyright-bar">© {new Date().getFullYear()} Countzy. {x.footer}</p>
       </footer>
     </div>
   )
