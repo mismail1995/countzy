@@ -1,29 +1,84 @@
 # Countzy
 
-## Local development
+**Free online word counter and writing tools** to analyze text quickly and easily.
 
-1. Install Node.js (LTS recommended).
-2. Open this project folder in a terminal.
-3. Run `npm install`.
-4. Run `npm run dev` and open the local URL shown by Vite.
-5. Run `npm test` for the counter checks and `npm run build` for a production build.
+🌐 **Live website:** https://countzy.mismailfgei2015.workers.dev/
 
-## Phase 3 SEO pages
+Countzy is a browser-based text analysis toolkit for writers, students, editors, and anyone who wants a quick overview of their text.
 
-- `/` – homepage (free word counter online)
-- `/essay-word-counter/` – essay word counter
-- `/sentence-counter/` – sentence counter
-- `/character-counter/` – online character count
-- `/read-time-calculator/` – read time calculator
+## Features
 
-Each landing page has its own HTML title, meta description, canonical URL and initial HTML heading. The same browser-based counter is reused on each page. The sitemap is at `/sitemap.xml`.
+- Count words and characters.
+- Count sentences and paragraphs.
+- Estimate reading time.
+- Use dedicated pages for common text-counting tasks.
+- Responsive interface for desktop and mobile devices.
 
-For Apache/Hostinger hosting, keep `public/.htaccess` in the deployed `public` output so the clean trailing-slash URLs resolve to their HTML entry files.
+## Online tools
 
-## Phase 6 production readiness
+| Tool | Page |
+| --- | --- |
+| Free Online Word Counter | [Homepage](https://countzy.mismailfgei2015.workers.dev/) |
+| Essay Word Counter | [/essay-word-counter/](https://countzy.mismailfgei2015.workers.dev/essay-word-counter/) |
+| Sentence Counter | [/sentence-counter/](https://countzy.mismailfgei2015.workers.dev/sentence-counter/) |
+| Character Counter | [/character-counter/](https://countzy.mismailfgei2015.workers.dev/character-counter/) |
+| Reading Time Calculator | [/read-time-calculator/](https://countzy.mismailfgei2015.workers.dev/read-time-calculator/) |
 
-- `public/404.html` is the branded not-found page copied into the production build.
-- `public/.htaccess` includes clean SEO routes, baseline security headers, HSTS on HTTPS responses, and caching for static assets.
-- `src/main.jsx` wraps the app in a React error boundary with a reload fallback.
-- Run `npm run deployment:check` after `npm run build` to verify the deployment files exist in `dist/`.
-- See `PHASE6-PRODUCTION-READINESS.md` for the Hostinger upload and live verification checklist.
+## Built with
+
+- React
+- JavaScript
+- Vite
+- CSS
+- PDF.js, OfficeParser, and Tesseract.js for document-related processing
+
+## Run locally
+
+### Requirements
+
+- Node.js (use a supported LTS version)
+- npm
+
+### Setup
+
+1. Clone this repository:
+   `git clone https://github.com/mismail1995/countzy.git`
+2. Open the project folder:
+   `cd countzy`
+3. Install dependencies:
+   `npm install`
+4. Start the development server:
+   `npm run dev`
+5. Create a production build:
+   `npm run build`
+
+To preview the production build locally, run:
+
+`npm run preview`
+
+## Project checks
+
+The repository includes scripts for checking key parts of the project:
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Counter tests |
+| `npm run seo:check` | SEO audit |
+| `npm run perf:check` | Performance audit |
+| `npm run deployment:check` | Production deployment-file checks |
+| `npm run file:check` | File-processing audit |
+| `npm run a11y:check` | Static accessibility checks |
+
+## Deployment notes
+
+The production build is generated in the `dist/` directory. The sitemap is available at `/sitemap.xml`.
+
+For Apache-based hosting, keep `public/.htaccess` in the deployed public output so the clean SEO routes can resolve correctly.
+
+## Contributing
+
+Suggestions, bug reports, and improvements are welcome. Please open an issue in this repository to discuss a proposed change.
+
+## License
+
+No license has been specified for this repository yet. Please contact the repository owner before reusing or distributing this project's code.
