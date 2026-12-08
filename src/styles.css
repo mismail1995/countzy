@@ -1280,3 +1280,30 @@ textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
   z-index:1;
 }
 @media(prefers-reduced-motion:reduce){.site-nav a{transition:none}.site-nav a:hover{transform:none}}
+
+
+/* Copyright footer badge: a calm brand-matched finish. */
+footer .copyright-bar{
+  display:table;
+  max-width:100%;
+  margin:18px auto 0;
+  padding:10px 22px;
+  border:1px solid #ddd8ff;
+  border-radius:999px;
+  background:linear-gradient(105deg,#f0edff 0%,#edf5ff 55%,#eaf8f5 100%);
+  color:#51458e;
+  font-size:.76rem;
+  font-weight:750;
+  letter-spacing:.01em;
+  line-height:1.5;
+  box-shadow:0 5px 16px rgba(79,70,160,.08),inset 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme=dark] footer .copyright-bar{
+  border-color:#39436f;
+  background:linear-gradient(105deg,#24264d 0%,#1d3451 55%,#1b4140 100%);
+  color:#d9dcff;
+  box-shadow:0 5px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.05);
+}
+@media(max-width:520px){
+  footer .copyright-bar{margin-top:15px;padding:9px 15px;font-size:.69rem;border-radius:14px}
+}
