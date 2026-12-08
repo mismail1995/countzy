@@ -1345,3 +1345,81 @@ footer .copyright-bar{
 [data-theme=dark] .count-details li b{color:#e5deff}
 [data-theme=dark] .count-details li,
 [data-theme=dark] .count-details>p{color:#c5cce0}
+
+
+/* Subtle, purposeful motion across Countzy: entrance, hover and press feedback. */
+@keyframes countzy-fade-up{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes countzy-soft-pop{
+  0%{transform:scale(.97)}
+  100%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dashboard-card{animation:countzy-fade-up .55s ease-out both}
+  .hero.hero-top{animation:countzy-fade-up .5s ease-out .06s both}
+  .band,.prose{animation:countzy-fade-up .55s ease-out both}
+  .count-details{animation:countzy-fade-up .55s ease-out .08s both}
+  .density-donut{animation:countzy-soft-pop .45s ease-out .15s both}
+}
+@media(hover:hover) and (pointer:fine){
+  .site-nav a,.nav-social a,.theme-toggle,.menu-btn,
+  .btn,.quick-tools-grid button,.footer-links a{
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,
+      background-color .2s ease,color .2s ease;
+  }
+  .site-nav a:hover,.nav-social a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 13px rgba(31,70,130,.13);
+  }
+  .theme-toggle:hover,.menu-btn:hover{
+    transform:translateY(-2px) rotate(4deg);
+    border-color:var(--blue);
+    box-shadow:0 5px 14px rgba(31,70,130,.14);
+  }
+  .btn:hover:not(:disabled),.quick-tools-grid button:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 6px 14px rgba(31,70,130,.13);
+  }
+  .tile,.feat,.mini-features>div,.privacy-banner,.how-steps,.count-details,
+  .density-card,.quick-tools{
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .tile:hover,.feat:hover,.how-steps:hover,.count-details:hover,
+  .density-card:hover,.quick-tools:hover{
+    transform:translateY(-3px);
+    border-color:color-mix(in srgb,var(--blue) 32%,var(--line));
+    box-shadow:0 9px 22px rgba(31,70,130,.09);
+  }
+  .mini-features>div:hover{transform:translateY(-3px)}
+  .privacy-banner:hover{border-color:var(--teal)}
+  .footer-links a:hover{color:var(--blue);transform:translateY(-1px)}
+}
+.btn:active:not(:disabled),.quick-tools-grid button:active:not(:disabled),
+.theme-toggle:active,.menu-btn:active{transform:scale(.97)}
+.prose summary{transition:color .18s ease}
+.prose summary:hover{color:var(--blue)}
+[data-theme=dark] .tile:hover,
+[data-theme=dark] .feat:hover,
+[data-theme=dark] .how-steps:hover,
+[data-theme=dark] .count-details:hover,
+[data-theme=dark] .density-card:hover,
+[data-theme=dark] .quick-tools:hover{
+  box-shadow:0 9px 22px rgba(0,0,0,.2);
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard-card,.hero.hero-top,.band,.prose,.count-details,.density-donut{
+    animation:none!important;
+  }
+  .tile,.feat,.mini-features>div,.privacy-banner,.how-steps,.count-details,
+  .density-card,.quick-tools,.site-nav a,.nav-social a,.theme-toggle,.menu-btn,
+  .btn,.quick-tools-grid button,.footer-links a,.prose summary{
+    transition:none!important;
+  }
+  .tile:hover,.feat:hover,.how-steps:hover,.count-details:hover,
+  .density-card:hover,.quick-tools:hover,.mini-features>div:hover,
+  .site-nav a:hover,.nav-social a:hover,.theme-toggle:hover,.menu-btn:hover,
+  .btn:hover:not(:disabled),.quick-tools-grid button:hover:not(:disabled),
+  .footer-links a:hover{transform:none!important}
+}
