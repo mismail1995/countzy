@@ -1595,3 +1595,54 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .dashboard-card{animation:none!important}
 }
+
+/* Accessibility foundation: visible keyboard focus, skip navigation and usable targets. */
+.skip{
+  position:fixed!important;
+  z-index:1000!important;
+  top:10px!important;
+  left:10px!important;
+  transform:translateY(-160%)!important;
+  padding:12px 16px!important;
+  border:2px solid #fff!important;
+  border-radius:10px!important;
+  background:#123f82!important;
+  color:#fff!important;
+  font-size:1rem!important;
+  font-weight:800!important;
+  text-decoration:none!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.24)!important;
+}
+.skip:focus,.skip:focus-visible{transform:translateY(0)!important}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid #f0a51b!important;
+  outline-offset:3px!important;
+  scroll-margin-block:16px;
+}
+:where(button,a,summary,input,select){-webkit-tap-highlight-color:transparent}
+.site-nav a,.theme-toggle,.menu-btn,.btn,.quick-tools-grid button,.footer-links a{
+  min-height:44px;
+}
+.site-nav a{padding-block:10px!important}
+.theme-toggle,.menu-btn{min-width:44px;min-height:44px}
+.btn{min-height:44px!important}
+.quick-tools-grid button{min-height:44px!important}
+.footer-links a{min-height:44px!important}
+.upload-btn:has(+ .file-input:focus-visible){
+  outline:3px solid #f0a51b!important;
+  outline-offset:3px!important;
+}
+.prose a,.how-section a{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.prose a:focus-visible,.how-section a:focus-visible{
+  border-radius:3px;
+}
+@media(forced-colors:active){
+  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+    outline:3px solid Highlight!important;
+  }
+  .skip{border:2px solid ButtonText!important}
+}
