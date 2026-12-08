@@ -269,8 +269,28 @@ export default function App() {
       ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment.toLocaleLowerCase())
       : (text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
     words.forEach((word) => counts.set(word, (counts.get(word) || 0) + 1))
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+    return {
+      items: [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5),
+      total: words.length,
+    }
   }, [text, s.detectedLanguage])
+
+  const densityColors = ['#6552df', '#18aa91', '#e7ad63', '#83a9f4', '#c4b8f3']
+  const densitySegments = density.items.map(([word, count], index) => ({
+    word,
+    count,
+    color: densityColors[index],
+    share: density.total ? (count / density.total) * 100 : 0,
+  }))
+  const densityTopShare = densitySegments.reduce((sum, item) => sum + item.share, 0)
+  let densityCursor = 0
+  const densityGradient = densitySegments.length
+    ? `conic-gradient(${densitySegments.map((item) => {
+        const start = densityCursor
+        densityCursor += item.share
+        return `${item.color} ${start}% ${densityCursor}%`
+      }).join(', ')}, #dce3ef ${densityCursor}% 100%)`
+    : 'conic-gradient(#dce3ef 0% 100%)'
 
   return (
     <div className="app">
@@ -501,10 +521,15 @@ export default function App() {
                 <Tile k="reading" big value={formatReading(s.readingSeconds)} label={t.time} />
                 <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
-                  {density.length ? <>
+                  {density.items.length ? <>
                     <div className="density-content">
-                      <div className="density-donut" role="img" aria-label="Word frequency chart" />
-                      <ul>{density.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, s.words)) * 100)}%</b></li>)}</ul>
+                      <div
+                        className="density-donut"
+                        role="img"
+                        aria-label={`Top five words account for ${Math.round(densityTopShare)} percent of ${density.total} words`}
+                        style={{ background: densityGradient }}
+                      />
+                      <ul>{density.items.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b></li>)}</ul>
                     </div>
                   </> : <p className="density-empty">{x.empty}</p>}
                 </section>
