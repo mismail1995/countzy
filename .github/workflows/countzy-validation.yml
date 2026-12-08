@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run file:check
+      - run: npm run a11y:check
       - run: npm test
       - run: npm run seo:check
       - run: npm run build
