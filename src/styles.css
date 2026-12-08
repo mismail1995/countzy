@@ -1307,3 +1307,41 @@ footer .copyright-bar{
 @media(max-width:520px){
   footer .copyright-bar{margin-top:15px;padding:9px 15px;font-size:.69rem;border-radius:14px}
 }
+
+
+/* Make the "What this tool counts" information panel easier to notice. */
+.count-details{
+  border:1px solid #d5cef9;
+  background:linear-gradient(135deg,#f0edff 0%,#eef5ff 58%,#eaf8f6 100%);
+  box-shadow:0 10px 28px rgba(79,70,160,.09);
+}
+.count-details h3{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:#30266f;
+  font-size:clamp(1.2rem,2.4vw,1.45rem);
+  font-weight:850;
+  letter-spacing:-.025em;
+}
+.count-details h3:before{
+  content:"";
+  display:block;
+  flex:0 0 5px;
+  width:5px;
+  height:29px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#6552df,#16a889);
+}
+.count-details li{color:#4d5872}
+.count-details li b{color:#30266f;font-weight:850}
+.count-details>p{color:#596681;line-height:1.8}
+[data-theme=dark] .count-details{
+  border-color:#494477;
+  background:linear-gradient(135deg,#292447 0%,#1e304b 58%,#1c3b3a 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+[data-theme=dark] .count-details h3,
+[data-theme=dark] .count-details li b{color:#e5deff}
+[data-theme=dark] .count-details li,
+[data-theme=dark] .count-details>p{color:#c5cce0}
