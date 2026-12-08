@@ -1646,3 +1646,16 @@ footer{
   }
   .skip{border:2px solid ButtonText!important}
 }
+
+
+/* Contrast correction: keep small supporting text readable in light mode. */
+:root{
+  --placeholder:#64748b;
+  --privacy-muted:#586b85;
+}
+[data-theme=dark]{
+  --placeholder:#a8bad0;
+  --privacy-muted:#b7c9df;
+}
+textarea::placeholder{color:var(--placeholder)!important;}
+.privacy-banner span{color:var(--privacy-muted)!important;}
