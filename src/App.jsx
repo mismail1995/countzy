@@ -323,7 +323,7 @@ export default function App() {
           <span className="sidebar-label sidebar-label-more">EXPLORE COUNTZY</span>
           <a href="/blog/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span className="sidebar-text">Blog & Guides</span></a>
           <a href="/about/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg></span><span className="sidebar-text">About Us</span></a>
-          <a href="/contact/"><span className="sidebar-icon" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span className="sidebar-text">Contact Us</span></a>
+          <a href="/contact/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span className="sidebar-text">Contact Us</span></a>
         </nav>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
