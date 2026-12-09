@@ -198,3 +198,5 @@ html[data-theme=dark] .step-number{background:#1C3154!important;color:#93C5FD!im
  html{scroll-behavior:auto!important}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.brand-placeholder-mark{position:relative!important;overflow:hidden!important}.brand-placeholder-mark>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;padding:3px!important;background:var(--surface)!important}
