@@ -311,7 +311,7 @@ export default function App() {
       <main>
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
           <div className="hero-copy">
-            <h1>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <>Free{" "}<span className="gradient-or-blue">Word Counter</span>{" "}Online</> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>
+            <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>
             <p>{page?.intro || t.intro}</p>
             <div className="hero-pills" aria-label="Tool benefits">
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>Free</span>
