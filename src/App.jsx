@@ -552,11 +552,11 @@ export default function App() {
           <div className="related-tools">
             <div className="related-tools-heading"><span className="section-kicker">MORE TO EXPLORE</span><h3>Explore more free text tools</h3><p>Choose another free tool to check a different part of your writing.</p></div>
             <div className="related-tools-grid">
-              <a className="related-tool-card tool-blue" href="/"><span className="related-tool-icon" aria-hidden="true">✍️</span><span><b>Free word counter online</b><small>Words and overall text statistics</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
-              <a className="related-tool-card tool-purple" href="/essay-word-counter/"><span className="related-tool-icon" aria-hidden="true">📝</span><span><b>Essay word counter</b><small>Check assignment length</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
-              <a className="related-tool-card tool-teal" href="/sentence-counter/"><span className="related-tool-icon" aria-hidden="true">📑</span><span><b>Sentence counter</b><small>Count sentences in your text</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
-              <a className="related-tool-card tool-orange" href="/character-counter/"><span className="related-tool-icon" aria-hidden="true">🔤</span><span><b>Online character count</b><small>Check character limits</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
-              <a className="related-tool-card tool-green" href="/read-time-calculator/"><span className="related-tool-icon" aria-hidden="true">⏱️</span><span><b>Read time calculator</b><small>Estimate reading duration</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-blue" href="/"><span className="related-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20H6zM14 3.5v4h4M9 12h6M9 15.5h4"/></svg></span><span><b>Free word counter online</b><small>Words and overall text statistics</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-purple" href="/essay-word-counter/"><span className="related-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h9l4 4V14M14 3.5v4h4M8 11h5M8 14h3"/><path d="m13.5 19.5 5.8-5.8 2 2-5.8 5.8-2.7.7z"/></svg></span><span><b>Essay word counter</b><small>Check assignment length</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-teal" href="/sentence-counter/"><span className="related-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h12M4 16h16M4 21h9"/></svg></span><span><b>Sentence counter</b><small>Count sentences in your text</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-orange" href="/character-counter/"><span className="related-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 19 6-14 6 14M5.8 13.5h7.4M14.5 19l3.5-9 3.5 9M16 15h4"/></svg></span><span><b>Online character count</b><small>Check character limits</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
+              <a className="related-tool-card tool-green" href="/read-time-calculator/"><span className="related-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span><b>Read time calculator</b><small>Estimate reading duration</small></span><span className="related-arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
@@ -574,13 +574,16 @@ export default function App() {
         </section>
         <section id="faq" className="prose">
           <h2>{x.faq}</h2>
-          {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+          {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}<svg className="faq-chevron" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary><p>{a}</p></details>))}
         </section>
       </main>
       <footer id="contact">
-        <nav className="footer-links" aria-label="Footer">
-          <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
-        </nav>
+        <div className="footer-top">
+          <a className="footer-brand" href="/" aria-label="Countzy home"><LogoMark size={28} /><span>Countzy</span></a>
+          <nav className="footer-links" aria-label="Footer">
+            <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
+          </nav>
+        </div>
         <p className="copyright-bar">© {new Date().getFullYear()} Countzy. {x.footer}</p>
       </footer>
     </div>
