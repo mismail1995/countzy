@@ -2320,3 +2320,41 @@ footer a,.prose a{color:var(--cz-accent)!important}
     color:inherit!important;font:inherit!important;line-height:1.35!important;
   }
 }
+
+
+
+/* Definitive sidebar label visibility fix: separate text from icon tile. */
+@media(min-width:901px){
+  .app>header.nav .site-nav a{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    color:#42566a!important;background:transparent!important;
+  }
+  .app>header.nav .site-nav a .sidebar-icon{
+    display:grid!important;place-items:center!important;flex:0 0 34px!important;
+    width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+    padding:0!important;margin:0!important;background:#e8f4f2!important;color:#147d78!important;
+  }
+  .app>header.nav .site-nav a .sidebar-text{
+    display:block!important;position:relative!important;z-index:2!important;
+    flex:1 1 0%!important;width:auto!important;min-width:0!important;height:auto!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+    color:inherit!important;font-family:inherit!important;font-size:.86rem!important;
+    font-weight:650!important;line-height:1.35!important;text-align:left!important;
+    white-space:normal!important;opacity:1!important;
+  }
+  .app>header.nav .site-nav a.active{
+    color:#fff!important;
+    background:linear-gradient(110deg,#137f79 0%,#15968b 100%)!important;
+    border-color:#137f79!important;
+    box-shadow:0 7px 18px rgba(19,127,121,.20),inset 3px 0 rgba(255,255,255,.55)!important;
+  }
+  .app>header.nav .site-nav a.active .sidebar-text{
+    color:#fff!important;font-weight:800!important;
+    background:transparent!important;
+  }
+  .app>header.nav .site-nav a.active .sidebar-icon{
+    background:rgba(255,255,255,.17)!important;color:#fff!important;
+    box-shadow:none!important;
+  }
+}
