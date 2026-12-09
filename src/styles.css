@@ -2358,3 +2358,28 @@ footer a,.prose a{color:var(--cz-accent)!important}
     box-shadow:none!important;
   }
 }
+
+
+
+/* Match tool-page hero strip width exactly to the dashboard panel below. */
+.app>main>.hero.tool-hero{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;text-align:center!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin-left:0!important;margin-right:0!important;
+}
+.app>main>.hero.tool-hero>.hero-copy{
+  width:100%!important;max-width:100%!important;margin-inline:auto!important;text-align:center!important;
+}
+.app>main>.hero.tool-hero .hero-copy h1,
+.app>main>.hero.tool-hero .hero-copy>p:not(.eyebrow){
+  text-align:center!important;margin-left:auto!important;margin-right:auto!important;
+}
+.app>main>.dashboard-wrap{
+  width:100%!important;max-width:100%!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+}
+@media(max-width:900px){
+  .app>main>.hero.tool-hero{width:100%!important;margin-inline:0!important}
+  .app>main>.dashboard-wrap{width:100%!important;padding:0!important}
+}
