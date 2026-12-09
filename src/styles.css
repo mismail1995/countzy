@@ -2272,3 +2272,19 @@ footer a,.prose a{color:var(--cz-accent)!important}
 @media(prefers-reduced-motion:reduce){
   .app>header.nav .site-nav a,.app>header.nav .site-nav a .sidebar-icon{transition:none!important}
 }
+
+
+
+/* Ensure sidebar labels, especially Home, inherit the active link color. */
+@media(min-width:901px){
+  .app>header.nav .site-nav a .sidebar-text{
+    color:inherit!important;font-weight:inherit!important;opacity:1!important;
+  }
+  .app>header.nav .site-nav a.active,
+  .app>header.nav .site-nav a.active .sidebar-text{
+    color:var(--cz-accent)!important;
+  }
+  .app>header.nav .site-nav a.active .sidebar-icon{
+    color:#fff!important;
+  }
+}
