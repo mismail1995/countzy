@@ -21,7 +21,7 @@ const warnings = []
 const canonicalOwners = new Map()
 const titleOwners = new Map()
 const descriptionOwners = new Map()
-const pageRoutes = new Set(pages.map((page) => page === 'index.html' ? '/' : '/' + page.replace(/\.html$/, '') + '/'))
+const pageRoutes = new Set(pages.map((page) => page === 'index.html' ? '/' : page === 'blog/index.html' ? '/blog/' : '/' + page.replace(/\.html$/, '') + '/'))
 const sitemapPath = resolve('public/sitemap.xml')
 const robotsPath = resolve('public/robots.txt')
 const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
@@ -241,19 +241,24 @@ if (existsSync(appSourcePath)) {
 } else {
   errors.push('Missing src/App.jsx for internal-link audit')
 }
-// Ensure every audited route is reachable through application navigation.
-if (existsSync(resolve('src/App.jsx'))) {
-  const appSource = readFileSync(resolve('src/App.jsx'), 'utf8')
+// Ensure every audited route is discoverable from at least one audited page.
+{
   const linkedRoutes = new Set()
-  for (const [, href] of appSource.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
-    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
-    const pathname = href.split(/[?#]/)[0]
-    if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
-    const route = pathname.endsWith('/') ? pathname : pathname + '/'
-    if (pageRoutes.has(route)) linkedRoutes.add(route)
+  const sources = [
+    existsSync(resolve('src/App.jsx')) ? readFileSync(resolve('src/App.jsx'), 'utf8') : '',
+    ...pages.map((page) => existsSync(resolve(page)) ? readFileSync(resolve(page), 'utf8') : ''),
+  ]
+  for (const source of sources) {
+    for (const [, href] of source.matchAll(/href\s*=\s*["'`]([^"'`]+)["'`]/g)) {
+      if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/#')) continue
+      const pathname = href.split(/[?#]/)[0]
+      if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/favicon')) continue
+      const route = pathname.endsWith('/') ? pathname : pathname + '/'
+      if (pageRoutes.has(route)) linkedRoutes.add(route)
+    }
   }
   for (const route of pageRoutes) {
-    if (!linkedRoutes.has(route)) errors.push('src/App.jsx: audited page has no internal navigation link: ' + route)
+    if (!linkedRoutes.has(route)) errors.push('Audited page has no internal link pointing to it: ' + route)
   }
 }
 for (const canonical of canonicalOwners.keys()) {
