@@ -11,6 +11,10 @@ const pages = [
   'terms-of-use.html',
   'contact.html',
   'about.html',
+  'blog/index.html',
+  'blog/how-to-count-words-in-an-essay.html',
+  'blog/word-count-vs-character-count.html',
+  'blog/how-to-write-clear-sentences.html',
 ]
 const errors = []
 const warnings = []
@@ -202,14 +206,17 @@ if (existsSync(appSourcePath)) {
     errors.push('src/App.jsx: file upload control must have a programmatically associated label')
   }
   // Keep navigation labels and destinations honest and aligned with real pages.
-  if (!/blog\s*:\s*['"]How it works['"]/.test(appSource)) {
-    errors.push('src/App.jsx: navigation label should describe the How it works section, not an unavailable Blog page')
+  if (!/<a href=["']\/blog\/["'][^>]*>[\s\S]*?Blog & Guides[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: Blog & Guides navigation link must open the published blog index')
   }
-  if (!/href=["']#how["'][^>]*>\s*\{t\.blog\}/.test(appSource)) {
-    errors.push('src/App.jsx: How it works navigation link must point to the matching #how section')
+  if (!/<a href=["']\/about\/["'][^>]*>[\s\S]*?About Us[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: About Us navigation link must open the published About page')
   }
-  if (!/href=["']\/contact\/["'][^>]*>\s*\{t\.contact\}/.test(appSource)) {
-    errors.push('src/App.jsx: Contact Us navigation link must open the dedicated Contact page')
+  if (!/<a id=["']sidebar-contact-link["'] href=["']\/contact\/["'][^>]*>[\s\S]*?Contact Us[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: Contact Us navigation link must open the published Contact page and expose its scroll target')
+  }
+  if (!/getElementById\(['"]sidebar-contact-link['"]\)/.test(appSource)) {
+    errors.push('src/App.jsx: More menu shortcut must target the Contact Us navigation link')
   }
   const appIds = new Set([...appSource.matchAll(/\bid\s*=\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]))
   const imageTags = [...appSource.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0])
