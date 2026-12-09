@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-<title id="title">Countzy</title>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17345b"/><stop offset="1" stop-color="#0b1f3e"/></linearGradient><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20b6aa"/><stop offset="1" stop-color="#087f7b"/></linearGradient></defs>
-<rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bg)"/>
-<path d="M18 10h23l9 9v34H18a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6Z" fill="#fff"/>
-<path d="M40 10v10h10" fill="none" stroke="#20b6aa" stroke-width="3"/>
-<path d="M20 27h20M20 33h20M20 39h12" stroke="#17345b" stroke-width="3" stroke-linecap="round"/>
-<rect x="31" y="38" width="25" height="18" rx="6" fill="url(#teal)"/>
-<path d="M37 42v9m5-9v9m5-9v9m-12-4 14-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Countzy logo">
+  <defs>
+    <linearGradient id="cz-g" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="12" fill="url(#cz-g)"/>
+  <path d="M26.9 14.2A9 9 0 1 0 26.9 25.8" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="29.75" y="15" width="3.5" height="10" rx="1.75" fill="#fff" fill-opacity="0.92"/>
 </svg>
