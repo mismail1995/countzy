@@ -298,13 +298,19 @@ export default function App() {
       <header className="nav">
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}>{t.home}</a>
-          <a href="/essay-word-counter/" className={pageKey === '/essay-word-counter.html' ? "active" : ""} aria-current={pageKey === '/essay-word-counter.html' ? "page" : undefined}>{t.essay}</a>
-          <a href="/sentence-counter/" className={pageKey === '/sentence-counter.html' ? "active" : ""} aria-current={pageKey === '/sentence-counter.html' ? "page" : undefined}>{t.sentence}</a>
-          <a href="/character-counter/" className={pageKey === '/character-counter.html' ? "active" : ""} aria-current={pageKey === '/character-counter.html' ? "page" : undefined}>{t.character}</a>
-          <a href="/read-time-calculator/" className={pageKey === '/read-time-calculator.html' ? "active" : ""} aria-current={pageKey === '/read-time-calculator.html' ? "page" : undefined}>{t.reading}</a>
-          <a href="#how">{t.blog}</a>
-          <a href="/contact/">{t.contact}</a>
+          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}>⌂ Home</a>
+          <details className="nav-tools-menu">
+            <summary>⚒ Tools</summary>
+            <div className="nav-tools-panel">
+              <a href="/essay-word-counter/">Essay Word Counter</a>
+              <a href="/sentence-counter/">Sentence Counter</a>
+              <a href="/character-counter/">Character Counter</a>
+              <a href="/read-time-calculator/">Reading Time Calculator</a>
+            </div>
+          </details>
+          <a href="/blog/">▣ Blog</a>
+          <a href="/about/">ⓘ About Us</a>
+          <a href="/contact/">✉ Contact Us</a>
         </nav>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
@@ -321,6 +327,7 @@ export default function App() {
       </header>
       <main>
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
+          {!page && <div className="home-hero-art" aria-hidden="true"><img src="/home-writing-workspace.svg" alt="" width="1400" height="520" fetchPriority="high" /></div>}
           <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
           <div className="hero-copy">
             <p className="eyebrow">{t.hero}</p>
