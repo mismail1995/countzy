@@ -500,14 +500,12 @@ export default function App() {
               <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
                   {density.items.length ? <>
-                    <div className="density-content">
-                      <div
-                        className="density-donut"
-                        role="img"
-                        aria-label={`Top five words account for ${Math.round(densityTopShare)} percent of ${density.total} words`}
-                        style={{ background: densityGradient }}
-                      />
-                      <ul>{density.items.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b></li>)}</ul>
+                    <div className="density-content word-frequency-list">
+                      <ul aria-label="Most frequently used words">{density.items.map(([word, count]) => <li key={word}>
+                        <span className="word-frequency-name">{word}</span>
+                        <span className="word-frequency-track" aria-hidden="true"><span style={{ width: `${(count / Math.max(1, density.items[0]?.[1] || 1)) * 100}%` }} /></span>
+                        <b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b>
+                      </li>)}</ul>
                     </div>
                   </> : <p className="density-empty">{x.empty}</p>}
                 </section>
