@@ -24,7 +24,7 @@
 :root{color-scheme:light;--cz-ink:#183052;--cz-muted:#61738d;--cz-blue:#145fc8;--cz-line:#dce6f2}
 html{min-width:320px;scroll-behavior:smooth}
 body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#e3efff 0%,transparent 42%),linear-gradient(145deg,#f4f8ff 0%,#edf4fb 100%);color:var(--cz-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:880px;margin:clamp(18px,5vw,54px) auto;padding:clamp(22px,5vw,48px);border:1px solid #dce7f5;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 18px 48px rgba(20,55,100,.10)}
+.wrap{max-width:880px;margin:24px auto 42px;padding:clamp(22px,5vw,48px);border:1px solid #dce7f5;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 18px 48px rgba(20,55,100,.10)}
 .card{border:1px solid #dce7f5;border-radius:18px;background:#fff;box-shadow:0 16px 42px rgba(20,55,100,.09)}
 .brand,.top a:first-child{font-weight:900;letter-spacing:.035em;color:#145fc8}
 h1{color:#123765;letter-spacing:-.035em;font-weight:850}
@@ -39,12 +39,13 @@ a:hover{color:#0d4fae}
 @media(max-width:600px){body{padding:14px 10px}.wrap{margin:8px auto;padding:22px 17px;border-radius:16px}.card{border-radius:15px}h1{font-size:clamp(28px,8vw,36px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 
-/* Consistent premium Back to Home button on legal pages */
-.back-home-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:9px 17px 9px 10px;border:1px solid #c6dcfa;border-radius:999px;background:linear-gradient(135deg,#fff 0%,#edf5ff 100%);color:#145fc8!important;font-size:14px;font-weight:750;text-decoration:none!important;box-shadow:0 5px 16px rgba(25,91,170,.10);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.back-home-link:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(25,91,170,.18);background:linear-gradient(135deg,#edf5ff 0%,#dcecff 100%)}
-.back-home-icon{width:30px;height:30px;box-sizing:border-box;padding:6px;border-radius:50%;background:#1767d2;color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 30px}
-.back-home-link:focus-visible{outline:3px solid #78aaff;outline-offset:4px}
-@media(max-width:600px){.back-home-link{margin-bottom:14px;padding:7px 14px 7px 8px;font-size:13px}.back-home-icon{width:28px;height:28px;flex-basis:28px}}
+
+/* Countzy shared Back to Home button — identical on every inner page */
+.back-home-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px 8px 9px;border:1px solid #c6dcfa;border-radius:999px;background:linear-gradient(135deg,#fff 0%,#edf5ff 100%);color:#145fc8!important;font:700 14px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;box-shadow:0 4px 13px rgba(25,91,170,.10);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.back-home-link:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(25,91,170,.16);background:linear-gradient(135deg,#edf5ff 0%,#dcecff 100%)}
+.back-home-icon{display:block;width:30px;height:30px;box-sizing:border-box;padding:6px;border-radius:50%;background:#1767d2;color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 30px}
+.back-home-link:focus-visible{outline:3px solid #78aaff;outline-offset:3px}
+@media(max-width:600px){.back-home-link{gap:8px;margin-bottom:14px;padding:7px 13px 7px 8px;font-size:13px}.back-home-icon{width:28px;height:28px;flex-basis:28px}}
 </style>
 </head>
 <body>
