@@ -396,11 +396,6 @@ html[data-theme=dark] .actions .btn:disabled,html[data-theme=dark] .actions .btn
   font-size:22px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1!important;
 }
 html[data-theme=dark] .app>header.nav.soft-header .brand-placeholder{color:#E8EEFB!important}
-.app>header.nav.soft-header .brand-placeholder>img{
-  display:block!important;flex:0 0 36px!important;width:36px!important;height:36px!important;
-  max-width:36px!important;max-height:36px!important;object-fit:contain!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-}
 .app>header.nav.soft-header .brand-placeholder>span{display:inline-block!important;color:inherit!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.02em!important}
 @media(max-width:640px){
   .app>header.nav.soft-header{height:64px!important;min-height:64px!important;max-height:64px!important;padding:0 13px!important}
