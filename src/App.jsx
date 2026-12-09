@@ -333,7 +333,7 @@ export default function App() {
         </div>
       </header>
       <main>
-        {page && <a className="back-home-link app-back-home" href="/">← Back to Home</a>}
+        {page && <a className="back-home-link app-back-home" href="/"><svg className="back-home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span>Back to Home</span></a>}
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
           {!page && <div className="home-hero-art" aria-hidden="true"><img src="/home-writing-workspace.svg" alt="" width="1400" height="520" fetchPriority="high" /></div>}
           <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
