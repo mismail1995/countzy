@@ -314,10 +314,16 @@ export default function App() {
         </details>
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}>⌂ Home</a>
-          <a href="/blog/">▣ Blog</a>
-          <a href="/about/">ⓘ About Us</a>
-          <a href="/contact/">✉ Contact Us</a>
+          <span className="sidebar-label">WORKSPACE</span>
+          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}><span aria-hidden="true">⌂</span> Home</a>
+          <a href="/essay-word-counter/"><span aria-hidden="true">▤</span> Essay Counter</a>
+          <a href="/sentence-counter/"><span aria-hidden="true">≡</span> Sentence Counter</a>
+          <a href="/character-counter/"><span aria-hidden="true">Aa</span> Character Counter</a>
+          <a href="/read-time-calculator/"><span aria-hidden="true">◷</span> Reading Time</a>
+          <span className="sidebar-label sidebar-label-more">DISCOVER</span>
+          <a href="/blog/"><span aria-hidden="true">▣</span> Blog & Guides</a>
+          <a href="/about/"><span aria-hidden="true">ⓘ</span> About Us</a>
+          <a href="/contact/"><span aria-hidden="true">✉</span> Contact Us</a>
         </nav>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
