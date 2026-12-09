@@ -2378,3 +2378,76 @@ footer a,.prose a{color:var(--cz-accent)!important}
     text-align: center !important;
   }
 }
+
+
+/* Layout correction requested: match hero and tool panel edges; keep only the left navigation scroll. */
+@media (min-width: 901px) {
+  .app > main {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+  }
+  .app > main > .hero.hero-top,
+  .app > main > .dashboard-wrap {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .app > main > .hero.hero-top {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  /* Keep the left sidebar's own menu scrollbar available. */
+  .app > header.nav .site-nav {
+    scrollbar-width: thin !important;
+    -ms-overflow-style: auto !important;
+    overflow-y: auto !important;
+    padding-right: 5px !important;
+    scrollbar-color: var(--cz-accent) transparent !important;
+  }
+  .app > header.nav .site-nav::-webkit-scrollbar {
+    display: block !important;
+    width: 5px !important;
+  }
+  .app > header.nav .site-nav::-webkit-scrollbar-thumb {
+    background: var(--cz-accent) !important;
+    border-radius: 8px !important;
+  }
+  /* The right-hand statistics/count panel must not create its own scrollbar. */
+  .app > main .stats-column {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .app > main .stats-column::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+  }
+}
+@media (max-width: 900px) {
+  .app > main > .hero.hero-top,
+  .app > main > .dashboard-wrap {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .app > header.nav .site-nav.open {
+    scrollbar-width: thin !important;
+    -ms-overflow-style: auto !important;
+    overflow-y: auto !important;
+    scrollbar-color: var(--cz-accent) transparent !important;
+  }
+  .app > header.nav .site-nav.open::-webkit-scrollbar {
+    display: block !important;
+    width: 5px !important;
+  }
+  .app > header.nav .site-nav.open::-webkit-scrollbar-thumb {
+    background: var(--cz-accent) !important;
+    border-radius: 8px !important;
+  }
+}
