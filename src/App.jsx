@@ -496,6 +496,7 @@ export default function App() {
                   <div><span className="mini-icon brown">▣</span><strong>{x.signup}</strong><small>{x.registration}</small></div>
                   <div><span className="mini-icon teal">⌘</span><strong>{x.secure}</strong><small>{x.privacyFirst}</small></div>
                 </div>
+              
               <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
                   {density.items.length ? <>
