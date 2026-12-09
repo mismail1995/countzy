@@ -310,17 +310,14 @@ export default function App() {
       </header>
       <main>
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
-          {!page && <div className="home-hero-art" aria-hidden="true"><img src="/home-writing-workspace.svg" alt="Illustration of a writing workspace with a document and text statistics" width="1400" height="520" fetchPriority="high" /></div>}
-          <div className="hero-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M32 13h39l20 20v69H32a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" fill="white" stroke="currentColor" strokeWidth="6" strokeLinejoin="round"/><path d="M71 14v21h20M43 48h36M43 62h36M43 76h25" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><circle cx="88" cy="88" r="24" fill="#1767D2" stroke="white" strokeWidth="4"/><path d="M88 75v26M75 88h26" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg></div>
           <div className="hero-copy">
             <p className="eyebrow">{t.hero}</p>
             <h1>{page?.h1 || t.hero}</h1>
             <p>{page?.intro || t.intro}</p>
             <div className="hero-pills" aria-label="Tool benefits">
-              <span>⚡ {t.instant}</span><span>🛡️ {t.free}</span><span>🔒 {t.privacy}</span><span>🌐 {t.world}</span>
+              <span>Free</span><span>No signup</span><span>Private in your browser</span>
             </div>
           </div>
-          <p className="hero-slogan">Write Better,<br/>Achieve More!</p>
         </section>
         <section className="dashboard-wrap">
           <div className="dashboard-card">
@@ -489,13 +486,7 @@ export default function App() {
                 {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                 <p className="toast" role="status">{msg}</p>
   
-                <div className="mini-features">
-                  <div><span className="mini-icon blue">✓</span><strong>{x.privateTitle}</strong><small>{x.safe}</small></div>
-                  <div><span className="mini-icon orange">ϟ</span><strong>{x.fast}</strong><small>{x.instant}</small></div>
-                  <div><span className="mini-icon green">◎</span><strong>{x.accurate}</strong><small>{x.accuracy}</small></div>
-                  <div><span className="mini-icon brown">▣</span><strong>{x.signup}</strong><small>{x.registration}</small></div>
-                  <div><span className="mini-icon teal">⌘</span><strong>{x.secure}</strong><small>{x.privacyFirst}</small></div>
-                </div>
+
               
               <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
@@ -527,6 +518,12 @@ export default function App() {
 
               </aside>
             </div>
+          </div>
+          <div className="mini-features trust-strip" aria-label="Countzy benefits">
+            <div><span className="mini-icon blue" aria-hidden="true">✓</span><strong>{x.privateTitle}</strong></div>
+            <div><span className="mini-icon orange" aria-hidden="true">ϟ</span><strong>{x.fast}</strong></div>
+            <div><span className="mini-icon green" aria-hidden="true">◎</span><strong>{x.accurate}</strong></div>
+            <div><span className="mini-icon brown" aria-hidden="true">▣</span><strong>{x.signup}</strong></div>
           </div>
         </section>
 
