@@ -2434,3 +2434,41 @@ footer a,.prose a{color:var(--cz-accent)!important}
 [data-theme=dark] .app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
   color:#c2d0e2!important;
 }
+
+
+
+/* Restore colored sidebar navigation and prevent lower links from being clipped. */
+@media(min-width:901px){
+  .app>header.nav{gap:18px!important}
+  .app>header.nav .site-nav{
+    flex:1 1 0!important;min-height:0!important;height:auto!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:0 3px 8px 0!important;gap:6px!important;
+    scrollbar-width:thin!important;scrollbar-color:var(--cz-accent) transparent!important;
+  }
+  .app>header.nav .site-nav::-webkit-scrollbar{width:5px}
+  .app>header.nav .site-nav::-webkit-scrollbar-thumb{background:var(--cz-accent);border-radius:8px}
+  .app>header.nav .site-nav a,
+  .app>header.nav .site-nav a .sidebar-text{
+    color:#287d78!important;
+  }
+  .app>header.nav .site-nav a .sidebar-icon{
+    background:#e8f4f2!important;color:#168c83!important;
+  }
+  .app>header.nav .site-nav a.active{
+    color:#087f78!important;background:linear-gradient(105deg,#e1f4f0,#f2faf8)!important;
+    border-color:#b9e2dc!important;
+    box-shadow:inset 3px 0 #12877e,0 4px 12px rgba(18,135,126,.08)!important;
+  }
+  .app>header.nav .site-nav a.active .sidebar-text{color:#087f78!important}
+  .app>header.nav .site-nav a.active .sidebar-icon{
+    background:#12877e!important;color:#fff!important;
+  }
+  .app>header.nav .sidebar-scroll-btn{flex:0 0 auto!important}
+}
+/* Make every tool banner heading and supporting line black, consistently. */
+.app>main>.hero .hero-copy .eyebrow,
+.app>main>.hero .hero-copy h1,
+.app>main>.hero .hero-copy>p:not(.eyebrow){
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+}
