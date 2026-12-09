@@ -2288,3 +2288,35 @@ footer a,.prose a{color:var(--cz-accent)!important}
     color:#fff!important;
   }
 }
+
+
+
+/* Prevent the icon tile from overlapping the navigation label. */
+.app>header.nav .site-nav a .sidebar-text{
+  display:inline-block!important;position:static!important;flex:1 1 auto!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:inherit!important;font:inherit!important;line-height:1.35!important;
+  text-align:left!important;white-space:normal!important;
+}
+.app>header.nav .site-nav a .sidebar-icon{
+  position:relative!important;z-index:1!important;flex:0 0 34px!important;
+  width:34px!important;height:34px!important;padding:0!important;margin:0!important;
+}
+.app>header.nav .site-nav a.active .sidebar-text{
+  color:var(--cz-accent)!important;font-weight:800!important;
+}
+.app>header.nav .site-nav a.active{
+  background:linear-gradient(105deg,var(--cz-accent-soft),color-mix(in srgb,var(--surface) 72%,var(--cz-accent-soft)))!important;
+  border-color:color-mix(in srgb,var(--cz-accent) 22%,var(--line))!important;
+  box-shadow:0 5px 15px rgba(18,70,75,.055),inset 3px 0 var(--cz-accent)!important;
+  color:var(--cz-accent)!important;
+}
+@media(max-width:900px){
+  .app>header.nav .site-nav.open a .sidebar-text{
+    display:inline-block!important;flex:1 1 auto!important;width:auto!important;height:auto!important;
+    padding:0!important;margin:0!important;background:transparent!important;
+    color:inherit!important;font:inherit!important;line-height:1.35!important;
+  }
+}
