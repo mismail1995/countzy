@@ -475,15 +475,33 @@ html[data-theme=dark] .app>header.nav.soft-header .brand-placeholder{color:#E8EE
 html[data-theme=dark] .stats-grid>.tile .lbl{color:#94A3B8!important}
 
 
-/* H1 word spacing: preserve explicit single spaces around the blue phrase. */
-.app > main > .hero.hero-top .hero-copy h1{
+/* Homepage H1: equal CSS-controlled gaps between all three title parts. */
+.app > main > .hero.hero-top .hero-copy h1.hero-title{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  column-gap:0.28em!important;
+  row-gap:0.1em!important;
   letter-spacing:-0.02em!important;
-  word-spacing:normal!important;
-  padding:0!important;
+  word-spacing:0!important;
 }
-.app > main > .hero.hero-top .hero-copy h1 .gradient-or-blue{
-  display:inline!important;
+.app > main > .hero.hero-top .hero-copy h1.hero-title>span{
   margin:0!important;
   padding:0!important;
-  word-spacing:normal!important;
+  letter-spacing:inherit!important;
+  word-spacing:0!important;
+}
+.app > main > .hero.hero-top .hero-copy h1.hero-title>.hero-title-highlight{
+  display:inline!important;
+  color:#2563EB!important;
+  -webkit-text-fill-color:#2563EB!important;
+  white-space:nowrap!important;
+  word-spacing:-0.06em!important;
+  letter-spacing:-0.02em!important;
+  margin:0!important;
+  padding:0!important;
+}
+html[data-theme=dark] .app > main > .hero.hero-top .hero-copy h1.hero-title>.hero-title-highlight{
+  color:#2563EB!important;
+  -webkit-text-fill-color:#2563EB!important;
 }
