@@ -315,15 +315,6 @@ export default function App() {
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}>⌂ Home</a>
-          <details className="nav-tools-menu">
-            <summary>⚒ Tools</summary>
-            <div className="nav-tools-panel">
-              <a href="/essay-word-counter/">Essay Word Counter</a>
-              <a href="/sentence-counter/">Sentence Counter</a>
-              <a href="/character-counter/">Character Counter</a>
-              <a href="/read-time-calculator/">Reading Time Calculator</a>
-            </div>
-          </details>
           <a href="/blog/">▣ Blog</a>
           <a href="/about/">ⓘ About Us</a>
           <a href="/contact/">✉ Contact Us</a>
