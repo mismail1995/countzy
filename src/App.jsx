@@ -295,51 +295,17 @@ export default function App() {
   return (
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
-      <header className="nav">
-        <details className="corner-quick-menu">
-          <summary aria-label="Open quick navigation" title="Quick navigation"><span aria-hidden="true">☰</span></summary>
-          <div className="corner-quick-panel">
-            <strong>Quick Navigation</strong>
-            <a href="/">Home</a>
-            <a href="/essay-word-counter/">Essay Word Counter</a>
-            <a href="/sentence-counter/">Sentence Counter</a>
-            <a href="/character-counter/">Character Counter</a>
-            <a href="/read-time-calculator/">Reading Time Calculator</a>
-            <a href="/blog/">Blog & Guides</a>
-            <a href="/about/">About Us</a>
-            <a href="/contact/">Contact Us</a>
-            <a href="/privacy-policy/">Privacy Policy</a>
-            <a href="/terms-of-use/">Terms of Use</a>
-          </div>
-        </details>
-        <Logo dark={dark} />
-        <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <span className="sidebar-label">YOUR WORKSPACE</span>
-          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span className="sidebar-text">Home</span></a>
-          <a href="/essay-word-counter/" className={pageKey === "/essay-word-counter.html" ? "active" : ""} aria-current={pageKey === "/essay-word-counter.html" ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg></span><span className="sidebar-text">Essay Counter</span></a>
-          <a href="/sentence-counter/" className={pageKey === "/sentence-counter.html" ? "active" : ""} aria-current={pageKey === "/sentence-counter.html" ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9M5 21h14"/></svg></span><span className="sidebar-text">Sentence Counter</span></a>
-          <a href="/character-counter/" className={pageKey === "/character-counter.html" ? "active" : ""} aria-current={pageKey === "/character-counter.html" ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19 10 5l6 14M6.5 14h7M15 9h5M17.5 6.5v5"/></svg></span><span className="sidebar-text">Character Counter</span></a>
-          <a href="/read-time-calculator/" className={pageKey === "/read-time-calculator.html" ? "active" : ""} aria-current={pageKey === "/read-time-calculator.html" ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span className="sidebar-text">Reading Time</span></a>
-          <span className="sidebar-label sidebar-label-more">EXPLORE COUNTZY</span>
-          <a href="/blog/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span className="sidebar-text">Blog & Guides</span></a>
-          <a href="/about/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg></span><span className="sidebar-text">About Us</span></a>
-          <a id="sidebar-contact-link" href="/contact/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span className="sidebar-text">Contact Us</span></a>
+      <header className="nav soft-header">
+        <a className="brand-placeholder" href="/" aria-label="Countzy home"><span className="brand-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="3.5" width="19" height="25" rx="5" stroke="currentColor" strokeWidth="1.8"/><path d="M10 11h9M10 16h9M10 21h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="m21 22 2.2 2.2L28 18" stroke="#14B8A6" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span>Countzy</span></a>
+        <nav id="header-navigation" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
+          <details className="header-tools-menu"><summary>Tools</summary><div className="header-tools-panel"><a href="/">Word Counter</a><a href="/essay-word-counter/">Essay Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/sentence-counter/">Sentence Counter</a><a href="/read-time-calculator/">Reading Time Calculator</a></div></details>
+          <a href="/blog/">Guides</a><a href="/about/">About</a>
         </nav>
-        <button type="button" className="sidebar-scroll-btn" aria-label="Scroll sidebar menu down to Contact Us" onClick={() => document.getElementById('sidebar-contact-link')?.scrollIntoView({ behavior: 'smooth', block: 'end' })}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
-          <span>More menu</span>
-        </button>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
-            {dark
-              ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
+            {dark ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
           </button>
-          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
+          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="header-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
       </header>
       <main>
@@ -361,9 +327,8 @@ export default function App() {
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
                 <label className="sr" htmlFor="text">Your text</label>
-                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
-                <p className="sr" aria-live="polite" aria-atomic="true">{announce}</p>
                 <div className="actions">
+                  <button type="button" className="btn paste-btn" onClick={paste}>Paste</button>
                   <label className={`btn upload-btn${isProcessing ? " is-processing" : ""}`} htmlFor="countzy-upload" aria-disabled={isProcessing}>{isProcessing ? <><span className="upload-spinner" aria-hidden="true" /> Processing...</> : <>⇧ {t.upload}</>}</label>
                   <input
                     id="countzy-upload"
@@ -519,6 +484,8 @@ export default function App() {
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}>⌫ {t.clear}</button>
                   <button type="button" className="btn download-btn" onClick={download} disabled={!text}>↓ {t.download}</button>
                 </div>
+                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} spellCheck="true" />
+                <p className="sr" aria-live="polite" aria-atomic="true">{announce}</p>
                 {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                 <p className="toast" role="status">{msg}</p>
   
