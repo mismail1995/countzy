@@ -297,7 +297,7 @@ export default function App() {
       <a className="skip" href="#counter">Skip to the word counter</a>
       <header className="nav soft-header">
         <a className="brand-placeholder" href="/" aria-label="Countzy home"><span className="brand-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="3.5" width="19" height="25" rx="5" stroke="currentColor" strokeWidth="1.8"/><path d="M10 11h9M10 16h9M10 21h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="m21 22 2.2 2.2L28 18" stroke="#14B8A6" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span>Countzy</span></a>
-        <nav id="header-navigation" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
+        <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <details className="header-tools-menu"><summary>Tools</summary><div className="header-tools-panel"><a href="/">Word Counter</a><a href="/essay-word-counter/">Essay Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/sentence-counter/">Sentence Counter</a><a href="/read-time-calculator/">Reading Time Calculator</a></div></details>
           <a href="/blog/">Guides</a><a href="/about/">About</a>
         </nav>
@@ -305,7 +305,7 @@ export default function App() {
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
             {dark ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
           </button>
-          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="header-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
+          <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
       </header>
       <main>
