@@ -38,6 +38,13 @@ a:hover{color:#0d4fae}
 :focus-visible{outline:3px solid #168b9b;outline-offset:3px;border-radius:5px}
 @media(max-width:600px){body{padding:14px 10px}.wrap{margin:8px auto;padding:22px 17px;border-radius:16px}.card{border-radius:15px}h1{font-size:clamp(28px,8vw,36px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+
+/* Consistent premium Back to Home button on legal pages */
+.back-home-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:9px 17px 9px 10px;border:1px solid #c6dcfa;border-radius:999px;background:linear-gradient(135deg,#fff 0%,#edf5ff 100%);color:#145fc8!important;font-size:14px;font-weight:750;text-decoration:none!important;box-shadow:0 5px 16px rgba(25,91,170,.10);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.back-home-link:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(25,91,170,.18);background:linear-gradient(135deg,#edf5ff 0%,#dcecff 100%)}
+.back-home-icon{width:30px;height:30px;box-sizing:border-box;padding:6px;border-radius:50%;background:#1767d2;color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 30px}
+.back-home-link:focus-visible{outline:3px solid #78aaff;outline-offset:4px}
+@media(max-width:600px){.back-home-link{margin-bottom:14px;padding:7px 14px 7px 8px;font-size:13px}.back-home-icon{width:28px;height:28px;flex-basis:28px}}
 </style>
 </head>
 <body>
