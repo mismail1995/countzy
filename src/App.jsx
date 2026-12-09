@@ -3,14 +3,8 @@ import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
+import LogoMark from './components/LogoMark.jsx'
 
-function Logo({ dark }) {
-  return (
-    <a href="/" className="logo" aria-label="Countzy home">
-      <img src={dark ? "/countzy-logo-dark.svg?v=20261209" : "/countzy-logo.svg?v=20261209"} alt="COUNTZY" width="186" height="48" />
-    </a>
-  )
-}
 
 // Small original line icons (24x24), drawn for Countzy.
 const ICONS = {
@@ -299,7 +293,7 @@ export default function App() {
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
       <header ref={headerRef} className="nav soft-header">
-        <a className="brand-placeholder" href="/" aria-label="Countzy home"><img src="/logo.svg" alt="Countzy logo" width="36" height="36" /><span>Countzy</span></a>
+        <a className="brand-placeholder" href="/" aria-label="Countzy home"><LogoMark size={36} /><span>Countzy</span></a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" aria-current={pageKey === '/' ? 'page' : undefined}>Word Counter</a>
           <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
