@@ -296,6 +296,22 @@ export default function App() {
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
       <header className="nav">
+        <details className="corner-quick-menu">
+          <summary aria-label="Open quick navigation" title="Quick navigation"><span aria-hidden="true">☰</span></summary>
+          <div className="corner-quick-panel">
+            <strong>Quick Navigation</strong>
+            <a href="/">Home</a>
+            <a href="/essay-word-counter/">Essay Word Counter</a>
+            <a href="/sentence-counter/">Sentence Counter</a>
+            <a href="/character-counter/">Character Counter</a>
+            <a href="/read-time-calculator/">Reading Time Calculator</a>
+            <a href="/blog/">Blog & Guides</a>
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact Us</a>
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-of-use/">Terms of Use</a>
+          </div>
+        </details>
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}>⌂ Home</a>
