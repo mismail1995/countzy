@@ -1796,3 +1796,13 @@ textarea::placeholder{color:var(--placeholder)!important;}
 [data-theme=dark] .back-home-link{background:#1a2e49;border-color:#365477;color:#a9ceff}
 .app-back-home{margin:0 0 12px}
 @media(max-width:600px){.back-home-link{margin-bottom:12px;padding:9px 12px;font-size:.85rem}}
+
+
+/* Premium return-home button with a custom directional arrow. */
+.back-home-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:9px 17px 9px 10px;border:1px solid #c6dcfa;border-radius:999px;background:linear-gradient(135deg,#ffffff 0%,#edf5ff 100%);color:#145fc8;font-size:.9rem;font-weight:750;text-decoration:none;box-shadow:0 5px 16px rgba(25,91,170,.10);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.back-home-link:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(25,91,170,.18);background:linear-gradient(135deg,#edf5ff 0%,#dcecff 100%)}
+.back-home-icon{width:30px;height:30px;display:grid;place-items:center;box-sizing:border-box;padding:6px;border-radius:50%;background:#1767d2;color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 30px}
+.back-home-link:focus-visible{outline:3px solid #78aaff;outline-offset:4px}
+[data-theme=dark] .back-home-link{background:linear-gradient(135deg,#1b3453,#142943);border-color:#365477;color:#d8e9ff}
+.app-back-home{margin:0 0 12px}
+@media(max-width:600px){.back-home-link{margin-bottom:13px;padding:7px 14px 7px 8px;font-size:.86rem}.back-home-icon{width:28px;height:28px;flex-basis:28px}}
