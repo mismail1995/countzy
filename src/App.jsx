@@ -496,6 +496,20 @@ export default function App() {
                   <div><span className="mini-icon brown">▣</span><strong>{x.signup}</strong><small>{x.registration}</small></div>
                   <div><span className="mini-icon teal">⌘</span><strong>{x.secure}</strong><small>{x.privacyFirst}</small></div>
                 </div>
+              <section className="density-card" aria-label="Top five word density">
+                  <h2>{t.density}</h2>
+                  {density.items.length ? <>
+                    <div className="density-content">
+                      <div
+                        className="density-donut"
+                        role="img"
+                        aria-label={`Top five words account for ${Math.round(densityTopShare)} percent of ${density.total} words`}
+                        style={{ background: densityGradient }}
+                      />
+                      <ul>{density.items.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b></li>)}</ul>
+                    </div>
+                  </> : <p className="density-empty">{x.empty}</p>}
+                </section>
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
                 <div className="stats-grid">
@@ -510,20 +524,7 @@ export default function App() {
                   <Tile k="smallletters" value={n(s.smallLetters)} label={t.small} />
                 </div>
                 <Tile k="reading" big value={formatReading(s.readingSeconds)} label={t.time} />
-                <section className="density-card" aria-label="Top five word density">
-                  <h2>{t.density}</h2>
-                  {density.items.length ? <>
-                    <div className="density-content">
-                      <div
-                        className="density-donut"
-                        role="img"
-                        aria-label={`Top five words account for ${Math.round(densityTopShare)} percent of ${density.total} words`}
-                        style={{ background: densityGradient }}
-                      />
-                      <ul>{density.items.map(([word, count], index) => <li key={word}><i className={`density-dot dot-${index}`} /><span>{word}</span><b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b></li>)}</ul>
-                    </div>
-                  </> : <p className="density-empty">{x.empty}</p>}
-                </section>
+                
 
               </aside>
             </div>
