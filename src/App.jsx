@@ -314,16 +314,16 @@ export default function App() {
         </details>
         <Logo dark={dark} />
         <nav id="site-nav" className={`site-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <span className="sidebar-label">WORKSPACE</span>
-          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}><span aria-hidden="true">⌂</span> Home</a>
-          <a href="/essay-word-counter/"><span aria-hidden="true">▤</span> Essay Counter</a>
-          <a href="/sentence-counter/"><span aria-hidden="true">≡</span> Sentence Counter</a>
-          <a href="/character-counter/"><span aria-hidden="true">Aa</span> Character Counter</a>
-          <a href="/read-time-calculator/"><span aria-hidden="true">◷</span> Reading Time</a>
-          <span className="sidebar-label sidebar-label-more">DISCOVER</span>
-          <a href="/blog/"><span aria-hidden="true">▣</span> Blog & Guides</a>
-          <a href="/about/"><span aria-hidden="true">ⓘ</span> About Us</a>
-          <a href="/contact/"><span aria-hidden="true">✉</span> Contact Us</a>
+          <span className="sidebar-label">YOUR WORKSPACE</span>
+          <a href="/" className={`primary-nav-link${pageKey === '/' ? " active" : ""}`} aria-current={pageKey === '/' ? "page" : undefined}><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span className="sidebar-text">Home</span></a>
+          <a href="/essay-word-counter/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg></span><span className="sidebar-text">Essay Counter</span></a>
+          <a href="/sentence-counter/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9M5 21h14"/></svg></span><span className="sidebar-text">Sentence Counter</span></a>
+          <a href="/character-counter/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19 10 5l6 14M6.5 14h7M15 9h5M17.5 6.5v5"/></svg></span><span className="sidebar-text">Character Counter</span></a>
+          <a href="/read-time-calculator/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span className="sidebar-text">Reading Time</span></a>
+          <span className="sidebar-label sidebar-label-more">EXPLORE COUNTZY</span>
+          <a href="/blog/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span className="sidebar-text">Blog & Guides</span></a>
+          <a href="/about/"><span className="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg></span><span className="sidebar-text">About Us</span></a>
+          <a href="/contact/"><span className="sidebar-icon" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span className="sidebar-text">Contact Us</span></a>
         </nav>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
