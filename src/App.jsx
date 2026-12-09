@@ -208,6 +208,7 @@ export default function App() {
   const [announce, setAnnounce] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuBtnRef = useRef(null)
+  const headerRef = useRef(null)
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
@@ -227,14 +228,16 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
 
-  // Mobile menu: close with Escape (and return focus to the button) or when the screen grows to desktop width.
+  // Mobile menu: close with Escape, outside click, or when returning to desktop width.
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
-    const onResize = () => { if (window.innerWidth > 1000) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 900) setMenuOpen(false) }
+    const onPointerDown = (e) => { if (!headerRef.current?.contains(e.target)) setMenuOpen(false) }
     document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('resize', onResize)
-    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointerDown); window.removeEventListener('resize', onResize) }
   }, [menuOpen])
 
   const flash = (m) => {
@@ -295,11 +298,14 @@ export default function App() {
   return (
     <div className="app">
       <a className="skip" href="#counter">Skip to the word counter</a>
-      <header className="nav soft-header">
+      <header ref={headerRef} className="nav soft-header">
         <a className="brand-placeholder" href="/" aria-label="Countzy home"><span className="brand-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="3.5" width="19" height="25" rx="5" stroke="currentColor" strokeWidth="1.8"/><path d="M10 11h9M10 16h9M10 21h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="m21 22 2.2 2.2L28 18" stroke="#14B8A6" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg><img src="/logo.png" alt="" onError={(event) => { event.currentTarget.style.display = "none" }} /></span><span>Countzy</span></a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <details className="header-tools-menu"><summary>Tools</summary><div className="header-tools-panel"><a href="/">Word Counter</a><a href="/essay-word-counter/">Essay Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/sentence-counter/">Sentence Counter</a><a href="/read-time-calculator/">Reading Time Calculator</a></div></details>
-          <a href="/blog/">Guides</a><a href="/about/">About</a>
+          <a href="/" aria-current={pageKey === '/' ? 'page' : undefined}>Word Counter</a>
+          <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
+          <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
+          <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
+          <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
           <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
@@ -311,8 +317,7 @@ export default function App() {
       <main>
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
           <div className="hero-copy">
-            <p className="eyebrow">{t.hero}</p>
-            <h1>{page?.h1 || t.hero}</h1>
+            <h1>{(page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="hero-keyphrase" key={index}>{part}</span> : part)}</h1>
             <p>{page?.intro || t.intro}</p>
             <div className="hero-pills" aria-label="Tool benefits">
               <span>Free</span><span>No signup</span><span>Private in your browser</span>
@@ -508,12 +513,8 @@ export default function App() {
                   <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
                   <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
-                  <Tile k="lines" value={n(s.lines)} label={t.lines} />
-                  <Tile k="spaces" value={n(s.spaces)} label={t.spaces} />
-                  <Tile k="capitals" value={n(s.capitalLetters)} label={t.caps} />
-                  <Tile k="smallletters" value={n(s.smallLetters)} label={t.small} />
+                  <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
                 </div>
-                <Tile k="reading" big value={formatReading(s.readingSeconds)} label={t.time} />
                 
 
               </aside>
