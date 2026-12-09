@@ -373,7 +373,7 @@ html[data-theme=dark] .actions .btn:disabled,html[data-theme=dark] .actions .btn
   .app > main > .hero.hero-top{padding:32px 8px 0!important;margin-bottom:24px!important}
   .dashboard-tool{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}
   .stats-column{height:auto!important}
-  .stats-grid{grid-template-rows:repeat(3,88px)!important;grid-auto-rows:88px!important;height:auto!important}
+  .stats-grid{grid-template-rows:repeat(3,96px)!important;grid-auto-rows:96px!important;height:auto!important}
 }
 @media(max-width:360px){
   .app > header.nav.soft-header{padding:0 10px!important}
@@ -431,8 +431,8 @@ html[data-theme=dark] .app>header.nav.soft-header .brand-placeholder{color:#E8EE
 .app > header.nav.soft-header .header-nav>a[aria-current=page]{font-weight:600!important}
 @media(max-width:900px){
   .dashboard-tool{align-items:start!important}
-  .stats-grid{height:auto!important;grid-template-rows:repeat(3,88px)!important;grid-auto-rows:88px!important}
-  .stats-grid>.tile{min-height:88px!important;height:88px!important}
+  .stats-grid{height:auto!important;grid-template-rows:repeat(3,96px)!important;grid-auto-rows:96px!important}
+  .stats-grid>.tile{min-height:96px!important;height:96px!important}
 }
 @media(max-width:640px){
   .app > main > .hero.hero-top{margin-bottom:24px!important;padding-bottom:0!important}
@@ -443,4 +443,16 @@ html[data-theme=dark] .app>header.nav.soft-header .brand-placeholder{color:#E8EE
   .stats-grid>.tile .ico{flex-basis:40px!important;width:40px!important;height:40px!important}
   .stats-grid>.tile strong{font-size:28px!important;font-weight:700!important}
   .stats-grid>.tile .lbl{font-size:14px!important}
+}
+
+@media(max-width:900px){
+  .stats-grid{grid-template-rows:repeat(3,96px)!important;grid-auto-rows:96px!important}
+  .stats-grid>.tile{min-height:96px!important;height:96px!important}
+  .app > header.nav.soft-header .header-nav.open>a{font-weight:500!important}
+  .app > header.nav.soft-header .header-nav.open>a[aria-current=page]{font-weight:600!important}
+}
+@media(max-width:640px){
+  .stats-grid{grid-template-rows:repeat(3,88px)!important;grid-auto-rows:88px!important}
+  .stats-grid>.tile{min-height:88px!important;height:88px!important}
+  .stats-grid>.tile .ico{width:40px!important;height:40px!important;flex-basis:40px!important}
 }
