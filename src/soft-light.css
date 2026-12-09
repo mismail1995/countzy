@@ -383,3 +383,7 @@ html[data-theme=dark] .actions .btn:disabled,html[data-theme=dark] .actions .btn
   .app > main > .hero.hero-top .hero-pills{gap:6px!important}
   .app > main > .hero.hero-top .hero-pills span{font-size:.69rem!important;padding:5px 8px!important}
 }
+
+
+/* The former fixed sidebar is gone, so keep the footer in the normal page flow. */
+@media(min-width:901px){.app>footer{width:100%!important;max-width:none!important;margin-left:0!important}}
