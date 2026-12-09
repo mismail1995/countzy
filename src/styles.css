@@ -2333,3 +2333,48 @@ footer a,.prose a{color:var(--cz-accent)!important}
     text-align: center !important;
   }
 }
+
+
+/* True two-axis centering for every sidebar menu label. */
+@media (min-width: 901px) {
+  .app > header.nav .site-nav a {
+    position: relative !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .app > header.nav .site-nav a .sidebar-icon {
+    position: absolute !important;
+    left: 9px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+  .app > header.nav .site-nav a .sidebar-text {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 35px !important;
+    text-align: center !important;
+  }
+}
+@media (max-width: 900px) {
+  .app > header.nav .site-nav.open a {
+    position: relative !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .app > header.nav .site-nav.open a .sidebar-icon {
+    position: absolute !important;
+    left: 9px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+  .app > header.nav .site-nav.open a .sidebar-text {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 35px !important;
+    text-align: center !important;
+  }
+}
