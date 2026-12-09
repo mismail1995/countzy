@@ -2394,3 +2394,43 @@ footer a,.prose a{color:var(--cz-accent)!important}
   .app>header.nav .sidebar-scroll-btn svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 }
 @media(max-width:900px){.app>header.nav .sidebar-scroll-btn{display:none!important}}
+
+
+
+/* Unified banner typography and alignment across Home and all tool pages. */
+.app>main>.hero.hero-top,
+.app>main>.hero.hero-top .hero-copy{
+  text-align:center!important;
+}
+.app>main>.hero.hero-top .hero-copy{
+  align-items:center!important;
+  justify-items:center!important;
+}
+.app>main>.hero.hero-top .hero-copy .eyebrow,
+.app>main>.hero.hero-top .hero-copy h1,
+.app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+  color:#172b49!important;
+  background:none!important;
+  -webkit-text-fill-color:#172b49!important;
+  background-clip:border-box!important;
+  text-align:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.app>main>.hero.hero-top .hero-copy h1{
+  width:100%!important;
+}
+.app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+  max-width:780px!important;
+}
+.app>main>.hero.hero-top .hero-pills{
+  justify-content:center!important;
+}
+[data-theme=dark] .app>main>.hero.hero-top .hero-copy .eyebrow,
+[data-theme=dark] .app>main>.hero.hero-top .hero-copy h1{
+  color:#f1f5fc!important;
+  -webkit-text-fill-color:#f1f5fc!important;
+}
+[data-theme=dark] .app>main>.hero.hero-top .hero-copy>p:not(.eyebrow){
+  color:#c2d0e2!important;
+}
