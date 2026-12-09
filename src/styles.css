@@ -1787,3 +1787,12 @@ textarea::placeholder{color:var(--placeholder)!important;}
 .corner-quick-panel a:hover,.corner-quick-panel a:focus-visible{background:var(--soft);color:#145fc8;outline:none}
 [data-theme=dark] .corner-quick-panel{background:#111f32;border-color:#30435d}
 @media(max-width:520px){.corner-quick-menu>summary{width:36px;height:36px;border-radius:10px;font-size:1.1rem}.corner-quick-panel{left:0;top:calc(100% + 8px)}}
+
+
+/* Consistent, visible return-to-home link on every inner page. */
+.back-home-link{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:10px 15px;border:1px solid #c9d9ef;border-radius:10px;background:#f2f7ff;color:#145fc8;font-size:.9rem;font-weight:750;text-decoration:none;transition:background .18s ease,transform .18s ease}
+.back-home-link:hover{background:#e3efff;transform:translateY(-1px)}
+.back-home-link:focus-visible{outline:3px solid #78aaff;outline-offset:3px}
+[data-theme=dark] .back-home-link{background:#1a2e49;border-color:#365477;color:#a9ceff}
+.app-back-home{margin:0 0 12px}
+@media(max-width:600px){.back-home-link{margin-bottom:12px;padding:9px 12px;font-size:.85rem}}
