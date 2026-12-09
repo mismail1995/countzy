@@ -147,7 +147,7 @@ for (const page of pages) {
   for (const [, href] of html.matchAll(/\bhref=["']([^"'#]+)["']/gi)) {
     if (/^(?:https?:|mailto:|tel:|javascript:|data:|\/\/)/i.test(href)) continue
     const pathname = href.split(/[?#]/)[0]
-    if (!pathname || pathname.startsWith('/api/')) continue
+    if (!pathname || pathname.startsWith('/api/') || pathname.endsWith('.css') || pathname.endsWith('.js')) continue
     const normalized = pathname.startsWith('/') ? pathname : '/' + pathname
     const route = normalized.endsWith('/') ? normalized : normalized + '/'
     if (!pageRoutes.has(route) && !pathname.startsWith('/src/') && !pathname.startsWith('/assets/') && !pathname.startsWith('/favicon')) {
@@ -205,18 +205,15 @@ if (existsSync(appSourcePath)) {
   if (!/<label\b[^>]*htmlFor=["']countzy-upload["']/.test(appSource) || !/<input\b[^>]*id=["']countzy-upload["']/.test(appSource)) {
     errors.push('src/App.jsx: file upload control must have a programmatically associated label')
   }
-  // Keep navigation labels and destinations honest and aligned with real pages.
-  if (!/<a href=["']\/blog\/["'][^>]*>[\s\S]*?Blog & Guides[\s\S]*?<\/a>/.test(appSource)) {
-    errors.push('src/App.jsx: Blog & Guides navigation link must open the published blog index')
+  // Check the redesigned horizontal header navigation and the existing footer contact link.
+  if (!/<a href=["']\/blog\/["'][^>]*>[\s\S]*?Guides[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: Guides navigation link must open the published blog index')
   }
-  if (!/<a href=["']\/about\/["'][^>]*>[\s\S]*?About Us[\s\S]*?<\/a>/.test(appSource)) {
-    errors.push('src/App.jsx: About Us navigation link must open the published About page')
+  if (!/<a href=["']\/about\/["'][^>]*>[\s\S]*?About[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: About navigation link must open the published About page')
   }
-  if (!/<a id=["']sidebar-contact-link["'] href=["']\/contact\/["'][^>]*>[\s\S]*?Contact Us[\s\S]*?<\/a>/.test(appSource)) {
-    errors.push('src/App.jsx: Contact Us navigation link must open the published Contact page and expose its scroll target')
-  }
-  if (!/getElementById\(['"]sidebar-contact-link['"]\)/.test(appSource)) {
-    errors.push('src/App.jsx: More menu shortcut must target the Contact Us navigation link')
+  if (!/<a href=["']\/contact\/["'][^>]*>[\s\S]*?Contact[\s\S]*?<\/a>/.test(appSource)) {
+    errors.push('src/App.jsx: footer must retain a Contact link to the published Contact page')
   }
   const appIds = new Set([...appSource.matchAll(/\bid\s*=\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]))
   const imageTags = [...appSource.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0])
