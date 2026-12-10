@@ -2849,16 +2849,16 @@ html[data-mood="matcha-mist"] {
   --clay-shadow-light: #fbfff8;
 }
 html[data-mood="velvet-night-clay"] {
-  --clay-bg: #242330;
-  --clay-surface: #2d2b3b;
-  --clay-inset: #22212e;
-  --clay-text: #f2edf7;
-  --clay-muted: #b4aabd;
-  --clay-accent: #b59bd5;
-  --clay-accent-soft: #40364f;
-  --clay-line: #464153;
-  --clay-shadow-dark: #1c1b27;
-  --clay-shadow-light: #393747;
+  --clay-bg: #1b212c;
+  --clay-surface: #252d3b;
+  --clay-inset: #161c26;
+  --clay-text: #eef2f7;
+  --clay-muted: #a9b4c4;
+  --clay-accent: #b8c8e2;
+  --clay-accent-soft: #303b4d;
+  --clay-line: #3b4657;
+  --clay-shadow-dark: #111720;
+  --clay-shadow-light: #303a4a;
 }
 html[data-mood] body,
 html[data-mood] .app {
