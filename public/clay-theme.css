@@ -222,7 +222,7 @@ html[data-mood] .inner-page-header + .wrap { margin-top:22px!important; }
 @media(max-width:390px) {
   html[data-mood] .inner-page-nav { width:calc(100% - 18px); gap:5px; }
   html[data-mood] .page-nav-actions,html[data-mood] .page-nav-right { gap:4px; }
-  html[data-mood] .page-back-button,html[data-mood] .page-home-link { padding:6px 7px; font-size:11px; }
+  html[data-mood] .page-home-link { padding:6px 7px; font-size:11px; }
   html[data-mood] .page-label { max-width:82px; }
 }
 
