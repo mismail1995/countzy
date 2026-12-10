@@ -358,7 +358,7 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   const download = () => saveDownload(text, 'countzy-text.txt', 'text/plain;charset=utf-8')
-  const downloadMarkdown = () => saveDownload('# Countzy Text\\n\\n' + text + '\\n', 'countzy-text.md', 'text/markdown;charset=utf-8')
+  const downloadMarkdown = () => saveDownload('# Countzy Text\n\n' + text + '\n', 'countzy-text.md', 'text/markdown;charset=utf-8')
   const copyStats = async () => {
     const summary = [
       'Countzy Writing Stats',
@@ -368,7 +368,7 @@ export default function App() {
       'Sentences: ' + s.sentences,
       'Paragraphs: ' + s.paragraphs,
       'Reading time: ' + formatReading(s.readingSeconds),
-    ].join('\\n')
+    ].join('\n')
     try { await navigator.clipboard.writeText(summary); flash('Writing stats copied') }
     catch { flash('Copy blocked by browser') }
   }
@@ -376,14 +376,14 @@ export default function App() {
 
   const cleanupText = (mode) => {
     let next = text
-    if (mode === 'spaces') next = next.replace(/[\\t\\u00a0 ]{2,}/g, ' ').replace(/^ +| +$/gm, '')
-    if (mode === 'empty-lines') next = next.replace(/\\n{3,}/g, '\\n\\n').trim()
-    if (mode === 'line-breaks') next = next.replace(/\\r\\n?/g, '\\n').replace(/([^\\n])\\n(?!\\n)/g, '$1 ')
+    if (mode === 'spaces') next = next.replace(/[\t\u00a0 ]{2,}/g, ' ').replace(/^ +| +$/gm, '')
+    if (mode === 'empty-lines') next = next.replace(/\n{3,}/g, '\n\n').trim()
+    if (mode === 'line-breaks') next = next.replace(/\r\n?/g, '\n').replace(/([^\n])\n(?!\n)/g, '$1 ')
     if (mode === 'quotes') next = next
       .replace(/[“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'")
-      .replace(/[\\u200B-\\u200D\\uFEFF\\u00AD]/g, '')
-      .replace(/\\u00A0/g, ' ')
-      .replace(/\\t/g, ' ')
+      .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/\t/g, ' ')
     if (next !== text) { changeEditorText(next); flash('Text cleanup applied') }
     else flash('No cleanup needed')
   }
@@ -394,7 +394,7 @@ export default function App() {
     area.setSelectionRange(issue.start, issue.end)
     const before = text.slice(0, issue.start)
     const lineHeight = Number.parseFloat(getComputedStyle(area).lineHeight) || 28
-    area.scrollTop = Math.max(0, (before.match(/\\n/g) || []).length * lineHeight - area.clientHeight / 2)
+    area.scrollTop = Math.max(0, (before.match(/\n/g) || []).length * lineHeight - area.clientHeight / 2)
   }
 
   const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
@@ -480,17 +480,17 @@ export default function App() {
 
   const writingIssues = useMemo(() => {
     const found = []
-    const add = (type, label, start, end, preview) => found.push({ type, label, start, end, preview: preview.replace(/\\s+/g, ' ').slice(0, 92) })
-    const passivePattern = /\\b(?:am|is|are|was|were|be|being|been)\\s+(?:(?:not|never)\\s+)?(?:\\w+ly\\s+)?(?:[\\p{L}]+ed|built|done|made|known|seen|taken|given|written|spoken|shown|sent|found|left|kept|held|paid|sold|told|bought|brought|caught|taught|thought|felt|heard|lost|won|grown|thrown|chosen|broken|frozen|driven|eaten|forgotten|forgot|risen|stolen)\\b/giu
+    const add = (type, label, start, end, preview) => found.push({ type, label, start, end, preview: preview.replace(/\s+/g, ' ').slice(0, 92) })
+    const passivePattern = /\b(?:am|is|are|was|were|be|being|been)\s+(?:(?:not|never)\s+)?(?:\w+ly\s+)?(?:[\p{L}]+ed|built|done|made|known|seen|taken|given|written|spoken|shown|sent|found|left|kept|held|paid|sold|told|bought|brought|caught|taught|thought|felt|heard|lost|won|grown|thrown|chosen|broken|frozen|driven|eaten|forgotten|forgot|risen|stolen)\b/giu
     for (const match of text.matchAll(passivePattern)) add('passive', 'Possible passive voice', match.index, match.index + match[0].length, match[0])
-    const adverbPattern = /\\b[\\p{L}]{3,}ly\\b/giu
+    const adverbPattern = /\b[\p{L}]{3,}ly\b/giu
     const exceptions = new Set(['family','friendly','lovely','lonely','likely','unlikely','only','early','daily','weekly','monthly','yearly','silly','ugly','lively','elderly','costly','holy'])
     for (const match of text.matchAll(adverbPattern)) {
       if (!exceptions.has(match[0].toLocaleLowerCase())) add('adverb', 'Possible adverb', match.index, match.index + match[0].length, match[0])
     }
-    const sentencePattern = /[^.!?؟۔\\n]+(?:[.!?؟۔]+|$)/gu
+    const sentencePattern = /[^.!?؟۔\n]+(?:[.!?؟۔]+|$)/gu
     for (const match of text.matchAll(sentencePattern)) {
-      const wordCount = (match[0].match(/[\\p{L}\\p{N}]+/gu) || []).length
+      const wordCount = (match[0].match(/[\p{L}\p{N}]+/gu) || []).length
       if (wordCount > 25) add('long', 'Long sentence (' + wordCount + ' words)', match.index, match.index + match[0].length, match[0].trim())
     }
     return found.sort((a, b) => a.start - b.start || a.end - b.end)
