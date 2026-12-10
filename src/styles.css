@@ -3266,3 +3266,79 @@ html[data-mood="velvet-night-clay"] .keyword-highlight-btn {
 @media (prefers-reduced-motion: reduce) {
   .limit-track > span { transition: none; }
 }
+
+
+/* CLAYSTUDIO PRO — WRITING STYLE, CLEANUP AND EXPORT */
+.smart-cleanup-panel,.multi-export-panel,.writing-issues {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 17px;
+  background: var(--clay-surface, #f4f7fc);
+  color: var(--clay-text, #263247);
+  box-shadow: 4px 4px 10px var(--clay-shadow-dark, #cbd5e2),
+              -4px -4px 10px var(--clay-shadow-light, #fff);
+}
+.smart-cleanup-panel h3,.multi-export-panel h3,.writing-issues h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.cleanup-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.cleanup-actions .editor-tool-btn { font-size: 11px; }
+.writing-issues ul { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.issue-highlight-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 11px;
+  background: var(--clay-inset, #e7edf5);
+  color: var(--clay-text, #263247);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.issue-highlight-btn:hover,.issue-highlight-btn:focus-visible {
+  outline: 2px solid var(--clay-accent, #7187d9);
+  outline-offset: 1px;
+}
+.issue-highlight-btn > span { display: grid; gap: 3px; min-width: 0; }
+.issue-highlight-btn b { font-size: 11px; }
+.issue-highlight-btn small { color: var(--clay-muted, #718096); font-size: 11px; overflow-wrap: anywhere; }
+.issue-highlight-btn em {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: var(--clay-surface, #f4f7fc);
+  color: var(--clay-accent, #7187d9);
+  font-size: 10px;
+  font-style: normal;
+}
+.print-export-sheet { display: none; }
+@media print {
+  @page { margin: 18mm; }
+  body { background: #fff !important; }
+  #root * { visibility: hidden !important; }
+  .print-export-sheet,.print-export-sheet * { visibility: visible !important; }
+  .print-export-sheet {
+    display: block !important;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    color: #111 !important;
+    background: #fff !important;
+    font: 12pt/1.55 Arial, sans-serif;
+  }
+  .print-export-sheet h1 { font-size: 18pt; }
+  .print-export-sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+  .print-export-sheet p { border-top: 1px solid #ccc; padding-top: 10px; font-size: 9pt; }
+}
+@media (max-width: 760px) {
+  .smart-cleanup-panel,.multi-export-panel,.writing-issues { padding: 12px; }
+  .cleanup-actions .editor-tool-btn { flex: 1 1 calc(50% - 7px); }
+}
