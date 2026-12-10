@@ -1278,3 +1278,181 @@ html[data-mood] .app > header.nav.soft-header .menu-btn{
   .app > header.nav.soft-header .theme-toggle,
   .app > header.nav.soft-header .menu-btn{transition:none!important}
 }
+
+
+/* ==========================================================
+   HERO + VELVET NIGHT CLAY POLISH
+   Scoped to the existing hero and the Velvet Night mood only.
+   Existing copy, markup, fonts, tools and application behavior stay intact.
+   ========================================================== */
+.app > main > .hero.hero-top{
+  position:relative!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:0!important;
+  margin:15px auto 13px!important;
+  padding:clamp(17px,2.1vw,25px) clamp(14px,2.5vw,28px)!important;
+  overflow:hidden!important;
+  border:1px solid var(--clay-line)!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--clay-surface) 96%,var(--clay-shadow-light) 4%),
+    var(--clay-surface) 58%,
+    color-mix(in srgb,var(--clay-inset) 34%,var(--clay-surface)))!important;
+  color:var(--clay-text)!important;
+  box-shadow:
+    9px 10px 22px color-mix(in srgb,var(--clay-shadow-dark) 68%,transparent),
+    -8px -8px 20px color-mix(in srgb,var(--clay-shadow-light) 76%,transparent),
+    inset 1px 1px 2px color-mix(in srgb,var(--clay-shadow-light) 72%,transparent)!important;
+  text-align:center!important;
+}
+.app > main > .hero.hero-top:before{
+  position:absolute!important;
+  inset:1px!important;
+  border:1px solid color-mix(in srgb,var(--clay-shadow-light) 58%,transparent)!important;
+  border-radius:24px!important;
+  background:linear-gradient(132deg,
+    color-mix(in srgb,var(--clay-shadow-light) 19%,transparent),
+    transparent 38%)!important;
+  content:""!important;
+  pointer-events:none!important;
+}
+.app > main > .hero.hero-top .hero-copy{
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  max-width:880px!important;
+  margin:0 auto!important;
+}
+.app > main > .hero.hero-top .hero-copy h1{
+  max-width:100%!important;
+  margin:0 auto 8px!important;
+  color:var(--clay-text)!important;
+  -webkit-text-fill-color:var(--clay-text)!important;
+  font-size:clamp(1.9rem,4.1vw,2.85rem)!important;
+  line-height:1.1!important;
+  letter-spacing:-.052em!important;
+  font-weight:850!important;
+}
+.app > main > .hero.hero-top .hero-copy h1 .hero-title-highlight,
+.app > main > .hero.hero-top .hero-copy h1 .gradient-or-blue{
+  color:var(--clay-accent)!important;
+  -webkit-text-fill-color:var(--clay-accent)!important;
+}
+.app > main > .hero.hero-top .hero-copy>p{
+  max-width:700px!important;
+  margin:0 auto!important;
+  color:var(--clay-muted)!important;
+  -webkit-text-fill-color:var(--clay-muted)!important;
+  font-size:clamp(.9rem,1.25vw,1rem)!important;
+  line-height:1.55!important;
+}
+.app > main > .hero.hero-top .hero-pills{
+  gap:7px!important;
+  margin:11px auto 0!important;
+}
+.app > main > .hero.hero-top .hero-pills span{
+  min-height:29px!important;
+  padding:5px 11px!important;
+  border:1px solid var(--clay-line)!important;
+  border-radius:999px!important;
+  background:var(--clay-surface)!important;
+  color:var(--clay-muted)!important;
+  box-shadow:
+    3px 3px 7px color-mix(in srgb,var(--clay-shadow-dark) 58%,transparent),
+    -3px -3px 7px color-mix(in srgb,var(--clay-shadow-light) 68%,transparent),
+    inset 1px 1px 1px color-mix(in srgb,var(--clay-shadow-light) 65%,transparent)!important;
+  font-size:.7rem!important;
+  font-weight:750!important;
+}
+.app > main > .hero.hero-top .hero-pills svg{
+  width:14px!important;
+  height:14px!important;
+  flex:0 0 14px!important;
+  fill:none!important;
+  stroke:var(--clay-accent)!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+html[data-mood="velvet-night-clay"]{
+  --clay-bg:#343442;
+  --clay-surface:#41404f;
+  --clay-inset:#353441;
+  --clay-text:#f5f1fa;
+  --clay-muted:#d0c9d9;
+  --clay-accent:#c7afe8;
+  --clay-accent-soft:#51485f;
+  --clay-line:#5a5668;
+  --clay-shadow-dark:#292834;
+  --clay-shadow-light:#504e5d;
+  --bg:#343442;
+  --surface:#41404f;
+  --surface-soft:#494756;
+  --border:#5a5668;
+  --text:#f5f1fa;
+  --muted:#d0c9d9;
+}
+html[data-mood="velvet-night-clay"] body,
+html[data-mood="velvet-night-clay"] .app{
+  background-color:var(--clay-bg)!important;
+  color:var(--clay-text)!important;
+}
+html[data-mood="velvet-night-clay"] body{
+  background:linear-gradient(145deg,#373644 0%,#343442 58%,#393746 100%)!important;
+}
+html[data-mood="velvet-night-clay"] .app{
+  background-image:
+    radial-gradient(circle at 10% 4%,rgba(205,190,230,.10),transparent 38%),
+    radial-gradient(circle at 92% 88%,rgba(174,145,210,.09),transparent 42%)!important;
+}
+html[data-mood="velvet-night-clay"] .app:before{
+  background:linear-gradient(135deg,#393846,#343442 52%,#3d3b49)!important;
+}
+html[data-mood="velvet-night-clay"] .app > main > .hero.hero-top{
+  background:linear-gradient(145deg,#494755 0%,#41404f 62%,#3c3b49 100%)!important;
+  border-color:#5d596b!important;
+  box-shadow:
+    9px 10px 22px rgba(25,24,34,.34),
+    -7px -7px 19px rgba(193,184,214,.075),
+    inset 1px 1px 2px rgba(226,218,241,.12)!important;
+}
+html[data-mood="velvet-night-clay"] .app > main > .hero.hero-top:before{
+  border-color:rgba(226,218,241,.12)!important;
+  background:linear-gradient(132deg,rgba(231,222,246,.10),transparent 40%)!important;
+}
+html[data-mood="velvet-night-clay"] .app > main > .hero.hero-top .hero-pills span{
+  background:#494755!important;
+  border-color:#625d70!important;
+  color:#e0d9e9!important;
+  box-shadow:
+    3px 3px 7px rgba(25,24,34,.27),
+    -3px -3px 7px rgba(193,184,214,.065),
+    inset 1px 1px 1px rgba(226,218,241,.09)!important;
+}
+@media(max-width:640px){
+  .app > main > .hero.hero-top{
+    margin:11px auto 11px!important;
+    padding:16px 13px!important;
+    border-radius:20px!important;
+  }
+  .app > main > .hero.hero-top:before{border-radius:19px!important}
+  .app > main > .hero.hero-top .hero-copy h1{
+    font-size:clamp(1.65rem,7vw,2.15rem)!important;
+    line-height:1.12!important;
+  }
+  .app > main > .hero.hero-top .hero-copy>p{
+    font-size:.88rem!important;
+    line-height:1.5!important;
+  }
+  .app > main > .hero.hero-top .hero-pills{gap:6px!important;margin-top:10px!important}
+  .app > main > .hero.hero-top .hero-pills span{
+    min-height:27px!important;
+    padding:4px 9px!important;
+    font-size:.64rem!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .app > main > .hero.hero-top,
+  .app > main > .hero.hero-top .hero-pills span{transition:none!important}
+}
