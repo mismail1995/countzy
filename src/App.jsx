@@ -119,7 +119,9 @@ function reconstructPdfPageText(items, pageWidth) {
     for (const cell of [...cells].sort((a, b) => a.x - b.x)) {
       const gap = previousRight === null ? 0 : cell.x - previousRight
       const line = columns.length > 0
-      if (!columns.length || (line && gap > 26)) {
+      if (!columns.length) {
+        columns.push(cell.text.trim())
+      } else if (line && gap > 26) {
         columns.push(cell.text.trim())
       } else {
         const separator = gap > 2 ? ' ' : ''
