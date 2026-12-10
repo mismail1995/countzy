@@ -2487,3 +2487,41 @@ footer a,.prose a{color:var(--cz-accent)!important}
     font-weight: 850 !important;
   }
 }
+
+
+/* Structured table preview for PDF uploads */
+.pdf-table-preview {
+  margin: 18px 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border, #dbe2ea);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  color: var(--text, #172033);
+}
+.pdf-table-preview h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.pdf-table-scroll {
+  overflow-x: auto;
+  margin: 0 0 14px;
+}
+.pdf-table-scroll:last-child { margin-bottom: 0; }
+.pdf-table-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 360px;
+  text-align: left;
+}
+.pdf-table-preview th,
+.pdf-table-preview td {
+  padding: 9px 11px;
+  border: 1px solid var(--border, #dbe2ea);
+  vertical-align: top;
+  white-space: pre-wrap;
+}
+.pdf-table-preview th {
+  font-weight: 700;
+  background: var(--surface, #f3f6fa);
+}
