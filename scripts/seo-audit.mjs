@@ -181,14 +181,15 @@ if (existsSync(appSourcePath)) {
   const storageSources = [
     { label: 'src/App.jsx', source: appSource },
     { label: 'index.html', source: readFileSync(resolve('index.html'), 'utf8') },
+    { label: 'public/clay-theme.js', source: readFileSync(resolve('public/clay-theme.js'), 'utf8') },
   ]
   for (const item of storageSources) {
     if (/\bsessionStorage\b/.test(item.source)) {
       errors.push(item.label + ': sessionStorage is not documented and must not be used for user content')
     }
     for (const [, method, key] of item.source.matchAll(/\blocalStorage\.(getItem|setItem)\(\s*['"]([^'"]+)['"]/g)) {
-      if (key !== 'countzy-theme') {
-        errors.push(item.label + ': localStorage may only store the documented theme preference; found key ' + key)
+      if (!['countzy-theme', 'countzy-mood'].includes(key)) {
+        errors.push(item.label + ': localStorage may only store the documented theme or mood preference; found key ' + key)
       }
     }
   }
