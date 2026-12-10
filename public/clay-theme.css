@@ -159,3 +159,69 @@ html[data-mood] .countzy-feedback-error { color:#a85e55!important; }
 html[data-mood] .countzy-feedback-privacy,html[data-mood] .countzy-feedback-config,
 html[data-mood] .countzy-feedback-count { color:var(--clay-muted)!important; }
 html[data-mood] .site-footer-v2-private { background:var(--clay-raised)!important;color:var(--clay-muted)!important;border-color:var(--clay-line)!important; }
+
+
+/* Shared ClayStudio Pro navigation for all five information pages. */
+html[data-mood] .inner-page-header {
+  position:relative; z-index:5; width:100%;
+  background:var(--clay-surface)!important;
+  border-bottom:1px solid var(--clay-line)!important;
+  box-shadow:0 6px 20px var(--clay-shadow)!important;
+}
+html[data-mood] .inner-page-nav {
+  width:min(calc(100% - 40px),1120px); margin:0 auto;
+  min-width:0; padding:14px 0; display:flex; align-items:center;
+  justify-content:space-between; gap:16px;
+}
+html[data-mood] .page-nav-actions,html[data-mood] .page-nav-right {
+  display:flex; align-items:center; min-width:0; gap:10px;
+}
+html[data-mood] .page-nav-right { justify-content:flex-end; }
+html[data-mood] .page-back-button,html[data-mood] .page-home-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:42px; margin:0; padding:7px 13px;
+  border:1px solid var(--clay-line)!important; border-radius:999px;
+  background:var(--clay-raised)!important; color:var(--clay-text)!important;
+  box-shadow:4px 4px 10px var(--clay-shadow),-3px -3px 9px color-mix(in srgb,var(--clay-surface) 75%,#f6f8fa 25%)!important;
+  font:700 13px/1.2 "Manrope","DM Sans",system-ui,sans-serif;
+  text-decoration:none!important; cursor:pointer; white-space:nowrap;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+html[data-mood] .page-back-button:hover,html[data-mood] .page-home-link:hover {
+  transform:translateY(-1px); box-shadow:5px 5px 12px var(--clay-shadow)!important;
+}
+html[data-mood] .page-nav-icon {
+  display:block; width:19px; height:19px; flex:0 0 19px;
+  fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+html[data-mood] .page-label {
+  color:var(--clay-text)!important; font:800 16px/1.25 "Manrope","DM Sans",sans-serif;
+  white-space:nowrap;
+}
+html[data-mood] .page-guides-link {
+  color:var(--clay-text)!important; font-weight:700; text-decoration:none;
+  padding:8px 10px; border-radius:999px; background:var(--clay-accent-soft);
+}
+html[data-mood] .page-theme-toggle {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:42px; height:42px; min-width:42px; padding:9px;
+  border-radius:50%; cursor:pointer;
+}
+html[data-mood] .page-theme-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+html[data-mood] .inner-page-header + .wrap { margin-top:22px!important; }
+@media(max-width:700px) {
+  html[data-mood] .inner-page-nav { width:calc(100% - 24px); padding:11px 0; gap:8px; }
+  html[data-mood] .page-nav-actions,html[data-mood] .page-nav-right { gap:6px; }
+  html[data-mood] .page-back-button,html[data-mood] .page-home-link { min-height:39px; padding:6px 9px; gap:5px; font-size:12px; }
+  html[data-mood] .page-nav-icon { width:16px; height:16px; flex-basis:16px; }
+  html[data-mood] .page-label { font-size:13px; white-space:normal; text-align:right; }
+  html[data-mood] .page-guides-link { display:none; }
+  html[data-mood] .page-theme-toggle { width:38px; height:38px; min-width:38px; padding:8px; }
+}
+@media(max-width:390px) {
+  html[data-mood] .inner-page-nav { width:calc(100% - 18px); gap:5px; }
+  html[data-mood] .page-nav-actions,html[data-mood] .page-nav-right { gap:4px; }
+  html[data-mood] .page-back-button,html[data-mood] .page-home-link { padding:6px 7px; font-size:11px; }
+  html[data-mood] .page-label { max-width:82px; }
+}
