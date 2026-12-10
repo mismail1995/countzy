@@ -110,22 +110,37 @@ function reconstructPdfPageText(items, pageWidth) {
   }
   rows.sort((a, b) => b.y - a.y)
 
+  // Turn positioned text fragments into visual columns. A clear horizontal
+  // gap becomes a column boundary, so labels, values and fee-table cells
+  // remain separate instead of being flattened into one long sentence.
   const renderLine = (cells) => {
-    let line = ''
+    const columns = []
     let previousRight = null
-    for (const cell of cells.sort((a, b) => a.x - b.x)) {
+    for (const cell of [...cells].sort((a, b) => a.x - b.x)) {
       const gap = previousRight === null ? 0 : cell.x - previousRight
-      if (line && gap > 26) line += '\t'
-      else if (line && gap > 2) line += ' '
-      line += cell.text
+      if (!columns.length || gap > 9) {
+        columns.push(cell.text.trim())
+      } else {
+        const separator = gap > 2 ? ' ' : ''
+        columns[columns.length - 1] = (columns[columns.length - 1] + separator + cell.text).trim()
+      }
       previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
     }
-    return line.trimEnd()
+
+    const cleanColumns = columns.map((value) => value.replace(/\\s+/g, ' ').trim()).filter(Boolean)
+    if (!cleanColumns.length) return ''
+    if (cleanColumns.length === 1) return cleanColumns[0]
+
+    const tableLine = `| ${cleanColumns.join(' | ')} |`
+    const header = cleanColumns.map((value) => value.toLocaleLowerCase()).join('|')
+    if (header === 'no|fee items|amount') {
+      return tableLine + '\n| --- | --- | --- |'
+    }
+    return tableLine
   }
 
-  // Find the real divider between repeated side-by-side copies. Some forms
-  // have a notes/instructions column on the far left, so pageWidth / 2 is
-  // not necessarily the boundary between the two duplicated documents.
+  // Detect the divider between repeated side-by-side copies using repeated
+  // text at matching positions, rather than assuming the page is split at 50%.
   const width = Number(pageWidth)
   const boundaryCandidates = []
   if (Number.isFinite(width) && width > 0) {
@@ -133,11 +148,11 @@ function reconstructPdfPageText(items, pageWidth) {
       const cells = [...row.items].sort((a, b) => a.x - b.x)
       for (let i = 0; i < cells.length; i += 1) {
         const first = cells[i]
-        const normalized = first.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+        const normalized = first.text.replace(/\\s+/g, ' ').trim().toLocaleLowerCase()
         if (!normalized) continue
         for (let j = i + 1; j < cells.length; j += 1) {
           const second = cells[j]
-          const secondText = second.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+          const secondText = second.text.replace(/\\s+/g, ' ').trim().toLocaleLowerCase()
           if (secondText !== normalized) continue
           const separation = second.x - (first.x + first.width)
           if (separation < 4 || second.x - first.x < width * 0.18) continue
@@ -147,6 +162,7 @@ function reconstructPdfPageText(items, pageWidth) {
       }
     }
   }
+
   boundaryCandidates.sort((a, b) => a - b)
   const boundary = boundaryCandidates.length
     ? boundaryCandidates[Math.floor(boundaryCandidates.length / 2)]
@@ -156,9 +172,10 @@ function reconstructPdfPageText(items, pageWidth) {
     right: row.items.filter((item) => item.x + item.width / 2 >= boundary),
   }))
   const pairedRowCount = splitRows.filter((row) => row.left.length && row.right.length).length
+
   if (boundary !== null && boundaryCandidates.length >= 3 && pairedRowCount >= 3) {
-    const leftText = splitRows.map((row) => renderLine([...row.left])).filter(Boolean).join('\n')
-    const rightText = splitRows.map((row) => renderLine([...row.right])).filter(Boolean).join('\n')
+    const leftText = splitRows.map((row) => renderLine(row.left)).filter(Boolean).join('\n')
+    const rightText = splitRows.map((row) => renderLine(row.right)).filter(Boolean).join('\n')
     return [leftText, rightText].filter(Boolean).join('\n\n').trim()
   }
 
