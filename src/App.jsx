@@ -127,7 +127,7 @@ function reconstructPdfPageText(items, pageWidth) {
       previousRight = Math.max(previousRight ?? cell.x, cell.x + cell.width)
     }
 
-    const cleanColumns = columns.map((value) => value.replace(/\\s+/g, ' ').trim()).filter(Boolean)
+    const cleanColumns = columns.map((value) => value.replace(/\s+/g, ' ').trim()).filter(Boolean)
     if (!cleanColumns.length) return ''
     if (cleanColumns.length === 1) return cleanColumns[0]
 
@@ -148,11 +148,11 @@ function reconstructPdfPageText(items, pageWidth) {
       const cells = [...row.items].sort((a, b) => a.x - b.x)
       for (let i = 0; i < cells.length; i += 1) {
         const first = cells[i]
-        const normalized = first.text.replace(/\\s+/g, ' ').trim().toLocaleLowerCase()
+        const normalized = first.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
         if (!normalized) continue
         for (let j = i + 1; j < cells.length; j += 1) {
           const second = cells[j]
-          const secondText = second.text.replace(/\\s+/g, ' ').trim().toLocaleLowerCase()
+          const secondText = second.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
           if (secondText !== normalized) continue
           const separation = second.x - (first.x + first.width)
           if (separation < 4 || second.x - first.x < width * 0.18) continue
