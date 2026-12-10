@@ -115,3 +115,14 @@ html[data-mood="velvet-night-clay"] .button { color:#eef2f7!important; }
 @media(max-width:700px) {
  html[data-mood] .dashboard-card,html[data-mood] .wrap,html[data-mood] .article { border-radius:18px!important; }
 }
+
+/* Compact visible mood name beside the existing theme control. */
+html[data-mood] .mood-label {
+  display:inline-flex;align-items:center;justify-content:center;max-width:132px;
+  padding:6px 10px;border:1px solid var(--clay-line);border-radius:999px;
+  background:var(--clay-raised);color:var(--clay-text);font-size:.68rem;
+  font-weight:800;line-height:1.2;white-space:nowrap;
+}
+html[data-mood] .nav-tools { gap:9px; }
+html[data-mood] .page-theme-toggle { flex:0 0 auto;width:auto;min-width:40px;padding:0 10px; }
+@media(max-width:520px){html[data-mood] .mood-label{max-width:100px;padding:5px 7px;font-size:.6rem}}
