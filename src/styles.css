@@ -2550,3 +2550,29 @@ footer a,.prose a{color:var(--cz-accent)!important}
 .footer-bottom a:hover{color:#fff}
 @media(max-width:700px){.footer-main{grid-template-columns:1fr 1fr;gap:30px 22px}.footer-brand-block{grid-column:1/-1}.site-footer{padding:40px 20px 18px!important}}
 @media(max-width:420px){.footer-main{grid-template-columns:1fr 1fr;gap:24px 14px}.site-footer .footer-links a{font-size:11px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:10px}}
+
+
+/* Countzy clean multi-column footer */
+.site-footer-v2{width:100%;max-width:none;margin:0;padding:0;background:#F1F6FF;border-top:1px solid #DCE6F5;color:#0F2A52;text-align:left;font-family:inherit;box-sizing:border-box}
+.site-footer-v2 *{box-sizing:border-box;font-family:inherit}
+.site-footer-v2-inner{max-width:1168px;margin:0 auto;padding:56px 24px 24px}
+.site-footer-v2-grid{display:grid;grid-template-columns:1.35fr 1fr .8fr .8fr;gap:36px;padding-bottom:38px}
+.site-footer-v2-logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink,#183052);text-decoration:none;font-size:24px;font-weight:850;letter-spacing:-.04em}
+.site-footer-v2-brand p{max-width:280px;margin:14px 0 0;color:#5B6F8F;font-size:14px;line-height:1.75}
+.site-footer-v2-column h2{margin:2px 0 14px;color:#0F2A52;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.site-footer-v2-column nav{display:grid;justify-items:start;gap:0}
+.site-footer-v2-column a{display:inline-block;padding:2px 0;color:#5B6F8F;font-size:15px;line-height:2;text-decoration:none;transition:color .15s}
+.site-footer-v2-column a:hover{color:#2563EB;text-decoration:underline}
+.site-footer-v2-column a:focus-visible,.site-footer-v2-logo:focus-visible{outline:3px solid #2563EB;outline-offset:4px;border-radius:3px}
+.site-footer-v2-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:20px;border-top:1px solid #DCE6F5;color:#71839d;font-size:14px}
+.site-footer-v2-private{display:inline-flex;align-items:center;gap:8px}
+.site-footer-v2-private svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .site-footer-v2{background:#0D162B;border-top-color:#1F2E4D;color:#E8EEFB}
+[data-theme=dark] .site-footer-v2-logo,[data-theme=dark] .site-footer-v2-column h2{color:#E8EEFB}
+[data-theme=dark] .site-footer-v2-brand p,[data-theme=dark] .site-footer-v2-column a,[data-theme=dark] .site-footer-v2-bottom{color:#9EADC6}
+[data-theme=dark] .site-footer-v2-bottom{border-top-color:#1F2E4D}
+[data-theme=dark] .site-footer-v2-column a:hover{color:#7EAEFF}
+@media(min-width:901px){.site-footer-v2-grid{grid-template-columns:1.35fr 1fr .8fr .8fr}}
+@media(min-width:640px) and (max-width:900px){.site-footer-v2-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.site-footer-v2-brand{grid-column:1/-1}}
+@media(min-width:480px) and (max-width:639px){.site-footer-v2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.site-footer-v2-brand{grid-column:1/-1}}
+@media(max-width:479px){.site-footer-v2-inner{padding:40px 20px 20px}.site-footer-v2-grid{grid-template-columns:1fr;gap:24px}.site-footer-v2-brand{grid-column:auto}.site-footer-v2-bottom{flex-direction:column;justify-content:center;text-align:center;gap:9px}}
