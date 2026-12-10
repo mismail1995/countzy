@@ -252,6 +252,11 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://countzy.mismailfgei2015.workers.dev${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
+  const [undoStack, setUndoStack] = useState([])
+  const [redoStack, setRedoStack] = useState([])
+  const [findOpen, setFindOpen] = useState(false)
+  const [findText, setFindText] = useState('')
+  const [replaceText, setReplaceText] = useState('')
   const [pdfTables, setPdfTables] = useState([])
   const t = DICT.en
   const x = EXTRA.en
@@ -300,12 +305,50 @@ export default function App() {
     setMsg(m)
     toastTimer.current = setTimeout(() => setMsg(''), 2000)
   }
+  const changeEditorText = (nextText) => {
+    if (nextText === text) return
+    setUndoStack((stack) => [...stack.slice(-99), text])
+    setRedoStack([])
+    setText(nextText)
+    setPdfTables(extractMarkdownTables(nextText))
+  }
+  const undo = () => {
+    if (!undoStack.length) return
+    const previous = undoStack[undoStack.length - 1]
+    setRedoStack((stack) => [...stack, text])
+    setUndoStack((stack) => stack.slice(0, -1))
+    setText(previous)
+    setPdfTables(extractMarkdownTables(previous))
+  }
+  const redo = () => {
+    if (!redoStack.length) return
+    const next = redoStack[redoStack.length - 1]
+    setUndoStack((stack) => [...stack, text])
+    setRedoStack((stack) => stack.slice(0, -1))
+    setText(next)
+    setPdfTables(extractMarkdownTables(next))
+  }
+  const applyCase = (mode) => {
+    let next = text
+    if (mode === 'upper') next = text.toLocaleUpperCase()
+    if (mode === 'lower') next = text.toLocaleLowerCase()
+    if (mode === 'title') next = toTitleCase(text)
+    if (mode === 'sentence') next = text.toLocaleLowerCase().replace(/(^|[.!?؟۔]+\\s*)(\\p{L})/gu, (_match, prefix, letter) => prefix + letter.toLocaleUpperCase())
+    changeEditorText(next)
+  }
+  const replaceAll = () => {
+    if (!findText) { flash('Enter text to find'); return }
+    const next = text.split(findText).join(replaceText)
+    if (next === text) { flash('No matches found'); return }
+    changeEditorText(next)
+    flash('All matches replaced')
+  }
   const copy = async () => { try { await navigator.clipboard.writeText(text); flash('Copied') } catch { flash('Copy blocked by browser') } }
   const paste = async () => {
     try { setText(await navigator.clipboard.readText()); flash('Pasted') }
     catch { areaRef.current?.focus(); flash('Press Ctrl+V or Cmd+V to paste') }
   }
-  const clear = () => { setText(''); setPdfTables([]); areaRef.current?.focus() }
+  const clear = () => { changeEditorText(''); setPdfTables([]); areaRef.current?.focus() }
   const download = () => {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
     const a = Object.assign(document.createElement('a'), { href: url, download: 'countzy-text.txt' })
@@ -518,7 +561,7 @@ export default function App() {
                           throw new Error('No readable text found. This may be a scanned or image-only document.')
                         }
 
-                        setText(extractedText)
+                        changeEditorText(extractedText)
                         setPdfTables(isPdf ? extractMarkdownTables(extractedText) : [])
                         flash('File text extracted successfully')
                       } catch (error) {
@@ -542,9 +585,30 @@ export default function App() {
                   />
                   <button type="button" className="btn copy-btn" onClick={copy} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>{t.copy}</button>
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/></svg>{t.clear}</button>
-                  <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>{t.download}</button>
+                  <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Export TXT</button>
                 </div>
-                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => { setText(e.target.value); setPdfTables(extractMarkdownTables(e.target.value)) }} placeholder={t.placeholder} spellCheck="true" />
+                <div className="editor-toolbar" role="toolbar" aria-label="Text editing toolbar">
+                  <div className="editor-history">
+                    <button type="button" className="editor-tool-btn" onClick={undo} disabled={!undoStack.length} aria-label="Undo" title="Undo (Ctrl+Z)">↶ <span>Undo</span></button>
+                    <button type="button" className="editor-tool-btn" onClick={redo} disabled={!redoStack.length} aria-label="Redo" title="Redo (Ctrl+Y)">↷ <span>Redo</span></button>
+                  </div>
+                  <div className="editor-case-tools" aria-label="Case converters">
+                    <button type="button" className="editor-tool-btn" onClick={() => applyCase('upper')}>UPPER</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => applyCase('lower')}>lower</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => applyCase('title')}>Title Case</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => applyCase('sentence')}>Sentence</button>
+                  </div>
+                  <button type="button" className="editor-tool-btn find-toggle" onClick={() => setFindOpen((open) => !open)} aria-expanded={findOpen}>Find &amp; Replace</button>
+                </div>
+                {findOpen && <div className="find-replace-panel">
+                  <label>Find <input value={findText} onChange={(e) => setFindText(e.target.value)} placeholder="Text to find" /></label>
+                  <label>Replace with <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replacement text" /></label>
+                  <button type="button" className="btn copy-btn" onClick={replaceAll} disabled={!findText}>Replace All</button>
+                </div>}
+                <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
+                  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
+                  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
+                }} placeholder={t.placeholder} spellCheck="true" />
                 {pdfTables.length > 0 && <section className="pdf-table-preview" aria-label="Detected PDF tables">
                   <h3>Detected tables</h3>
                   {pdfTables.map((table, tableIndex) => <div className="pdf-table-scroll" key={tableIndex}>
