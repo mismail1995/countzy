@@ -381,7 +381,7 @@ export default function App() {
     if (!text.trim()) return { score: null, grade: 'Add text to calculate' }
     if (s.detectedLanguage !== 'en') return { score: null, grade: 'English text only' }
     const words = text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []
-    const sentenceCount = Math.max(1, (text.match(/[.!?]+(?=\\s|$)/g) || []).length || (words.length ? 1 : 0))
+    const sentenceCount = Math.max(1, (text.match(/[.!?]+(?=\s|$)/g) || []).length || (words.length ? 1 : 0))
     const syllables = words.reduce((total, word) => {
       const normalized = word.toLowerCase().replace(/[^a-z]/g, '')
       if (!normalized) return total
@@ -413,7 +413,7 @@ export default function App() {
           start: part.index,
           end: part.index + part.segment.length,
         }))
-      : [...text.matchAll(/[\\p{L}\\p{N}]+/gu)].map((match) => ({
+      : [...text.matchAll(/[\p{L}\p{N}]+/gu)].map((match) => ({
           word: match[0].toLocaleLowerCase(),
           start: match.index,
           end: match.index + match[0].length,
@@ -423,7 +423,7 @@ export default function App() {
     for (let size = 1; size <= 3; size += 1) {
       for (let i = 0; i <= tokens.length - size; i += 1) {
         const parts = tokens.slice(i, i + size)
-        if (parts.slice(1).some((part, offset) => !/^\\s*$/u.test(text.slice(parts[offset].end, part.start)))) continue
+        if (parts.slice(1).some((part, offset) => !/^\s*$/u.test(text.slice(parts[offset].end, part.start)))) continue
         const phrase = parts.map((part) => part.word).join(' ')
         if (size === 1 && s.detectedLanguage === 'en' && stopWords.has(phrase)) continue
         if (size > 1 && s.detectedLanguage === 'en' && (stopWords.has(parts[0].word) || stopWords.has(parts[parts.length - 1].word))) continue
@@ -452,7 +452,7 @@ export default function App() {
     area.setSelectionRange(start, start + phrase.length)
     const before = text.slice(0, start)
     const lineHeight = Number.parseFloat(getComputedStyle(area).lineHeight) || 28
-    area.scrollTop = Math.max(0, (before.match(/\\n/g) || []).length * lineHeight - area.clientHeight / 2)
+    area.scrollTop = Math.max(0, (before.match(/\n/g) || []).length * lineHeight - area.clientHeight / 2)
   }
 
   const characterLimits = [
@@ -752,7 +752,7 @@ export default function App() {
                       const over = count > item.limit
                       return <div className="limit-row" key={item.label}>
                         <div className="limit-heading"><strong>{item.label}</strong><span>{n(count)} / {n(item.limit)}</span></div>
-                        <div className="limit-track" role="progressbar" aria-label={item.label + ' character usage'} aria-valuemin="0" aria-valuemax={item.limit} aria-valuenow={count}>
+                        <div className="limit-track" role="progressbar" aria-label={item.label + ' character usage'} aria-valuemin="0" aria-valuemax={item.limit} aria-valuenow={Math.min(item.limit, count)}>
                           <span className={over ? 'over-limit' : ''} style={{ width: percent + '%' }} />
                         </div>
                         <small>{over ? 'Over recommended limit by ' + n(count - item.limit) + ' characters' : item.note}</small>
