@@ -2967,3 +2967,193 @@ html[data-mood="velvet-night-clay"] .site-footer-v2-column a,
 html[data-mood="velvet-night-clay"] .site-footer-v2-bottom {
   color: var(--clay-muted) !important;
 }
+
+
+/* ==========================================================================
+   CLAYSTUDIO PRO — EDITOR WELL, EDITORIAL TOOLBAR & LIVE STATS
+   Visual-only treatment for the existing Countzy editor and stat components.
+   ========================================================================== */
+.dashboard-card {
+  border-radius: 30px !important;
+  padding: clamp(16px, 2.4vw, 30px) !important;
+}
+.dashboard-tool {
+  gap: clamp(18px, 2.2vw, 28px);
+}
+.editor-column {
+  min-width: 0;
+}
+.editor-column .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 10px;
+  margin: 0 0 12px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 18px;
+  background: var(--clay-inset, #e7edf5);
+  box-shadow: inset 4px 4px 9px var(--clay-shadow-dark, #cbd5e2),
+              inset -4px -4px 9px var(--clay-shadow-light, #fff);
+}
+.editor-history,
+.editor-case-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.editor-history {
+  padding-right: 9px;
+  border-right: 1px solid var(--clay-line, #dce5f0);
+}
+.editor-tool-btn {
+  min-height: 35px;
+  padding: 7px 11px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 11px;
+  background: var(--clay-surface, #f4f7fc);
+  color: var(--clay-text, #263247);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 3px 3px 7px var(--clay-shadow-dark, #cbd5e2),
+              -3px -3px 7px var(--clay-shadow-light, #fff);
+  transition: transform .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.editor-tool-btn:hover:not(:disabled) {
+  color: var(--clay-accent, #7187d9);
+  transform: translateY(-1px);
+}
+.editor-tool-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 3px 3px 6px var(--clay-shadow-dark, #cbd5e2),
+              inset -3px -3px 6px var(--clay-shadow-light, #fff);
+}
+.editor-tool-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+.find-toggle {
+  margin-left: auto;
+  color: var(--clay-accent, #7187d9);
+}
+.find-replace-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 14px;
+  margin: 0 0 12px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 17px;
+  background: var(--clay-surface, #f4f7fc);
+  box-shadow: 5px 5px 12px var(--clay-shadow-dark, #cbd5e2),
+              -5px -5px 12px var(--clay-shadow-light, #fff);
+}
+.find-replace-panel label {
+  display: grid;
+  gap: 5px;
+  color: var(--clay-muted, #718096);
+  font-size: 11px;
+  font-weight: 750;
+}
+.find-replace-panel input {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 11px;
+  border: 1px solid var(--clay-line, #dce5f0);
+  border-radius: 10px;
+  outline: none;
+  background: var(--clay-inset, #e7edf5);
+  color: var(--clay-text, #263247);
+  box-shadow: inset 3px 3px 6px var(--clay-shadow-dark, #cbd5e2),
+              inset -3px -3px 6px var(--clay-shadow-light, #fff);
+}
+.find-replace-panel input:focus {
+  border-color: var(--clay-accent, #7187d9);
+}
+.editor-column textarea#text {
+  display: block;
+  width: 100%;
+  min-height: clamp(300px, 38vw, 520px);
+  padding: clamp(18px, 2.5vw, 27px);
+  border: 1px solid var(--clay-line, #dce5f0) !important;
+  border-radius: 24px !important;
+  background: var(--clay-inset, #e7edf5) !important;
+  color: var(--clay-text, #263247) !important;
+  font: inherit;
+  line-height: 1.8;
+  resize: vertical;
+  box-shadow: inset 8px 8px 17px var(--clay-shadow-dark, #cbd5e2),
+              inset -8px -8px 17px var(--clay-shadow-light, #fff) !important;
+}
+.editor-column textarea#text:focus {
+  outline: none;
+  border-color: var(--clay-accent, #7187d9) !important;
+  box-shadow: inset 6px 6px 13px var(--clay-shadow-dark, #cbd5e2),
+              inset -6px -6px 13px var(--clay-shadow-light, #fff),
+              0 0 0 3px color-mix(in srgb, var(--clay-accent, #7187d9) 17%, transparent) !important;
+}
+.stats-column {
+  min-width: 0;
+}
+.stats-column .stats-grid {
+  gap: 13px;
+}
+.stats-column .tile {
+  min-height: 105px;
+  padding: 15px 13px;
+  border: 1px solid var(--clay-line, #dce5f0) !important;
+  border-radius: 20px !important;
+  background: var(--clay-surface, #f4f7fc) !important;
+  box-shadow: 6px 6px 13px var(--clay-shadow-dark, #cbd5e2),
+              -6px -6px 13px var(--clay-shadow-light, #fff),
+              inset 1px 1px 2px color-mix(in srgb, var(--clay-shadow-light, #fff) 70%, transparent) !important;
+}
+.stats-column .tile .ico {
+  border-radius: 13px;
+  background: var(--clay-accent-soft, #e2e8fb);
+  color: var(--clay-accent, #7187d9);
+  box-shadow: inset 2px 2px 4px color-mix(in srgb, var(--clay-shadow-dark, #cbd5e2) 65%, transparent),
+              inset -2px -2px 4px var(--clay-shadow-light, #fff);
+}
+.stats-column .tile strong {
+  color: var(--clay-text, #263247);
+  font-variant-numeric: tabular-nums;
+}
+.stats-column .tile .lbl {
+  color: var(--clay-muted, #718096);
+}
+html[data-mood="velvet-night-clay"] .editor-toolbar,
+html[data-mood="velvet-night-clay"] .find-replace-panel {
+  background: var(--clay-inset) !important;
+}
+html[data-mood="velvet-night-clay"] .editor-tool-btn,
+html[data-mood="velvet-night-clay"] .find-replace-panel input {
+  background: var(--clay-surface) !important;
+  color: var(--clay-text) !important;
+  border-color: var(--clay-line) !important;
+  box-shadow: 3px 3px 7px var(--clay-shadow-dark), -3px -3px 7px var(--clay-shadow-light);
+}
+@media (max-width: 760px) {
+  .editor-toolbar { align-items: stretch; }
+  .editor-history { border-right: 0; padding-right: 0; }
+  .find-toggle { margin-left: 0; }
+  .find-replace-panel { grid-template-columns: 1fr; }
+  .editor-column textarea#text { min-height: 300px; border-radius: 19px !important; }
+  .stats-column .tile { min-height: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-tool-btn { transition: none; }
+  .editor-tool-btn:hover:not(:disabled) { transform: none; }
+}
