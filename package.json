@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/create-clean-urls.mjs",
     "preview": "vite preview",
     "test": "node tests/counter.test.mjs",
     "seo:check": "node scripts/seo-audit.mjs",
