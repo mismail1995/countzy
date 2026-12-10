@@ -222,7 +222,7 @@ html[data-mood] .site-footer-v2-private { background:var(--clay-raised)!importan
 }
 @media(max-width:420px) {
   .app > header.nav.soft-header {
-    width:calc(100% - 16px)!important;
+    width:calc(100% - 22px)!important;
     max-width:none!important;
     padding-inline:7px!important;
     gap:6px!important;
