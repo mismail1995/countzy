@@ -1,0 +1,117 @@
+/* Countzy ClayStudio Pro — shared four-mood design system.
+   Loaded last on every route. Content, structure and tool behavior remain untouched. */
+:root {
+  --clay-bg:#edf1f4; --clay-surface:#f5f7f8; --clay-raised:#e9eef2; --clay-inset:#e3e9ee;
+  --clay-text:#354253; --clay-muted:#738092; --clay-accent:#7189a8; --clay-accent-soft:#dce5ee;
+  --clay-line:#d5dde5; --clay-shadow:rgba(87,103,122,.12); --clay-shadow-deep:rgba(75,91,110,.16);
+  --clay-focus:#7b9ac0;
+}
+html[data-mood="cloud-frost"] {
+  color-scheme:light; --clay-bg:#edf1f4; --clay-surface:#f5f7f8; --clay-raised:#e9eef2; --clay-inset:#e3e9ee;
+  --clay-text:#354253; --clay-muted:#738092; --clay-accent:#7189a8; --clay-accent-soft:#dce5ee;
+  --clay-line:#d5dde5; --clay-shadow:rgba(87,103,122,.12); --clay-shadow-deep:rgba(75,91,110,.16);
+}
+html[data-mood="warm-peach-cream"] {
+  color-scheme:light; --clay-bg:#f1e8e1; --clay-surface:#f8f1eb; --clay-raised:#efe4dc; --clay-inset:#e8dbd1;
+  --clay-text:#514239; --clay-muted:#88766b; --clay-accent:#b77d61; --clay-accent-soft:#ead6c9;
+  --clay-line:#dfcfc3; --clay-shadow:rgba(117,82,62,.12); --clay-shadow-deep:rgba(100,68,50,.16);
+}
+html[data-mood="matcha-mist"] {
+  color-scheme:light; --clay-bg:#e9eee5; --clay-surface:#f2f5ee; --clay-raised:#e5ebdf; --clay-inset:#dce5d5;
+  --clay-text:#3d4b3d; --clay-muted:#748171; --clay-accent:#718b69; --clay-accent-soft:#d8e3d1;
+  --clay-line:#d1dccb; --clay-shadow:rgba(73,96,68,.12); --clay-shadow-deep:rgba(63,83,58,.16);
+}
+html[data-mood="velvet-night-clay"] {
+  color-scheme:dark; --clay-bg:#1b212c; --clay-surface:#252d3b; --clay-raised:#2b3544; --clay-inset:#161c26;
+  --clay-text:#eef2f7; --clay-muted:#a9b4c4; --clay-accent:#b8c8e2; --clay-accent-soft:#303b4d;
+  --clay-line:#3b4657; --clay-shadow:rgba(8,13,21,.24); --clay-shadow-deep:rgba(5,9,15,.32);
+}
+html[data-mood] {
+  --bg:var(--clay-bg); --surface:var(--clay-surface); --soft:var(--clay-raised);
+  --ink:var(--clay-text); --text:var(--clay-text); --muted:var(--clay-muted);
+  --line:var(--clay-line); --border:var(--clay-line); --blue:var(--clay-accent);
+  background:var(--clay-bg)!important; color:var(--clay-text)!important;
+}
+html[data-mood] body, html[data-mood] .app {
+  background:var(--clay-bg)!important; color:var(--clay-text)!important;
+}
+html[data-mood] body { background-image:radial-gradient(ellipse at 12% 0%,var(--clay-raised),transparent 48%)!important; }
+html[data-mood] .app:before { background:linear-gradient(135deg,var(--clay-raised),var(--clay-bg))!important; opacity:.96; }
+html[data-mood] .app > header.nav, html[data-mood] .site-header, html[data-mood] .nav {
+  background:var(--clay-surface)!important; color:var(--clay-text)!important;
+  border-color:var(--clay-line)!important; box-shadow:0 5px 18px var(--clay-shadow)!important;
+}
+html[data-mood] .site-nav a, html[data-mood] .header-nav a, html[data-mood] .site-header a,
+html[data-mood] .nav a { color:var(--clay-text)!important; }
+html[data-mood] .site-nav a:hover, html[data-mood] .site-nav a.active,
+html[data-mood] .header-nav a:hover, html[data-mood] .header-nav a[aria-current="page"] {
+  background:var(--clay-accent-soft)!important; color:var(--clay-text)!important;
+}
+html[data-mood] .dashboard-card, html[data-mood] .density-card, html[data-mood] .quick-tools,
+html[data-mood] .dashboard-wrap, html[data-mood] .analytics-panel, html[data-mood] .analytics-card,
+html[data-mood] .feedback-card, html[data-mood] .countzy-feedback-card,
+html[data-mood] .prose-card, html[data-mood] .feature-card, html[data-mood] .related-card,
+html[data-mood] .step-card, html[data-mood] .how-step, html[data-mood] .privacy-banner,
+html[data-mood] .multi-export-card, html[data-mood] .smart-cleanup-card,
+html[data-mood] .writing-issues-card, html[data-mood] .readability-card,
+html[data-mood] .site-footer-v2, html[data-mood] .site-footer-v2-inner,
+html[data-mood] .tile, html[data-mood] .wrap, html[data-mood] .card,
+html[data-mood] .article, html[data-mood] .cards .card {
+  background:var(--clay-surface)!important; color:var(--clay-text)!important;
+  border-color:var(--clay-line)!important; box-shadow:7px 7px 18px var(--clay-shadow),-5px -5px 14px color-mix(in srgb,var(--clay-surface) 78%,white 22%)!important;
+}
+html[data-mood] .dashboard-card { border-radius:24px!important; }
+html[data-mood] textarea, html[data-mood] input, html[data-mood] select,
+html[data-mood] .find-replace-panel, html[data-mood] .editor-toolbar,
+html[data-mood] .countzy-feedback-input, html[data-mood] .countzy-feedback-textarea {
+  background:var(--clay-inset)!important; color:var(--clay-text)!important;
+  border-color:var(--clay-line)!important; box-shadow:inset 3px 3px 7px var(--clay-shadow),inset -3px -3px 7px color-mix(in srgb,var(--clay-surface) 72%,white 28%)!important;
+}
+html[data-mood] textarea::placeholder, html[data-mood] input::placeholder,
+html[data-mood] .countzy-feedback-textarea::placeholder { color:var(--clay-muted)!important; }
+html[data-mood] h1,html[data-mood] h2,html[data-mood] h3,html[data-mood] h4,
+html[data-mood] strong,html[data-mood] .tile strong,html[data-mood] .density-content li b {
+  color:var(--clay-text)!important;
+}
+html[data-mood] p,html[data-mood] li,html[data-mood] small,html[data-mood] .lbl,
+html[data-mood] .lead,html[data-mood] .note,html[data-mood] .date,
+html[data-mood] .density-empty,html[data-mood] .quick-tools p,
+html[data-mood] .site-footer-v2-copy,html[data-mood] .site-footer-v2-bottom {
+  color:var(--clay-muted)!important;
+}
+html[data-mood] a { color:var(--clay-accent)!important; }
+html[data-mood] .btn,html[data-mood] button:not(.upload-btn):not(.copy-btn):not(.clear-btn),
+html[data-mood] .theme-toggle,html[data-mood] .menu-btn,html[data-mood] .page-theme-toggle,
+html[data-mood] .quick-tools-grid button,html[data-mood] .editor-tool-btn,
+html[data-mood] .back-home-link {
+  background:var(--clay-raised)!important; color:var(--clay-text)!important;
+  border:1px solid var(--clay-line)!important; box-shadow:4px 4px 10px var(--clay-shadow),-3px -3px 9px color-mix(in srgb,var(--clay-surface) 75%,white 25%)!important;
+}
+html[data-mood] .upload-btn,html[data-mood] .copy-btn,html[data-mood] .clear-btn,
+html[data-mood] .button { background:var(--clay-accent-soft)!important; color:var(--clay-text)!important; border-color:var(--clay-line)!important; box-shadow:3px 3px 9px var(--clay-shadow)!important; }
+html[data-mood] .hero-pills span,html[data-mood] .status-pill,html[data-mood] .status-chip,
+html[data-mood] .hero-badge,html[data-mood] .pill {
+  background:var(--clay-raised)!important; color:var(--clay-text)!important;
+  border:1px solid var(--clay-line)!important; box-shadow:3px 3px 8px var(--clay-shadow)!important;
+}
+html[data-mood] .privacy-banner,html[data-mood] .tile.t-reading {
+  background:var(--clay-raised)!important; border-color:var(--clay-line)!important;
+}
+html[data-mood] .privacy-shield,html[data-mood] .ico,html[data-mood] .mini-icon {
+  background:var(--clay-accent)!important; color:var(--clay-surface)!important;
+}
+html[data-mood] .site-footer-v2,html[data-mood] footer,html[data-mood] .site-footer {
+  background:var(--clay-bg)!important; color:var(--clay-muted)!important; border-color:var(--clay-line)!important;
+}
+html[data-mood] .site-footer-v2-column h2,html[data-mood] .site-footer-v2-logo { color:var(--clay-text)!important; }
+html[data-mood] .callout { background:var(--clay-raised)!important; color:var(--clay-text)!important; border-color:var(--clay-accent)!important; }
+html[data-mood] .crumb { color:var(--clay-muted)!important; }
+html[data-mood] :focus-visible { outline-color:var(--clay-focus)!important; }
+html[data-mood="velvet-night-clay"] .app:before { opacity:.35; }
+html[data-mood="velvet-night-clay"] .upload-btn,
+html[data-mood="velvet-night-clay"] .copy-btn,
+html[data-mood="velvet-night-clay"] .clear-btn,
+html[data-mood="velvet-night-clay"] .button { color:#eef2f7!important; }
+@media(max-width:700px) {
+ html[data-mood] .dashboard-card,html[data-mood] .wrap,html[data-mood] .article { border-radius:18px!important; }
+}
