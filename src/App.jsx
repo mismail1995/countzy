@@ -118,6 +118,7 @@ function reconstructPdfPageText(items, pageWidth) {
     let previousRight = null
     for (const cell of [...cells].sort((a, b) => a.x - b.x)) {
       const gap = previousRight === null ? 0 : cell.x - previousRight
+      const line = columns.length > 0
       if (!columns.length || (line && gap > 26)) {
         columns.push(cell.text.trim())
       } else {
@@ -178,14 +179,14 @@ function reconstructPdfPageText(items, pageWidth) {
 }
 
 function extractMarkdownTables(value) {
-  const lines = String(value || '').split(/\\r?\\n/)
+  const lines = String(value || '').split(/\r?\n/)
   const tables = []
   let current = []
   const flush = () => {
     if (current.length >= 2) {
-      const rows = current.map((line) => line.split('\\t').map((cell) => cell.trim()))
-      const columnCount = Math.max(...rows.map((row) => row.length))
+      const rows = current.map((line) => line.split('\t').map((cell) => cell.trim()))
       const useful = rows.filter((row) => row.some(Boolean))
+      const columnCount = Math.max(...useful.map((row) => row.length))
       if (useful.length >= 2 && columnCount >= 2 && useful.every((row) => row.length >= 2)) {
         tables.push(useful)
       }
@@ -193,7 +194,7 @@ function extractMarkdownTables(value) {
     current = []
   }
   for (const line of lines) {
-    if (line.includes('\\t')) current.push(line)
+    if (line.includes('\t')) current.push(line)
     else flush()
   }
   flush()
