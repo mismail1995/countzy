@@ -141,9 +141,11 @@ function reconstructPdfPageText(items, pageWidth) {
   // text at matching positions, rather than assuming the page is split at 50%.
   const width = Number(pageWidth)
   const boundaryCandidates = []
+  const gutterCandidates = []
   if (Number.isFinite(width) && width > 0) {
     for (const row of rows) {
       const cells = [...row.items].sort((a, b) => a.x - b.x)
+      // Matching labels identify repeated side-by-side copies of the same form.
       for (let i = 0; i < cells.length; i += 1) {
         const first = cells[i]
         const normalized = first.text.replace(/\s+/g, ' ').trim().toLocaleLowerCase()
@@ -158,13 +160,31 @@ function reconstructPdfPageText(items, pageWidth) {
           if (candidate > width * 0.35 && candidate < width * 0.9) boundaryCandidates.push(candidate)
         }
       }
+
+      // A repeated central blank gutter also separates copies whose wording differs.
+      for (let i = 0; i < cells.length - 1; i += 1) {
+        const left = cells[i]
+        const right = cells[i + 1]
+        const gap = right.x - (left.x + left.width)
+        const candidate = (left.x + left.width + right.x) / 2
+        if (gap >= Math.max(12, width * 0.025) && candidate > width * 0.35 && candidate < width * 0.65) {
+          gutterCandidates.push({ candidate, rowY: row.y })
+        }
+      }
     }
   }
 
-  boundaryCandidates.sort((a, b) => a - b)
-  const boundary = boundaryCandidates.length
-    ? boundaryCandidates[Math.floor(boundaryCandidates.length / 2)]
-    : null
+  let boundary = null
+  if (boundaryCandidates.length) {
+    boundaryCandidates.sort((a, b) => a - b)
+    boundary = boundaryCandidates[Math.floor(boundaryCandidates.length / 2)]
+  } else if (gutterCandidates.length) {
+    const qualifyingRows = new Set(gutterCandidates.map((item) => Math.round(item.rowY * 2) / 2))
+    if (qualifyingRows.size >= 3) {
+      const sorted = gutterCandidates.map((item) => item.candidate).sort((a, b) => a - b)
+      boundary = sorted[Math.floor(sorted.length / 2)]
+    }
+  }
   const splitRows = boundary === null ? [] : rows.map((row) => ({
     left: row.items.filter((item) => item.x + item.width / 2 < boundary),
     right: row.items.filter((item) => item.x + item.width / 2 >= boundary),
