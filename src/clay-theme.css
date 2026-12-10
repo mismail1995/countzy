@@ -330,3 +330,5 @@ html[data-mood] .inner-page-header + .wrap { margin-top:22px!important; }
   html[data-mood] .page-back-button,html[data-mood] .page-home-link { padding:6px 7px; font-size:11px; }
   html[data-mood] .page-label { max-width:82px; }
 }
+
+@media(max-width:700px){html[data-mood] .inner-page-header .mood-label{display:none!important}}
