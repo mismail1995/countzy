@@ -1456,3 +1456,134 @@ html[data-mood="velvet-night-clay"] .app > main > .hero.hero-top .hero-pills spa
   .app > main > .hero.hero-top,
   .app > main > .hero.hero-top .hero-pills span{transition:none!important}
 }
+
+
+/* ==========================================================
+   VELVET NIGHT CLAY — DEFINITIVE PALETTE OVERRIDE
+   This is intentionally last-loaded (main.jsx imports soft-light.css
+   after styles.css) and scoped only to the selected night mood.
+   ========================================================== */
+html[data-mood="velvet-night-clay"] {
+  color-scheme:dark!important;
+  --clay-bg:#1b212c!important;
+  --clay-surface:#252d3b!important;
+  --clay-inset:#161c26!important;
+  --clay-text:#eef2f7!important;
+  --clay-muted:#a9b4c4!important;
+  --clay-accent:#b8c8e2!important;
+  --clay-accent-soft:#303b4d!important;
+  --clay-line:#3b4657!important;
+  --clay-shadow-dark:#111720!important;
+  --clay-shadow-light:#303a4a!important;
+  --bg:#1b212c!important;
+  --surface:#252d3b!important;
+  --surface-soft:#2b3544!important;
+  --border:#3b4657!important;
+  --text:#eef2f7!important;
+  --muted:#a9b4c4!important;
+}
+html[data-mood="velvet-night-clay"] body,
+html[data-mood="velvet-night-clay"] .app {
+  background:#1b212c!important;
+  background-color:#1b212c!important;
+  color:#eef2f7!important;
+}
+html[data-mood="velvet-night-clay"] body {
+  background-image:linear-gradient(145deg,#202735 0%,#1b212c 56%,#202937 100%)!important;
+}
+html[data-mood="velvet-night-clay"] .app {
+  background-image:
+    radial-gradient(circle at 9% 3%,rgba(180,198,224,.075),transparent 38%),
+    radial-gradient(circle at 94% 90%,rgba(133,157,190,.065),transparent 42%)!important;
+}
+html[data-mood="velvet-night-clay"] .app:before {
+  background:linear-gradient(135deg,#202735 0%,#1b212c 54%,#222b39 100%)!important;
+  opacity:1!important;
+}
+html[data-mood="velvet-night-clay"] .app .dashboard-card,
+html[data-mood="velvet-night-clay"] .app .density-card,
+html[data-mood="velvet-night-clay"] .app .quick-tools,
+html[data-mood="velvet-night-clay"] .app .how-steps,
+html[data-mood="velvet-night-clay"] .app .count-details,
+html[data-mood="velvet-night-clay"] .app .prose,
+html[data-mood="velvet-night-clay"] .app .band,
+html[data-mood="velvet-night-clay"] .app .features,
+html[data-mood="velvet-night-clay"] .app .related-tool-card,
+html[data-mood="velvet-night-clay"] .app .step-cards li,
+html[data-mood="velvet-night-clay"] .app .pdf-table-preview,
+html[data-mood="velvet-night-clay"] .app .tile,
+html[data-mood="velvet-night-clay"] .app .privacy-banner,
+html[data-mood="velvet-night-clay"] .app .analytics-panel,
+html[data-mood="velvet-night-clay"] .app .smart-cleanup-panel,
+html[data-mood="velvet-night-clay"] .app .multi-export-panel,
+html[data-mood="velvet-night-clay"] .app .writing-issues,
+html[data-mood="velvet-night-clay"] .app .readability-card,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-inner,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-brand,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-column,
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header {
+  background-color:#252d3b!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 48%)!important;
+  color:#eef2f7!important;
+  border-color:#3b4657!important;
+  box-shadow:
+    6px 7px 16px rgba(8,12,19,.24),
+    -5px -5px 14px rgba(170,190,216,.045),
+    inset 1px 1px 2px rgba(225,235,248,.055)!important;
+}
+html[data-mood="velvet-night-clay"] .app textarea,
+html[data-mood="velvet-night-clay"] .app input,
+html[data-mood="velvet-night-clay"] .app select,
+html[data-mood="velvet-night-clay"] .app .find-replace-panel,
+html[data-mood="velvet-night-clay"] .app .editor-toolbar {
+  background-color:#161c26!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.018),transparent 55%)!important;
+  color:#eef2f7!important;
+  border-color:#3b4657!important;
+  box-shadow:inset 3px 3px 7px rgba(8,12,19,.28),
+    inset -2px -2px 7px rgba(170,190,216,.035)!important;
+}
+html[data-mood="velvet-night-clay"] .app input::placeholder,
+html[data-mood="velvet-night-clay"] .app textarea::placeholder {
+  color:#a9b4c4!important;
+  opacity:1!important;
+}
+html[data-mood="velvet-night-clay"] .app .hero-pills span,
+html[data-mood="velvet-night-clay"] .app .status-pill,
+html[data-mood="velvet-night-clay"] .app .status-chip {
+  background:#252d3b!important;
+  color:#a9b4c4!important;
+  border-color:#3b4657!important;
+  box-shadow:3px 3px 7px rgba(8,12,19,.22),
+    -3px -3px 7px rgba(170,190,216,.04),
+    inset 1px 1px 2px rgba(225,235,248,.05)!important;
+}
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-inner,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-brand,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-column {
+  background-color:#252d3b!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 50%)!important;
+  color:#eef2f7!important;
+  border-color:#3b4657!important;
+}
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-brand p,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-column a,
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-bottom {
+  color:#a9b4c4!important;
+}
+html[data-mood="velvet-night-clay"] .app .site-footer-v2-column a:hover {
+  background:#303b4d!important;
+  color:#eef2f7!important;
+}
+html[data-mood="velvet-night-clay"] .app .editor-tool-btn,
+html[data-mood="velvet-night-clay"] .app .btn,
+html[data-mood="velvet-night-clay"] .app .quick-tools-grid button,
+html[data-mood="velvet-night-clay"] .app .theme-toggle,
+html[data-mood="velvet-night-clay"] .app .menu-btn {
+  background-color:#252d3b!important;
+  color:#eef2f7!important;
+  border-color:#3b4657!important;
+  box-shadow:3px 3px 8px rgba(8,12,19,.22),
+    -3px -3px 8px rgba(170,190,216,.04),
+    inset 1px 1px 2px rgba(225,235,248,.05)!important;
+}
