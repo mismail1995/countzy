@@ -686,14 +686,20 @@ export default function App() {
         </section>
       </main>
       <FeedbackSection />
-      <footer id="contact">
-        <div className="footer-top">
-          <a className="footer-brand" href="/" aria-label="Countzy home"><LogoMark size={28} /><span>Countzy</span></a>
-          <nav className="footer-links" aria-label="Footer">
-            <a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
-          </nav>
+      <footer id="contact" className="site-footer">
+        <div className="footer-main">
+          <div className="footer-brand-block">
+            <a className="footer-brand" href="/" aria-label="Countzy home"><LogoMark size={34} /><span>Countzy</span></a>
+            <p>Clear, reliable writing insights.<br/>Tools that keep your words on track.</p>
+          </div>
+          <div className="footer-column"><h3>TOOLS</h3><nav className="footer-links" aria-label="Writing tools">
+            <a href="/">Word Counter</a><a href="/essay-word-counter/">Essay Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/sentence-counter/">Sentence Counter</a><a href="/read-time-calculator/">Reading Time</a>
+          </nav></div>
+          <div className="footer-column"><h3>COUNTZY</h3><nav className="footer-links" aria-label="Company and information">
+            <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Guides</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
+          </nav></div>
         </div>
-        <p className="copyright-bar">© {new Date().getFullYear()} Countzy. {x.footer}</p>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Countzy. {x.footer}</span><a href="#counter">Back to top ↑</a></div>
       </footer>
     </div>
   )
