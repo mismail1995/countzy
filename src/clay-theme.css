@@ -58,14 +58,14 @@ html[data-mood] .site-footer-v2, html[data-mood] .site-footer-v2-inner,
 html[data-mood] .tile, html[data-mood] .wrap, html[data-mood] .card,
 html[data-mood] .article, html[data-mood] .cards .card {
   background:var(--clay-surface)!important; color:var(--clay-text)!important;
-  border-color:var(--clay-line)!important; box-shadow:7px 7px 18px var(--clay-shadow),-5px -5px 14px color-mix(in srgb,var(--clay-surface) 78%,white 22%)!important;
+  border-color:var(--clay-line)!important; box-shadow:7px 7px 18px var(--clay-shadow),-5px -5px 14px color-mix(in srgb,var(--clay-surface) 78%,#f6f8fa 22%)!important;
 }
 html[data-mood] .dashboard-card { border-radius:24px!important; }
 html[data-mood] textarea, html[data-mood] input, html[data-mood] select,
 html[data-mood] .find-replace-panel, html[data-mood] .editor-toolbar,
 html[data-mood] .countzy-feedback-input, html[data-mood] .countzy-feedback-textarea {
   background:var(--clay-inset)!important; color:var(--clay-text)!important;
-  border-color:var(--clay-line)!important; box-shadow:inset 3px 3px 7px var(--clay-shadow),inset -3px -3px 7px color-mix(in srgb,var(--clay-surface) 72%,white 28%)!important;
+  border-color:var(--clay-line)!important; box-shadow:inset 3px 3px 7px var(--clay-shadow),inset -3px -3px 7px color-mix(in srgb,var(--clay-surface) 72%,#f6f8fa 28%)!important;
 }
 html[data-mood] textarea::placeholder, html[data-mood] input::placeholder,
 html[data-mood] .countzy-feedback-textarea::placeholder { color:var(--clay-muted)!important; }
@@ -85,7 +85,7 @@ html[data-mood] .theme-toggle,html[data-mood] .menu-btn,html[data-mood] .page-th
 html[data-mood] .quick-tools-grid button,html[data-mood] .editor-tool-btn,
 html[data-mood] .back-home-link {
   background:var(--clay-raised)!important; color:var(--clay-text)!important;
-  border:1px solid var(--clay-line)!important; box-shadow:4px 4px 10px var(--clay-shadow),-3px -3px 9px color-mix(in srgb,var(--clay-surface) 75%,white 25%)!important;
+  border:1px solid var(--clay-line)!important; box-shadow:4px 4px 10px var(--clay-shadow),-3px -3px 9px color-mix(in srgb,var(--clay-surface) 75%,#f6f8fa 25%)!important;
 }
 html[data-mood] .upload-btn,html[data-mood] .copy-btn,html[data-mood] .clear-btn,
 html[data-mood] .button { background:var(--clay-accent-soft)!important; color:var(--clay-text)!important; border-color:var(--clay-line)!important; box-shadow:3px 3px 9px var(--clay-shadow)!important; }
@@ -126,3 +126,17 @@ html[data-mood] .mood-label {
 html[data-mood] .nav-tools { gap:9px; }
 html[data-mood] .page-theme-toggle { flex:0 0 auto;width:auto;min-width:40px;padding:0 10px; }
 @media(max-width:520px){html[data-mood] .mood-label{max-width:100px;padding:5px 7px;font-size:.6rem}}
+
+/* Compact, connected hero treatment and balanced status chips. */
+html[data-mood] .hero-top {
+  margin:12px auto 16px!important; padding:15px 18px!important;
+  border:1px solid var(--clay-line)!important; border-radius:22px!important;
+  background:var(--clay-raised)!important; box-shadow:6px 6px 16px var(--clay-shadow),-4px -4px 12px #f6f8fa!important;
+}
+html[data-mood] .hero-top h1 { margin:0 0 7px!important; color:var(--clay-text)!important; }
+html[data-mood] .hero-top p { margin:0 0 9px!important; color:var(--clay-muted)!important; }
+html[data-mood] .hero-pills { display:flex;flex-wrap:wrap;gap:7px!important;margin-top:9px!important; }
+html[data-mood] .hero-pills span { padding:6px 10px!important;border-radius:999px!important;font-size:.7rem!important; }
+html[data-mood] .hero-title-highlight,html[data-mood] .gradient-or-blue { color:var(--clay-accent)!important;background:none!important;-webkit-text-fill-color:var(--clay-accent)!important; }
+html[data-mood] .app > main { margin-top:18px!important; }
+html[data-mood="velvet-night-clay"] .hero-top { box-shadow:6px 6px 16px var(--clay-shadow),-4px -4px 12px #303a4a!important; }
