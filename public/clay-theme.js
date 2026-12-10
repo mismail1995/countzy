@@ -20,6 +20,14 @@
     root.setAttribute('data-theme', mood.id === 'velvet-night-clay' ? 'dark' : 'light');
     try { localStorage.setItem('countzy-mood', mood.id); } catch (e) {}
     document.querySelectorAll('.page-theme-toggle').forEach(function (button) {
+      var label = button.nextElementSibling;
+      if (!label || !label.classList.contains('mood-label')) {
+        label = document.createElement('span');
+        label.className = 'mood-label';
+        label.setAttribute('aria-live', 'polite');
+        button.insertAdjacentElement('afterend', label);
+      }
+      label.textContent = mood.label;
       var index = moods.findIndex(function (m) { return m.id === mood.id; });
       var next = moods[(index + 1) % moods.length];
       button.setAttribute('aria-label', 'Current mood: ' + mood.label + '. Switch to ' + next.label);
