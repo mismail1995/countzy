@@ -37,6 +37,13 @@
     });
   }
   applyMood(readMood());
+
+  document.addEventListener('click', function (event) {
+    var back = event.target.closest('[data-page-back]');
+    if (!back) return;
+    if (window.history && window.history.length > 1) window.history.back();
+    else window.location.href = '/';
+  });
   document.querySelectorAll('.page-theme-toggle').forEach(function (button) {
     button.addEventListener('click', function (event) {
       event.stopImmediatePropagation();
