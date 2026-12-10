@@ -3342,3 +3342,551 @@ html[data-mood="velvet-night-clay"] .keyword-highlight-btn {
   .smart-cleanup-panel,.multi-export-panel,.writing-issues { padding: 12px; }
   .cleanup-actions .editor-tool-btn { flex: 1 1 calc(50% - 7px); }
 }
+
+
+/* ==========================================================================
+   COUNTZY FINAL RESPONSIVE POLISH
+   CSS-only: keeps existing text, routes, SEO content and application logic intact.
+   ========================================================================== */
+.app > main,
+.dashboard-wrap,
+.dashboard-card,
+.dashboard-tool,
+.editor-column,
+.stats-column,
+.analytics-panel,
+.smart-cleanup-panel,
+.multi-export-panel,
+.writing-issues,
+.prose,
+.band,
+.related-tools,
+.related-tools-grid,
+.site-footer-v2,
+.site-footer-v2-inner {
+  min-width: 0;
+  max-width: 100%;
+}
+.app > main,
+.dashboard-wrap,
+.dashboard-card,
+.dashboard-tool,
+.editor-column,
+.stats-column,
+.analytics-panel,
+.prose,
+.band,
+.related-tools,
+.site-footer-v2 {
+  box-sizing: border-box;
+}
+.editor-column,
+.stats-column,
+.analytics-panel,
+.smart-cleanup-panel,
+.multi-export-panel,
+.writing-issues,
+.related-tool-card,
+.step-cards li,
+.feat,
+.site-footer-v2-column {
+  overflow-wrap: anywhere;
+}
+.editor-column button,
+.stats-column button,
+.editor-toolbar button,
+.cleanup-actions button,
+.related-tool-card,
+.site-footer-v2 a {
+  max-width: 100%;
+}
+.editor-toolbar,
+.editor-history,
+.editor-case-tools,
+.cleanup-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+.editor-toolbar {
+  align-items: center;
+}
+.editor-tool-btn {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.35;
+}
+.cleanup-actions .editor-tool-btn {
+  flex: 0 1 auto;
+}
+.editor-column .actions .btn {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+}
+.editor-column textarea#text {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.stats-column .tile {
+  min-width: 0;
+}
+.stats-column .tile > div {
+  min-width: 0;
+}
+.analytics-panel,
+.smart-cleanup-panel,
+.multi-export-panel,
+.writing-issues {
+  width: 100%;
+}
+.readability-card,
+.limit-heading,
+.keyword-highlight-btn,
+.issue-highlight-btn {
+  min-width: 0;
+}
+.limit-heading > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.related-tools-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.related-tool-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.related-tool-card > span:nth-child(2) {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.related-tool-card small,
+.related-tool-card b {
+  overflow-wrap: anywhere;
+}
+.site-footer-v2-grid {
+  min-width: 0;
+}
+.site-footer-v2-column,
+.site-footer-v2-brand {
+  min-width: 0;
+}
+.site-footer-v2-column a {
+  display: inline-flex;
+  max-width: 100%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.site-footer-v2-bottom {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+html[data-mood] .analytics-panel,
+html[data-mood] .smart-cleanup-panel,
+html[data-mood] .multi-export-panel,
+html[data-mood] .writing-issues,
+html[data-mood] .readability-card,
+html[data-mood] .keyword-highlight-btn,
+html[data-mood] .issue-highlight-btn,
+html[data-mood] .editor-toolbar,
+html[data-mood] .find-replace-panel {
+  border-color: var(--clay-line);
+}
+html[data-mood] .site-footer-v2 {
+  background: var(--clay-surface);
+  border-color: var(--clay-line);
+  color: var(--clay-text);
+}
+html[data-mood] .site-footer-v2-logo,
+html[data-mood] .site-footer-v2-column h2 {
+  color: var(--clay-text);
+}
+html[data-mood] .site-footer-v2-brand p,
+html[data-mood] .site-footer-v2-column a,
+html[data-mood] .site-footer-v2-bottom {
+  color: var(--clay-muted);
+}
+
+/* Desktop: keep the fixed clay sidebar and content in separate, balanced columns. */
+@media (min-width: 1200px) {
+  .app > main {
+    width: calc(100% - 300px);
+    max-width: 1500px;
+    margin: 26px 28px 0 262px;
+  }
+  .dashboard-tool {
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+    align-items: start;
+    gap: clamp(18px, 2vw, 28px);
+  }
+  .stats-column .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .analytics-panel {
+    padding: clamp(15px, 1.5vw, 20px);
+  }
+}
+
+/* Smaller desktop / landscape tablet: reserve sidebar space without squeezing cards. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .app > main {
+    width: calc(100% - 286px);
+    max-width: none;
+    margin: 22px 18px 0 262px;
+  }
+  .dashboard-tool {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
+    gap: 14px;
+  }
+  .dashboard-card {
+    padding: 16px !important;
+  }
+  .stats-column .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .stats-column .tile {
+    min-height: 82px;
+    padding: 10px;
+  }
+  .stats-column .tile .ico {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .editor-column .actions {
+    gap: 7px;
+  }
+  .editor-column .actions .btn {
+    flex: 1 1 calc(50% - 7px);
+  }
+}
+
+/* Tablet: one comfortable editor column, then analytics and SEO content. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .app > main {
+    width: min(calc(100% - 36px), 850px);
+    margin: 20px auto 0;
+  }
+  .dashboard-card {
+    padding: 18px !important;
+    border-radius: 24px !important;
+  }
+  .dashboard-tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .editor-column,
+  .stats-column {
+    width: 100%;
+  }
+  .editor-column .actions .btn {
+    flex: 1 1 calc(25% - 8px);
+  }
+  .stats-column .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats-column .tile {
+    min-height: 84px;
+  }
+  .analytics-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .analytics-panel > h2,
+  .analytics-panel > .writing-issues,
+  .analytics-panel > .keyword-analytics {
+    grid-column: 1 / -1;
+  }
+  .band,
+  .prose {
+    width: 100%;
+    margin-inline: auto;
+    padding: 24px;
+  }
+}
+
+/* Mobile: stack controls, keep every card and link inside the viewport. */
+@media (max-width: 760px) {
+  .app > main {
+    width: calc(100% - 24px) !important;
+    max-width: 680px;
+    margin: 12px auto 0 !important;
+  }
+  .dashboard-wrap {
+    width: 100%;
+    padding: 0;
+  }
+  .dashboard-card {
+    width: 100%;
+    padding: 12px !important;
+    border-radius: 20px !important;
+  }
+  .dashboard-tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+  .editor-column,
+  .stats-column {
+    width: 100%;
+    max-width: 100%;
+  }
+  .editor-column .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .editor-column .actions .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 7px;
+    font-size: clamp(.68rem, 2.3vw, .78rem);
+  }
+  .editor-toolbar {
+    gap: 7px;
+    padding: 9px;
+  }
+  .editor-history,
+  .editor-case-tools {
+    gap: 6px;
+  }
+  .editor-history {
+    flex-wrap: wrap;
+    border-right: 0;
+    padding-right: 0;
+  }
+  .editor-tool-btn {
+    min-height: 38px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .find-toggle {
+    margin-left: 0;
+  }
+  .find-replace-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-column textarea#text {
+    min-height: 260px;
+    padding: 14px;
+    border-radius: 18px !important;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .stats-column .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stats-column .tile {
+    min-height: 76px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .stats-column .tile strong {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+  .stats-column .tile .lbl {
+    font-size: .58rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .density-content {
+    gap: 12px;
+  }
+  .analytics-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 13px;
+  }
+  .analytics-panel > * {
+    min-width: 0;
+  }
+  .analytics-panel > h2,
+  .analytics-panel > .writing-issues,
+  .analytics-panel > .keyword-analytics {
+    grid-column: auto;
+  }
+  .smart-cleanup-panel,
+  .multi-export-panel,
+  .writing-issues {
+    padding: 12px;
+  }
+  .cleanup-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cleanup-actions .editor-tool-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 7px;
+    white-space: normal;
+  }
+  .readability-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .limit-heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .related-tools-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .related-tool-card {
+    width: 100%;
+    padding: 13px;
+  }
+  .step-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-cards li {
+    min-height: 0;
+  }
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .band,
+  .prose {
+    width: 100%;
+    margin: 16px auto 0;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+  .site-footer-v2 {
+    width: 100%;
+    max-width: 100%;
+  }
+  .site-footer-v2-inner {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(14px, 4vw, 24px);
+  }
+  .site-footer-v2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .site-footer-v2-brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer-v2-column a {
+    white-space: normal;
+  }
+}
+
+/* Narrow phones: use single-column content blocks and compact controls. */
+@media (max-width: 479px) {
+  .app > main {
+    width: calc(100% - 16px) !important;
+    margin-top: 10px !important;
+  }
+  .dashboard-card {
+    padding: 9px !important;
+    border-radius: 17px !important;
+  }
+  .editor-column .actions {
+    gap: 6px;
+  }
+  .editor-column .actions .btn {
+    min-height: 40px;
+    padding: 7px 5px;
+    font-size: .68rem;
+  }
+  .editor-toolbar {
+    padding: 8px;
+    gap: 6px;
+  }
+  .editor-tool-btn {
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+  .cleanup-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cleanup-actions .editor-tool-btn {
+    font-size: 10px;
+  }
+  .stats-column .tile {
+    min-height: 68px;
+    padding: 8px 7px;
+    gap: 6px;
+  }
+  .stats-column .tile .ico {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+  .stats-column .tile .lbl {
+    font-size: .52rem;
+  }
+  .density-content {
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .density-donut {
+    width: 74px;
+    height: 74px;
+    flex-basis: 74px;
+  }
+  .density-donut:after {
+    inset: 21px;
+  }
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .band,
+  .prose {
+    padding: 18px 13px;
+    border-radius: 15px;
+  }
+  .site-footer-v2-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .site-footer-v2-brand {
+    grid-column: auto;
+  }
+  .site-footer-v2-bottom {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Very small screens: avoid clipped labels and oversized toolbar rows. */
+@media (max-width: 359px) {
+  .app > main {
+    width: calc(100% - 12px) !important;
+  }
+  .dashboard-card {
+    padding: 7px !important;
+  }
+  .editor-column .actions .btn {
+    font-size: .64rem;
+  }
+  .stats-column .tile {
+    gap: 5px;
+    padding: 7px 5px;
+  }
+  .stats-column .tile .ico {
+    width: 23px;
+    height: 23px;
+    flex-basis: 23px;
+  }
+  .stats-column .tile strong {
+    font-size: .94rem;
+  }
+  .stats-column .tile .lbl {
+    font-size: .48rem;
+  }
+  .cleanup-actions .editor-tool-btn {
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+  .site-footer-v2-inner {
+    padding-inline: 13px;
+  }
+}
