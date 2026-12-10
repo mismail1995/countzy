@@ -349,13 +349,52 @@ export default function App() {
     catch { areaRef.current?.focus(); flash('Press Ctrl+V or Cmd+V to paste') }
   }
   const clear = () => { changeEditorText(''); setPdfTables([]); areaRef.current?.focus() }
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'countzy-text.txt' })
+  const saveDownload = (content, filename, type) => {
+    const url = URL.createObjectURL(new Blob([content], { type }))
+    const a = Object.assign(document.createElement('a'), { href: url, download: filename })
     document.body.appendChild(a)
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  const download = () => saveDownload(text, 'countzy-text.txt', 'text/plain;charset=utf-8')
+  const downloadMarkdown = () => saveDownload('# Countzy Text\\n\\n' + text + '\\n', 'countzy-text.md', 'text/markdown;charset=utf-8')
+  const copyStats = async () => {
+    const summary = [
+      'Countzy Writing Stats',
+      'Words: ' + s.words,
+      'Characters (with spaces): ' + s.chars,
+      'Characters (without spaces): ' + s.charsNoSpace,
+      'Sentences: ' + s.sentences,
+      'Paragraphs: ' + s.paragraphs,
+      'Reading time: ' + formatReading(s.readingSeconds),
+    ].join('\\n')
+    try { await navigator.clipboard.writeText(summary); flash('Writing stats copied') }
+    catch { flash('Copy blocked by browser') }
+  }
+  const printText = () => window.print()
+
+  const cleanupText = (mode) => {
+    let next = text
+    if (mode === 'spaces') next = next.replace(/[\\t\\u00a0 ]{2,}/g, ' ').replace(/^ +| +$/gm, '')
+    if (mode === 'empty-lines') next = next.replace(/\\n{3,}/g, '\\n\\n').trim()
+    if (mode === 'line-breaks') next = next.replace(/\\r\\n?/g, '\\n').replace(/([^\\n])\\n(?!\\n)/g, '$1 ')
+    if (mode === 'quotes') next = next
+      .replace(/[“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'")
+      .replace(/[\\u200B-\\u200D\\uFEFF\\u00AD]/g, '')
+      .replace(/\\u00A0/g, ' ')
+      .replace(/\\t/g, ' ')
+    if (next !== text) { changeEditorText(next); flash('Text cleanup applied') }
+    else flash('No cleanup needed')
+  }
+  const selectIssue = (issue) => {
+    const area = areaRef.current
+    if (!area) return
+    area.focus()
+    area.setSelectionRange(issue.start, issue.end)
+    const before = text.slice(0, issue.start)
+    const lineHeight = Number.parseFloat(getComputedStyle(area).lineHeight) || 28
+    area.scrollTop = Math.max(0, (before.match(/\\n/g) || []).length * lineHeight - area.clientHeight / 2)
   }
 
   const toTitleCase = (value) => value.toLocaleLowerCase().replace(/\b[\p{L}\p{N}]/gu, (letter) => letter.toLocaleUpperCase())
@@ -438,6 +477,24 @@ export default function App() {
         .map((entry) => ({ ...entry, percent: tokens.length ? (entry.count / tokens.length) * 100 : 0 })),
     ]))
   }, [text, s.detectedLanguage])
+
+  const writingIssues = useMemo(() => {
+    const found = []
+    const add = (type, label, start, end, preview) => found.push({ type, label, start, end, preview: preview.replace(/\\s+/g, ' ').slice(0, 92) })
+    const passivePattern = /\\b(?:am|is|are|was|were|be|being|been)\\s+(?:(?:not|never)\\s+)?(?:\\w+ly\\s+)?(?:[\\p{L}]+ed|built|done|made|known|seen|taken|given|written|spoken|shown|sent|found|left|kept|held|paid|sold|told|bought|brought|caught|taught|thought|felt|heard|lost|won|grown|thrown|chosen|broken|frozen|driven|eaten|forgotten|forgot|risen|stolen)\\b/giu
+    for (const match of text.matchAll(passivePattern)) add('passive', 'Possible passive voice', match.index, match.index + match[0].length, match[0])
+    const adverbPattern = /\\b[\\p{L}]{3,}ly\\b/giu
+    const exceptions = new Set(['family','friendly','lovely','lonely','likely','unlikely','only','early','daily','weekly','monthly','yearly','silly','ugly','lively','elderly','costly','holy'])
+    for (const match of text.matchAll(adverbPattern)) {
+      if (!exceptions.has(match[0].toLocaleLowerCase())) add('adverb', 'Possible adverb', match.index, match.index + match[0].length, match[0])
+    }
+    const sentencePattern = /[^.!?؟۔\\n]+(?:[.!?؟۔]+|$)/gu
+    for (const match of text.matchAll(sentencePattern)) {
+      const wordCount = (match[0].match(/[\\p{L}\\p{N}]+/gu) || []).length
+      if (wordCount > 25) add('long', 'Long sentence (' + wordCount + ' words)', match.index, match.index + match[0].length, match[0].trim())
+    }
+    return found.sort((a, b) => a.start - b.start || a.end - b.end)
+  }, [text])
 
   const highlightKeyword = (phrase) => {
     const area = areaRef.current
@@ -672,6 +729,24 @@ export default function App() {
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/></svg>{t.clear}</button>
                   <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Export TXT</button>
                 </div>
+                <section className="smart-cleanup-panel" aria-label="Smart text cleanup">
+                  <h3>Smart Text Cleanup</h3>
+                  <div className="cleanup-actions">
+                    <button type="button" className="editor-tool-btn" onClick={() => cleanupText('spaces')} disabled={!text}>Extra spaces</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => cleanupText('empty-lines')} disabled={!text}>Empty lines</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => cleanupText('line-breaks')} disabled={!text}>Line breaks</button>
+                    <button type="button" className="editor-tool-btn" onClick={() => cleanupText('quotes')} disabled={!text}>Quotes &amp; formatting</button>
+                  </div>
+                </section>
+                <section className="multi-export-panel" aria-label="Multi-format export">
+                  <h3>Export &amp; Share</h3>
+                  <div className="cleanup-actions">
+                    <button type="button" className="editor-tool-btn" onClick={copyStats}>Copy stats</button>
+                    <button type="button" className="editor-tool-btn" onClick={download} disabled={!text}>Download .TXT</button>
+                    <button type="button" className="editor-tool-btn" onClick={downloadMarkdown} disabled={!text}>Download .MD</button>
+                    <button type="button" className="editor-tool-btn" onClick={printText} disabled={!text}>Print / PDF</button>
+                  </div>
+                </section>
                 <div className="editor-toolbar" role="toolbar" aria-label="Text editing toolbar">
                   <div className="editor-history">
                     <button type="button" className="editor-tool-btn" onClick={undo} disabled={!undoStack.length} aria-label="Undo" title="Undo (Ctrl+Z)">↶ <span>Undo</span></button>
@@ -706,6 +781,11 @@ export default function App() {
                     </table>
                   </div>)}
                 </section>}
+                <section className="print-export-sheet" aria-hidden="true">
+                  <h1>Countzy — Text Export</h1>
+                  <pre>{text}</pre>
+                  <p>Words: {s.words} | Characters: {s.chars} | Sentences: {s.sentences} | Paragraphs: {s.paragraphs} | Reading time: {formatReading(s.readingSeconds)}</p>
+                </section>
                 <p className="sr" aria-live="polite" aria-atomic="true">{announce}</p>
                 {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                 <p className="toast" role="status">{msg}</p>
@@ -759,6 +839,19 @@ export default function App() {
                       </div>
                     })}
                   </div>
+                  <section className="writing-issues" aria-label="Writing style issues">
+                    <h3>Writing Style / Issue Highlighter</h3>
+                    <p className="analytics-hint">Select an issue to jump to and highlight the matching text in the editor.</p>
+                    {writingIssues.length ? <ul>{writingIssues.slice(0, 30).map((issue, index) => (
+                      <li key={issue.type + '-' + issue.start + '-' + index}>
+                        <button type="button" className="issue-highlight-btn" onClick={() => selectIssue(issue)}>
+                          <span><b>{issue.label}</b><small>{issue.preview}</small></span>
+                          <em>{issue.type}</em>
+                        </button>
+                      </li>
+                    ))}</ul> : <p className="analytics-empty">No common style flags found. Keep reviewing for context and meaning.</p>}
+                    {writingIssues.length > 30 && <p className="analytics-hint">Showing the first 30 of {writingIssues.length} flags.</p>}
+                  </section>
                   <div className="keyword-analytics">
                     <h3>Keyword Density</h3>
                     <p className="analytics-hint">Click a keyword to select its next occurrence in your text.</p>
