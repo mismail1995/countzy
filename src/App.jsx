@@ -333,7 +333,7 @@ export default function App() {
     if (mode === 'upper') next = text.toLocaleUpperCase()
     if (mode === 'lower') next = text.toLocaleLowerCase()
     if (mode === 'title') next = toTitleCase(text)
-    if (mode === 'sentence') next = text.toLocaleLowerCase().replace(/(^|[.!?؟۔]+\\s*)(\\p{L})/gu, (_match, prefix, letter) => prefix + letter.toLocaleUpperCase())
+    if (mode === 'sentence') next = text.toLocaleLowerCase().replace(/(^|[.!?؟۔]+\s*)(\p{L})/gu, (_match, prefix, letter) => prefix + letter.toLocaleUpperCase())
     changeEditorText(next)
   }
   const replaceAll = () => {
@@ -345,7 +345,7 @@ export default function App() {
   }
   const copy = async () => { try { await navigator.clipboard.writeText(text); flash('Copied') } catch { flash('Copy blocked by browser') } }
   const paste = async () => {
-    try { setText(await navigator.clipboard.readText()); flash('Pasted') }
+    try { changeEditorText(await navigator.clipboard.readText()); flash('Pasted') }
     catch { areaRef.current?.focus(); flash('Press Ctrl+V or Cmd+V to paste') }
   }
   const clear = () => { changeEditorText(''); setPdfTables([]); areaRef.current?.focus() }
