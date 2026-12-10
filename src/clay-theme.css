@@ -159,3 +159,108 @@ html[data-mood] .countzy-feedback-error { color:#a85e55!important; }
 html[data-mood] .countzy-feedback-privacy,html[data-mood] .countzy-feedback-config,
 html[data-mood] .countzy-feedback-count { color:var(--clay-muted)!important; }
 html[data-mood] .site-footer-v2-private { background:var(--clay-raised)!important;color:var(--clay-muted)!important;border-color:var(--clay-line)!important; }
+
+
+/* Header alignment correction — match the exact main-content container edges.
+   The header keeps its existing sticky/card behavior and mobile dropdown. */
+.app > header.nav.soft-header {
+  box-sizing:border-box!important;
+  width:min(calc(100% - 40px),1120px)!important;
+  max-width:1120px!important;
+  min-width:0!important;
+  margin:10px auto 0!important;
+  padding-inline:13px!important;
+  left:auto!important;
+  right:auto!important;
+  overflow:visible!important;
+}
+.app > header.nav.soft-header > *,
+.app > header.nav.soft-header .header-nav,
+.app > header.nav.soft-header .nav-tools {
+  min-width:0!important;
+}
+.app > header.nav.soft-header .header-nav {
+  flex:1 1 auto!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+.app > header.nav.soft-header .header-nav > a {
+  min-width:0!important;
+}
+.app > header.nav.soft-header .nav-tools {
+  flex:0 0 auto!important;
+  max-width:100%!important;
+}
+.app > header.nav.soft-header .mood-label {
+  max-width:116px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.app > header.nav.soft-header .header-nav.open {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+@media(max-width:900px) {
+  .app > header.nav.soft-header {
+    width:min(calc(100% - 40px),1120px)!important;
+    max-width:1120px!important;
+    margin:8px auto 0!important;
+    padding-inline:10px!important;
+  }
+  .app > header.nav.soft-header .header-nav { display:none!important; }
+  .app > header.nav.soft-header .header-nav.open { display:flex!important; }
+}
+@media(max-width:640px) {
+  .app > header.nav.soft-header {
+    width:calc(100% - 22px)!important;
+    max-width:none!important;
+    margin:8px auto 0!important;
+    padding-inline:9px!important;
+  }
+}
+@media(max-width:420px) {
+  .app > header.nav.soft-header {
+    width:calc(100% - 16px)!important;
+    max-width:none!important;
+    padding-inline:7px!important;
+    gap:6px!important;
+  }
+  .app > header.nav.soft-header .mood-label {
+    max-width:86px!important;
+    padding-inline:6px!important;
+    font-size:.58rem!important;
+  }
+}
+@media(max-width:360px) {
+  .app > header.nav.soft-header {
+    width:calc(100% - 16px)!important;
+    padding-inline:6px!important;
+  }
+  .app > header.nav.soft-header .brand-placeholder { min-width:0!important; }
+  .app > header.nav.soft-header .nav-tools { gap:5px!important; }
+}
+
+/* Keep the header card, pills and controls on the selected mood palette. */
+html[data-mood] .app > header.nav.soft-header {
+  background:var(--clay-surface)!important;
+  color:var(--clay-text)!important;
+  border-color:var(--clay-line)!important;
+}
+html[data-mood] .app > header.nav.soft-header .brand-placeholder,
+html[data-mood] .app > header.nav.soft-header .header-nav > a,
+html[data-mood] .app > header.nav.soft-header .mood-label,
+html[data-mood] .app > header.nav.soft-header .theme-toggle,
+html[data-mood] .app > header.nav.soft-header .menu-btn {
+  color:var(--clay-text)!important;
+}
+html[data-mood] .app > header.nav.soft-header .mood-label,
+html[data-mood] .app > header.nav.soft-header .theme-toggle,
+html[data-mood] .app > header.nav.soft-header .menu-btn {
+  background:var(--clay-raised)!important;
+  border-color:var(--clay-line)!important;
+}
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:after {
+  background:color-mix(in srgb,var(--clay-shadow) 90%,transparent)!important;
+}
