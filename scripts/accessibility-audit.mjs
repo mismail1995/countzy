@@ -7,7 +7,7 @@ const checks = [
   ['Main navigation has an accessible name', /<nav[^>]*aria-label="Main navigation"/.test(app)],
   ['Text editor has an associated label', /<label[^>]*htmlFor="text"/.test(app) && /<textarea[^>]*id="text"/.test(app)],
   ['Mobile menu exposes expanded state and controls', /aria-expanded=\{menuOpen\}/.test(app) && /aria-controls="site-nav"/.test(app)],
-  ['Theme toggle exposes an accessible name and state', /className="theme-toggle"/.test(app) && /aria-label=\{dark \?/.test(app) && /aria-pressed=\{dark\}/.test(app)],
+  ['Four-mood theme control exposes an accessible name and selected state', /className="theme-toggle"/.test(app) && /aria-label=\{`Current mood:/.test(app) && /aria-pressed=\{mood === 'velvet-night-clay'\}/.test(app) && /const MOODS =/.test(app)],
   ['Upload input has a visible label association', /htmlFor="countzy-upload"/.test(app) && /id="countzy-upload"/.test(app)],
   ['Processing status is announced', /className="upload-progress"[^>]*role="status"[^>]*aria-live="polite"/.test(app)],
   ['Keyboard focus indicators are defined', /:where\(a,button,input,select,textarea,summary,\[tabindex\]\):focus-visible/.test(css)],
