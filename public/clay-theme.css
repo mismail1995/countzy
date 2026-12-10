@@ -227,3 +227,11 @@ html[data-mood] .inner-page-header + .wrap { margin-top:22px!important; }
 }
 
 @media(max-width:700px){html[data-mood] .inner-page-header .mood-label{display:none!important}}
+
+/* Preserve readable Arabic and Urdu typography on multilingual content. */
+html[data-mood] :lang(ur),html[data-mood] [lang="ur"],html[data-mood] [dir="rtl"]:lang(ur) {
+  font-family:"Noto Nastaliq Urdu","Noto Sans Arabic","DM Sans",sans-serif!important;
+}
+html[data-mood] :lang(ar),html[data-mood] [lang="ar"],html[data-mood] [dir="rtl"]:lang(ar) {
+  font-family:"Noto Sans Arabic","DM Sans",sans-serif!important;
+}
