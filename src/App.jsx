@@ -376,6 +376,91 @@ export default function App() {
     }
   }, [text, s.detectedLanguage])
 
+  // Editorial analytics: English readability plus 1-, 2- and 3-word phrase frequency.
+  const readability = useMemo(() => {
+    if (!text.trim()) return { score: null, grade: 'Add text to calculate' }
+    if (s.detectedLanguage !== 'en') return { score: null, grade: 'English text only' }
+    const words = text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []
+    const sentenceCount = Math.max(1, (text.match(/[.!?]+(?=\\s|$)/g) || []).length || (words.length ? 1 : 0))
+    const syllables = words.reduce((total, word) => {
+      const normalized = word.toLowerCase().replace(/[^a-z]/g, '')
+      if (!normalized) return total
+      let count = (normalized.match(/[aeiouy]+/g) || []).length
+      if (normalized.endsWith('e') && count > 1 && !normalized.endsWith('le')) count -= 1
+      return total + Math.max(1, count)
+    }, 0)
+    const score = words.length
+      ? Math.max(0, Math.min(100, 206.835 - 1.015 * (words.length / sentenceCount) - 84.6 * (syllables / words.length)))
+      : null
+    const grade = score === null ? 'Add text to calculate'
+      : score >= 90 ? 'Very easy'
+      : score >= 80 ? 'Easy'
+      : score >= 70 ? 'Fairly easy'
+      : score >= 60 ? 'Standard'
+      : score >= 50 ? 'Fairly difficult'
+      : score >= 30 ? 'Difficult'
+      : 'Very difficult'
+    return { score: score === null ? null : Math.round(score * 10) / 10, grade }
+  }, [text, s.detectedLanguage])
+
+  const keywordDensity = useMemo(() => {
+    const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter(s.detectedLanguage, { granularity: 'word' })
+      : null
+    const tokens = segmenter
+      ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => ({
+          word: part.segment.toLocaleLowerCase(),
+          start: part.index,
+          end: part.index + part.segment.length,
+        }))
+      : [...text.matchAll(/[\\p{L}\\p{N}]+/gu)].map((match) => ({
+          word: match[0].toLocaleLowerCase(),
+          start: match.index,
+          end: match.index + match[0].length,
+        }))
+    const stopWords = new Set(['the','and','for','are','but','not','you','with','this','that','from','was','were','has','have','had','its','our','your','their','they','them','his','her','she','him','who','what','when','where','why','how','can','will','would','could','should','into','onto','over','under','about','after','before','than','then','also','all','any','each','few','more','most','some','such','only','very','just','like','use','using'])
+    const groups = { 1: new Map(), 2: new Map(), 3: new Map() }
+    for (let size = 1; size <= 3; size += 1) {
+      for (let i = 0; i <= tokens.length - size; i += 1) {
+        const parts = tokens.slice(i, i + size)
+        if (parts.slice(1).some((part, offset) => !/^\\s*$/u.test(text.slice(parts[offset].end, part.start)))) continue
+        const phrase = parts.map((part) => part.word).join(' ')
+        if (size === 1 && s.detectedLanguage === 'en' && stopWords.has(phrase)) continue
+        if (size > 1 && s.detectedLanguage === 'en' && (stopWords.has(parts[0].word) || stopWords.has(parts[parts.length - 1].word))) continue
+        const entry = groups[size].get(phrase) || { phrase, count: 0, start: parts[0].start, end: parts[parts.length - 1].end }
+        entry.count += 1
+        groups[size].set(phrase, entry)
+      }
+    }
+    return Object.fromEntries(Object.entries(groups).map(([size, entries]) => [
+      size,
+      [...entries.values()].sort((a, b) => b.count - a.count || a.phrase.localeCompare(b.phrase)).slice(0, 6)
+        .map((entry) => ({ ...entry, percent: tokens.length ? (entry.count / tokens.length) * 100 : 0 })),
+    ]))
+  }, [text, s.detectedLanguage])
+
+  const highlightKeyword = (phrase) => {
+    const area = areaRef.current
+    if (!area || !phrase) return
+    const lowerText = text.toLocaleLowerCase()
+    const lowerPhrase = phrase.toLocaleLowerCase()
+    const current = area.selectionEnd || 0
+    let start = lowerText.indexOf(lowerPhrase, current)
+    if (start < 0) start = lowerText.indexOf(lowerPhrase)
+    if (start < 0) return
+    area.focus()
+    area.setSelectionRange(start, start + phrase.length)
+    const before = text.slice(0, start)
+    const lineHeight = Number.parseFloat(getComputedStyle(area).lineHeight) || 28
+    area.scrollTop = Math.max(0, (before.match(/\\n/g) || []).length * lineHeight - area.clientHeight / 2)
+  }
+
+  const characterLimits = [
+    { label: 'Meta Title', limit: 60, note: 'Recommended maximum 60' },
+    { label: 'Meta Description', limit: 160, note: 'Recommended maximum 160' },
+    { label: 'X / Twitter', limit: 280, note: 'Post character limit 280' },
+    { label: 'LinkedIn', limit: 3000, note: 'Post character limit 3,000' },
+  ]
   const densityColors = ['#6552df', '#18aa91', '#e7ad63', '#83a9f4', '#c4b8f3']
   const densitySegments = density.items.map(([word, count], index) => ({
     word,
@@ -651,7 +736,45 @@ export default function App() {
                 </div>
                 
 
-              </aside>
+              
+                <section className="analytics-panel" aria-label="Writing analytics">
+                  <h2>Analytics Panel</h2>
+                  <div className="readability-card">
+                    <div><strong>Flesch Reading Ease</strong><span>{readability.grade}</span></div>
+                    <b>{readability.score === null ? '—' : readability.score}</b>
+                    <p>{readability.score === null ? readability.grade : 'Higher scores indicate easier-to-read English text.'}</p>
+                  </div>
+                  <div className="character-limits">
+                    <h3>Social &amp; SEO character limits</h3>
+                    {characterLimits.map((item) => {
+                      const count = [...text].length
+                      const percent = Math.min(100, (count / item.limit) * 100)
+                      const over = count > item.limit
+                      return <div className="limit-row" key={item.label}>
+                        <div className="limit-heading"><strong>{item.label}</strong><span>{n(count)} / {n(item.limit)}</span></div>
+                        <div className="limit-track" role="progressbar" aria-label={item.label + ' character usage'} aria-valuemin="0" aria-valuemax={item.limit} aria-valuenow={count}>
+                          <span className={over ? 'over-limit' : ''} style={{ width: percent + '%' }} />
+                        </div>
+                        <small>{over ? 'Over recommended limit by ' + n(count - item.limit) + ' characters' : item.note}</small>
+                      </div>
+                    })}
+                  </div>
+                  <div className="keyword-analytics">
+                    <h3>Keyword Density</h3>
+                    <p className="analytics-hint">Click a keyword to select its next occurrence in your text.</p>
+                    {[1, 2, 3].map((size) => <div className="keyword-group" key={size}>
+                      <h4>{size}-word {size === 1 ? 'keywords' : 'phrases'}</h4>
+                      {keywordDensity[size].length ? <ul>{keywordDensity[size].map((item) => (
+                        <li key={item.phrase}>
+                          <button type="button" className="keyword-highlight-btn" onClick={() => highlightKeyword(item.phrase)} title={'Find ' + item.phrase + ' in the editor'}>
+                            <span>{item.phrase}</span><b>{item.count} · {item.percent.toFixed(1)}%</b>
+                          </button>
+                        </li>
+                      ))}</ul> : <p className="analytics-empty">Add more text to find keyword phrases.</p>}
+                    </div>)}
+                  </div>
+                </section>
+</aside>
             </div>
           </div>
           <div className="mini-features trust-strip" aria-label="Countzy benefits">
