@@ -4,6 +4,7 @@ import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 import LogoMark from './components/LogoMark.jsx'
+import FeedbackSection from './components/FeedbackSection.jsx'
 
 
 // Small original line icons (24x24), drawn for Countzy.
@@ -223,42 +224,7 @@ function extractMarkdownTables(value) {
   return tables
 }
 
-function FeedbackSection() {
-  const [rating,setRating]=useState(5),[category,setCategory]=useState('Suggestion'),[name,setName]=useState(''),[message,setMessage]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false)
-  const endpoint=import.meta.env.VITE_FEEDBACK_ENDPOINT
-  async function submitFeedback(event){event.preventDefault();if(!message.trim()){setStatus('Please write your feedback before submitting.');return}if(!endpoint){setStatus('Feedback setup is pending. Please try again soon.');return}setBusy(true);setStatus('');try{const body=new URLSearchParams({rating:String(rating),category,name:name.trim(),message:message.trim(),website:window.location.hostname});await fetch(endpoint,{method:'POST',mode:'no-cors',body});setStatus('Thank you. Your feedback has been received.');setRating(5);setCategory('Suggestion');setName('');setMessage('')}catch{setStatus('We could not submit your feedback. Please try again.')}finally{setBusy(false)}}
-  return <section className="feedback-section" id="feedback" aria-labelledby="feedback-title">
-    <div className="feedback-shell">
-      <div className="feedback-copy">
-        <span className="feedback-kicker">COUNTZY / PRODUCT FEEDBACK</span>
-        <h2 id="feedback-title">Help shape the<br/><span>next standard</span><br/>in writing tools.</h2>
-        <p className="feedback-intro">Thoughtful feedback helps us refine Countzy into a faster, more precise writing workspace. Tell us what works, what doesn’t, and what you need next.</p>
-        <div className="feedback-meta">
-          <div><strong>01</strong><span><b>Product suggestions</b><small>Ideas that make your workflow better.</small></span></div>
-          <div><strong>02</strong><span><b>Technical reports</b><small>Help us identify and resolve issues.</small></span></div>
-          <div><strong>03</strong><span><b>Feature requests</b><small>Prioritise what we build next.</small></span></div>
-        </div>
-        <p className="feedback-footnote"><span aria-hidden="true">●</span> Built around the people who use Countzy.</p>
-      </div>
-      <div className="feedback-card">
-        <div className="feedback-card-heading">
-          <div><span className="feedback-card-eyebrow">WE VALUE YOUR PERSPECTIVE</span><h3>Share your feedback</h3><p>A few details are all we need.</p></div>
-          <span className="feedback-card-index">C / 01</span>
-        </div>
-        <form className="feedback-form" onSubmit={submitFeedback}>
-          <fieldset className="feedback-rating"><legend>Your experience</legend><div className="feedback-rating-row"><div className="feedback-stars" role="radiogroup" aria-label="Your rating">{[1,2,3,4,5].map(star=><button key={star} type="button" className={star<=rating?'selected':''} aria-label={star+' out of 5 stars'} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}</div><span className="feedback-rating-value">{rating}.0 <small>/ 5</small></span></div></fieldset>
-          <label className="feedback-label">FEEDBACK CATEGORY<select value={category} onChange={e=>setCategory(e.target.value)}><option>Suggestion</option><option>Bug Report</option><option>Feature Request</option><option>General Feedback</option></select></label>
-          <label className="feedback-label">NAME <span>OPTIONAL</span><input value={name} onChange={e=>setName(e.target.value)} maxLength={80} placeholder="Your name"/></label>
-          <label className="feedback-label feedback-message">YOUR MESSAGE<textarea value={message} onChange={e=>setMessage(e.target.value)} required maxLength={3000} rows={4} placeholder="Share details, context or an idea…"/></label>
-          <button className="feedback-submit" type="submit" disabled={busy}>{busy?'Submitting…':'Submit feedback'} <span aria-hidden="true">↗</span></button>
-          <p className="feedback-status" role="status" aria-live="polite">{status}</p>
-          <p className="feedback-note">Please do not include passwords or sensitive personal information.</p>
-        </form>
-      </div>
-    </div>
-    <style>{`.feedback-section{position:relative;isolation:isolate;overflow:hidden;padding:88px 28px 92px;background:#0d1728;border-top:1px solid #243149;color:#fff}.feedback-section:before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-270px;top:-420px;border:1px solid rgba(163,184,218,.12);border-radius:50%;box-shadow:0 0 0 70px rgba(163,184,218,.025),0 0 0 140px rgba(163,184,218,.02)}.feedback-section:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(180,198,226,.22),transparent)}.feedback-shell{width:min(1160px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(480px,1.12fr);gap:clamp(48px,8vw,112px);align-items:center}.feedback-copy{max-width:470px}.feedback-kicker{display:inline-flex;align-items:center;gap:12px;color:#9aabc4;font-size:10px;font-weight:800;letter-spacing:.2em}.feedback-kicker:before{content:"";width:24px;height:1px;background:#7197d5}.feedback-copy h2{margin:27px 0 20px;color:#f7f9fd;font-size:clamp(39px,4.7vw,58px);line-height:1.06;letter-spacing:-.055em;font-weight:750}.feedback-copy h2 span{color:#8eafe7}.feedback-intro{max-width:420px;margin:0;color:#aab6c9;font-size:14px;line-height:1.9}.feedback-meta{display:grid;gap:18px;margin-top:39px;padding-top:28px;border-top:1px solid rgba(178,195,222,.16)}.feedback-meta>div{display:flex;align-items:center;gap:16px}.feedback-meta>div>strong{color:#7898cc;font-size:11px;letter-spacing:.12em;font-variant-numeric:tabular-nums}.feedback-meta b,.feedback-meta small{display:block}.feedback-meta b{color:#e8edf6;font-size:12px;font-weight:650}.feedback-meta small{margin-top:4px;color:#8493aa;font-size:11px}.feedback-footnote{display:flex;align-items:center;gap:9px;margin:32px 0 0;color:#8292aa;font-size:10px;letter-spacing:.04em}.feedback-footnote span{color:#82a6e5;font-size:8px}.feedback-card{padding:clamp(27px,4vw,42px);border:1px solid #e1e7ef;border-radius:5px;background:#fff;color:#17243a;box-shadow:0 28px 80px rgba(0,0,0,.24)}.feedback-card-heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:30px;padding-bottom:23px;border-bottom:1px solid #e9edf3}.feedback-card-eyebrow{color:#71809a;font-size:9px;font-weight:800;letter-spacing:.17em}.feedback-card-heading h3{margin:9px 0 5px;color:#152238;font-size:25px;line-height:1.2;letter-spacing:-.04em}.feedback-card-heading p{margin:0;color:#8490a2;font-size:12px}.feedback-card-index{padding:7px 9px;border:1px solid #e3e8ef;color:#71809a;font-size:9px;font-weight:800;letter-spacing:.1em}.feedback-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}.feedback-rating{grid-column:1/-1;border:0;padding:0;margin:0 0 2px}.feedback-rating legend{margin-bottom:10px;color:#4b596d;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.feedback-rating-row{display:flex;align-items:center;justify-content:space-between}.feedback-stars{display:flex;align-items:center;gap:5px}.feedback-stars button{display:grid;place-items:center;width:33px;height:33px;border:1px solid #e4e9f0;border-radius:3px;background:#f8fafc;color:#c3ccd8;font-size:17px;cursor:pointer;transition:all .16s}.feedback-stars button:hover{border-color:#d2a94f;color:#d2a94f}.feedback-stars button.selected{border-color:#ead8a8;background:#fcf8ed;color:#c49331}.feedback-rating-value{color:#1d2c43;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}.feedback-rating-value small{color:#929daf;font-size:10px;font-weight:500}.feedback-label{display:block;color:#4b596d;font-size:9px;font-weight:800;letter-spacing:.12em}.feedback-label>span{float:right;color:#98a3b2;font-size:8px}.feedback-label input,.feedback-label select,.feedback-label textarea{display:block;width:100%;box-sizing:border-box;margin-top:9px;border:1px solid #dce3ec;border-radius:3px;padding:12px 13px;background:#fbfcfe;color:#1c2a40;font:inherit;font-size:12px;letter-spacing:0;outline:none;transition:border-color .16s,box-shadow .16s}.feedback-label input,.feedback-label select{height:44px}.feedback-label input:focus,.feedback-label select:focus,.feedback-label textarea:focus{border-color:#7898cc;box-shadow:0 0 0 3px rgba(93,130,190,.12);background:#fff}.feedback-label textarea{resize:vertical;min-height:118px;line-height:1.65}.feedback-message{grid-column:1/-1}.feedback-submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:49px;border:1px solid #1b2d49;border-radius:3px;padding:0 17px;background:#172944;color:#fff;font-size:11px;font-weight:750;letter-spacing:.04em;cursor:pointer;transition:background .18s,border-color .18s}.feedback-submit:hover{background:#24416b;border-color:#365b91}.feedback-submit:disabled{opacity:.65;cursor:wait}.feedback-submit span{font-size:17px}.feedback-status{grid-column:1/-1;margin:-8px 0 0;color:#26724f;font-size:11px;min-height:14px}.feedback-note{grid-column:1/-1;margin:-10px 0 0;color:#929daf;font-size:9px;line-height:1.6}@media(max-width:820px){.feedback-section{padding:66px 22px}.feedback-shell{grid-template-columns:1fr;gap:38px;max-width:650px}.feedback-copy{max-width:600px}.feedback-copy h2{font-size:clamp(38px,7vw,52px)}.feedback-meta{grid-template-columns:1fr 1fr;gap:18px 22px}.feedback-card{width:100%;box-sizing:border-box}}@media(max-width:520px){.feedback-section{padding:52px 15px}.feedback-shell{gap:30px}.feedback-copy h2{font-size:39px}.feedback-meta{grid-template-columns:1fr;gap:15px;margin-top:28px;padding-top:22px}.feedback-footnote{margin-top:23px}.feedback-card{padding:23px 18px}.feedback-card-heading h3{font-size:22px}.feedback-form{grid-template-columns:1fr;gap:17px}.feedback-rating,.feedback-message,.feedback-submit,.feedback-status,.feedback-note{grid-column:1}.feedback-stars button{width:35px;height:35px}}`}</style>
-  </section>
-}
+
 export default function App() {
   // Vite builds each tool as a separate .html file. Cloudflare is configured
   // to expose those files at trailing-slash URLs, so map both URL forms to the
@@ -686,21 +652,14 @@ export default function App() {
         </section>
       </main>
       <FeedbackSection />
-      <footer id="contact" className="site-footer">
-        <div className="footer-main">
-          <div className="footer-brand-block">
-            <a className="footer-brand" href="/" aria-label="Countzy home"><LogoMark size={34} /><span>Countzy</span></a>
-            <p>Clear, reliable writing insights.<br/>Tools that keep your words on track.</p>
-          </div>
-          <div className="footer-column"><h3>TOOLS</h3><nav className="footer-links" aria-label="Writing tools">
-            <a href="/">Word Counter</a><a href="/essay-word-counter/">Essay Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/sentence-counter/">Sentence Counter</a><a href="/read-time-calculator/">Reading Time</a>
-          </nav></div>
-          <div className="footer-column"><h3>COUNTZY</h3><nav className="footer-links" aria-label="Company and information">
-            <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Guides</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a>
-          </nav></div>
-        </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Countzy. {x.footer}</span><a href="#counter">Back to top ↑</a></div>
-      </footer>
+      <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
+        <div className="site-footer-v2-grid">
+          <div className="site-footer-v2-brand"><a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a><p>Free online text tools. Your text stays in your browser.</p></div>
+          <div className="site-footer-v2-column"><h2>Tools</h2><nav aria-label="Footer tools"><a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a></nav></div>
+          <div className="site-footer-v2-column"><h2>Company</h2><nav aria-label="Company links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Guides</a></nav></div>
+          <div className="site-footer-v2-column"><h2>Legal</h2><nav aria-label="Legal links"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a></nav></div>
+        </div><div className="site-footer-v2-bottom"><span>© 2026 Countzy. All rights reserved.</span><span className="site-footer-v2-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Private by design</span></div>
+      </div></footer>
     </div>
   )
 }
