@@ -33,15 +33,17 @@
       button.setAttribute('aria-label', 'Current mood: ' + mood.label + '. Switch to ' + next.label);
       button.setAttribute('title', 'Current mood: ' + mood.label + ' · Next: ' + next.label);
       button.setAttribute('aria-pressed', String(mood.id === 'velvet-night-clay'));
+      button.innerHTML = mood.id === 'velvet-night-clay' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>';
     });
   }
   applyMood(readMood());
   document.querySelectorAll('.page-theme-toggle').forEach(function (button) {
-    button.addEventListener('click', function () {
+    button.addEventListener('click', function (event) {
+      event.stopImmediatePropagation();
       var current = root.getAttribute('data-mood') || 'cloud-frost';
       var index = moods.findIndex(function (m) { return m.id === current; });
       applyMood(moods[(index + 1) % moods.length].id);
-    });
+    }, true);
   });
   window.addEventListener('storage', function (event) {
     if (event.key === 'countzy-mood' && event.newValue) applyMood(event.newValue);
