@@ -118,7 +118,7 @@ function reconstructPdfPageText(items, pageWidth) {
     let previousRight = null
     for (const cell of [...cells].sort((a, b) => a.x - b.x)) {
       const gap = previousRight === null ? 0 : cell.x - previousRight
-      if (!columns.length || gap > 9) {
+      if (!columns.length || (line && gap > 26)) {
         columns.push(cell.text.trim())
       } else {
         const separator = gap > 2 ? ' ' : ''
@@ -131,12 +131,7 @@ function reconstructPdfPageText(items, pageWidth) {
     if (!cleanColumns.length) return ''
     if (cleanColumns.length === 1) return cleanColumns[0]
 
-    const tableLine = `| ${cleanColumns.join(' | ')} |`
-    const header = cleanColumns.map((value) => value.toLocaleLowerCase()).join('|')
-    if (header === 'no|fee items|amount') {
-      return tableLine + '\n| --- | --- | --- |'
-    }
-    return tableLine
+    return cleanColumns.join('\t')
   }
 
   // Detect the divider between repeated side-by-side copies using repeated
@@ -183,19 +178,22 @@ function reconstructPdfPageText(items, pageWidth) {
 }
 
 function extractMarkdownTables(value) {
-  const lines = String(value || '').split(/\r?\n/)
+  const lines = String(value || '').split(/\\r?\\n/)
   const tables = []
   let current = []
   const flush = () => {
     if (current.length >= 2) {
-      const rows = current.map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
-      const useful = rows.filter((row) => row.some((cell) => cell && !/^:?-{2,}:?$/.test(cell)))
-      if (useful.length >= 2 && useful.every((row) => row.length >= 2)) tables.push(useful)
+      const rows = current.map((line) => line.split('\\t').map((cell) => cell.trim()))
+      const columnCount = Math.max(...rows.map((row) => row.length))
+      const useful = rows.filter((row) => row.some(Boolean))
+      if (useful.length >= 2 && columnCount >= 2 && useful.every((row) => row.length >= 2)) {
+        tables.push(useful)
+      }
     }
     current = []
   }
   for (const line of lines) {
-    if (line.trim().startsWith('|') && line.trim().endsWith('|')) current.push(line.trim())
+    if (line.includes('\\t')) current.push(line)
     else flush()
   }
   flush()
@@ -496,6 +494,7 @@ export default function App() {
                         }
 
                         setText(extractedText)
+                        setPdfTables(isPdf ? extractMarkdownTables(extractedText) : [])
                         flash('File text extracted successfully')
                       } catch (error) {
                         console.error('File extraction error:', error)
