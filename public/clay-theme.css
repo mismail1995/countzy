@@ -1,3 +1,7 @@
+:root{--font-sans:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;}
+html,body,button,input,select,textarea{font-family:var(--font-sans);}
+body{font-variant-numeric:tabular-nums;}
+h1,h2,h3,h4,h5,h6{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;}
 /* Countzy ClayStudio Pro — shared four-mood design system.
    Loaded last on every route. Content, structure and tool behavior remain untouched. */
 :root {
@@ -230,8 +234,8 @@ html[data-mood] .inner-page-header + .wrap { margin-top:22px!important; }
 
 /* Preserve readable Arabic and Urdu typography on multilingual content. */
 html[data-mood] :lang(ur),html[data-mood] [lang="ur"],html[data-mood] [dir="rtl"]:lang(ur) {
-  font-family:"Noto Nastaliq Urdu","Noto Sans Arabic","DM Sans",sans-serif!important;
+  font-family:"Noto Nastaliq Urdu","Noto Sans Arabic","Plus Jakarta Sans","Inter",sans-serif!important;
 }
 html[data-mood] :lang(ar),html[data-mood] [lang="ar"],html[data-mood] [dir="rtl"]:lang(ar) {
-  font-family:"Noto Sans Arabic","DM Sans",sans-serif!important;
+  font-family:"Noto Sans Arabic","Plus Jakarta Sans","Inter",sans-serif!important;
 }
