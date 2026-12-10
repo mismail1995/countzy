@@ -140,3 +140,22 @@ html[data-mood] .hero-pills span { padding:6px 10px!important;border-radius:999p
 html[data-mood] .hero-title-highlight,html[data-mood] .gradient-or-blue { color:var(--clay-accent)!important;background:none!important;-webkit-text-fill-color:var(--clay-accent)!important; }
 html[data-mood] .app > main { margin-top:18px!important; }
 html[data-mood="velvet-night-clay"] .hero-top { box-shadow:6px 6px 16px var(--clay-shadow),-4px -4px 12px #303a4a!important; }
+
+/* Complete the shared clay treatment for analytics, feedback and lower-page cards. */
+html[data-mood] .keyword-analytics,html[data-mood] .analytics-hint,html[data-mood] .analytics-empty,
+html[data-mood] .step-cards,html[data-mood] .related-tool-card,
+html[data-mood] .site-footer-v2-brand,html[data-mood] .site-footer-v2-grid,
+html[data-mood] .countzy-feedback-section,html[data-mood] .countzy-feedback-heading,
+html[data-mood] .countzy-feedback-form,html[data-mood] .countzy-feedback-field,
+html[data-mood] .countzy-feedback-success {
+  color:var(--clay-text)!important;
+}
+html[data-mood] .countzy-feedback-pill,html[data-mood] .countzy-feedback-chips button,
+html[data-mood] .countzy-feedback-stars button,html[data-mood] .countzy-feedback-submit {
+  background:var(--clay-raised)!important;color:var(--clay-text)!important;
+  border-color:var(--clay-line)!important;box-shadow:3px 3px 8px var(--clay-shadow)!important;
+}
+html[data-mood] .countzy-feedback-error { color:#a85e55!important; }
+html[data-mood] .countzy-feedback-privacy,html[data-mood] .countzy-feedback-config,
+html[data-mood] .countzy-feedback-count { color:var(--clay-muted)!important; }
+html[data-mood] .site-footer-v2-private { background:var(--clay-raised)!important;color:var(--clay-muted)!important;border-color:var(--clay-line)!important; }
