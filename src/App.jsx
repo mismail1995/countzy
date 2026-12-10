@@ -40,6 +40,13 @@ function Tile({ k, value, label, big }) {
 
 const PILLS = ['Instant results', 'Private text processing', 'Free, no signup']
 
+const MOODS = [
+  { id: 'cloud-frost', label: 'Cloud Frost' },
+  { id: 'warm-peach-cream', label: 'Warm Peach Cream' },
+  { id: 'matcha-mist', label: 'Matcha Mist' },
+  { id: 'velvet-night-clay', label: 'Velvet Night Clay' },
+]
+
 const FEATURES = [
   ['Instant results', 'Counts update in real time as you type or paste.'],
   ['Free to use', 'No signup is required, and there are no hidden fees.'],
@@ -261,7 +268,12 @@ export default function App() {
   const t = DICT.en
   const x = EXTRA.en
   useEffect(() => { document.documentElement.lang = 'en-US'; document.documentElement.dir = 'ltr' }, [])
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const [mood, setMood] = useState(() => {
+    try {
+      const saved = localStorage.getItem('countzy-mood')
+      return MOODS.some((item) => item.id === saved) ? saved : 'cloud-frost'
+    } catch { return 'cloud-frost' }
+  })
   const [msg, setMsg] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
   const [processingMessage, setProcessingMessage] = useState('')
@@ -274,9 +286,14 @@ export default function App() {
   const s = useMemo(() => analyze(text, 'auto'), [text])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    try { localStorage.setItem('countzy-theme', dark ? 'dark' : 'light') } catch { /* private mode */ }
-  }, [dark])
+    const isNight = mood === 'velvet-night-clay'
+    document.documentElement.dataset.mood = mood
+    document.documentElement.dataset.theme = isNight ? 'dark' : 'light'
+    try {
+      localStorage.setItem('countzy-mood', mood)
+      localStorage.setItem('countzy-theme', isNight ? 'dark' : 'light')
+    } catch { /* private mode */ }
+  }, [mood])
 
   // Tell screen-reader users the totals only after they pause typing.
   useEffect(() => {
@@ -548,8 +565,12 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
-          <button type="button" className="theme-toggle" onClick={() => setDark((value) => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
-            {dark ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z"/></svg>}
+          <span className="mood-label" aria-live="polite">{MOODS.find((item) => item.id === mood)?.label || 'Cloud Frost'}</span>
+          <button type="button" className="theme-toggle" onClick={() => {
+            const current = MOODS.findIndex((item) => item.id === mood)
+            setMood(MOODS[(current + 1) % MOODS.length].id)
+          }} aria-label={`Current mood: ${MOODS.find((item) => item.id === mood)?.label}. Switch to ${MOODS[(MOODS.findIndex((item) => item.id === mood) + 1) % MOODS.length].label}`} title="Switch between the four ClayStudio Pro moods" aria-pressed={mood === 'velvet-night-clay'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A8.8 8.8 0 0 0 12 3.2Z"/><path d="M12 3.2v17.6M3.2 12h17.6" /></svg>
           </button>
           <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
