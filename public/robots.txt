@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://countzy.mismailfgei2015.workers.dev/sitemap.xml
+Sitemap: https://getcountzy.com/sitemap.xml
