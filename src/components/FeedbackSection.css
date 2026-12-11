@@ -532,3 +532,31 @@ html[data-mood] .countzy-feedback-privacy, html[data-mood] .countzy-feedback-suc
     padding: 0 12px 12px;
   }
 }
+
+
+/* Feedback-only layout: wider card with a single message field. */
+.countzy-feedback-section .countzy-feedback-card {
+  width: min(100%, 760px) !important;
+}
+.countzy-feedback-section .countzy-feedback-expanded {
+  width: 100%;
+  box-sizing: border-box;
+}
+.countzy-feedback-section .countzy-feedback-expanded .countzy-feedback-form {
+  width: 100%;
+}
+.countzy-feedback-section .countzy-feedback-expanded .countzy-feedback-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 112px !important;
+  min-height: 112px !important;
+}
+@media (max-width: 600px) {
+  .countzy-feedback-section .countzy-feedback-card {
+    width: 100% !important;
+  }
+  .countzy-feedback-section .countzy-feedback-expanded .countzy-feedback-field textarea {
+    height: 96px !important;
+    min-height: 96px !important;
+  }
+}
