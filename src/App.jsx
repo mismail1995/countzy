@@ -591,6 +591,7 @@ export default function App() {
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
+                <h2 className="sr">Text editing tools</h2>
                 <label className="sr" htmlFor="text">Your text</label>
                 <div className="actions">
                   <button type="button" className="btn paste-btn" onClick={paste}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="5" width="12" height="15" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/></svg>Paste</button>
