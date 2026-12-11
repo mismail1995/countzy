@@ -171,7 +171,12 @@ export default function FeedbackSection() {
     <section className="countzy-feedback-section" aria-labelledby="countzy-feedback-title">
       <div className="countzy-feedback-card">
         {!sent ? (
-          <>
+          <details className="countzy-feedback-details">
+            <summary className="countzy-feedback-summary">
+              <span><strong>Share feedback</strong><small>Help us improve Countzy</small></span>
+              <span className="countzy-feedback-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div className="countzy-feedback-expanded">
             <div className="countzy-feedback-heading">
               <span className="countzy-feedback-pill">YOUR VOICE MATTERS</span>
               <h2 id="countzy-feedback-title">Help us make Countzy better</h2>
@@ -269,7 +274,8 @@ export default function FeedbackSection() {
                 {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true"/>Sending feedback...</> : 'Send feedback'}
               </button>
             </form>
-          </>
+            </div>
+          </details>
         ) : (
           <div className="countzy-feedback-success" role="status" aria-live="polite">
             <span className="countzy-feedback-success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
