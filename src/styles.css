@@ -3334,7 +3334,7 @@ html[data-mood="velvet-night-clay"] .keyword-highlight-btn {
     background: #fff !important;
     font: 12pt/1.55 Arial, sans-serif;
   }
-  .print-export-sheet h1 { font-size: 18pt; }
+  .print-export-title { font-size: 18pt; font-weight: 700; margin-block: 0.67em; }
   .print-export-sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
   .print-export-sheet p { border-top: 1px solid #ccc; padding-top: 10px; font-size: 9pt; }
 }
