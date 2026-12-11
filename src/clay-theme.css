@@ -421,3 +421,21 @@ html[data-mood] .prose summary { line-height:1.45; text-wrap:pretty; }
     animation-iteration-count:1!important; transition-duration:.01ms!important;
   }
 }
+
+
+/* Mobile fix: keep the Reading Time label fully visible in its stat tile. */
+@media (max-width:760px) {
+  html[data-mood] .tile.t-reading .lbl {
+    white-space:nowrap;
+    overflow:visible;
+    text-overflow:clip;
+    font-size:clamp(.58rem,2.05vw,.66rem);
+    letter-spacing:-.025em;
+  }
+}
+@media (max-width:380px) {
+  html[data-mood] .tile.t-reading .lbl {
+    font-size:.59rem;
+    letter-spacing:-.035em;
+  }
+}
