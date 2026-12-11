@@ -1,4 +1,4 @@
-/* Feedback form — styled to match Countzy's FAQ cards. */
+/* Simple Countzy feedback form — blue card style matching the How to Use cards. */
 .countzy-feedback-section {
   width: 100%;
   box-sizing: border-box;
@@ -11,15 +11,15 @@
   box-sizing: border-box;
   margin: 0 auto;
   padding: clamp(18px, 2.5vw, 24px);
-  border: 1px solid var(--clay-line, var(--border, #dce6f5));
+  border: 1px solid #d5e2f5;
   border-radius: 18px;
-  background: var(--clay-surface, var(--surface, #fff));
-  box-shadow: 0 5px 14px rgba(31, 48, 72, .07), 0 1px 3px rgba(31, 48, 72, .04);
+  background: #f3f7ff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, .09), 0 2px 5px rgba(31, 48, 72, .04);
 }
 
 .countzy-feedback-simple > h2 {
   margin: 0 0 14px;
-  color: var(--clay-text, var(--text, #183052));
+  color: #243b60;
   font-size: 18px;
   font-weight: 750;
   line-height: 1.35;
@@ -43,27 +43,26 @@
   box-sizing: border-box;
   padding: 13px 14px;
   resize: vertical;
-  border: 1px solid var(--clay-line, var(--border, #dce6f5));
+  border: 1px solid #d4e0f1;
   border-radius: 13px;
   outline: none;
-  background: var(--clay-inset, var(--surface-soft, #f7f9fc));
-  color: var(--clay-text, var(--text, #183052));
+  background: #fff;
+  color: #243b60;
   font: inherit;
   font-size: 13px;
   line-height: 1.55;
   box-shadow: inset 0 1px 2px rgba(31, 48, 72, .035);
-  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .countzy-feedback-simple .countzy-feedback-field textarea::placeholder {
-  color: var(--clay-muted, var(--muted, #8796aa));
-  opacity: .9;
+  color: #7b8da8;
+  opacity: 1;
 }
 
 .countzy-feedback-simple .countzy-feedback-field textarea:focus {
-  border-color: var(--clay-accent, var(--primary, #477bd6));
-  background: var(--clay-surface, var(--surface, #fff));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--clay-accent, var(--primary, #477bd6)) 13%, transparent);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .13);
 }
 
 .countzy-feedback-honeypot {
@@ -88,9 +87,9 @@
 }
 
 .countzy-feedback-config {
-  border: 1px solid var(--clay-line, var(--border, #dce6f5));
-  background: var(--clay-accent-soft, var(--surface-soft, #f2f6fc));
-  color: var(--clay-muted, var(--muted, #65758e));
+  border: 1px solid #d5e2f5;
+  background: #e8f0ff;
+  color: #526987;
 }
 
 .countzy-feedback-error {
@@ -106,24 +105,24 @@
   gap: 8px;
   justify-self: start;
   min-width: 142px;
-  min-height: 39px;
-  padding: 8px 16px;
-  border: 1px solid var(--clay-line, var(--border, #dce6f5));
+  min-height: 40px;
+  padding: 8px 17px;
+  border: 1px solid #2563eb;
   border-radius: 11px;
-  background: var(--clay-surface, var(--surface, #fff));
-  color: var(--clay-text, var(--text, #183052));
+  background: #2563eb;
+  color: #fff;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(31, 48, 72, .06);
-  transition: border-color .18s ease, color .18s ease, background .18s ease, transform .18s ease;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, .2);
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 .countzy-feedback-simple .countzy-feedback-submit:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: var(--clay-accent, var(--primary, #477bd6));
-  color: var(--clay-accent, var(--primary, #477bd6));
+  background: #1d4ed8;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, .24);
 }
 
 .countzy-feedback-simple .countzy-feedback-submit:disabled {
@@ -135,8 +134,8 @@
 .countzy-feedback-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
+  border: 2px solid rgba(255, 255, 255, .55);
+  border-right-color: #fff;
   border-radius: 50%;
   animation: countzy-feedback-spin .7s linear infinite;
 }
@@ -153,23 +152,23 @@
 
 .countzy-feedback-success h2 {
   margin: 0;
-  color: var(--clay-text, var(--text, #183052));
+  color: #243b60;
   font-size: 18px;
 }
 
 .countzy-feedback-success p {
   margin: 0;
-  color: var(--clay-muted, var(--muted, #65758e));
+  color: #526987;
   font-size: 13px;
 }
 
 .countzy-feedback-success button {
   min-height: 36px;
   padding: 7px 13px;
-  border: 1px solid var(--clay-line, var(--border, #dce6f5));
+  border: 1px solid #2563eb;
   border-radius: 10px;
-  background: var(--clay-surface, var(--surface, #fff));
-  color: var(--clay-accent, var(--primary, #477bd6));
+  background: #2563eb;
+  color: #fff;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -177,15 +176,8 @@
 }
 
 .countzy-feedback-simple button:focus-visible {
-  outline: 3px solid var(--clay-accent, var(--primary, #477bd6));
+  outline: 3px solid #2563eb;
   outline-offset: 3px;
-}
-
-html[data-mood] .countzy-feedback-section .countzy-feedback-card,
-html[data-mood] .countzy-feedback-simple .countzy-feedback-field textarea,
-html[data-mood] .countzy-feedback-simple .countzy-feedback-submit,
-html[data-mood] .countzy-feedback-success button {
-  border-color: var(--clay-line);
 }
 
 @media (max-width: 600px) {
