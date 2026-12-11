@@ -560,3 +560,50 @@ html[data-mood] .countzy-feedback-privacy, html[data-mood] .countzy-feedback-suc
     min-height: 96px !important;
   }
 }
+
+
+/* Simple feedback form: just a heading, message box and submit button. */
+.countzy-feedback-section {
+  padding: 18px 12px !important;
+}
+.countzy-feedback-section .countzy-feedback-card.countzy-feedback-simple {
+  width: min(100%, 760px) !important;
+  margin: 0 auto;
+  padding: 22px !important;
+  border-radius: 16px !important;
+}
+.countzy-feedback-simple > h2 {
+  margin: 0 0 12px;
+  color: var(--clay-text, var(--text, #183052));
+  font-size: 20px;
+  font-weight: 750;
+}
+.countzy-feedback-simple .countzy-feedback-form {
+  display: grid;
+  gap: 12px !important;
+}
+.countzy-feedback-simple .countzy-feedback-field textarea {
+  width: 100%;
+  min-height: 110px !important;
+  height: 110px !important;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.countzy-feedback-simple .countzy-feedback-submit {
+  width: auto;
+  min-width: 150px;
+  justify-self: start;
+}
+@media (max-width: 600px) {
+  .countzy-feedback-section .countzy-feedback-card.countzy-feedback-simple {
+    width: 100% !important;
+    padding: 16px !important;
+  }
+  .countzy-feedback-simple .countzy-feedback-field textarea {
+    min-height: 96px !important;
+    height: 96px !important;
+  }
+  .countzy-feedback-simple .countzy-feedback-submit {
+    width: 100%;
+  }
+}
