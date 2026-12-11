@@ -1,178 +1,167 @@
 import { useState } from 'react'
 import './FeedbackSection.css'
 
-const cooldownKey = 'countzy-feedback-last-sent'
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
-
-function LockIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+// Configure VITE_FEEDBACK_ENDPOINT in the deployment environment when a backend is ready.
+const FEEDBACK_CONFIG = {
+  endpointUrl: String(import.meta.env.VITE_FEEDBACK_ENDPOINT || '').trim(),
+  timeoutMs: 8000,
 }
 
-function getFeedbackConfig() {
-  const endpoint = String(import.meta.env.VITE_FEEDBACK_ENDPOINT || '').trim()
-  const web3formsKey = String(import.meta.env.VITE_WEB3FORMS_KEY || '').trim()
-  const format = String(import.meta.env.VITE_FEEDBACK_FORMAT || 'json').trim().toLowerCase()
-  return {
-    endpoint: endpoint || (web3formsKey ? WEB3FORMS_URL : ''),
-    web3formsKey,
-    format: format === 'form' ? 'form' : 'json',
-    isWeb3Forms: !endpoint && Boolean(web3formsKey),
-  }
-}
+const TOPICS = ['Suggestion', 'Bug report', 'Praise', 'Other']
+const RATING_LABELS = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent']
 
 export default function FeedbackSection() {
-  const config = getFeedbackConfig()
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState(false)
-  const [honeypot, setHoneypot] = useState('')
   const [rating, setRating] = useState(0)
-  const [topic, setTopic] = useState('Suggestion')
+  const [hoverRating, setHoverRating] = useState(0)
+  const [category, setCategory] = useState('')
+  const [message, setMessage] = useState('')
+  const [email, setEmail] = useState('')
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [confirmation, setConfirmation] = useState('')
+
+  const selectedRating = hoverRating || rating
+
+  function resetForm() {
+    setRating(0)
+    setHoverRating(0)
+    setCategory('')
+    setMessage('')
+    setEmail('')
+    setError('')
+    setConfirmation('')
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
     if (sending) return
     setError('')
 
-    if (honeypot) {
-      setSent(true)
+    const cleanMessage = message.trim()
+    const cleanEmail = email.trim()
+    if (!rating && !category && !cleanMessage) {
+      setError('Please add a rating, choose a topic, or write a message.')
       return
     }
-    if (!config.endpoint) {
-      setError('Feedback is temporarily unavailable. Please try again later.')
-      return
-    }
-    if (!message.trim()) {
-      setError('Please write your feedback before sending.')
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address, or leave it blank.')
       return
     }
 
-    try {
-      const lastSent = Number(localStorage.getItem(cooldownKey) || 0)
-      if (lastSent && Date.now() - lastSent < 60000) {
-        setError('Thank you for your feedback. Please wait one minute before sending another message.')
-        return
-      }
-    } catch {
-      // Storage can be unavailable in private browsing; submission can still continue.
+    const payload = {
+      rating: rating || null,
+      category: category || null,
+      message: cleanMessage,
+      email: cleanEmail || null,
+      pageUrl: window.location.href,
+      userAgent: navigator.userAgent,
+      submittedAt: new Date().toISOString(),
     }
 
     setSending(true)
     try {
-      const payload = {
-        subject: 'Countzy website feedback',
-        message: message.trim(),
-        page: window.location.href,
-        source: 'Countzy Feedback Card',
-        rating,
-        topic,
-      }
-      if (config.web3formsKey) payload.access_key = config.web3formsKey
-
-      const requestOptions = {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-      }
-      if (config.format === 'form' && !config.isWeb3Forms) {
-        requestOptions.headers['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8'
-        requestOptions.body = new URLSearchParams(payload).toString()
-      } else {
-        requestOptions.headers['Content-Type'] = 'application/json'
-        requestOptions.body = JSON.stringify(payload)
-      }
-
-      const response = await fetch(config.endpoint, requestOptions)
-      const responseText = await response.text()
-      let result = {}
-      if (responseText) {
+      if (FEEDBACK_CONFIG.endpointUrl) {
+        const controller = new AbortController()
+        const timeout = window.setTimeout(() => controller.abort(), FEEDBACK_CONFIG.timeoutMs)
         try {
-          result = JSON.parse(responseText)
-        } catch {
-          result = { message: responseText }
+          const response = await fetch(FEEDBACK_CONFIG.endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          })
+          if (!response.ok) throw new Error('Feedback service returned an error.')
+        } finally {
+          window.clearTimeout(timeout)
         }
+        setConfirmation('sent')
+      } else {
+        // No backend configured: confirm the local demo flow without pretending data was transmitted.
+        await new Promise(resolve => window.setTimeout(resolve, 450))
+        setConfirmation('local')
       }
-
-      if (!response.ok || result.success === false || result.ok === false) {
-        throw new Error(result.message || result.error || 'The feedback service rejected the request.')
-      }
-      if (config.isWeb3Forms && result.success !== true) {
-        throw new Error(result.message || 'The feedback service could not confirm delivery.')
-      }
-
-      try {
-        localStorage.setItem(cooldownKey, String(Date.now()))
-      } catch {
-        // Do not block a successful submission if browser storage is unavailable.
-      }
-      setSent(true)
     } catch (submitError) {
-      setError(submitError?.message && submitError.message !== 'Failed to fetch'
-        ? 'We could not send your feedback. Please check the connection and try again.'
-        : 'Connection problem. Please check your internet and try again.')
+      setError(submitError?.name === 'AbortError'
+        ? 'The request timed out. Please try again.'
+        : 'We could not send your feedback. Please check your connection and try again.')
     } finally {
       setSending(false)
     }
   }
 
-  function sendAnother() {
-    setMessage('')
-    setError('')
-    setHoneypot('')
-    setRating(0)
-    setTopic('Suggestion')
-    setSent(false)
+  if (confirmation) {
+    return (
+      <section className="countzy-feedback-section" aria-labelledby="countzy-feedback-title">
+        <div className="countzy-feedback-card countzy-feedback-simple countzy-feedback-confirmation" role="status" aria-live="polite">
+          <div className="countzy-feedback-confirmation-icon" aria-hidden="true">✓</div>
+          <h2 id="countzy-feedback-title">Thank you for your feedback!</h2>
+          <p>{confirmation === 'sent'
+            ? 'Your feedback has been sent. Your note helps improve Countzy.'
+            : 'Your feedback preview is complete. It has not been sent or stored because a submission endpoint is not configured yet.'}</p>
+          <button className="countzy-feedback-submit" type="button" onClick={resetForm}>Send another response</button>
+        </div>
+      </section>
+    )
   }
 
   return (
     <section className="countzy-feedback-section" aria-labelledby="countzy-feedback-title">
       <div className="countzy-feedback-card countzy-feedback-simple">
-        {!sent ? (
-          <>
-            <h2 id="countzy-feedback-title">Feedback</h2>
-            <form className="countzy-feedback-form" onSubmit={handleSubmit} noValidate>
-              <fieldset className="countzy-feedback-rating">
-                <legend>How was your experience?</legend>
-                <div className="countzy-feedback-stars" role="group" aria-label="Rate your experience">
-                  {[1, 2, 3, 4, 5].map(value => <button key={value} type="button" className={value <= rating ? 'is-selected' : ''} onClick={() => setRating(value)} aria-label={value + ' out of 5 stars'} aria-pressed={rating === value}>★</button>)}
-                </div>
-              </fieldset>
-              <fieldset className="countzy-feedback-topics">
-                <legend>Feedback topic</legend>
-                <div className="countzy-feedback-topic-list">
-                  {['Suggestion', 'Bug report', 'Praise', 'Other'].map(value => <button key={value} type="button" className={topic === value ? 'is-selected' : ''} onClick={() => setTopic(value)} aria-pressed={topic === value}>{value}</button>)}
-                </div>
-              </fieldset>
-              <label className="countzy-feedback-field">
-                <textarea
-                  value={message}
-                  onChange={event => { setMessage(event.target.value.slice(0, 500)); setError('') }}
-                  maxLength={500}
-                  placeholder="Write your feedback here..."
-                  aria-label="Your feedback"
-                  required
-                />
-              </label>
+        <h2 id="countzy-feedback-title">Help us improve Countzy</h2>
+        <p className="countzy-feedback-intro">Share a quick rating or tell us what we can do better.</p>
+        <form className="countzy-feedback-form" onSubmit={handleSubmit}>
+          <fieldset className="countzy-feedback-rating">
+            <legend>How was your experience? <span>Optional</span></legend>
+            <div className="countzy-feedback-stars" onMouseLeave={() => setHoverRating(0)}>
+              {[1, 2, 3, 4, 5].map(value => (
+                <button
+                  key={value}
+                  type="button"
+                  className={value <= selectedRating ? 'is-selected' : ''}
+                  onMouseEnter={() => setHoverRating(value)}
+                  onFocus={() => setHoverRating(value)}
+                  onBlur={() => setHoverRating(0)}
+                  onClick={() => setRating(value)}
+                  onKeyDown={event => {
+                    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); setRating(Math.min(5, value + 1)) }
+                    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); setRating(Math.max(1, value - 1)) }
+                  }}
+                  aria-label={RATING_LABELS[value]}
+                  aria-pressed={rating === value}
+                >★</button>
+              ))}
+            </div>
+            <span className="countzy-feedback-rating-label" aria-live="polite">{selectedRating ? RATING_LABELS[selectedRating] : 'No rating selected'}</span>
+          </fieldset>
 
-              <label className="countzy-feedback-honeypot" aria-hidden="true">
-                Leave this field empty
-                <input name="website" tabIndex="-1" autoComplete="off" value={honeypot} onChange={event => setHoneypot(event.target.value)}/>
-              </label>
+          <fieldset className="countzy-feedback-topics">
+            <legend>What is this about? <span>Optional</span></legend>
+            <div className="countzy-feedback-topic-list">
+              {TOPICS.map(value => (
+                <button key={value} type="button" className={category === value ? 'is-selected' : ''} onClick={() => setCategory(category === value ? '' : value)} aria-pressed={category === value}>{value}</button>
+              ))}
+            </div>
+          </fieldset>
 
-              {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
-
-              <button className="countzy-feedback-submit" type="submit" disabled={!config.endpoint || sending}>
-                {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true"/>Sending...</> : 'Send feedback'}
-              </button>
-            </form>
-          </>
-        ) : (
-          <div className="countzy-feedback-success" role="status" aria-live="polite">
-            <h2>Thank you for your feedback!</h2>
-            <p>Your feedback has been submitted successfully.</p>
-            <button type="button" onClick={sendAnother}>Send another</button>
+          <div className="countzy-feedback-field">
+            <label htmlFor="countzy-feedback-message">Your feedback <span>Optional</span></label>
+            <textarea id="countzy-feedback-message" value={message} onChange={event => setMessage(event.target.value.slice(0, 500))} maxLength={500} rows={4} placeholder="Tell us what you think or describe an issue..." />
+            <div className="countzy-feedback-character-count" aria-live="polite">{message.length}/500</div>
           </div>
-        )}
+
+          <div className="countzy-feedback-field">
+            <label htmlFor="countzy-feedback-email">Email address <span>Optional</span></label>
+            <input id="countzy-feedback-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" />
+            <small>Only add your email if you would like a reply.</small>
+          </div>
+
+          <p className="countzy-feedback-privacy"><span aria-hidden="true">🔒</span> Your editor and counter text is never included. Only the feedback and contact details you choose to submit are sent.</p>
+          {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
+          <button className="countzy-feedback-submit" type="submit" disabled={sending}>
+            {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true" />Sending...</> : 'Send feedback'}
+          </button>
+          {!FEEDBACK_CONFIG.endpointUrl && <p className="countzy-feedback-local-note">Feedback sending is not connected yet. You can preview the form, but nothing is transmitted or saved.</p>}
+        </form>
       </div>
     </section>
   )
