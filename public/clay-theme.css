@@ -264,7 +264,7 @@ html[data-mood] .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap
 html[data-mood] .mini-features { grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; }
 html[data-mood] .mini-features>div { min-width:0; }
 html[data-mood] .mini-features strong,
-html[data-mood] .mini-features small { overflow-wrap:anywhere; }
+html[data-mood] .mini-features small { overflow-wrap:normal; word-break:normal; }
 html[data-mood] .prose, html[data-mood] .band { min-width:0; }
 html[data-mood] .prose p, html[data-mood] .prose li,
 html[data-mood] .band p, html[data-mood] .band li {
@@ -274,7 +274,6 @@ html[data-mood] .prose h2, html[data-mood] .prose h3,
 html[data-mood] .band h2, html[data-mood] .band h3 { line-height:1.3; scroll-margin-top:84px; }
 html[data-mood] .prose details { padding:12px 0; }
 html[data-mood] .prose summary { line-height:1.45; text-wrap:pretty; }
-html[data-mood] a { overflow-wrap:anywhere; }
 
 @media (max-width:760px) {
   html[data-mood] .hero-top {
