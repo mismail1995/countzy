@@ -325,3 +325,115 @@ html[data-mood] .countzy-feedback-privacy, html[data-mood] .countzy-feedback-suc
     min-height: 39px;
   }
 }
+
+
+/* Final mobile compact override — stronger specificity prevents global form styles
+   from expanding the feedback message box. */
+.countzy-feedback-section {
+  padding: 8px 10px !important;
+}
+.countzy-feedback-section .countzy-feedback-card {
+  width: min(100%, 520px) !important;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+}
+.countzy-feedback-section .countzy-feedback-heading {
+  margin-bottom: 9px !important;
+}
+.countzy-feedback-section .countzy-feedback-pill {
+  min-height: 19px !important;
+  padding: 3px 8px !important;
+  font-size: 8px !important;
+}
+.countzy-feedback-section .countzy-feedback-heading h2 {
+  margin: 6px 0 3px !important;
+  font-size: 19px !important;
+}
+.countzy-feedback-section .countzy-feedback-heading p {
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+.countzy-feedback-section .countzy-feedback-form {
+  gap: 8px !important;
+}
+.countzy-feedback-section .countzy-feedback-rating legend,
+.countzy-feedback-section .countzy-feedback-topics legend {
+  margin-bottom: 4px !important;
+  font-size: 11px !important;
+}
+.countzy-feedback-section .countzy-feedback-star {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 4px !important;
+  border-radius: 9px !important;
+}
+.countzy-feedback-section .countzy-feedback-star svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+.countzy-feedback-section .countzy-feedback-rating-label {
+  min-height: 12px !important;
+  margin: 2px 0 0 !important;
+  font-size: 9px !important;
+}
+.countzy-feedback-section .countzy-feedback-chips {
+  gap: 5px !important;
+}
+.countzy-feedback-section .countzy-feedback-chips button {
+  min-height: 26px !important;
+  padding: 4px 8px !important;
+  font-size: 9px !important;
+}
+.countzy-feedback-section .countzy-feedback-field {
+  gap: 3px !important;
+  font-size: 10px !important;
+}
+.countzy-feedback-section .countzy-feedback-field textarea {
+  height: 54px !important;
+  min-height: 54px !important;
+  max-height: 90px !important;
+  padding: 7px 9px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+.countzy-feedback-section .countzy-feedback-field input {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 6px 9px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+}
+.countzy-feedback-section .countzy-feedback-count {
+  margin-top: -2px !important;
+  font-size: 9px !important;
+}
+.countzy-feedback-section .countzy-feedback-privacy,
+.countzy-feedback-section .countzy-feedback-config,
+.countzy-feedback-section .countzy-feedback-error {
+  padding: 6px 8px !important;
+  font-size: 9px !important;
+  line-height: 1.35 !important;
+}
+.countzy-feedback-section .countzy-feedback-submit {
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+}
+@media (max-width: 600px) {
+  .countzy-feedback-section {
+    padding: 6px 8px !important;
+  }
+  .countzy-feedback-section .countzy-feedback-card {
+    width: 100% !important;
+    padding: 12px 11px !important;
+  }
+  .countzy-feedback-section .countzy-feedback-form {
+    gap: 7px !important;
+  }
+  .countzy-feedback-section .countzy-feedback-field textarea {
+    height: 48px !important;
+    min-height: 48px !important;
+  }
+}
