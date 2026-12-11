@@ -6,6 +6,7 @@ const routes = [
   ['contact.html', 'contact/index.html'],
   ['privacy-policy.html', 'privacy-policy/index.html'],
   ['terms-of-use.html', 'terms-of-use/index.html'],
+  ['disclaimer.html', 'disclaimer/index.html'],
   ['essay-word-counter.html', 'essay-word-counter/index.html'],
   ['character-counter.html', 'character-counter/index.html'],
   ['sentence-counter.html', 'sentence-counter/index.html'],
