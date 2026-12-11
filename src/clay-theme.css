@@ -506,3 +506,60 @@ html[data-mood] #faq .faq-chevron {
     transition: none !important;
   }
 }
+
+
+/* Compact editorial layout for the long-form word-count information section. */
+html[data-mood] #about-word-counts {
+  margin-top:18px!important;
+  padding:clamp(20px,3vw,30px)!important;
+  border-radius:20px!important;
+  line-height:1.65!important;
+}
+html[data-mood] #about-word-counts h2 {
+  margin:0 0 18px!important;
+  font-size:clamp(1.3rem,2.4vw,1.65rem)!important;
+  line-height:1.22!important;
+  letter-spacing:-.035em!important;
+}
+html[data-mood] #about-word-counts h3 {
+  margin:22px 0 7px!important;
+  font-size:1rem!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+  letter-spacing:-.015em!important;
+}
+html[data-mood] #about-word-counts p {
+  max-width:68ch!important;
+  margin:0!important;
+  font-size:.92rem!important;
+  line-height:1.68!important;
+  letter-spacing:0!important;
+}
+html[data-mood] #about-word-counts h3 + p { margin-top:0!important; }
+@media(max-width:760px) {
+  html[data-mood] #about-word-counts {
+    margin:14px 10px 0!important;
+    padding:19px 17px 21px!important;
+    border-radius:17px!important;
+  }
+  html[data-mood] #about-word-counts h2 {
+    margin-bottom:14px!important;
+    font-size:1.3rem!important;
+  }
+  html[data-mood] #about-word-counts h3 {
+    margin-top:18px!important;
+    margin-bottom:6px!important;
+    font-size:.98rem!important;
+  }
+  html[data-mood] #about-word-counts p {
+    font-size:.88rem!important;
+    line-height:1.65!important;
+  }
+}
+@media(max-width:380px) {
+  html[data-mood] #about-word-counts {
+    margin-inline:8px!important;
+    padding:17px 14px 19px!important;
+  }
+  html[data-mood] #about-word-counts p { font-size:.86rem!important; }
+}
