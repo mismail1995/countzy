@@ -385,6 +385,12 @@ export default function App() {
     catch { areaRef.current?.focus(); flash('Press Ctrl+V or Cmd+V to paste') }
   }
   const clear = () => { changeEditorText(''); setPdfTables([]); areaRef.current?.focus() }
+  const loadSampleText = () => {
+    const sample = "Clear writing starts with a clear idea. Countzy helps writers check word count, character limits, reading time, and repeated keywords while they edit. A useful draft is easy to read, focused on its purpose, and organized into short paragraphs. Review your sentences, remove unnecessary words, and make every paragraph support the main message. Good writing is not only about reaching a word limit; it is about communicating useful information clearly.";
+    changeEditorText(sample);
+    areaRef.current?.focus();
+    flash('Sample text loaded — explore your live writing statistics');
+  }
   const saveDownload = (content, filename, type) => {
     const url = URL.createObjectURL(new Blob([content], { type }))
     const a = Object.assign(document.createElement('a'), { href: url, download: filename })
@@ -613,6 +619,7 @@ export default function App() {
                 <h2 className="sr">Text editing tools</h2>
                 <label className="sr" htmlFor="text">Your text</label>
                 <div className="actions">
+                  <button type="button" className="btn sample-text-btn" onClick={loadSampleText}>Load Sample Text</button>
                   <button type="button" className="btn paste-btn" onClick={paste}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="5" width="12" height="15" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/></svg>Paste</button>
                   <label className={`btn upload-btn${isProcessing ? " is-processing" : ""}`} htmlFor="countzy-upload" aria-disabled={isProcessing}>{isProcessing ? <><span className="upload-spinner" aria-hidden="true" /> Processing...</> : <><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>{t.upload}</>}</label>
                   <input
@@ -843,7 +850,7 @@ export default function App() {
                         <b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b>
                       </li>)}</ul>
                     </div>
-                  </> : <p className="density-empty">{x.empty}</p>}
+                  </> : <p className="density-empty">Your keyword frequency will appear here when you enter or load text.</p>}
                 </section>
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
@@ -863,7 +870,7 @@ export default function App() {
                   <div className="readability-card">
                     <div><strong>Flesch Reading Ease</strong><span>{readability.grade}</span></div>
                     <b>{readability.score === null ? '—' : readability.score}</b>
-                    <p>{readability.score === null ? readability.grade : 'Higher scores indicate easier-to-read English text.'}</p>
+                    <p>{readability.score === null ? (text.trim() ? readability.grade : "Add text or load the sample to calculate reading ease.") : 'Higher scores indicate easier-to-read English text.'}</p>
                   </div>
                   <div className="character-limits">
                     <h3>Social &amp; SEO character limits</h3>
@@ -890,7 +897,7 @@ export default function App() {
                           <em>{issue.type}</em>
                         </button>
                       </li>
-                    ))}</ul> : <p className="analytics-empty">No common style flags found. Keep reviewing for context and meaning.</p>}
+                    ))}</ul> : <p className="analytics-empty">{text.trim() ? "No common style flags found. Keep reviewing for context and meaning." : "Add text or load the sample to see writing-style suggestions."}</p>}
                     {writingIssues.length > 30 && <p className="analytics-hint">Showing the first 30 of {writingIssues.length} flags.</p>}
                   </section>
                   <div className="keyword-analytics">
@@ -904,7 +911,7 @@ export default function App() {
                             <span>{item.phrase}</span><b>{item.count} · {item.percent.toFixed(1)}%</b>
                           </button>
                         </li>
-                      ))}</ul> : <p className="analytics-empty">Add more text to find keyword phrases.</p>}
+                      ))}</ul> : <p className="analytics-empty">Enter or load sample text to see keyword and phrase frequency.</p>}
                     </div>)}
                   </div>
                 </section>
