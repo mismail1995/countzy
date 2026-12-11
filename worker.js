@@ -1,19 +1,19 @@
 const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/essay-word-counter/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/sentence-counter/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/character-counter/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/read-time-calculator/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/privacy-policy/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/terms-of-use/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/disclaimer/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/contact/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/about/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/blog/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/blog/how-to-count-words-in-an-essay/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/blog/word-count-vs-character-count/</loc></url>
-  <url><loc>https://countzy.mismailfgei2015.workers.dev/blog/how-to-write-clear-sentences/</loc></url>
+  <url><loc>https://getcountzy.com/</loc></url>
+  <url><loc>https://getcountzy.com/essay-word-counter/</loc></url>
+  <url><loc>https://getcountzy.com/sentence-counter/</loc></url>
+  <url><loc>https://getcountzy.com/character-counter/</loc></url>
+  <url><loc>https://getcountzy.com/read-time-calculator/</loc></url>
+  <url><loc>https://getcountzy.com/privacy-policy/</loc></url>
+  <url><loc>https://getcountzy.com/terms-of-use/</loc></url>
+  <url><loc>https://getcountzy.com/disclaimer/</loc></url>
+  <url><loc>https://getcountzy.com/contact/</loc></url>
+  <url><loc>https://getcountzy.com/about/</loc></url>
+  <url><loc>https://getcountzy.com/blog/</loc></url>
+  <url><loc>https://getcountzy.com/blog/how-to-count-words-in-an-essay/</loc></url>
+  <url><loc>https://getcountzy.com/blog/word-count-vs-character-count/</loc></url>
+  <url><loc>https://getcountzy.com/blog/how-to-write-clear-sentences/</loc></url>
 </urlset>`
 
 export default {
