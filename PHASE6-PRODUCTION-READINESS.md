@@ -23,8 +23,8 @@ npm run deployment:check
 - Hosting target: Cloudflare Workers with static assets.
 - Worker name: `countzy`.
 - Static asset directory: `dist/`.
-- Current public origin: `https://countzy.mismailfgei2015.workers.dev/`.
-- The custom `countzy.com` domain is not connected. Do not use Hostinger, Apache, `.htaccess`, or `public_html` instructions for the current deployment.
+- Current public origin: `https://getcountzy.com/`.
+- The custom `getcountzy.com` domain is connected to the production Worker. Do not use Hostinger, Apache, `.htaccess`, or `public_html` instructions for the current deployment.
 
 ## Cloudflare deployment checklist
 1. Ensure the latest GitHub commit has passed Build and test and Countzy validation workflows.
