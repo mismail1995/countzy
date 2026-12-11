@@ -978,7 +978,7 @@ export default function App() {
           <div className="site-footer-v2-brand"><a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a><p>Free online text tools. Your text stays in your browser.</p></div>
           <div className="site-footer-v2-column"><h2>Tools</h2><nav aria-label="Footer tools"><a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a></nav></div>
           <div className="site-footer-v2-column"><h2>Company</h2><nav aria-label="Company links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Guides</a></nav></div>
-          <div className="site-footer-v2-column"><h2>Legal</h2><nav aria-label="Legal links"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a></nav></div>
+          <div className="site-footer-v2-column"><h2>Legal</h2><nav aria-label="Legal links"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a></nav></div>
         </div><div className="site-footer-v2-bottom"><span>© 2026 Countzy. All rights reserved.</span><span className="site-footer-v2-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Private by design</span></div>
       </div></footer>
     </div>
