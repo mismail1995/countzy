@@ -9,6 +9,7 @@ const pages = [
   'read-time-calculator.html',
   'privacy-policy.html',
   'terms-of-use.html',
+  'disclaimer.html',
   'contact.html',
   'about.html',
   'blog/index.html',
