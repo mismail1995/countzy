@@ -71,10 +71,20 @@ export default {
     } else if ((headers.get("Content-Type") || "").includes("text/html")) {
       headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate")
     }
-    return new Response(assetResponse.body, {
+    const response = new Response(assetResponse.body, {
       status: assetResponse.status,
       statusText: assetResponse.statusText,
       headers
     })
+
+    // Add Google Analytics to every HTML page served by the Worker.
+    if (request.method === "GET" && (headers.get("Content-Type") || "").includes("text/html")) {
+      const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5SPTQKP4B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R5SPTQKP4B');</script>`
+      return new HTMLRewriter()
+        .on("head", { element(element) { element.append(analytics, { html: true }) } })
+        .transform(response)
+    }
+
+    return response
   }
 }
