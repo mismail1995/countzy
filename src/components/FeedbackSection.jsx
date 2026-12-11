@@ -120,62 +120,44 @@ export default function FeedbackSection() {
 
   return (
     <section className="countzy-feedback-section" aria-labelledby="countzy-feedback-title">
-      <div className="countzy-feedback-card">
+      <div className="countzy-feedback-card countzy-feedback-simple">
         {!sent ? (
-          <details className="countzy-feedback-details">
-            <summary className="countzy-feedback-summary">
-              <span><strong>Share feedback</strong><small>Help us improve Countzy</small></span>
-              <span className="countzy-feedback-toggle" aria-hidden="true">+</span>
-            </summary>
-            <div className="countzy-feedback-expanded">
-              <div className="countzy-feedback-heading">
-                <h2 id="countzy-feedback-title">Your feedback matters</h2>
-                <p>Tell us what you think or how we can improve Countzy.</p>
-              </div>
+          <>
+            <h2 id="countzy-feedback-title">Feedback</h2>
+            <form className="countzy-feedback-form" onSubmit={handleSubmit} noValidate>
+              <label className="countzy-feedback-field">
+                <textarea
+                  value={message}
+                  onChange={event => { setMessage(event.target.value.slice(0, 500)); setError('') }}
+                  maxLength={500}
+                  placeholder="Write your feedback here..."
+                  aria-label="Your feedback"
+                  required
+                />
+              </label>
 
-              <form className="countzy-feedback-form" onSubmit={handleSubmit} noValidate>
-                <label className="countzy-feedback-field">
-                  <span>Your feedback <small>Up to 500 characters</small></span>
-                  <textarea
-                    value={message}
-                    onChange={event => { setMessage(event.target.value.slice(0, 500)); setError('') }}
-                    maxLength={500}
-                    placeholder="Write your feedback here..."
-                    aria-label="Your feedback"
-                    required
-                  />
-                  <span className="countzy-feedback-count">{message.length}/500</span>
-                </label>
+              <label className="countzy-feedback-honeypot" aria-hidden="true">
+                Leave this field empty
+                <input name="website" tabIndex="-1" autoComplete="off" value={honeypot} onChange={event => setHoneypot(event.target.value)}/>
+              </label>
 
-                <label className="countzy-feedback-honeypot" aria-hidden="true">
-                  Leave this field empty
-                  <input name="website" tabIndex="-1" autoComplete="off" value={honeypot} onChange={event => setHoneypot(event.target.value)}/>
-                </label>
+              {!config.endpoint && (
+                <p className="countzy-feedback-config" role="status">
+                  Feedback is temporarily unavailable.
+                </p>
+              )}
+              {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
 
-                <div className="countzy-feedback-privacy">
-                  <LockIcon/>
-                  <span>Your counter text is never included. Only the feedback you enter here is submitted.</span>
-                </div>
-
-                {!config.endpoint && (
-                  <p className="countzy-feedback-config" role="status">
-                    Feedback is not connected yet. The site owner needs to configure a feedback endpoint.
-                  </p>
-                )}
-                {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
-
-                <button className="countzy-feedback-submit" type="submit" disabled={!config.endpoint || sending}>
-                  {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true"/>Sending feedback...</> : 'Send feedback'}
-                </button>
-              </form>
-            </div>
-          </details>
+              <button className="countzy-feedback-submit" type="submit" disabled={!config.endpoint || sending}>
+                {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true"/>Sending...</> : 'Send feedback'}
+              </button>
+            </form>
+          </>
         ) : (
           <div className="countzy-feedback-success" role="status" aria-live="polite">
-            <span className="countzy-feedback-success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
-            <h2>Thank you for helping Countzy improve!</h2>
+            <h2>Thank you for your feedback!</h2>
             <p>Your feedback has been submitted successfully.</p>
-            <button type="button" onClick={sendAnother}>Send another response</button>
+            <button type="button" onClick={sendAnother}>Send another</button>
           </div>
         )}
       </div>
