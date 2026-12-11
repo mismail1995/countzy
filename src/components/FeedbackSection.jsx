@@ -141,11 +141,6 @@ export default function FeedbackSection() {
                 <input name="website" tabIndex="-1" autoComplete="off" value={honeypot} onChange={event => setHoneypot(event.target.value)}/>
               </label>
 
-              {!config.endpoint && (
-                <p className="countzy-feedback-config" role="status">
-                  Feedback is temporarily unavailable.
-                </p>
-              )}
               {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
 
               <button className="countzy-feedback-submit" type="submit" disabled={!config.endpoint || sending}>
