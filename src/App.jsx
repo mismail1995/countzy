@@ -250,13 +250,13 @@ export default function App() {
     const description = document.querySelector('meta[name="description"]')
     if (description) description.content = page.description
     const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.href = `https://countzy.mismailfgei2015.workers.dev${canonicalPath}`
+    if (canonical) canonical.href = `https://getcountzy.com${canonicalPath}`
     const ogTitle = document.querySelector('meta[property="og:title"]')
     if (ogTitle) ogTitle.content = page.title
     const ogDescription = document.querySelector('meta[property="og:description"]')
     if (ogDescription) ogDescription.content = page.description
     const ogUrl = document.querySelector('meta[property="og:url"]')
-    if (ogUrl) ogUrl.content = `https://countzy.mismailfgei2015.workers.dev${canonicalPath}`
+    if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
   const [undoStack, setUndoStack] = useState([])
