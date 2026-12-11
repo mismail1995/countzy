@@ -228,3 +228,19 @@
   .countzy-feedback-simple .countzy-feedback-submit { width:100%; min-height:46px; font-size:15px; }
   .countzy-feedback-error { font-size:14px; }
 }
+
+
+/* Accessible rating and topic controls; fluid on touch screens. */
+.countzy-feedback-rating,.countzy-feedback-topics { min-width:0; margin:0 0 14px; padding:0; border:0; }
+.countzy-feedback-rating legend,.countzy-feedback-topics legend { margin-bottom:7px; color:var(--ink,#172554); font-size:14px; font-weight:750; }
+.countzy-feedback-stars,.countzy-feedback-topic-list { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.countzy-feedback-stars button { min-width:42px; min-height:42px; border:1px solid var(--line,#dbe4f0); border-radius:11px; background:var(--surface,#fff); color:#a3afc2; font-size:25px; line-height:1; cursor:pointer; }
+.countzy-feedback-stars button.is-selected { color:#f4a51c; background:#fff8e8; border-color:#f4c66d; }
+.countzy-feedback-topic-list button { min-height:40px; padding:8px 13px; border:1px solid var(--line,#dbe4f0); border-radius:999px; background:var(--surface,#fff); color:var(--ink,#172554); font-size:13px; font-weight:650; cursor:pointer; }
+.countzy-feedback-topic-list button.is-selected { color:#fff; border-color:#2563eb; background:#2563eb; }
+.countzy-feedback-stars button:focus-visible,.countzy-feedback-topic-list button:focus-visible { outline:3px solid #818cf8; outline-offset:2px; }
+@media(max-width:767px) {
+  .countzy-feedback-stars,.countzy-feedback-topic-list { gap:7px; }
+  .countzy-feedback-stars button { min-width:44px; min-height:44px; }
+  .countzy-feedback-topic-list button { min-height:44px; }
+}
