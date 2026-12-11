@@ -437,3 +437,98 @@ html[data-mood] .countzy-feedback-privacy, html[data-mood] .countzy-feedback-suc
     min-height: 48px !important;
   }
 }
+
+
+/* Collapsed-by-default feedback panel: keeps the page compact until a visitor opts in. */
+.countzy-feedback-section {
+  padding: 10px 12px !important;
+}
+.countzy-feedback-section .countzy-feedback-card {
+  width: min(100%, 520px) !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+}
+.countzy-feedback-details {
+  width: 100%;
+}
+.countzy-feedback-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 15px;
+  cursor: pointer;
+  list-style: none;
+}
+.countzy-feedback-summary::-webkit-details-marker {
+  display: none;
+}
+.countzy-feedback-summary > span:first-child {
+  display: grid;
+  gap: 2px;
+}
+.countzy-feedback-summary strong {
+  color: var(--clay-text, var(--text, #183052));
+  font-size: 14px;
+  font-weight: 800;
+}
+.countzy-feedback-summary small {
+  color: var(--clay-muted, var(--muted, #65758e));
+  font-size: 11px;
+}
+.countzy-feedback-toggle {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  border: 1px solid var(--clay-line, var(--border));
+  border-radius: 50%;
+  color: var(--clay-accent, var(--primary));
+  font-size: 19px;
+  line-height: 1;
+  transition: transform .18s ease;
+}
+.countzy-feedback-details[open] .countzy-feedback-toggle {
+  transform: rotate(45deg);
+}
+.countzy-feedback-expanded {
+  padding: 0 15px 15px;
+}
+.countzy-feedback-expanded .countzy-feedback-heading {
+  margin: 2px auto 12px !important;
+}
+.countzy-feedback-expanded .countzy-feedback-pill {
+  display: none;
+}
+.countzy-feedback-expanded .countzy-feedback-heading h2 {
+  margin: 0 0 4px !important;
+  font-size: 18px !important;
+}
+.countzy-feedback-expanded .countzy-feedback-heading p {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+.countzy-feedback-expanded .countzy-feedback-form {
+  gap: 10px !important;
+}
+.countzy-feedback-expanded .countzy-feedback-field textarea {
+  height: 58px !important;
+  min-height: 58px !important;
+}
+@media (max-width: 600px) {
+  .countzy-feedback-section {
+    padding: 8px 8px !important;
+  }
+  .countzy-feedback-summary {
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+  .countzy-feedback-summary strong {
+    font-size: 13px;
+  }
+  .countzy-feedback-expanded {
+    padding: 0 12px 12px;
+  }
+}
