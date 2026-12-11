@@ -2,7 +2,7 @@
 
 **Free online word counter and writing tools** to analyze text quickly and easily.
 
-🌐 **Live website:** https://countzy.mismailfgei2015.workers.dev/
+🌐 **Live website:** https://getcountzy.com/
 
 Countzy is a browser-based text analysis toolkit for writers, students, editors, and anyone who wants a quick overview of their text.
 
@@ -18,11 +18,11 @@ Countzy is a browser-based text analysis toolkit for writers, students, editors,
 
 | Tool | Page |
 | --- | --- |
-| Free Online Word Counter | [Homepage](https://countzy.mismailfgei2015.workers.dev/) |
-| Essay Word Counter | [/essay-word-counter/](https://countzy.mismailfgei2015.workers.dev/essay-word-counter/) |
-| Sentence Counter | [/sentence-counter/](https://countzy.mismailfgei2015.workers.dev/sentence-counter/) |
-| Character Counter | [/character-counter/](https://countzy.mismailfgei2015.workers.dev/character-counter/) |
-| Reading Time Calculator | [/read-time-calculator/](https://countzy.mismailfgei2015.workers.dev/read-time-calculator/) |
+| Free Online Word Counter | [Homepage](https://getcountzy.com/) |
+| Essay Word Counter | [/essay-word-counter/](https://getcountzy.com/essay-word-counter/) |
+| Sentence Counter | [/sentence-counter/](https://getcountzy.com/sentence-counter/) |
+| Character Counter | [/character-counter/](https://getcountzy.com/character-counter/) |
+| Reading Time Calculator | [/read-time-calculator/](https://getcountzy.com/read-time-calculator/) |
 
 ## Built with
 
