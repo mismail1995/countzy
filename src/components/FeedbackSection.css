@@ -215,3 +215,16 @@
     animation-duration: 1.5s;
   }
 }
+
+
+/* Keep feedback simple, readable and consistent on small screens. */
+.countzy-feedback-simple .countzy-feedback-field textarea { font-size:15px; min-height:112px; }
+.countzy-feedback-simple .countzy-feedback-submit { min-height:44px; font-size:14px; }
+.countzy-feedback-config { display:none!important; }
+@media(max-width:767px) {
+  .countzy-feedback-section { padding:16px 10px; }
+  .countzy-feedback-section .countzy-feedback-card.countzy-feedback-simple { width:100%; padding:17px 15px; border-radius:16px; }
+  .countzy-feedback-simple .countzy-feedback-field textarea { min-height:120px; font-size:16px; }
+  .countzy-feedback-simple .countzy-feedback-submit { width:100%; min-height:46px; font-size:15px; }
+  .countzy-feedback-error { font-size:14px; }
+}
