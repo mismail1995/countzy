@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 import LogoMark from './components/LogoMark.jsx'
-import FeedbackSection from './components/FeedbackSection.jsx'
+const FeedbackSection = lazy(() => import('./components/FeedbackSection.jsx'))
 
 
 // Small original line icons (24x24), drawn for Countzy.
@@ -953,7 +953,7 @@ export default function App() {
           {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}<svg className="faq-chevron" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary><p>{a}</p></details>))}
         </section>
       </main>
-      <FeedbackSection />
+      <Suspense fallback={null}><FeedbackSection /></Suspense>
       <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
         <div className="site-footer-v2-grid">
           <div className="site-footer-v2-brand"><a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a><p>Free online text tools. Your text stays in your browser.</p></div>
