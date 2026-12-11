@@ -27,6 +27,8 @@ export default function FeedbackSection() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [honeypot, setHoneypot] = useState('')
+  const [rating, setRating] = useState(0)
+  const [topic, setTopic] = useState('Suggestion')
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -63,6 +65,8 @@ export default function FeedbackSection() {
         message: message.trim(),
         page: window.location.href,
         source: 'Countzy Feedback Card',
+        rating,
+        topic,
       }
       if (config.web3formsKey) payload.access_key = config.web3formsKey
 
@@ -115,6 +119,8 @@ export default function FeedbackSection() {
     setMessage('')
     setError('')
     setHoneypot('')
+    setRating(0)
+    setTopic('Suggestion')
     setSent(false)
   }
 
@@ -125,6 +131,18 @@ export default function FeedbackSection() {
           <>
             <h2 id="countzy-feedback-title">Feedback</h2>
             <form className="countzy-feedback-form" onSubmit={handleSubmit} noValidate>
+              <fieldset className="countzy-feedback-rating">
+                <legend>How was your experience?</legend>
+                <div className="countzy-feedback-stars" role="group" aria-label="Rate your experience">
+                  {[1, 2, 3, 4, 5].map(value => <button key={value} type="button" className={value <= rating ? 'is-selected' : ''} onClick={() => setRating(value)} aria-label={value + ' out of 5 stars'} aria-pressed={rating === value}>★</button>)}
+                </div>
+              </fieldset>
+              <fieldset className="countzy-feedback-topics">
+                <legend>Feedback topic</legend>
+                <div className="countzy-feedback-topic-list">
+                  {['Suggestion', 'Bug report', 'Praise', 'Other'].map(value => <button key={value} type="button" className={topic === value ? 'is-selected' : ''} onClick={() => setTopic(value)} aria-pressed={topic === value}>{value}</button>)}
+                </div>
+              </fieldset>
               <label className="countzy-feedback-field">
                 <textarea
                   value={message}
