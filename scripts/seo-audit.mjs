@@ -29,7 +29,7 @@ const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
 const robots = existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : ''
 const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
 const sitemapUrls = new Set(sitemapEntries)
-const expectedOrigin = 'https://countzy.mismailfgei2015.workers.dev'
+const expectedOrigin = 'https://getcountzy.com'
 
 function meta(html, key, value) {
   const tag = html.match(/<meta\b[^>]*>/gi)?.find((item) =>
