@@ -239,3 +239,81 @@ html[data-mood] :lang(ur),html[data-mood] [lang="ur"],html[data-mood] [dir="rtl"
 html[data-mood] :lang(ar),html[data-mood] [lang="ar"],html[data-mood] [dir="rtl"]:lang(ar) {
   font-family:"Noto Sans Arabic","Plus Jakarta Sans","Inter",sans-serif!important;
 }
+
+
+/* Countzy responsive polish — layout-only overrides; IDs and JS remain untouched. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html[data-mood] body { overflow-x:hidden; }
+html[data-mood] .hero-top h1,
+html[data-mood] main h1 { font-size:clamp(1.55rem,5.2vw,2.45rem); line-height:1.16; text-wrap:balance; }
+html[data-mood] main h2 { font-size:clamp(1.12rem,3.2vw,1.55rem); line-height:1.28; text-wrap:balance; }
+html[data-mood] .tile { min-width:0; gap:8px; }
+html[data-mood] .tile>div { flex:1 1 auto; min-width:0; }
+html[data-mood] .tile strong {
+  display:block; max-width:100%; white-space:nowrap; word-break:normal;
+  overflow-wrap:normal; font-size:clamp(.95rem,2vw,1.12rem);
+  font-variant-numeric:tabular-nums;
+}
+html[data-mood] .tile.t-reading strong { white-space:nowrap; font-size:clamp(1rem,2.3vw,1.3rem); }
+html[data-mood] .tile .lbl {
+  display:block; max-width:100%; min-width:0; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal;
+  font-size:clamp(.54rem,1.25vw,.64rem); line-height:1.25; letter-spacing:.015em;
+}
+html[data-mood] .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+html[data-mood] .mini-features { grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; }
+html[data-mood] .mini-features>div { min-width:0; }
+html[data-mood] .mini-features strong,
+html[data-mood] .mini-features small { overflow-wrap:anywhere; }
+html[data-mood] .prose, html[data-mood] .band { min-width:0; }
+html[data-mood] .prose p, html[data-mood] .prose li,
+html[data-mood] .band p, html[data-mood] .band li {
+  max-width:72ch; line-height:1.72; overflow-wrap:break-word;
+}
+html[data-mood] .prose h2, html[data-mood] .prose h3,
+html[data-mood] .band h2, html[data-mood] .band h3 { line-height:1.3; scroll-margin-top:84px; }
+html[data-mood] .prose details { padding:12px 0; }
+html[data-mood] .prose summary { line-height:1.45; text-wrap:pretty; }
+html[data-mood] a { overflow-wrap:anywhere; }
+
+@media (max-width:760px) {
+  html[data-mood] .hero-top {
+    margin:8px auto 10px!important; padding:12px 14px!important;
+    border-radius:17px!important;
+  }
+  html[data-mood] .hero-top h1 { margin-bottom:6px!important; }
+  html[data-mood] .hero-top p { font-size:.9rem; line-height:1.5; }
+  html[data-mood] .hero-pills { justify-content:center; gap:6px!important; margin-top:8px!important; }
+  html[data-mood] .hero-pills span { padding:5px 8px!important; font-size:.65rem!important; }
+  html[data-mood] .app > main { margin-top:10px!important; }
+  html[data-mood] .dashboard-card { padding:12px!important; border-radius:17px!important; }
+  html[data-mood] .dashboard-tool { gap:12px!important; }
+  html[data-mood] .stats-column { gap:9px!important; }
+  html[data-mood] .stats-grid { gap:8px!important; }
+  html[data-mood] .tile { min-height:58px; padding:8px!important; border-radius:12px!important; }
+  html[data-mood] .tile .ico { width:28px; height:28px; flex-basis:28px; }
+  html[data-mood] .tile .ico svg { width:15px; height:15px; }
+  html[data-mood] .mini-features { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 8px; }
+  html[data-mood] .mini-features>div:last-child { grid-column:1 / -1; width:calc(50% - 4px); justify-self:center; }
+  html[data-mood] .band, html[data-mood] .prose {
+    margin-top:14px; padding:18px 16px; border-radius:15px;
+  }
+  html[data-mood] .prose p, html[data-mood] .prose li,
+  html[data-mood] .band p, html[data-mood] .band li { font-size:.93rem; line-height:1.68; }
+  html[data-mood] .prose details { padding:10px 0; }
+}
+@media (max-width:380px) {
+  html[data-mood] .dashboard-card { padding:9px!important; }
+  html[data-mood] .stats-grid { gap:7px!important; }
+  html[data-mood] .tile { gap:6px; padding:7px!important; }
+  html[data-mood] .tile .ico { width:25px; height:25px; flex-basis:25px; }
+  html[data-mood] .tile .lbl { font-size:.52rem; }
+  html[data-mood] .mood-label { display:none!important; }
+  html[data-mood] .hero-top { padding:10px 11px!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-mood] *, html[data-mood] *::before, html[data-mood] *::after {
+    scroll-behavior:auto!important; animation-duration:.01ms!important;
+    animation-iteration-count:1!important; transition-duration:.01ms!important;
+  }
+}
