@@ -177,3 +177,151 @@ html[data-mood] .countzy-feedback-privacy, html[data-mood] .countzy-feedback-suc
   .countzy-feedback-field input, .countzy-feedback-submit { transition: none; }
   .countzy-feedback-spinner { animation-duration: 1.5s; }
 }
+
+
+/* Compact feedback form: keep the request quick and proportionate on mobile. */
+.countzy-feedback-section {
+  padding: 18px 12px;
+}
+.countzy-feedback-card {
+  width: min(100%, 620px);
+  padding: 22px 24px;
+  border-radius: 20px;
+}
+.countzy-feedback-heading {
+  margin-bottom: 16px;
+}
+.countzy-feedback-pill {
+  min-height: 23px;
+  padding: 4px 10px;
+  font-size: 9px;
+}
+.countzy-feedback-heading h2 {
+  margin: 9px 0 5px;
+  font-size: clamp(20px, 3vw, 26px);
+}
+.countzy-feedback-heading p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.countzy-feedback-form {
+  gap: 13px;
+}
+.countzy-feedback-rating legend,
+.countzy-feedback-topics legend {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+.countzy-feedback-star {
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  border-radius: 11px;
+}
+.countzy-feedback-star svg {
+  width: 23px;
+  height: 23px;
+}
+.countzy-feedback-rating-label {
+  min-height: 15px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.countzy-feedback-chips {
+  gap: 7px;
+}
+.countzy-feedback-chips button {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+.countzy-feedback-field {
+  gap: 5px;
+  font-size: 12px;
+}
+.countzy-feedback-field textarea,
+.countzy-feedback-field input {
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+.countzy-feedback-field textarea {
+  min-height: 88px;
+  height: 88px;
+  resize: vertical;
+}
+.countzy-feedback-privacy {
+  padding: 9px 11px;
+  font-size: 10px;
+}
+.countzy-feedback-config,
+.countzy-feedback-error {
+  padding: 9px 11px;
+  font-size: 11px;
+}
+.countzy-feedback-submit {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .countzy-feedback-section {
+    padding: 12px 10px;
+  }
+  .countzy-feedback-card {
+    width: 100%;
+    padding: 17px 14px;
+    border-radius: 17px;
+  }
+  .countzy-feedback-heading {
+    margin-bottom: 13px;
+  }
+  .countzy-feedback-heading h2 {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+  .countzy-feedback-heading p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .countzy-feedback-form {
+    gap: 11px;
+  }
+  .countzy-feedback-stars {
+    gap: 6px;
+  }
+  .countzy-feedback-star {
+    width: 35px;
+    height: 35px;
+    padding: 5px;
+  }
+  .countzy-feedback-star svg {
+    width: 21px;
+    height: 21px;
+  }
+  .countzy-feedback-chips {
+    gap: 6px;
+  }
+  .countzy-feedback-chips button {
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+  .countzy-feedback-field textarea {
+    min-height: 78px;
+    height: 78px;
+  }
+  .countzy-feedback-field textarea,
+  .countzy-feedback-field input {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .countzy-feedback-privacy {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+  .countzy-feedback-submit {
+    min-height: 39px;
+  }
+}
