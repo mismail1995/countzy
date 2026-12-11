@@ -9,6 +9,8 @@ const required = [
   'dist/read-time-calculator.html',
   'dist/privacy-policy.html',
   'dist/terms-of-use.html',
+  'dist/disclaimer.html',
+  'dist/disclaimer/index.html',
   'dist/contact.html',
   'dist/about.html',
   'dist/sitemap.xml',
