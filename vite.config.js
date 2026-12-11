@@ -45,6 +45,7 @@ export default defineConfig({
         character: resolve(process.cwd(), 'character-counter.html'),
         readingTime: resolve(process.cwd(), 'read-time-calculator.html'),
         privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
+        disclaimer: resolve(process.cwd(), 'disclaimer.html'),
         termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
         contact: resolve(process.cwd(), 'contact.html'),
         about: resolve(process.cwd(), 'about.html'),
