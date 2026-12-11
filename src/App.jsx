@@ -830,7 +830,7 @@ export default function App() {
                   </div>)}
                 </section>}
                 <section className="print-export-sheet" aria-hidden="true">
-                  <h1>Countzy — Text Export</h1>
+                  <div className="print-export-title">Countzy — Text Export</div>
                   <pre>{text}</pre>
                   <p>Words: {s.words} | Characters: {s.chars} | Sentences: {s.sentences} | Paragraphs: {s.paragraphs} | Reading time: {formatReading(s.readingSeconds)}</p>
                 </section>
