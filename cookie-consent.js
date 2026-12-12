@@ -18,12 +18,26 @@
     current = { version: 1, analytics: analytics, updatedAt: new Date().toISOString() };
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify(current)); } catch (error) {}
     if (analytics) enableAnalytics();
+    else updateAnalyticsConsent(false);
     closeBanner();
     showSettingsButton();
   }
 
+  function updateAnalyticsConsent(allowed) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("consent", "update", {
+      analytics_storage: allowed ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+  }
+
   function enableAnalytics() {
-    if (window.__countzyAnalyticsLoaded) return;
+    if (window.__countzyAnalyticsLoaded) {
+      updateAnalyticsConsent(true);
+      return;
+    }
     window.__countzyAnalyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -152,4 +166,4 @@
 
   document.addEventListener("DOMContentLoaded", initialize);
   if (document.readyState !== "loading") initialize();
-})();
+})();\n
