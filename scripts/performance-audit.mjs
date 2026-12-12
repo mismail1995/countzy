@@ -24,7 +24,8 @@ try {
   process.exit(1)
 }
 
-// Only local scripts belong to the built-asset budget; third-party scripts (such as Google Analytics) are audited separately by Lighthouse.\nconst entryScripts = [...html.matchAll(new RegExp('<script[^>]*src="([^"]+)"[^>]*>', 'gi'))].map((match) => match[1]).filter((asset) => !/^https?:\\/\\//i.test(asset))
+// Only local scripts belong to the built-asset budget; third-party scripts (such as Google Analytics) are audited separately by Lighthouse.
+const entryScripts = [...html.matchAll(new RegExp('<script[^>]*src="([^"]+)"[^>]*>', 'gi'))].map((match) => match[1]).filter((asset) => !/^https?:\\/\\//i.test(asset))
 const linkTags = [...html.matchAll(new RegExp('<link[^>]*>', 'gi'))].map((match) => match[0])
 const stylesheets = linkTags.filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(new RegExp('href="([^"]+)"', 'i'))?.[1]).filter((asset) => asset && asset.startsWith('/'))
 const initial = { js: 0, css: 0 }
