@@ -139,20 +139,17 @@
     analyticsInput.focus();
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    document.body.append(banner, settings, manage);
-    current = readConsent();
-    if (current && current.analytics) enableAnalytics();
-    if (current) showSettingsButton();
-    else banner.hidden = false;
-  });
-
-  // If the script is loaded after DOMContentLoaded, initialize immediately.
-  if (document.readyState !== "loading") {
+  var initialized = false;
+  function initialize() {
+    if (initialized || !document.body) return;
+    initialized = true;
     document.body.append(banner, settings, manage);
     current = readConsent();
     if (current && current.analytics) enableAnalytics();
     if (current) showSettingsButton();
     else banner.hidden = false;
   }
+
+  document.addEventListener("DOMContentLoaded", initialize);
+  if (document.readyState !== "loading") initialize();
 })();
