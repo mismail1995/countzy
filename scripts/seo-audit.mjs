@@ -16,6 +16,7 @@ const pages = [
   'blog/how-to-count-words-in-an-essay.html',
   'blog/word-count-vs-character-count.html',
   'blog/how-to-write-clear-sentences.html',
+  'blog/how-to-reduce-word-count-without-losing-meaning.html',
 ]
 const errors = []
 const warnings = []

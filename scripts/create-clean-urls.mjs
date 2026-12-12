@@ -14,6 +14,7 @@ const routes = [
   ['blog/how-to-count-words-in-an-essay.html', 'blog/how-to-count-words-in-an-essay/index.html'],
   ['blog/word-count-vs-character-count.html', 'blog/word-count-vs-character-count/index.html'],
   ['blog/how-to-write-clear-sentences.html', 'blog/how-to-write-clear-sentences/index.html'],
+  ['blog/how-to-reduce-word-count-without-losing-meaning.html', 'blog/how-to-reduce-word-count-without-losing-meaning/index.html'],
 ]
 
 for (const [source, destination] of routes) {
