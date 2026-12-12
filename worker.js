@@ -66,7 +66,7 @@ export default {
 
     // Vite asset filenames are content-hashed, so they can be cached for a year.
     // HTML documents must revalidate so visitors receive fresh deployments.
-    if (url.pathname.startsWith("/assets/") && /-[A-Za-z0-9_-]{8,}\\./.test(url.pathname)) {
+    if (url.pathname.startsWith("/assets/") && /-[A-Za-z0-9_-]{8,}\./.test(url.pathname)) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable")
     } else if ((headers.get("Content-Type") || "").includes("text/html")) {
       headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate")
