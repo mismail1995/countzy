@@ -1358,7 +1358,8 @@ footer .copyright-bar{
 }
 @media(prefers-reduced-motion:no-preference){
   .dashboard-card{animation:countzy-fade-up .55s ease-out both}
-  .hero.hero-top{animation:countzy-fade-up .5s ease-out .06s both}
+  /* Keep the main heading visible immediately so it can become the LCP element without waiting for an entrance animation. */
+  .hero.hero-top{animation:none}
   .band,.prose{animation:countzy-fade-up .55s ease-out both}
   .count-details{animation:countzy-fade-up .55s ease-out .08s both}
   .density-donut{animation:countzy-soft-pop .45s ease-out .15s both}
