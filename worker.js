@@ -16,56 +16,142 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://getcountzy.com/blog/how-to-write-clear-sentences/</loc></url>
 </urlset>`
 
+const SECURITY_HEADERS = {
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Strict-Transport-Security": "max-age=31536000"
+}
+const JSON_HEADERS = { ...SECURITY_HEADERS, "Content-Type": "application/json; charset=utf-8" }
+const ALLOWED_CATEGORIES = new Set(["general", "word-counter", "document-reading", "other"])
+const MAX_REVIEW_BODY_BYTES = 8192
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS })
+}
+
+function isSameOrigin(request, url) {
+  const origin = request.headers.get("Origin")
+  if (!origin) return false
+  try {
+    const parsed = new URL(origin)
+    return parsed.origin === url.origin
+  } catch {
+    return false
+  }
+}
+
+async function handleReviews(request, env, url) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: { ...JSON_HEADERS, "Allow": "GET, POST, OPTIONS" } })
+  }
+  if (request.method !== "GET" && request.method !== "POST") {
+    return json({ ok: false, message: "Method not allowed." }, 405)
+  }
+
+  // Do not pretend reviews are saved before the Cloudflare D1 binding exists.
+  if (!env.REVIEWS_DB) {
+    return json({ ok: false, code: "REVIEWS_UNAVAILABLE", message: "Reviews are temporarily unavailable. Please try again later." }, 503)
+  }
+
+  if (request.method === "GET") {
+    try {
+      const result = await env.REVIEWS_DB.prepare(
+        "SELECT id, rating, category, message, display_name, created_at FROM reviews WHERE status = 'approved' ORDER BY created_at DESC LIMIT 50"
+      ).all()
+      const summary = await env.REVIEWS_DB.prepare(
+        "SELECT COUNT(*) AS count, ROUND(AVG(rating), 1) AS average FROM reviews WHERE status = 'approved'"
+      ).first()
+      return json({ ok: true, reviews: result.results || [], summary: { count: summary?.count || 0, average: summary?.average || 0 } })
+    } catch {
+      return json({ ok: false, message: "Reviews could not be loaded right now." }, 503)
+    }
+  }
+
+  if (!isSameOrigin(request, url)) {
+    return json({ ok: false, message: "Request origin could not be verified." }, 403)
+  }
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) {
+    return json({ ok: false, message: "Please submit the review using the website form." }, 415)
+  }
+  const declaredLength = Number(request.headers.get("Content-Length") || 0)
+  if (declaredLength > MAX_REVIEW_BODY_BYTES) {
+    return json({ ok: false, message: "Review is too large." }, 413)
+  }
+
+  let data
+  try {
+    const raw = await request.text()
+    if (new TextEncoder().encode(raw).byteLength > MAX_REVIEW_BODY_BYTES) {
+      return json({ ok: false, message: "Review is too large." }, 413)
+    }
+    data = JSON.parse(raw)
+  } catch {
+    return json({ ok: false, message: "Invalid review submission." }, 400)
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return json({ ok: false, message: "Invalid review submission." }, 400)
+  }
+  // Hidden honeypot: bots that fill it are silently discarded.
+  if (typeof data.website === "string" && data.website.trim()) {
+    return json({ ok: true, status: "pending", message: "Thank you. Your review has been received for moderation." }, 202)
+  }
+
+  const rating = Number(data.rating)
+  const category = typeof data.category === "string" ? data.category : "general"
+  const message = typeof data.message === "string" ? data.message.trim() : ""
+  const displayName = typeof data.displayName === "string" ? data.displayName.trim() : ""
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return json({ ok: false, message: "Please select a rating from 1 to 5 stars." }, 400)
+  }
+  if (!ALLOWED_CATEGORIES.has(category)) {
+    return json({ ok: false, message: "Please select a valid review category." }, 400)
+  }
+  if (message.length < 10 || message.length > 2000) {
+    return json({ ok: false, message: "Review must be between 10 and 2,000 characters." }, 400)
+  }
+  if (displayName.length > 40) {
+    return json({ ok: false, message: "Name must be 40 characters or fewer." }, 400)
+  }
+
+  try {
+    await env.REVIEWS_DB.prepare(
+      "INSERT INTO reviews (rating, category, message, display_name, status) VALUES (?, ?, ?, ?, 'pending')"
+    ).bind(rating, category, message, displayName || null).run()
+    return json({ ok: true, status: "pending", message: "Thank you. Your review was submitted and is awaiting approval." }, 201)
+  } catch {
+    return json({ ok: false, message: "Your review could not be saved. Please try again later." }, 503)
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
 
-    // Serve the sitemap directly from the Worker so Google receives XML,
-    // even if the static-assets layer cannot resolve the public file.
     if (url.pathname === "/sitemap.xml" && request.method === "GET") {
       return new Response(SITEMAP_XML, {
         status: 200,
-        headers: {
-          "Content-Type": "application/xml; charset=utf-8",
-          "Cache-Control": "no-cache, max-age=0, must-revalidate",
-          "X-Content-Type-Options": "nosniff",
-          "X-Frame-Options": "DENY",
-          "Referrer-Policy": "strict-origin-when-cross-origin",
-          "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-          "Strict-Transport-Security": "max-age=31536000"
-        }
+        headers: { ...SECURITY_HEADERS, "Content-Type": "application/xml; charset=utf-8" }
       })
     }
 
-    // Cloudflare's edge country code is derived from the request IP.
-    // Only the country code is returned; no IP address is stored or exposed.
-    if (url.pathname === "/api/visitor") {
+    if (url.pathname === "/api/reviews") {
+      return handleReviews(request, env, url)
+    }
+
+    if (url.pathname === "/api/visitor" && request.method === "GET") {
       const countryCode = request.cf?.country || "XX"
-      return Response.json(
-        { countryCode },
-        {
-          headers: {
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-            "X-Frame-Options": "DENY",
-            "Referrer-Policy": "strict-origin-when-cross-origin",
-            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-            "Strict-Transport-Security": "max-age=31536000"
-          }
-        }
-      )
+      return Response.json({ countryCode }, { headers: SECURITY_HEADERS })
     }
 
     const assetResponse = await env.ASSETS.fetch(request)
     const headers = new Headers(assetResponse.headers)
-    headers.set("X-Content-Type-Options", "nosniff")
-    headers.set("X-Frame-Options", "DENY")
-    headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
-    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-    headers.set("Strict-Transport-Security", "max-age=31536000")
-
-    // Vite asset filenames are content-hashed, so they can be cached for a year.
-    // HTML documents must revalidate so visitors receive fresh deployments.
+    for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+      if (key !== "Cache-Control") headers.set(key, value)
+    }
     if (url.pathname.startsWith("/assets/") && /-[A-Za-z0-9_-]{8,}\\./.test(url.pathname)) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable")
     } else if ((headers.get("Content-Type") || "").includes("text/html")) {
@@ -77,14 +163,12 @@ export default {
       headers
     })
 
-    // Add Google Analytics to every HTML page served by the Worker.
     if (request.method === "GET" && (headers.get("Content-Type") || "").includes("text/html")) {
       const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5SPTQKP4B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R5SPTQKP4B');</script>`
       return new HTMLRewriter()
         .on("head", { element(element) { element.append(analytics, { html: true }) } })
         .transform(response)
     }
-
     return response
   }
 }
