@@ -185,7 +185,7 @@ async function handleLogin(request, env, url) {
 
 
 function validDestination(channel, destination) {
-  if (channel === "email") return destination.length <= 254 && /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(destination)
+  if (channel === "email") return destination.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(destination)
   if (channel === "sms") return /^\+[1-9]\d{7,14}$/.test(destination)
   return false
 }
@@ -242,7 +242,7 @@ async function recoveryLimit(request, env, purpose) {
 }
 
 async function createRecoveryCode(env, adminId, channel, destination, purpose) {
-  if (!env.ADMIN_RECOVERY_SECRET) throw new Error("Recovery security is not configured.")
+  if (!env.ADMIN_RECOVERY_SECRET || env.ADMIN_RECOVERY_SECRET.length < 32) throw new Error("Recovery security is not configured.")
   const recent = await env.REVIEWS_DB.prepare("SELECT COUNT(*) AS count FROM admin_password_resets WHERE admin_user_id = ? AND purpose = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-10 minutes')").bind(adminId, purpose).first()
   if ((recent?.count || 0) >= 3) throw new Error("Too many codes requested for this account.")
   const code = makeOtp()
@@ -315,7 +315,7 @@ async function handleRecoveryStart(request, env, url) {
   if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
   if (!sameOrigin(request, url)) return response({ ok: false, message: "Origin verification failed." }, 403)
   if (!await recoveryLimit(request, env, "password-reset")) return response({ ok: false, message: "Too many recovery requests. Please wait and try again." }, 429)
-  if (!env.ADMIN_RECOVERY_SECRET) return response({ ok: false, message: "Password recovery is not configured yet." }, 503)
+  if (!env.ADMIN_RECOVERY_SECRET || env.ADMIN_RECOVERY_SECRET.length < 32) return response({ ok: false, message: "Password recovery is not configured yet." }, 503)
   const data = await bodyJson(request)
   const username = typeof data?.username === "string" ? data.username.trim() : ""
   const channel = data?.channel
