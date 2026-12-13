@@ -46,7 +46,7 @@ if (missingHeaders.length) {
 }
 
 const visitorApiStart = worker.indexOf('if (url.pathname === "/api/visitor")')
-const visitorApiEnd = visitorApiStart >= 0 ? worker.indexOf('\\n    }', visitorApiStart) : -1
+const visitorApiEnd = visitorApiStart >= 0 ? worker.indexOf('\n    }', visitorApiStart) : -1
 const visitorApiBlock = visitorApiStart >= 0 && visitorApiEnd > visitorApiStart
   ? worker.slice(visitorApiStart, visitorApiEnd)
   : ''
