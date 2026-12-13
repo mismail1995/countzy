@@ -162,7 +162,6 @@ export default function FeedbackSection() {
                     key={value}
                     type="button"
                     className={value <= rating ? 'is-selected' : ''}
-                    style={{ color: value <= rating ? '#f5b301' : '#94a3b8', WebkitTextFillColor: value <= rating ? '#f5b301' : '#94a3b8' }}
                     onClick={() => setRating(value)}
                     aria-label={`${value} out of 5 stars`}
                     aria-pressed={rating === value}
