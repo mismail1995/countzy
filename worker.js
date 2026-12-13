@@ -70,6 +70,17 @@ async function handleReviews(request, env, url) {
     }
   }
 
+  // Apply the limiter only to POST submissions. GET review reads are not counted.
+  // The IP is used only as an ephemeral rate-limit key; it is not stored in D1.
+  if (!env.REVIEW_SUBMISSION_LIMITER) {
+    return json({ ok: false, code: "REVIEWS_RATE_LIMIT_UNAVAILABLE", message: "Review submissions are temporarily unavailable. Please try again later." }, 503)
+  }
+  const clientIp = request.headers.get("CF-Connecting-IP") || "unknown"
+  const { success } = await env.REVIEW_SUBMISSION_LIMITER.limit({ key: clientIp })
+  if (!success) {
+    return json({ ok: false, code: "REVIEW_RATE_LIMITED", message: "Too many review submissions. Please wait a minute and try again." }, 429)
+  }
+
   if (!isSameOrigin(request, url)) {
     return json({ ok: false, message: "Request origin could not be verified." }, 403)
   }
