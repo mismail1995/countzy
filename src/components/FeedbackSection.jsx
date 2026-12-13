@@ -165,7 +165,7 @@ export default function FeedbackSection() {
                     onClick={() => setRating(value)}
                     aria-label={`${value} out of 5 stars`}
                     aria-pressed={rating === value}
-                  >★</button>
+                  >{value <= rating ? '★' : '☆'}</button>
                 ))}
               </div>
             </fieldset>
