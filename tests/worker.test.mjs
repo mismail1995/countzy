@@ -201,3 +201,16 @@ test('POST rejects oversized review payloads', async () => {
   )
   assert.equal(response.status, 413)
 })
+
+test('POST fails closed if the rate-limit service throws', async () => {
+  const { db, calls } = makeDb()
+  const limiter = { limit: async () => { throw new Error('temporary outage') } }
+  const response = await worker.fetch(
+    postRequest({ rating: 5, message: 'A useful writing tool.' }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: limiter },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 503)
+  assert.equal(body.code, 'REVIEWS_RATE_LIMIT_UNAVAILABLE')
+  assert.equal(calls.some(call => call.values), false)
+})
