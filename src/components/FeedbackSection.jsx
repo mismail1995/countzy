@@ -172,8 +172,10 @@ export default function FeedbackSection() {
 
             <div className="countzy-feedback-field">
               <label htmlFor="countzy-review-message">Your review <span>10–2,000 characters</span></label>
-              <textarea id="countzy-review-message" value={message} onChange={event => setMessage(event.target.value.slice(0, 2000))} minLength={10} maxLength={2000} rows={4} required placeholder="Tell other visitors about your real experience with Countzy…" />
-              <span className="countzy-feedback-character-count">{message.length} / 2,000</span>
+              <div className="countzy-feedback-textarea-wrap">
+                <textarea id="countzy-review-message" value={message} onChange={event => setMessage(event.target.value.slice(0, 2000))} minLength={10} maxLength={2000} rows={4} required placeholder="Tell other visitors about your real experience with Countzy…" />
+                <span className="countzy-feedback-character-count" aria-live="polite">{message.length} / 2,000</span>
+              </div>
             </div>
 
             <div className="countzy-feedback-field">
