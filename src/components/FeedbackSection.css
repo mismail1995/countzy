@@ -727,3 +727,22 @@
   background: #493514 !important;
   border-color: #b7791f !important;
 }
+
+
+/* Keep review controls visually stable; loading cursor only during submission. */
+.countzy-feedback-section .countzy-feedback-stars button { cursor: pointer !important; }
+.countzy-feedback-section .countzy-feedback-stars button:hover:not(.is-selected),
+.countzy-feedback-section .countzy-feedback-stars button:focus-visible:not(.is-selected) {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit { cursor: pointer !important; }
+.countzy-feedback-section .countzy-feedback-submit:hover:not(:disabled) {
+  transform: none !important;
+  filter: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled { cursor: wait !important; }
