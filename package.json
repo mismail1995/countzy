@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/create-clean-urls.mjs",
     "preview": "vite preview",
-    "test": "node tests/counter.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "seo:check": "node scripts/seo-audit.mjs",
     "perf:check": "node scripts/performance-audit.mjs",
     "deployment:check": "node scripts/deployment-audit.mjs",
