@@ -166,12 +166,10 @@ function AdminApp() {
       {!admin ? recoveryMode ? (
         <section className="admin-card auth-card">
           <div className="eyebrow">ACCOUNT RECOVERY</div><h1>Reset your password</h1>
-          <p className="muted">Choose the verified email or mobile number on your admin account. The code expires in 5 minutes.</p>
+          <p className="muted">A verification code will be sent to your verified admin email. The code expires in 5 minutes.</p>
           <form onSubmit={requestRecoveryCode}>
             <label htmlFor="recovery-username">Admin username</label>
             <input id="recovery-username" value={recoveryUsername} onChange={e => setRecoveryUsername(e.target.value)} autoComplete="username" required />
-            <label htmlFor="recovery-channel">Send code by</label>
-            <select id="recovery-channel" value={recoveryChannel} onChange={e => setRecoveryChannel(e.target.value)}><option value="email">Email</option><option value="sms">Mobile SMS</option></select>
             <button className="button button-primary button-wide" disabled={busy}>Send verification code</button>
           </form>
           <form onSubmit={completeRecovery} className="recovery-second-step">
@@ -195,7 +193,7 @@ function AdminApp() {
             <button className="button button-primary button-wide" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in securely'}</button>
           </form>
           <button className="text-button" onClick={() => { setRecoveryMode(true); setRecoveryUsername(username); setNotice(''); setError('') }}>Forgot password?</button>
-          <p className="footnote">Recovery is available only after your email or mobile number has been verified.</p>
+          <p className="footnote">Recovery is available only after your admin email has been verified.</p>
         </section>
       ) : admin.mustChangePassword ? (
         <section className="admin-card auth-card">
@@ -216,16 +214,13 @@ function AdminApp() {
             <button className="button button-quiet" onClick={() => loadReviews(status)} disabled={busy}>Refresh</button>
           </div>
           <section className="admin-card recovery-settings">
-            <div className="settings-heading"><div><h2>Recovery contacts</h2><p className="muted">Verify an email and mobile number so you can recover your account using either method.</p></div></div>
+            <div className="settings-heading"><div><h2>Recovery email</h2><p className="muted">Verify the email address used to recover your admin account.</p></div></div>
             <div className="verification-status">
               <span className={admin.emailVerified ? 'verified' : 'unverified'}>{admin.emailVerified ? '✓ Email verified' : 'Email not verified'}</span>
-              <span className={admin.phoneVerified ? 'verified' : 'unverified'}>{admin.phoneVerified ? '✓ Mobile verified' : 'Mobile not verified'}</span>
             </div>
             <form className="contact-form" onSubmit={sendContactCode}>
-              <label htmlFor="contact-method">Contact method</label>
-              <select id="contact-method" value={contactChannel} onChange={e => setContactChannel(e.target.value)}><option value="email">Email</option><option value="sms">Mobile SMS</option></select>
-              <label htmlFor="contact-destination">{contactChannel === 'email' ? 'Email address' : 'Mobile number with country code'}</label>
-              <input id="contact-destination" value={contactDestination} onChange={e => setContactDestination(e.target.value)} placeholder={contactChannel === 'email' ? 'you@example.com' : '+923001234567'} required />
+              <label htmlFor="contact-destination">Email address</label>
+              <input id="contact-destination" type="email" autoComplete="email" value={contactDestination} onChange={e => setContactDestination(e.target.value)} placeholder="you@example.com" required maxLength="254" />
               <button className="button button-primary" disabled={busy}>Send verification code</button>
             </form>
             <form className="contact-verify-form" onSubmit={verifyContact}>
@@ -233,7 +228,7 @@ function AdminApp() {
               <input id="contact-code" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" value={contactCode} onChange={e => setContactCode(e.target.value)} required />
               <button className="button button-quiet" disabled={busy}>Verify contact</button>
             </form>
-            <p className="footnote">Codes expire after 5 minutes. Verify both methods separately. Changing a contact requires verifying the new address or number again.</p>
+            <p className="footnote">Email verification codes expire after 5 minutes. Changing the recovery email requires verifying the new address again.</p>
           </section>
           <nav className="status-tabs" aria-label="Review status">
             {['pending','approved','rejected'].map(item => <button key={item} className={status === item ? 'active' : ''} onClick={() => { setStatus(item); loadReviews(item) }}>{item[0].toUpperCase()+item.slice(1)}</button>)}
