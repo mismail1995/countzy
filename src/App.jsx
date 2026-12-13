@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 import LogoMark from './components/LogoMark.jsx'
-import FeedbackSection from './components/FeedbackSection.jsx'
+const FeedbackSection = lazy(() => import('./components/FeedbackSection.jsx'))
 
 
 // Small original line icons (24x24), drawn for Countzy.
@@ -282,8 +282,28 @@ export default function App() {
   const menuBtnRef = useRef(null)
   const headerRef = useRef(null)
   const areaRef = useRef(null)
+  const feedbackRef = useRef(null)
+  const [showFeedback, setShowFeedback] = useState(false)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
+
+  // Defer the feedback bundle until the visitor approaches the section.
+  useEffect(() => {
+    const target = feedbackRef.current
+    if (!target || !('IntersectionObserver' in window)) {
+      setShowFeedback(true)
+      return
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setShowFeedback(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '400px 0px' })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+
 
   useEffect(() => {
     const isNight = mood === 'velvet-night-clay'
@@ -959,7 +979,7 @@ export default function App() {
           <h2>{x.faq}</h2>
           {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}<svg className="faq-chevron" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary><p>{a}</p></details>))}
         </section>
-        {!page && <FeedbackSection />}
+        {!page && <div ref={feedbackRef}>{showFeedback && <Suspense fallback={null}><FeedbackSection /></Suspense>}</div>}
       </main>
       <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
         <div className="site-footer-v2-grid">
