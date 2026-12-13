@@ -202,6 +202,39 @@ test('POST rejects oversized review payloads', async () => {
   assert.equal(response.status, 413)
 })
 
+
+test('POST rejects oversized streamed payloads without buffering the full body', async () => {
+  const { db, calls } = makeDb()
+  const chunks = [
+    new TextEncoder().encode('{"rating":5,"message":"'),
+    new TextEncoder().encode('x'.repeat(9000)),
+    new TextEncoder().encode('"}'),
+  ]
+  let reads = 0
+  const stream = new ReadableStream({
+    pull(controller) {
+      if (reads < chunks.length) controller.enqueue(chunks[reads++])
+      else controller.close()
+    },
+  })
+  const request = new Request('https://countzy.test/api/reviews', {
+    method: 'POST',
+    headers: {
+      Origin: 'https://countzy.test',
+      'Content-Type': 'application/json',
+    },
+    body: stream,
+    duplex: 'half',
+  })
+  const response = await worker.fetch(request, {
+    REVIEWS_DB: db,
+    REVIEW_SUBMISSION_LIMITER: makeLimiter(),
+  })
+  assert.equal(response.status, 413)
+  assert.equal(calls.some(call => call.values), false)
+  assert.ok(reads < chunks.length, 'reader should stop once the size limit is exceeded')
+})
+
 test('POST fails closed if the rate-limit service throws', async () => {
   const { db, calls } = makeDb()
   const limiter = { limit: async () => { throw new Error('temporary outage') } }
