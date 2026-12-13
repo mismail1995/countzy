@@ -102,7 +102,7 @@ async function authenticate(request, env) {
   if (!rawToken || !/^[a-f0-9]{64}$/.test(rawToken)) return null
   const tokenHash = await sha256(rawToken)
   const session = await env.REVIEWS_DB.prepare(
-    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, u.username, u.display_name, u.must_change_password FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND u.is_active = 1"
+    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND u.is_active = 1"
   ).bind(tokenHash).first()
   if (!session) return null
   const csrf = cookie[CSRF_COOKIE]
@@ -243,6 +243,8 @@ async function recoveryLimit(request, env, purpose) {
 
 async function createRecoveryCode(env, adminId, channel, destination, purpose) {
   if (!env.ADMIN_RECOVERY_SECRET) throw new Error("Recovery security is not configured.")
+  const recent = await env.REVIEWS_DB.prepare("SELECT COUNT(*) AS count FROM admin_password_resets WHERE admin_user_id = ? AND purpose = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-10 minutes')").bind(adminId, purpose).first()
+  if ((recent?.count || 0) >= 3) throw new Error("Too many codes requested for this account.")
   const code = makeOtp()
   const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString()
   const inserted = await env.REVIEWS_DB.prepare(
@@ -282,6 +284,7 @@ async function handleContactVerify(request, env, url) {
   if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
   const guard = await requireMutation(request, url, env)
   if (guard.error) return guard.error
+  if (!await recoveryLimit(request, env, "contact-verify-code")) return response({ ok: false, message: "Too many attempts. Please wait and try again." }, 429)
   const data = await bodyJson(request)
   const channel = data?.channel
   const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
@@ -301,6 +304,7 @@ async function handleContactVerify(request, env, url) {
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET " + field + " = ?, " + verifiedField + " = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
     .bind(destination, guard.session.admin_user_id).run()
   await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(reset.id).run()
+  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL").bind(guard.session.admin_user_id).run()
   await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, ?)")
     .bind(guard.session.admin_user_id, channel + "_verified").run()
   return response({ ok: true, message: channel === "email" ? "Email verified successfully." : "Mobile number verified successfully." })
