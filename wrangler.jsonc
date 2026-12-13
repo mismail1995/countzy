@@ -8,5 +8,13 @@
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "REVIEWS_DB",
+      "database_name": "countzy-reviews",
+      "database_id": "3d2aa6ff-afe5-43c7-a3b8-c5158442adc9",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
