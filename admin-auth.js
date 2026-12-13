@@ -183,7 +183,186 @@ async function handleLogin(request, env, url) {
   }, 200, { "Set-Cookie": sessionCookies(rawSession, csrf) })
 }
 
+
+function validDestination(channel, destination) {
+  if (channel === "email") return destination.length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(destination)
+  if (channel === "sms") return /^\\+[1-9]\\d{7,14}$/.test(destination)
+  return false
+}
+
+async function recoveryHash(env, id, code) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.ADMIN_RECOVERY_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(String(id) + ":" + code))
+  return Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, "0")).join("")
+}
+
+function makeOtp() {
+  const bytes = crypto.getRandomValues(new Uint32Array(1))
+  return String(bytes[0] % 1000000).padStart(6, "0")
+}
+
+async function sendRecoveryCode(env, channel, destination, code) {
+  if (channel === "email") {
+    if (!env.RESEND_API_KEY || !env.ADMIN_RECOVERY_FROM) throw new Error("Email delivery is not configured.")
+    const result = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.ADMIN_RECOVERY_FROM,
+        to: [destination],
+        subject: "Your Countzy admin verification code",
+        text: "Your Countzy security code is " + code + ". It expires in 5 minutes. If you did not request this, ignore this email.",
+      }),
+    })
+    if (!result.ok) throw new Error("Email delivery failed.")
+    return
+  }
+  if (!env.TWILIO_ACCOUNT_SID || !env.TWILIO_AUTH_TOKEN || !env.TWILIO_FROM_NUMBER) throw new Error("SMS delivery is not configured.")
+  const form = new URLSearchParams({
+    To: destination,
+    From: env.TWILIO_FROM_NUMBER,
+    Body: "Your Countzy security code is " + code + ". It expires in 5 minutes. Do not share this code.",
+  })
+  const auth = btoa(env.TWILIO_ACCOUNT_SID + ":" + env.TWILIO_AUTH_TOKEN)
+  const result = await fetch("https://api.twilio.com/2010-04-01/Accounts/" + encodeURIComponent(env.TWILIO_ACCOUNT_SID) + "/Messages.json", {
+    method: "POST",
+    headers: { Authorization: "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded" },
+    body: form,
+  })
+  if (!result.ok) throw new Error("SMS delivery failed.")
+}
+
+async function recoveryLimit(request, env, purpose) {
+  if (!env.REVIEW_SUBMISSION_LIMITER) return false
+  try {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown"
+    const result = await env.REVIEW_SUBMISSION_LIMITER.limit({ key: "admin-" + purpose + ":" + ip })
+    return Boolean(result?.success)
+  } catch { return false }
+}
+
+async function createRecoveryCode(env, adminId, channel, destination, purpose) {
+  if (!env.ADMIN_RECOVERY_SECRET) throw new Error("Recovery security is not configured.")
+  const code = makeOtp()
+  const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString()
+  const inserted = await env.REVIEWS_DB.prepare(
+    "INSERT INTO admin_password_resets (admin_user_id, channel, otp_hash, expires_at, purpose, destination) VALUES (?, ?, 'pending', ?, ?, ?)"
+  ).bind(adminId, channel, expiresAt, purpose, destination).run()
+  const id = inserted.meta?.last_row_id
+  if (!id) throw new Error("Could not create verification code.")
+  const hash = await recoveryHash(env, id, code)
+  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET otp_hash = ? WHERE id = ?").bind(hash, id).run()
+  try {
+    await sendRecoveryCode(env, channel, destination, code)
+  } catch (error) {
+    await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(id).run()
+    throw error
+  }
+}
+
+async function handleContactStart(request, env, url) {
+  if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
+  const guard = await requireMutation(request, url, env)
+  if (guard.error) return guard.error
+  if (guard.session.must_change_password) return response({ ok: false, message: "Change your password first." }, 403)
+  if (!await recoveryLimit(request, env, "contact-verify")) return response({ ok: false, message: "Too many verification requests. Please wait and try again." }, 429)
+  const data = await bodyJson(request)
+  const channel = data?.channel
+  const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
+  if (!validDestination(channel, destination)) return response({ ok: false, message: "Enter a valid email address or international mobile number (+country code)." }, 400)
+  try {
+    await createRecoveryCode(env, guard.session.admin_user_id, channel, destination, "contact_verify")
+    return response({ ok: true, message: "Verification code sent. It expires in 5 minutes." })
+  } catch {
+    return response({ ok: false, message: "Code could not be sent. Check the delivery configuration and try again." }, 503)
+  }
+}
+
+async function handleContactVerify(request, env, url) {
+  if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
+  const guard = await requireMutation(request, url, env)
+  if (guard.error) return guard.error
+  const data = await bodyJson(request)
+  const channel = data?.channel
+  const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
+  const code = typeof data?.code === "string" ? data.code.trim() : ""
+  if (!validDestination(channel, destination) || !/^\\d{6}$/.test(code)) return response({ ok: false, message: "Verification details are invalid." }, 400)
+  const reset = await env.REVIEWS_DB.prepare(
+    "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND destination = ? AND purpose = 'contact_verify' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
+  ).bind(guard.session.admin_user_id, channel, destination).first()
+  if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
+  const candidate = await recoveryHash(env, reset.id, code)
+  if (!safeEqual(candidate, reset.otp_hash)) {
+    await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ?").bind(reset.id).run()
+    return response({ ok: false, message: "Code is incorrect." }, 400)
+  }
+  const field = channel === "email" ? "email" : "phone"
+  const verifiedField = channel === "email" ? "email_verified_at" : "phone_verified_at"
+  await env.REVIEWS_DB.prepare("UPDATE admin_users SET " + field + " = ?, " + verifiedField + " = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
+    .bind(destination, guard.session.admin_user_id).run()
+  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(reset.id).run()
+  await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, ?)")
+    .bind(guard.session.admin_user_id, channel + "_verified").run()
+  return response({ ok: true, message: channel === "email" ? "Email verified successfully." : "Mobile number verified successfully." })
+}
+
+async function handleRecoveryStart(request, env, url) {
+  if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
+  if (!sameOrigin(request, url)) return response({ ok: false, message: "Origin verification failed." }, 403)
+  if (!await recoveryLimit(request, env, "password-reset")) return response({ ok: false, message: "Too many recovery requests. Please wait and try again." }, 429)
+  if (!env.ADMIN_RECOVERY_SECRET) return response({ ok: false, message: "Password recovery is not configured yet." }, 503)
+  const data = await bodyJson(request)
+  const username = typeof data?.username === "string" ? data.username.trim() : ""
+  const channel = data?.channel
+  if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || !["email", "sms"].includes(channel)) return response({ ok: false, message: "If the account and verified contact exist, a code will be sent." })
+  const user = await env.REVIEWS_DB.prepare("SELECT id, email, phone, email_verified_at, phone_verified_at FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
+  const destination = channel === "email" && user?.email_verified_at ? user.email : channel === "sms" && user?.phone_verified_at ? user.phone : null
+  if (destination) {
+    try { await createRecoveryCode(env, user.id, channel, destination, "password_reset") }
+    catch { /* Keep the response generic to avoid account/contact discovery. */ }
+  }
+  return response({ ok: true, message: "If the account has a verified contact for this method, a code has been sent." })
+}
+
+async function handleRecoveryComplete(request, env, url) {
+  if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
+  if (!sameOrigin(request, url)) return response({ ok: false, message: "Origin verification failed." }, 403)
+  if (!await recoveryLimit(request, env, "password-reset-verify")) return response({ ok: false, message: "Too many attempts. Please wait and try again." }, 429)
+  if (!env.ADMIN_RECOVERY_SECRET) return response({ ok: false, message: "Password recovery is not configured yet." }, 503)
+  const data = await bodyJson(request)
+  const username = typeof data?.username === "string" ? data.username.trim() : ""
+  const channel = data?.channel
+  const code = typeof data?.code === "string" ? data.code.trim() : ""
+  const newPassword = typeof data?.newPassword === "string" ? data.newPassword : ""
+  if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || !["email", "sms"].includes(channel) || !/^\\d{6}$/.test(code) || newPassword.length < 14 || newPassword.length > 128) {
+    return response({ ok: false, message: "Account, code or new password is invalid." }, 400)
+  }
+  const user = await env.REVIEWS_DB.prepare("SELECT id FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
+  if (!user) return response({ ok: false, message: "Code is invalid or expired." }, 400)
+  const reset = await env.REVIEWS_DB.prepare(
+    "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
+  ).bind(user.id, channel).first()
+  if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired." }, 400)
+  const candidate = await recoveryHash(env, reset.id, code)
+  if (!safeEqual(candidate, reset.otp_hash)) {
+    await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ?").bind(reset.id).run()
+    return response({ ok: false, message: "Code is incorrect." }, 400)
+  }
+  const salt = randomToken(16)
+  const hash = await passwordHash(newPassword, salt)
+  await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
+    .bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
+  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(reset.id).run()
+  await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL").bind(user.id).run()
+  await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_reset')").bind(user.id).run()
+  return response({ ok: true, message: "Password reset successfully. Please sign in with your new password." })
+}
+
 async function handleAdmin(request, env, url) {
+  if (url.pathname === "/api/admin/contact/start") return handleContactStart(request, env, url)
+  if (url.pathname === "/api/admin/contact/verify") return handleContactVerify(request, env, url)
+  if (url.pathname === "/api/admin/recovery/start") return handleRecoveryStart(request, env, url)
+  if (url.pathname === "/api/admin/recovery/complete") return handleRecoveryComplete(request, env, url)
   if (url.pathname === "/api/admin/setup") return handleSetup(request, env, url)
   if (url.pathname === "/api/admin/login") return handleLogin(request, env, url)
   if (url.pathname === "/api/admin/me" && request.method === "GET") {
