@@ -43,6 +43,34 @@ function isSameOrigin(request, url) {
   }
 }
 
+async function readLimitedBody(request, maxBytes) {
+  if (!request.body) return { tooLarge: false, text: "" }
+  const reader = request.body.getReader()
+  const chunks = []
+  let total = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > maxBytes) {
+        await reader.cancel()
+        return { tooLarge: true, text: "" }
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  const bytes = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return { tooLarge: false, text: new TextDecoder().decode(bytes) }
+}
+
 async function handleReviews(request, env, url) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { ...JSON_HEADERS, "Allow": "GET, POST, OPTIONS" } })
@@ -95,17 +123,18 @@ async function handleReviews(request, env, url) {
     return json({ ok: false, message: "Please submit the review using the website form." }, 415)
   }
   const declaredLength = Number(request.headers.get("Content-Length") || 0)
-  if (declaredLength > MAX_REVIEW_BODY_BYTES) {
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_REVIEW_BODY_BYTES) {
     return json({ ok: false, message: "Review is too large." }, 413)
   }
 
   let data
   try {
-    const raw = await request.text()
-    if (new TextEncoder().encode(raw).byteLength > MAX_REVIEW_BODY_BYTES) {
+    // Read incrementally so chunked requests cannot force an unbounded body allocation.
+    const body = await readLimitedBody(request, MAX_REVIEW_BODY_BYTES)
+    if (body.tooLarge) {
       return json({ ok: false, message: "Review is too large." }, 413)
     }
-    data = JSON.parse(raw)
+    data = JSON.parse(body.text)
   } catch {
     return json({ ok: false, message: "Invalid review submission." }, 400)
   }
