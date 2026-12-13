@@ -1,23 +1,20 @@
 # Private admin recovery setup
 
-The recovery feature is intentionally disabled until the required Cloudflare secrets and delivery providers are configured. Never commit these values to GitHub or paste them into a chat.
+The private admin recovery feature uses email OTP only. SMS/Twilio recovery is not supported and does not require a paid SMS provider.
 
-## Required Cloudflare Worker secrets
+## Required Cloudflare Worker settings
 
-- `ADMIN_RECOVERY_SECRET`: random secret with at least 32 characters. Generate a value locally (for example, with `openssl rand -hex 32`) and add it using `npx wrangler secret put ADMIN_RECOVERY_SECRET`.
-- `RESEND_API_KEY`: API key from the email delivery account.
-- `ADMIN_RECOVERY_FROM`: sender address on a domain verified with Resend, for example `Countzy Security <security@your-verified-domain>`.
-- `TWILIO_ACCOUNT_SID`: Twilio account SID.
-- `TWILIO_AUTH_TOKEN`: Twilio auth token.
-- `TWILIO_FROM_NUMBER`: SMS-capable Twilio sender number in international format.
+- `ADMIN_RECOVERY_SECRET`: random secret with at least 32 characters. Generate it locally and add it as a Cloudflare Secret.
+- `RESEND_API_KEY`: API key from the Resend email delivery account. Add it as a Cloudflare Secret.
+- `ADMIN_RECOVERY_FROM`: sender address on a domain verified with Resend, for example `Countzy Admin <noreply@mail.example.com>`. Add it as a normal Worker variable.
 
-Add each value with `npx wrangler secret put SECRET_NAME`. Keep the secrets in the Cloudflare Worker environment only.
+Keep secret values in the Cloudflare Worker environment only. Never commit them to GitHub or paste them into chat.
 
-## Provider requirements
+## Email provider requirements
 
 1. Verify the sender domain/address with Resend before expecting email delivery.
-2. Confirm the Twilio account has SMS enabled and that its geographic permissions and sender configuration allow delivery to Pakistan (+92) and the mobile networks being used. Twilio availability and pricing depend on account and destination settings.
-3. Do not enable recovery until both admin accounts have separately verified their email and mobile contacts in the private dashboard.
+2. Confirm the sender address matches the verified Resend domain.
+3. Each admin account must verify its recovery email in the private dashboard before password recovery can send a code.
 
 ## Database migration
 
@@ -39,4 +36,4 @@ Do not run this migration against production before approval.
 - Successful password reset revokes existing admin sessions.
 - The recovery start endpoint uses a generic response to avoid revealing whether an account/contact exists.
 
-Email uses Resend. SMS uses Twilio. If either provider is not configured, that channel cannot send codes.
+Password recovery and contact verification send codes by email through Resend only.
