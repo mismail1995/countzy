@@ -17,5 +17,15 @@
       "migrations_dir": "migrations"
     }
   ],
+  "ratelimits": [
+    {
+      "name": "REVIEW_SUBMISSION_LIMITER",
+      "namespace_id": "96130512",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
   "previews": {}
 }
