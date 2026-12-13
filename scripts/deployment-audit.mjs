@@ -46,7 +46,7 @@ if (missingHeaders.length) {
 }
 
 const visitorApiBlock = worker.match(
-  /if\\s*\\(url\\.pathname\\s*===\\s*["']\\/api\\/visitor["'][^)]*\\)\\s*\\{([\\s\\S]*?)\\n\\s{4}\\}/
+  /if\s*\(url\.pathname\s*===\s*["']\/api\/visitor["'][^)]*\)\s*\{([\s\S]*?)\n\s{4}\}/
 )?.[1] || ''
 const requiredApiHeaders = [
   ['Cache-Control: no-store', '"Cache-Control": "no-store"'],
