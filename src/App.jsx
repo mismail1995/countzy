@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
 import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 import LogoMark from './components/LogoMark.jsx'
-const FeedbackSection = lazy(() => import('./components/FeedbackSection.jsx'))
+import FeedbackSection from './components/FeedbackSection.jsx'
 
 
 // Small original line icons (24x24), drawn for Countzy.
@@ -282,26 +282,7 @@ export default function App() {
   const menuBtnRef = useRef(null)
   const headerRef = useRef(null)
   const areaRef = useRef(null)
-  const feedbackRef = useRef(null)
   const toastTimer = useRef(null)
-  const [showFeedback, setShowFeedback] = useState(false)
-
-  // Load the feedback form only when the visitor approaches the footer.
-  useEffect(() => {
-    const target = feedbackRef.current
-    if (!target || !('IntersectionObserver' in window)) {
-      setShowFeedback(true)
-      return
-    }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setShowFeedback(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '400px 0px' })
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [])
   const s = useMemo(() => analyze(text, 'auto'), [text])
 
   useEffect(() => {
@@ -932,7 +913,7 @@ export default function App() {
             {x.benefits.map((d, i) => (<div key={i} className="feat"><h3>{[x.instant, t.free, t.privacy, t.world][i]}</h3><p>{d}</p></div>))}
           </div>
         </section>
-        {!page && <div ref={feedbackRef}>{showFeedback && <Suspense fallback={null}><FeedbackSection /></Suspense>}</div>}
+        {!page && <FeedbackSection />}
         <section id="how" className="prose how-section">
           <div className="how-intro">
             <span className="section-kicker">COUNTZY GUIDE</span>
