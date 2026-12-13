@@ -345,3 +345,18 @@ test('admin password recovery remains disabled until a recovery secret is config
   const body = await response.json()
   assert.equal(body.message, 'Password recovery is not configured yet.')
 })
+
+
+test('admin password recovery does not support SMS', async () => {
+  const { db, calls } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/recovery/start', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', channel: 'sms' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: 'a'.repeat(64) },
+  )
+  assert.equal(response.status, 200)
+  assert.deepEqual(calls, [])
+})
