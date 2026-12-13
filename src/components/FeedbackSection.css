@@ -674,3 +674,56 @@
   .countzy-review-item { padding: 13px; }
   .countzy-feedback-field select { font-size: 16px; }
 }
+
+/* Final review control overrides: keep stars readable and hover non-loading. */
+.countzy-feedback-section .countzy-feedback-stars button,
+.countzy-feedback-section .countzy-feedback-stars button:visited {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f8fafc !important;
+  border-color: #dbe4f0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.countzy-feedback-section .countzy-feedback-stars button.is-selected,
+.countzy-feedback-section .countzy-feedback-stars button.is-selected:hover,
+.countzy-feedback-section .countzy-feedback-stars button.is-selected:focus-visible {
+  color: #f5b301 !important;
+  -webkit-text-fill-color: #f5b301 !important;
+  background: #fff8df !important;
+  border-color: #f5c451 !important;
+  box-shadow: 0 3px 10px rgba(245,179,1,.16) !important;
+}
+.countzy-feedback-section .countzy-feedback-stars button:hover:not(.is-selected) {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit {
+  cursor: pointer;
+}
+.countzy-feedback-section .countzy-feedback-submit:hover:not(:disabled) {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: 0 10px 24px -6px rgba(37,99,235,.35) !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled {
+  cursor: not-allowed !important;
+  opacity: .6;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #1e293b !important;
+  border-color: #3a4b63 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected,
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected:hover,
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected:focus-visible {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+  background: #493514 !important;
+  border-color: #b7791f !important;
+}
