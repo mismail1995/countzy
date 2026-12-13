@@ -1,0 +1,203 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import worker from '../worker.js'
+
+function makeDb() {
+  const calls = []
+  const db = {
+    prepare(sql) {
+      calls.push({ sql })
+      return {
+        all: async () => ({ results: [{ id: 7, rating: 5, message: 'Useful tool', status: 'approved' }] }),
+        first: async () => ({ count: 1, average: 5 }),
+        bind(...values) {
+          calls.push({ values })
+          return { run: async () => ({ success: true }) }
+        },
+      }
+    },
+  }
+  return { db, calls }
+}
+
+function makeLimiter(success = true) {
+  const calls = []
+  return {
+    calls,
+    limit: async (input) => {
+      calls.push(input)
+      return { success },
+    },
+  }
+}
+
+function postRequest(data, extraHeaders = {}) {
+  return new Request('https://countzy.test/api/reviews', {
+    method: 'POST',
+    headers: {
+      Origin: 'https://countzy.test',
+      'Content-Type': 'application/json',
+      ...extraHeaders,
+    },
+    body: JSON.stringify(data),
+  })
+}
+
+test('GET returns approved reviews and aggregate summary only', async () => {
+  const { db, calls } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/reviews'),
+    { REVIEWS_DB: db },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 200)
+  assert.equal(body.ok, true)
+  assert.equal(body.reviews.length, 1)
+  assert.deepEqual(body.summary, { count: 1, average: 5 })
+  assert.match(calls[0].sql, /status = 'approved'/)
+})
+
+test('GET fails honestly when the D1 binding is missing', async () => {
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/reviews'),
+    {},
+  )
+  const body = await response.json()
+  assert.equal(response.status, 503)
+  assert.equal(body.code, 'REVIEWS_UNAVAILABLE')
+})
+
+test('POST rejects cross-origin submissions', async () => {
+  const { db } = makeDb()
+  const limiter = makeLimiter()
+  const request = postRequest(
+    { rating: 5, message: 'A useful writing tool.' },
+    { Origin: 'https://evil.example' },
+  )
+  const response = await worker.fetch(request, {
+    REVIEWS_DB: db,
+    REVIEW_SUBMISSION_LIMITER: limiter,
+  })
+  assert.equal(response.status, 403)
+  assert.equal(limiter.calls.length, 0)
+})
+
+test('POST fails closed when the rate-limit binding is missing', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    postRequest({ rating: 5, message: 'A useful writing tool.' }),
+    { REVIEWS_DB: db },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 503)
+  assert.equal(body.code, 'REVIEWS_RATE_LIMIT_UNAVAILABLE')
+})
+
+test('POST rate-limits before saving a review', async () => {
+  const { db, calls } = makeDb()
+  const limiter = makeLimiter(false)
+  const response = await worker.fetch(
+    postRequest({ rating: 5, message: 'A useful writing tool.' }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: limiter },
+  )
+  assert.equal(response.status, 429)
+  assert.equal(calls.some(call => call.values), false)
+  assert.equal(limiter.calls.length, 1)
+})
+
+test('POST stores a valid review as pending and does not persist the IP address', async () => {
+  const { db, calls } = makeDb()
+  const limiter = makeLimiter()
+  const response = await worker.fetch(
+    postRequest({
+      rating: 5,
+      category: 'word-counter',
+      message: 'Countzy is a useful writing tool.',
+      displayName: 'A visitor',
+    }),
+    {
+      REVIEWS_DB: db,
+      REVIEW_SUBMISSION_LIMITER: limiter,
+    },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 201)
+  assert.equal(body.status, 'pending')
+  assert.deepEqual(calls.find(call => call.values)?.values, [
+    5,
+    'word-counter',
+    'Countzy is a useful writing tool.',
+    'A visitor',
+  ])
+  assert.deepEqual(limiter.calls, [{ key: 'unknown' }])
+})
+
+test('POST silently accepts a filled honeypot without writing to D1', async () => {
+  const { db, calls } = makeDb()
+  const limiter = makeLimiter()
+  const response = await worker.fetch(
+    postRequest({
+      rating: 5,
+      message: 'A useful writing tool.',
+      website: 'spam.example',
+    }),
+    {
+      REVIEWS_DB: db,
+      REVIEW_SUBMISSION_LIMITER: limiter,
+    },
+  )
+  assert.equal(response.status, 202)
+  assert.equal(calls.some(call => call.values), false)
+})
+
+test('POST rejects invalid ratings and categories', async (t) => {
+  const cases = [
+    [{ rating: 0, category: 'general', message: 'A useful writing tool.' }, /rating/],
+    [{ rating: 6, category: 'general', message: 'A useful writing tool.' }, /rating/],
+    [{ rating: 5, category: 'invalid', message: 'A useful writing tool.' }, /category/],
+    [{ rating: 5, category: 'general', message: 'short' }, /2,000 characters/],
+  ]
+  for (const [data, expectedMessage] of cases) {
+    await t.test(JSON.stringify(data), async () => {
+      const { db, calls } = makeDb()
+      const response = await worker.fetch(
+        postRequest(data),
+        { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+      )
+      const body = await response.json()
+      assert.equal(response.status, 400)
+      assert.match(body.message, expectedMessage)
+      assert.equal(calls.some(call => call.values), false)
+    })
+  }
+})
+
+test('POST rejects non-JSON content types', async () => {
+  const { db } = makeDb()
+  const limiter = makeLimiter()
+  const request = new Request('https://countzy.test/api/reviews', {
+    method: 'POST',
+    headers: {
+      Origin: 'https://countzy.test',
+      'Content-Type': 'text/plain',
+    },
+    body: 'not json',
+  })
+  const response = await worker.fetch(request, {
+    REVIEWS_DB: db,
+    REVIEW_SUBMISSION_LIMITER: limiter,
+  })
+  assert.equal(response.status, 415)
+})
+
+test('POST rejects oversized review payloads', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    postRequest({
+      rating: 5,
+      message: 'x'.repeat(9000),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+  )
+  assert.equal(response.status, 413)
+})
