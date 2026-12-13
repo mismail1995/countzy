@@ -57,7 +57,7 @@ export default function FeedbackSection() {
 
   async function handleSubmit(event) {
     event.preventDefault()
-    if (sending) return
+    if (sending || !reviewsAvailable) return
     setError('')
     const cleanMessage = message.trim()
     const cleanName = displayName.trim()
@@ -198,11 +198,11 @@ export default function FeedbackSection() {
 
             <p className="countzy-feedback-privacy"><strong>Your privacy matters.</strong> We do not ask for your email or store your IP address or browser fingerprint. Reviews are held for moderation and only approved reviews are displayed.</p>
             {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
-            <button className="countzy-feedback-submit" type="submit" disabled={sending}>
-              {sending ? 'Submitting review…' : 'Submit review'}
+            <button className="countzy-feedback-submit" type="submit" disabled={sending || !reviewsAvailable}>
+              {sending ? 'Submitting review…' : reviewsAvailable ? 'Submit review' : 'Review service unavailable'}
               <span aria-hidden="true">↗</span>
             </button>
-            {!reviewsAvailable && <p className="countzy-feedback-preview-note">The review service has not been activated yet.</p>}
+            {!reviewsAvailable && <p className="countzy-feedback-preview-note" role="status">The review service is temporarily unavailable, so reviews cannot be submitted right now. Please check back later.</p>}
           </form>
         )}
       </div>
