@@ -210,12 +210,8 @@ export default {
       headers
     })
 
-    if (request.method === "GET" && (headers.get("Content-Type") || "").includes("text/html")) {
-      const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5SPTQKP4B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R5SPTQKP4B');</script>`
-      return new HTMLRewriter()
-        .on("head", { element(element) { element.append(analytics, { html: true }) } })
-        .transform(response)
-    }
+    // Google Analytics is already included in the site's HTML entry documents.
+    // Do not inject it again here, or every page load can be counted twice.
     return response
   }
 }
