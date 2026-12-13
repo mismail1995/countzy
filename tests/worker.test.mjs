@@ -248,3 +248,32 @@ test('POST fails closed if the rate-limit service throws', async () => {
   assert.equal(body.code, 'REVIEWS_RATE_LIMIT_UNAVAILABLE')
   assert.equal(calls.some(call => call.values), false)
 })
+
+test('hashed static assets receive immutable one-year caching', async () => {
+  const workerAsset = new Response('export default true', {
+    headers: { 'Content-Type': 'text/javascript; charset=utf-8' },
+  })
+  const response = await worker.fetch(
+    new Request('https://countzy.test/assets/app-abcdefgh.js'),
+    { ASSETS: { fetch: async () => workerAsset } },
+  )
+  assert.equal(response.status, 200)
+  assert.equal(
+    response.headers.get('Cache-Control'),
+    'public, max-age=31536000, immutable',
+  )
+})
+
+test('unhashed static assets do not receive immutable caching', async () => {
+  const workerAsset = new Response('icon', {
+    headers: { 'Content-Type': 'image/svg+xml' },
+  })
+  const response = await worker.fetch(
+    new Request('https://countzy.test/assets/logo.svg'),
+    { ASSETS: { fetch: async () => workerAsset } },
+  )
+  assert.notEqual(
+    response.headers.get('Cache-Control'),
+    'public, max-age=31536000, immutable',
+  )
+})
