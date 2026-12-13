@@ -20,3 +20,17 @@ const failed = checks.filter(([, passed]) => !passed)
 for (const [label, passed] of checks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
 if (failed.length) process.exit(1)
 console.log(`Accessibility foundation audit passed (${checks.length} checks). This static audit is not a substitute for manual WCAG testing or an independent screen-reader audit.`)
+
+const feedback = readFileSync('src/components/FeedbackSection.jsx', 'utf8')
+const feedbackCss = readFileSync('src/components/FeedbackSection.css', 'utf8')
+const feedbackChecks = [
+  ['Visitor feedback section has an accessible heading association', /aria-labelledby="countzy-feedback-title"/.test(feedback) && /id="countzy-feedback-title"/.test(feedback)],
+  ['Review rating buttons expose accessible names and pressed state', /aria-label=\{\`\$\{value\} out of 5 stars\`\}/.test(feedback) && /aria-pressed=\{rating === value\}/.test(feedback)],
+  ['Review message and name fields have associated labels', /htmlFor="countzy-review-message"/.test(feedback) && /id="countzy-review-message"/.test(feedback) && /htmlFor="countzy-review-name"/.test(feedback) && /id="countzy-review-name"/.test(feedback)],
+  ['Review submission errors are announced to assistive technology', /role="alert"/.test(feedback)],
+  ['Review submission confirmation is announced as a status', /role="status"[^>]*aria-live="polite"/.test(feedback)],
+  ['Review controls have visible keyboard focus styles', /\.countzy-feedback-stars button:focus-visible/.test(feedbackCss) && /\.countzy-feedback-submit:focus-visible/.test(feedbackCss)],
+]
+for (const [label, passed] of feedbackChecks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
+const feedbackFailed = feedbackChecks.filter(([, passed]) => !passed)
+if (feedbackFailed.length) process.exit(1)
