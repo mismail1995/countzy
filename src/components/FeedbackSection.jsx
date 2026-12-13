@@ -9,6 +9,14 @@ const CATEGORIES = [
   { value: 'other', label: 'Other' },
 ]
 
+const RATING_LABELS = {
+  1: 'Poor',
+  2: 'Fair',
+  3: 'Good',
+  4: 'Very Good',
+  5: 'Excellent',
+}
+
 function formatDate(value) {
   if (!value) return ''
   const date = new Date(value)
@@ -168,6 +176,9 @@ export default function FeedbackSection() {
                   >{value <= rating ? '★' : '☆'}</button>
                 ))}
               </div>
+              <span className={`countzy-feedback-rating-badge${rating ? ' is-active' : ''}`} aria-live="polite">
+                {rating ? RATING_LABELS[rating] : 'Select a rating'}
+              </span>
             </fieldset>
 
             <div className="countzy-feedback-field">
@@ -197,9 +208,8 @@ export default function FeedbackSection() {
 
             <p className="countzy-feedback-privacy"><strong>Your privacy matters.</strong> We do not ask for your email or store your IP address or browser fingerprint. Reviews are held for moderation and only approved reviews are displayed.</p>
             {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
-            <button className="countzy-feedback-submit" type="submit" disabled={sending || !reviewsAvailable}>
-              {sending ? 'Submitting review…' : reviewsAvailable ? 'Submit review' : 'Review service unavailable'}
-              <span aria-hidden="true">↗</span>
+            <button className="countzy-feedback-submit" type="submit" disabled={sending || !reviewsAvailable} aria-busy={sending}>
+              {sending ? <><span className="countzy-feedback-spinner" aria-hidden="true" />Submitting review…</> : reviewsAvailable ? <>Submit review <span aria-hidden="true">↗</span></> : 'Review service unavailable'}
             </button>
             {!reviewsAvailable && <p className="countzy-feedback-preview-note" role="status">The review service is temporarily unavailable, so reviews cannot be submitted right now. Please check back later.</p>}
           </form>
