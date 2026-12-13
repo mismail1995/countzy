@@ -746,3 +746,9 @@
   filter: none !important;
 }
 .countzy-feedback-section .countzy-feedback-submit:disabled { cursor: wait !important; }
+
+
+/* Keep the feedback/review section after the homepage content and FAQ, before the footer. */
+.countzy-feedback-section {
+  order: 999 !important;
+}
