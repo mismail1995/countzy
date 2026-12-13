@@ -360,3 +360,16 @@ test('admin password recovery does not support SMS', async () => {
   assert.equal(response.status, 200)
   assert.deepEqual(calls, [])
 })
+
+
+test('admin account setup rejects a weak setup secret', async () => {
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/setup', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'X-Admin-Setup-Secret': 'too-short', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', displayName: 'Admin User', password: 'a-long-temporary-password' }),
+    }),
+    { REVIEWS_DB: makeDb().db, ADMIN_SETUP_SECRET: 'too-short' },
+  )
+  assert.equal(response.status, 503)
+})
