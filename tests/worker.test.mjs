@@ -26,7 +26,7 @@ function makeLimiter(success = true) {
     calls,
     limit: async (input) => {
       calls.push(input)
-      return { success },
+      return { success }
     },
   }
 }
