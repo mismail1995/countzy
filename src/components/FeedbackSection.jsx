@@ -84,10 +84,13 @@ export default function FeedbackSection() {
     }
 
     setSending(true)
+    const submitController = new AbortController()
+    const submitTimeout = window.setTimeout(() => submitController.abort(), 20000)
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: submitController.signal,
         body: JSON.stringify({
           rating,
           category,
@@ -107,8 +110,11 @@ export default function FeedbackSection() {
       setMessage('')
       setWebsite('')
     } catch (submitError) {
-      setError(submitError.message || 'We could not submit your review. Please try again.')
+      setError(submitError.name === 'AbortError'
+        ? 'The request took too long. Please check your connection and try again.'
+        : (submitError.message || 'We could not submit your review. Please try again.'))
     } finally {
+      window.clearTimeout(submitTimeout)
       setSending(false)
     }
   }
