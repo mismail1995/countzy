@@ -199,7 +199,7 @@ export default {
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
       if (key !== "Cache-Control") headers.set(key, value)
     }
-    if (url.pathname.startsWith("/assets/") && /-[A-Za-z0-9_-]{8,}\\./.test(url.pathname)) {
+    if (url.pathname.startsWith("/assets/") && /-[A-Za-z0-9_-]{8,}\./.test(url.pathname)) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable")
     } else if ((headers.get("Content-Type") || "").includes("text/html")) {
       headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate")
