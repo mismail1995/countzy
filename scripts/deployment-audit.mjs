@@ -45,11 +45,9 @@ if (missingHeaders.length) {
   failures.push('Required static security headers are incomplete.')
 }
 
-const visitorApiStart = worker.indexOf('if (url.pathname === "/api/visitor")')
-const visitorApiEnd = visitorApiStart >= 0 ? worker.indexOf('\n    }', visitorApiStart) : -1
-const visitorApiBlock = visitorApiStart >= 0 && visitorApiEnd > visitorApiStart
-  ? worker.slice(visitorApiStart, visitorApiEnd)
-  : ''
+const visitorApiBlock = worker.match(
+  /if\\s*\\(url\\.pathname\\s*===\\s*["']\\/api\\/visitor["'][^)]*\\)\\s*\\{([\\s\\S]*?)\\n\\s{4}\\}/
+)?.[1] || ''
 const requiredApiHeaders = [
   ['Cache-Control: no-store', '"Cache-Control": "no-store"'],
   ['X-Content-Type-Options: nosniff', '"X-Content-Type-Options": "nosniff"'],
