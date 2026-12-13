@@ -364,7 +364,7 @@
   outline: 3px solid rgba(99,102,241,.45);
   outline-offset: 3px;
 }
-.countzy-feedback-submit:disabled { opacity: .72; cursor: wait; }
+.countzy-feedback-submit:disabled { opacity: .72; cursor: not-allowed; }
 .countzy-feedback-spinner {
   width: 15px;
   height: 15px;
