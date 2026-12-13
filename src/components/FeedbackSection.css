@@ -752,3 +752,24 @@
 .countzy-feedback-section {
   order: 999 !important;
 }
+
+/* Explicit star glyph colors, independent of inherited button text styles. */
+.countzy-feedback-section .countzy-feedback-star-glyph {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+.countzy-feedback-section .countzy-feedback-star-glyph.is-selected {
+  color: #f5b301 !important;
+  -webkit-text-fill-color: #f5b301 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-star-glyph {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-star-glyph.is-selected {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled {
+  cursor: not-allowed !important;
+}
