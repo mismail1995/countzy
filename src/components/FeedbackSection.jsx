@@ -158,7 +158,15 @@ export default function FeedbackSection() {
               <legend>Your rating <span>REQUIRED</span></legend>
               <div className="countzy-feedback-stars" role="group" aria-label="Choose a rating from one to five stars">
                 {[1, 2, 3, 4, 5].map(value => (
-                  <button key={value} type="button" className={value <= rating ? 'is-selected' : ''} onClick={() => setRating(value)} aria-label={`${value} out of 5 stars`} aria-pressed={rating === value}>★</button>
+                  <button
+                    key={value}
+                    type="button"
+                    className={value <= rating ? 'is-selected' : ''}
+                    style={{ color: value <= rating ? '#f5b301' : '#94a3b8', WebkitTextFillColor: value <= rating ? '#f5b301' : '#94a3b8' }}
+                    onClick={() => setRating(value)}
+                    aria-label={`${value} out of 5 stars`}
+                    aria-pressed={rating === value}
+                  >★</button>
                 ))}
               </div>
             </fieldset>
@@ -190,7 +198,7 @@ export default function FeedbackSection() {
 
             <p className="countzy-feedback-privacy"><strong>Your privacy matters.</strong> We do not ask for your email or store your IP address or browser fingerprint. Reviews are held for moderation and only approved reviews are displayed.</p>
             {error && <p className="countzy-feedback-error" role="alert">{error}</p>}
-            <button className="countzy-feedback-submit" type="submit" disabled={sending || !reviewsAvailable}>
+            <button className="countzy-feedback-submit" type="submit" disabled={sending}>
               {sending ? 'Submitting review…' : 'Submit review'}
               <span aria-hidden="true">↗</span>
             </button>
