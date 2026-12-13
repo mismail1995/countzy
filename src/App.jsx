@@ -975,11 +975,11 @@ export default function App() {
           <h3>Designed for everyday writing tasks</h3>
           <p>Countzy works in a modern mobile or desktop browser and does not require an account or software installation. When you finish, you can copy the extracted text, download it as a text file, or clear the editor and start another count. Explore the dedicated essay, sentence, character and reading-time tools for guidance focused on each task.</p>
         </section>
+        {!page && <div ref={feedbackRef}>{showFeedback && <Suspense fallback={null}><FeedbackSection /></Suspense>}</div>}
         <section id="faq" className="prose">
           <h2>{x.faq}</h2>
           {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}<svg className="faq-chevron" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary><p>{a}</p></details>))}
         </section>
-        {!page && <div ref={feedbackRef}>{showFeedback && <Suspense fallback={null}><FeedbackSection /></Suspense>}</div>}
       </main>
       <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
         <div className="site-footer-v2-grid">
