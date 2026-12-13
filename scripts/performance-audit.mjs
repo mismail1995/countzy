@@ -43,6 +43,9 @@ if (/^\s*import\s+.*from\s+['"](?:pdfjs-dist\/legacy\/build\/pdf\.mjs|officepars
 }
 
 for (const asset of entryScripts) {
+  // Third-party scripts (for example Google Analytics) are not local bundle files.
+  // Keep them visible in the HTML but do not resolve them against the dist directory.
+  if (asset.startsWith('http://') || asset.startsWith('https://')) continue
   const path = assetPath(asset)
   if (!path.startsWith(dist) || !statSync(path, { throwIfNoEntry: false })?.isFile()) {
     failures.push(`Missing initial JavaScript asset: ${asset}`)

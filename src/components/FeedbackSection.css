@@ -364,7 +364,7 @@
   outline: 3px solid rgba(99,102,241,.45);
   outline-offset: 3px;
 }
-.countzy-feedback-submit:disabled { opacity: .72; cursor: wait; }
+.countzy-feedback-submit:disabled { opacity: .72; cursor: not-allowed; }
 .countzy-feedback-spinner {
   width: 15px;
   height: 15px;
@@ -555,4 +555,221 @@
   .countzy-feedback-field input,
   .countzy-feedback-field textarea { transition: none; }
   .countzy-feedback-spinner { animation-duration: 1.5s; }
+}
+
+
+/* Moderated visitor reviews */
+.countzy-review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 20px 0;
+  padding: 13px 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 13px;
+  background: linear-gradient(105deg, #eff6ff, #f5f3ff);
+  color: #52647e;
+  font-size: 12px;
+}
+.countzy-review-summary strong {
+  color: #172b4d;
+  font-size: 20px;
+  font-weight: 850;
+}
+.countzy-review-summary-stars,
+.countzy-review-stars { color: #e99a12; letter-spacing: .08em; }
+.countzy-review-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 26px;
+}
+.countzy-review-item {
+  padding: 15px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: rgba(255,255,255,.76);
+}
+.countzy-review-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.countzy-review-item-top time,
+.countzy-review-author {
+  color: #8190a5;
+  font-size: 11px;
+}
+.countzy-review-item p {
+  margin: 10px 0;
+  color: #344761;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.countzy-review-author { font-weight: 750; }
+.countzy-feedback-field select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px solid #dbe4f0;
+  border-radius: 13px;
+  outline: none;
+  background: #f8fafc;
+  color: #1e293b;
+  font: inherit;
+  font-size: 14px;
+}
+.countzy-feedback-field select:focus {
+  border-color: #6092f0;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.14);
+}
+.countzy-review-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.countzy-feedback-confirmation {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  background: #f0fdf4;
+  color: #166534;
+}
+.countzy-feedback-confirmation p { font-size: 13px; line-height: 1.6; }
+[data-theme="dark"] .countzy-review-summary {
+  border-color: #294b78;
+  background: linear-gradient(105deg, #172f50, #242747);
+  color: #b3c6e0;
+}
+[data-theme="dark"] .countzy-review-summary strong { color: #e2e8f0; }
+[data-theme="dark"] .countzy-review-item {
+  border-color: #3a4b63;
+  background: rgba(15,23,42,.72);
+}
+[data-theme="dark"] .countzy-review-item p { color: #c5d1e0; }
+[data-theme="dark"] .countzy-feedback-field select {
+  border-color: #3a4b63;
+  background: #0b1120;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .countzy-feedback-confirmation {
+  border-color: #27634a;
+  background: #123b32;
+  color: #bbf7d0;
+}
+@media (max-width: 767px) {
+  .countzy-review-item { padding: 13px; }
+  .countzy-feedback-field select { font-size: 16px; }
+}
+
+/* Final review control overrides: keep stars readable and hover non-loading. */
+.countzy-feedback-section .countzy-feedback-stars button,
+.countzy-feedback-section .countzy-feedback-stars button:visited {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f8fafc !important;
+  border-color: #dbe4f0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.countzy-feedback-section .countzy-feedback-stars button.is-selected,
+.countzy-feedback-section .countzy-feedback-stars button.is-selected:hover,
+.countzy-feedback-section .countzy-feedback-stars button.is-selected:focus-visible {
+  color: #f5b301 !important;
+  -webkit-text-fill-color: #f5b301 !important;
+  background: #fff8df !important;
+  border-color: #f5c451 !important;
+  box-shadow: 0 3px 10px rgba(245,179,1,.16) !important;
+}
+.countzy-feedback-section .countzy-feedback-stars button:hover:not(.is-selected) {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit {
+  cursor: pointer;
+}
+.countzy-feedback-section .countzy-feedback-submit:hover:not(:disabled) {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: 0 10px 24px -6px rgba(37,99,235,.35) !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled {
+  cursor: not-allowed !important;
+  opacity: .6;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #1e293b !important;
+  border-color: #3a4b63 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected,
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected:hover,
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-stars button.is-selected:focus-visible {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+  background: #493514 !important;
+  border-color: #b7791f !important;
+}
+
+
+/* Keep review controls visually stable; loading cursor only during submission. */
+.countzy-feedback-section .countzy-feedback-stars button { cursor: pointer !important; }
+.countzy-feedback-section .countzy-feedback-stars button:hover:not(.is-selected),
+.countzy-feedback-section .countzy-feedback-stars button:focus-visible:not(.is-selected) {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit { cursor: pointer !important; }
+.countzy-feedback-section .countzy-feedback-submit:hover:not(:disabled) {
+  transform: none !important;
+  filter: none !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled { cursor: not-allowed !important; }
+
+
+/* Keep the feedback/review section after the homepage content and FAQ, before the footer. */
+.countzy-feedback-section {
+  order: 999 !important;
+}
+
+/* Explicit star glyph colors, independent of inherited button text styles. */
+.countzy-feedback-section .countzy-feedback-star-glyph {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+.countzy-feedback-section .countzy-feedback-star-glyph.is-selected {
+  color: #f5b301 !important;
+  -webkit-text-fill-color: #f5b301 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-star-glyph {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+[data-theme="dark"] .countzy-feedback-section .countzy-feedback-star-glyph.is-selected {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+}
+.countzy-feedback-section .countzy-feedback-submit:disabled {
+  cursor: not-allowed !important;
 }
