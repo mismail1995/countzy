@@ -80,8 +80,14 @@ async function handleReviews(request, env, url) {
     return json({ ok: false, code: "REVIEWS_RATE_LIMIT_UNAVAILABLE", message: "Review submissions are temporarily unavailable. Please try again later." }, 503)
   }
   const clientIp = request.headers.get("CF-Connecting-IP") || "unknown"
-  const { success } = await env.REVIEW_SUBMISSION_LIMITER.limit({ key: clientIp })
-  if (!success) {
+  let limitResult
+  try {
+    limitResult = await env.REVIEW_SUBMISSION_LIMITER.limit({ key: clientIp })
+  } catch {
+    // Fail closed if Cloudflare's rate-limit service is temporarily unavailable.
+    return json({ ok: false, code: "REVIEWS_RATE_LIMIT_UNAVAILABLE", message: "Review submissions are temporarily unavailable. Please try again later." }, 503)
+  }
+  if (!limitResult?.success) {
     return json({ ok: false, code: "REVIEW_RATE_LIMITED", message: "Too many review submissions. Please wait a minute and try again." }, 429)
   }
 
