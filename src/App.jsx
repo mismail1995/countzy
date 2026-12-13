@@ -282,28 +282,8 @@ export default function App() {
   const menuBtnRef = useRef(null)
   const headerRef = useRef(null)
   const areaRef = useRef(null)
-  const feedbackRef = useRef(null)
-  const [showFeedback, setShowFeedback] = useState(false)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
-
-  // Defer the feedback bundle until the visitor approaches the section.
-  useEffect(() => {
-    const target = feedbackRef.current
-    if (!target || !('IntersectionObserver' in window)) {
-      setShowFeedback(true)
-      return
-    }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setShowFeedback(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '400px 0px' })
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [])
-
 
   useEffect(() => {
     const isNight = mood === 'velvet-night-clay'
@@ -933,7 +913,7 @@ export default function App() {
             {x.benefits.map((d, i) => (<div key={i} className="feat"><h3>{[x.instant, t.free, t.privacy, t.world][i]}</h3><p>{d}</p></div>))}
           </div>
         </section>
-        {!page && <div ref={feedbackRef}>{showFeedback && <Suspense fallback={null}><FeedbackSection /></Suspense>}</div>}
+        
         <section id="how" className="prose how-section">
           <div className="how-intro">
             <span className="section-kicker">COUNTZY GUIDE</span>
@@ -981,6 +961,7 @@ export default function App() {
           {(page?.faq || FAQ).map(([q, a]) => (<details key={q}><summary>{q}<svg className="faq-chevron" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary><p>{a}</p></details>))}
         </section>
       </main>
+      {!page && <Suspense fallback={null}><FeedbackSection /></Suspense>}
       <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
         <div className="site-footer-v2-grid">
           <div className="site-footer-v2-brand"><a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a><p>Free online text tools. Your text stays in your browser.</p></div>
