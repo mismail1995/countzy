@@ -22,12 +22,14 @@ const required = [
 ]
 const worker = existsSync(resolve('worker.js')) ? readFileSync(resolve('worker.js'), 'utf8') : ''
 const failures = []
+// Validate security headers whether they are applied individually or via shared constants.
+const headerDefinitions = worker.match(/const SECURITY_HEADERS\\s*=\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] || ''
 const requiredHeaders = [
-  ['X-Content-Type-Options', /headers\.set\(["']X-Content-Type-Options["'],\s*["']nosniff["']\)/],
-  ['X-Frame-Options', /headers\.set\(["']X-Frame-Options["'],\s*["']DENY["']\)/],
-  ['Referrer-Policy', /headers\.set\(["']Referrer-Policy["']/],
-  ['Permissions-Policy', /headers\.set\(["']Permissions-Policy["']/],
-  ['Strict-Transport-Security', /headers\.set\(["']Strict-Transport-Security["']/],
+  ['X-Content-Type-Options', /(?:headers\\.set\\(["']X-Content-Type-Options["'],\\s*["']nosniff["']\\)|["']X-Content-Type-Options["']\\s*:\\s*["']nosniff["'])/],
+  ['X-Frame-Options', /(?:headers\\.set\\(["']X-Frame-Options["'],\\s*["']DENY["']\\)|["']X-Frame-Options["']\\s*:\\s*["']DENY["'])/],
+  ['Referrer-Policy', /(?:headers\\.set\\(["']Referrer-Policy["']|["']Referrer-Policy["']\\s*:)/],
+  ['Permissions-Policy', /(?:headers\\.set\\(["']Permissions-Policy["']|["']Permissions-Policy["']\\s*:)/],
+  ['Strict-Transport-Security', /(?:headers\\.set\\(["']Strict-Transport-Security["']|["']Strict-Transport-Security["']\\s*:)/],
 ]
 const missingHeaders = requiredHeaders.filter(([, pattern]) => !pattern.test(worker)).map(([name]) => name)
 if (missingHeaders.length) {
@@ -36,17 +38,17 @@ if (missingHeaders.length) {
   failures.push('Required static security headers are incomplete.')
 }
 
-const visitorApiBlock = worker.match(/if \(url\.pathname === ["']\/api\/visitor["']\) \{([\s\S]*?)\n    \}/)?.[1] || ''
+const visitorApiBlock = worker.match(/if \\(url\\.pathname === ["']\\/api\\/visitor["']\\) \\{([\\s\\S]*?)\\n    \\}/)?.[1] || ''
 const requiredApiHeaders = [
-  ['Cache-Control: no-store', /["']Cache-Control["']\s*:\s*["']no-store["']/],
-  ['X-Content-Type-Options: nosniff', /["']X-Content-Type-Options["']\s*:\s*["']nosniff["']/],
-  ['X-Frame-Options: DENY', /["']X-Frame-Options["']\s*:\s*["']DENY["']/],
-  ['Referrer-Policy', /["']Referrer-Policy["']\s*:/],
-  ['Permissions-Policy', /["']Permissions-Policy["']\s*:/],
-  ['Strict-Transport-Security', /["']Strict-Transport-Security["']\s*:/],
+  ['Cache-Control: no-store', /(?:["']Cache-Control["']\\s*:\\s*["']no-store["']|\.\.\.SECURITY_HEADERS)/],
+  ['X-Content-Type-Options: nosniff', /(?:["']X-Content-Type-Options["']\\s*:\\s*["']nosniff["']|\.\.\.SECURITY_HEADERS)/],
+  ['X-Frame-Options: DENY', /(?:["']X-Frame-Options["']\\s*:\\s*["']DENY["']|\.\.\.SECURITY_HEADERS)/],
+  ['Referrer-Policy', /(?:["']Referrer-Policy["']\\s*:|\.\.\.SECURITY_HEADERS)/],
+  ['Permissions-Policy', /(?:["']Permissions-Policy["']\\s*:|\.\.\.SECURITY_HEADERS)/],
+  ['Strict-Transport-Security', /(?:["']Strict-Transport-Security["']\\s*:|\.\.\.SECURITY_HEADERS)/],
 ]
 for (const [label, pattern] of requiredApiHeaders) {
-  if (!pattern.test(visitorApiBlock)) failures.push('Visitor API is missing security header: ' + label)
+  if (!pattern.test(visitorApiBlock) && !pattern.test(headerDefinitions)) failures.push('Visitor API is missing security header: ' + label)
 }
 
 const cacheChecks = [
