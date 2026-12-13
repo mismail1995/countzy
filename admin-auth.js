@@ -122,7 +122,7 @@ async function requireMutation(request, url, env) {
 
 async function handleSetup(request, env, url) {
   if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
-  if (!env.ADMIN_SETUP_SECRET) return response({ ok: false, message: "Private setup is not configured." }, 503)
+  if (!env.ADMIN_SETUP_SECRET || env.ADMIN_SETUP_SECRET.length < 32) return response({ ok: false, message: "Private setup is not securely configured." }, 503)
   if (!sameOrigin(request, url)) return response({ ok: false, message: "Origin verification failed." }, 403)
   if (!safeEqual(request.headers.get("X-Admin-Setup-Secret") || "", env.ADMIN_SETUP_SECRET)) {
     return response({ ok: false, message: "Setup authorization failed." }, 403)
