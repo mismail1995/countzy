@@ -277,3 +277,55 @@ test('unhashed static assets do not receive immutable caching', async () => {
     'public, max-age=31536000, immutable',
   )
 })
+
+
+test('admin API is unavailable until the private database is configured', async () => {
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/me'),
+    {},
+  )
+  assert.equal(response.status, 503)
+})
+
+test('admin review list requires an authenticated session', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/reviews?status=pending'),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+})
+
+test('admin login rejects cross-origin requests before checking credentials', async () => {
+  const { db } = makeDb()
+  const limiter = makeLimiter()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/login', {
+      method: 'POST',
+      headers: { Origin: 'https://attacker.example', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin', password: 'a-long-password-value' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: limiter },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(limiter.calls.length, 0)
+})
+
+test('admin login uses a generic response for unknown accounts', async () => {
+  const db = {
+    prepare() {
+      return { bind() { return { first: async () => null } } }
+    },
+  }
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/login', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'not-an-admin', password: 'a-long-password-value' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 401)
+  assert.equal(body.message, 'Username or password is incorrect.')
+})
