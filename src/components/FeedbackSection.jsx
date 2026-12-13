@@ -173,7 +173,7 @@ export default function FeedbackSection() {
                     onClick={() => setRating(value)}
                     aria-label={`${value} out of 5 stars`}
                     aria-pressed={rating === value}
-                  >{value <= rating ? '★' : '☆'}</button>
+                  ><span className={value <= rating ? 'countzy-feedback-star-glyph is-selected' : 'countzy-feedback-star-glyph'}>{value <= rating ? '★' : '☆'}</span></button>
                 ))}
               </div>
               <span className={`countzy-feedback-rating-badge${rating ? ' is-active' : ''}`} aria-live="polite">
