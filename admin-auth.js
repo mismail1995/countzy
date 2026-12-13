@@ -4,17 +4,18 @@ const CSRF_COOKIE = "countzy_admin_csrf"
 const PASSWORD_ITERATIONS = 310000
 
 function response(data, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      "X-Frame-Options": "DENY",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
-      ...extraHeaders,
-    },
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
   })
+  for (const [name, value] of Object.entries(extraHeaders)) {
+    if (Array.isArray(value)) value.forEach(item => headers.append(name, item))
+    else headers.set(name, value)
+  }
+  return new Response(JSON.stringify(data), { status, headers })
 }
 
 function cookies(request) {
@@ -176,6 +177,25 @@ async function handleAdmin(request, env, url) {
       COOKIE_NAME + "=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0",
       CSRF_COOKIE + "=; Path=/; Secure; SameSite=Strict; Max-Age=0",
     ] })
+  }
+  if (url.pathname === "/api/admin/change-password" && request.method === "POST") {
+    const guard = await requireMutation(request, url, env)
+    if (guard.error) return guard.error
+    const data = await bodyJson(request)
+    const currentPassword = typeof data?.currentPassword === "string" ? data.currentPassword : ""
+    const newPassword = typeof data?.newPassword === "string" ? data.newPassword : ""
+    if (newPassword.length < 14 || newPassword.length > 128 || newPassword === currentPassword) {
+      return response({ ok: false, message: "New password must be at least 14 characters and different from the current password." }, 400)
+    }
+    const user = await env.REVIEWS_DB.prepare("SELECT id, password_hash, password_salt, password_iterations FROM admin_users WHERE id = ?").bind(guard.session.admin_user_id).first()
+    if (!user) return response({ ok: false, message: "Admin account not found." }, 404)
+    const currentHash = await passwordHash(currentPassword, user.password_salt, user.password_iterations)
+    if (!safeEqual(currentHash, user.password_hash)) return response({ ok: false, message: "Current password is incorrect." }, 401)
+    const salt = randomToken(16)
+    const hash = await passwordHash(newPassword, salt)
+    await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
+    await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_changed')").bind(user.id).run()
+    return response({ ok: true, message: "Password changed successfully." })
   }
   const reviewMatch = url.pathname.match(/^\/api\/admin\/reviews(?:\/(\d+))?$/)
   if (reviewMatch && request.method === "GET" && !reviewMatch[1]) {
