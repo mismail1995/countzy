@@ -368,7 +368,7 @@ async function handleAdmin(request, env, url) {
   if (url.pathname === "/api/admin/me" && request.method === "GET") {
     const session = await authenticate(request, env)
     if (!session) return response({ ok: false, message: "Not signed in." }, 401)
-    return response({ ok: true, admin: { username: session.username, displayName: session.display_name, mustChangePassword: Boolean(session.must_change_password) } })
+    return response({ ok: true, admin: { username: session.username, displayName: session.display_name, mustChangePassword: Boolean(session.must_change_password), emailVerified: Boolean(session.email_verified_at), phoneVerified: Boolean(session.phone_verified_at), email: session.email || "", phone: session.phone || "" } })
   }
   if (url.pathname === "/api/admin/logout" && request.method === "POST") {
     const guard = await requireMutation(request, url, env)
