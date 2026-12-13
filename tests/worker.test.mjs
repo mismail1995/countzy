@@ -329,3 +329,19 @@ test('admin login uses a generic response for unknown accounts', async () => {
   assert.equal(response.status, 401)
   assert.equal(body.message, 'Username or password is incorrect.')
 })
+
+
+test('admin password recovery remains disabled until a recovery secret is configured', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/recovery/start', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', channel: 'email' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+  )
+  assert.equal(response.status, 503)
+  const body = await response.json()
+  assert.equal(body.message, 'Password recovery is not configured yet.')
+})
