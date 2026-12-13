@@ -58,9 +58,11 @@ const requiredApiHeaders = [
   ['Permissions-Policy', '"Permissions-Policy": "camera=(), microphone=(), geolocation=()"'],
   ['Strict-Transport-Security', '"Strict-Transport-Security": "max-age=31536000"'],
 ]
+const visitorUsesSharedSecurityHeaders =
+  /headers:\s*SECURITY_HEADERS/.test(visitorApiBlock) ||
+  /\.\.\.SECURITY_HEADERS/.test(visitorApiBlock)
 for (const [label, definition] of requiredApiHeaders) {
-  if (!visitorApiBlock.includes('...SECURITY_HEADERS') &&
-      !visitorApiBlock.includes(definition)) {
+  if (!visitorUsesSharedSecurityHeaders && !visitorApiBlock.includes(definition)) {
     failures.push('Visitor API is missing security header: ' + label)
   }
 }
