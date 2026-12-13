@@ -70,6 +70,10 @@ async function handleReviews(request, env, url) {
     }
   }
 
+  if (!isSameOrigin(request, url)) {
+    return json({ ok: false, message: "Request origin could not be verified." }, 403)
+  }
+
   // Apply the limiter only to POST submissions. GET review reads are not counted.
   // The IP is used only as an ephemeral rate-limit key; it is not stored in D1.
   if (!env.REVIEW_SUBMISSION_LIMITER) {
@@ -81,9 +85,6 @@ async function handleReviews(request, env, url) {
     return json({ ok: false, code: "REVIEW_RATE_LIMITED", message: "Too many review submissions. Please wait a minute and try again." }, 429)
   }
 
-  if (!isSameOrigin(request, url)) {
-    return json({ ok: false, message: "Request origin could not be verified." }, 403)
-  }
   if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) {
     return json({ ok: false, message: "Please submit the review using the website form." }, 415)
   }
