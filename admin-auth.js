@@ -185,8 +185,8 @@ async function handleLogin(request, env, url) {
 
 
 function validDestination(channel, destination) {
-  if (channel === "email") return destination.length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(destination)
-  if (channel === "sms") return /^\\+[1-9]\\d{7,14}$/.test(destination)
+  if (channel === "email") return destination.length <= 254 && /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(destination)
+  if (channel === "sms") return /^\+[1-9]\d{7,14}$/.test(destination)
   return false
 }
 
@@ -284,12 +284,13 @@ async function handleContactVerify(request, env, url) {
   if (request.method !== "POST") return response({ ok: false, message: "Method not allowed." }, 405)
   const guard = await requireMutation(request, url, env)
   if (guard.error) return guard.error
+  if (guard.session.must_change_password) return response({ ok: false, message: "Change your password first." }, 403)
   if (!await recoveryLimit(request, env, "contact-verify-code")) return response({ ok: false, message: "Too many attempts. Please wait and try again." }, 429)
   const data = await bodyJson(request)
   const channel = data?.channel
   const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
   const code = typeof data?.code === "string" ? data.code.trim() : ""
-  if (!validDestination(channel, destination) || !/^\\d{6}$/.test(code)) return response({ ok: false, message: "Verification details are invalid." }, 400)
+  if (!validDestination(channel, destination) || !/^\d{6}$/.test(code)) return response({ ok: false, message: "Verification details are invalid." }, 400)
   const reset = await env.REVIEWS_DB.prepare(
     "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND destination = ? AND purpose = 'contact_verify' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
   ).bind(guard.session.admin_user_id, channel, destination).first()
@@ -338,11 +339,11 @@ async function handleRecoveryComplete(request, env, url) {
   const channel = data?.channel
   const code = typeof data?.code === "string" ? data.code.trim() : ""
   const newPassword = typeof data?.newPassword === "string" ? data.newPassword : ""
-  if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || !["email", "sms"].includes(channel) || !/^\\d{6}$/.test(code) || newPassword.length < 14 || newPassword.length > 128) {
+  if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || !["email", "sms"].includes(channel) || !/^\d{6}$/.test(code) || newPassword.length < 14 || newPassword.length > 128) {
     return response({ ok: false, message: "Account, code or new password is invalid." }, 400)
   }
-  const user = await env.REVIEWS_DB.prepare("SELECT id FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
-  if (!user) return response({ ok: false, message: "Code is invalid or expired." }, 400)
+  const user = await env.REVIEWS_DB.prepare("SELECT id, email_verified_at, phone_verified_at FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
+  if (!user || (channel === "email" && !user.email_verified_at) || (channel === "sms" && !user.phone_verified_at)) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const reset = await env.REVIEWS_DB.prepare(
     "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
   ).bind(user.id, channel).first()
