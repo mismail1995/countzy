@@ -380,8 +380,10 @@ async function handleAdmin(request, env, url) {
     const salt = randomToken(16)
     const hash = await passwordHash(newPassword, salt)
     await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
+    // Keep the current session active, but revoke every other device session after a password change.
+    await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND id != ? AND revoked_at IS NULL").bind(user.id, guard.session.session_id).run()
     await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_changed')").bind(user.id).run()
-    return response({ ok: true, message: "Password changed successfully." })
+    return response({ ok: true, message: "Password changed successfully. Other devices have been signed out." })
   }
   const reviewMatch = url.pathname.match(/^\/api\/admin\/reviews(?:\/(\d+))?$/)
   if (reviewMatch && request.method === "GET" && !reviewMatch[1]) {
