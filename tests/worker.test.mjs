@@ -277,3 +277,99 @@ test('unhashed static assets do not receive immutable caching', async () => {
     'public, max-age=31536000, immutable',
   )
 })
+
+
+test('admin API is unavailable until the private database is configured', async () => {
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/me'),
+    {},
+  )
+  assert.equal(response.status, 503)
+})
+
+test('admin review list requires an authenticated session', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/reviews?status=pending'),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+})
+
+test('admin login rejects cross-origin requests before checking credentials', async () => {
+  const { db } = makeDb()
+  const limiter = makeLimiter()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/login', {
+      method: 'POST',
+      headers: { Origin: 'https://attacker.example', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin', password: 'a-long-password-value' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: limiter },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(limiter.calls.length, 0)
+})
+
+test('admin login uses a generic response for unknown accounts', async () => {
+  const db = {
+    prepare() {
+      return { bind() { return { first: async () => null } } }
+    },
+  }
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/login', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'not-an-admin', password: 'a-long-password-value' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+  )
+  const body = await response.json()
+  assert.equal(response.status, 401)
+  assert.equal(body.message, 'Username or password is incorrect.')
+})
+
+
+test('admin password recovery remains disabled until a recovery secret is configured', async () => {
+  const { db } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/recovery/start', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', channel: 'email' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() },
+  )
+  assert.equal(response.status, 503)
+  const body = await response.json()
+  assert.equal(body.message, 'Password recovery is not configured yet.')
+})
+
+
+test('admin password recovery does not support SMS', async () => {
+  const { db, calls } = makeDb()
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/recovery/start', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', channel: 'sms' }),
+    }),
+    { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: 'a'.repeat(64) },
+  )
+  assert.equal(response.status, 200)
+  assert.deepEqual(calls, [])
+})
+
+
+test('admin account setup rejects a weak setup secret', async () => {
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/setup', {
+      method: 'POST',
+      headers: { Origin: 'https://countzy.test', 'X-Admin-Setup-Secret': 'too-short', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin-user', displayName: 'Admin User', password: 'a-long-temporary-password' }),
+    }),
+    { REVIEWS_DB: makeDb().db, ADMIN_SETUP_SECRET: 'too-short' },
+  )
+  assert.equal(response.status, 503)
+})

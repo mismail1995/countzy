@@ -1,3 +1,5 @@
+import { handleAdmin } from "./admin-auth.js"
+
 const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://getcountzy.com/</loc></url>
@@ -187,6 +189,11 @@ export default {
 
     if (url.pathname === "/api/reviews") {
       return handleReviews(request, env, url)
+    }
+
+    if (url.pathname.startsWith("/api/admin/")) {
+      if (!env.REVIEWS_DB) return json({ ok: false, message: "Admin service is temporarily unavailable." }, 503)
+      return handleAdmin(request, env, url)
     }
 
     if (url.pathname === "/api/visitor" && request.method === "GET") {

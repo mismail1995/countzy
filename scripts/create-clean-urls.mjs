@@ -2,6 +2,7 @@ import { copyFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 const routes = [
+  ['admin.html', 'admin/index.html'],
   ['about.html', 'about/index.html'],
   ['contact.html', 'contact/index.html'],
   ['privacy-policy.html', 'privacy-policy/index.html'],
