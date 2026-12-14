@@ -225,15 +225,14 @@ async function recoveryLimit(request, env, purpose) {
 
 async function createRecoveryCode(env, adminId, channel, destination, purpose) {
   if (!env.ADMIN_RECOVERY_SECRET || env.ADMIN_RECOVERY_SECRET.length < 32) throw new Error("Recovery security is not configured.")
-  const recent = await env.REVIEWS_DB.prepare("SELECT COUNT(*) AS count FROM admin_password_resets WHERE admin_user_id = ? AND purpose = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-10 minutes')").bind(adminId, purpose).first()
-  if ((recent?.count || 0) >= 3) throw new Error("Too many codes requested for this account.")
   const code = makeOtp()
   const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString()
+  // Enforce the per-account request cap inside the INSERT to prevent concurrent requests bypassing it.
   const inserted = await env.REVIEWS_DB.prepare(
-    "INSERT INTO admin_password_resets (admin_user_id, channel, otp_hash, expires_at, purpose, destination) VALUES (?, ?, 'pending', ?, ?, ?)"
-  ).bind(adminId, channel, expiresAt, purpose, destination).run()
+    "INSERT INTO admin_password_resets (admin_user_id, channel, otp_hash, expires_at, purpose, destination) SELECT ?, ?, 'pending', ?, ?, ? WHERE (SELECT COUNT(*) FROM admin_password_resets WHERE admin_user_id = ? AND purpose = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-10 minutes')) < 3"
+  ).bind(adminId, channel, expiresAt, purpose, destination, adminId, purpose).run()
   const id = inserted.meta?.last_row_id
-  if (!id) throw new Error("Could not create verification code.")
+  if (!inserted.meta?.changes || !id) throw new Error("Too many codes requested for this account. Please wait and try again.")
   const hash = await recoveryHash(env, id, code)
   await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET otp_hash = ? WHERE id = ?").bind(hash, id).run()
   try {
