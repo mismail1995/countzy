@@ -335,7 +335,9 @@ async function handleRecoveryComplete(request, env, url) {
   if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const candidate = await recoveryHash(env, reset.id, code)
   if (!safeEqual(candidate, reset.otp_hash)) {
-    await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ?").bind(reset.id).run()
+    await env.REVIEWS_DB.prepare(
+      "UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+    ).bind(reset.id).run()
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
   const consumed = await env.REVIEWS_DB.prepare(
