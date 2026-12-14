@@ -279,12 +279,17 @@ async function handleContactVerify(request, env, url) {
   if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   const candidate = await recoveryHash(env, reset.id, code)
   if (!safeEqual(candidate, reset.otp_hash)) {
-    await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ?").bind(reset.id).run()
+    await env.REVIEWS_DB.prepare(
+      "UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+    ).bind(reset.id).run()
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
+  const consumed = await env.REVIEWS_DB.prepare(
+    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+  ).bind(reset.id).run()
+  if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET email = ?, email_verified_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
     .bind(destination, guard.session.admin_user_id).run()
-  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(reset.id).run()
   await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL").bind(guard.session.admin_user_id).run()
   await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, ?)")
     .bind(guard.session.admin_user_id, channel + "_verified").run()
@@ -333,11 +338,14 @@ async function handleRecoveryComplete(request, env, url) {
     await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET attempts = attempts + 1 WHERE id = ?").bind(reset.id).run()
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
+  const consumed = await env.REVIEWS_DB.prepare(
+    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+  ).bind(reset.id).run()
+  if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const salt = randomToken(16)
   const hash = await passwordHash(newPassword, salt)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
     .bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
-  await env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(reset.id).run()
   await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL").bind(user.id).run()
   await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_reset')").bind(user.id).run()
   return response({ ok: true, message: "Password reset successfully. Please sign in with your new password." })
