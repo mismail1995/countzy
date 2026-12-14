@@ -1,7 +1,7 @@
 const SESSION_SECONDS = 60 * 60 * 8
 const COOKIE_NAME = "countzy_admin_session"
 const CSRF_COOKIE = "countzy_admin_csrf"
-const PASSWORD_ITERATIONS = 310000
+const PASSWORD_ITERATIONS = 100000
 
 function response(data, status = 200, extraHeaders = {}) {
   const headers = new Headers({
