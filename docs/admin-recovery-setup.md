@@ -29,9 +29,13 @@ Keep secret values in the Cloudflare Worker environment only. Never commit them 
 
 Migration `0003_admin_recovery_purpose.sql` adds the OTP purpose and destination fields. Apply it to the remote D1 database only after the pull request has been reviewed and explicitly approved for deployment:
 
+Apply both migrations in order, after confirming the D1 database name and binding in the project's Wrangler configuration:
+
 ```bash
 npx wrangler d1 migrations apply countzy-reviews --remote
 ```
+
+The migration command applies all pending migrations in the configured migrations directory in order. Confirm that migrations `0002_create_admin_auth.sql` and `0003_admin_recovery_purpose.sql` are both pending and included before approving the production migration. Never apply only `0003` to a database that does not yet have the admin tables from `0002`.
 
 Do not run this migration against production before approval.
 
