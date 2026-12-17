@@ -53,6 +53,13 @@ test('protects dotted initialisms and common Latin abbreviations', () => {
   assert.equal(result.sentences, 2)
 })
 
+test('counts sentence punctuation before closing quotation marks', () => {
+  const result = analyze('He said, "I am ready." Then he left. She smiled, "Wonderful!"')
+  assert.equal(result.words, 11)
+  assert.equal(result.sentences, 3)
+  assert.equal(result.paragraphs, 1)
+})
+
 test('counts non-empty lines as paragraphs and preserves blank lines in line count', () => {
   const result = analyze('First line\n\nSecond line')
   assert.equal(result.paragraphs, 2)
