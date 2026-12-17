@@ -49,7 +49,7 @@ function countSentences(text, locale) {
     if (segmenter) return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
   }
 
-  const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=\s|$)/gu)
+  const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=(?:["'”’»）)\]}]+)?(?:\s|$))/gu)
   return terminators ? terminators.length : 1
 }
 
