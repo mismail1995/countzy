@@ -1086,3 +1086,24 @@ html[data-mood="clean-white"] input,
 html[data-mood="clean-white"] select {
   box-shadow:none!important;
 }
+
+
+/* Keep the centered active navigation pill consistent across all Countzy moods. */
+@media (min-width:901px) {
+  html[data-mood] .app > header.nav.soft-header .header-nav>a[aria-current=page] {
+    border:1px solid color-mix(in srgb,var(--clay-accent) 30%,var(--clay-line))!important;
+    border-radius:999px!important;
+    background:var(--clay-accent-soft)!important;
+    color:var(--clay-accent)!important;
+    box-shadow:0 3px 9px var(--clay-shadow)!important;
+  }
+  html[data-mood] .app > header.nav.soft-header .header-nav>a[aria-current=page]:after {
+    display:none!important;
+    content:none!important;
+  }
+  html[data-mood] .app > header.nav.soft-header .header-nav>a:hover {
+    border-radius:999px!important;
+    background:var(--clay-accent-soft)!important;
+    color:var(--clay-accent)!important;
+  }
+}
