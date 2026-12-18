@@ -102,7 +102,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(10px, 1.35vw, 18px);
-  width: min(100% - 40px, 1480px);
+  width: min(calc(100% - 40px), 1480px);
   margin: 22px auto 26px;
 }
 .app .home-shortcut-card {
