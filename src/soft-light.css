@@ -1641,3 +1641,35 @@ html[data-mood="velvet-night-clay"] .app .menu-btn {
   .app > header.nav.soft-header .header-nav { gap:clamp(4px,.65vw,10px)!important; }
   .app > header.nav.soft-header .header-nav>a { padding-inline:clamp(7px,.8vw,12px)!important; }
 }
+
+
+/* Final header alignment: keep navigation on the logo's exact center line and tighten the space below it. */
+@media (min-width:901px) {
+  .app > header.nav.soft-header {
+    align-items:center!important;
+  }
+  .app > header.nav.soft-header > .brand-placeholder,
+  .app > header.nav.soft-header > .header-nav,
+  .app > header.nav.soft-header > .nav-tools {
+    align-self:center!important;
+    margin-block:0!important;
+    transform:none!important;
+  }
+  .app > header.nav.soft-header > .header-nav {
+    min-height:40px!important;
+    line-height:1!important;
+  }
+  .app > header.nav.soft-header > .header-nav > a {
+    align-self:center!important;
+    line-height:1.2!important;
+  }
+}
+/* Reduce the blank strip between the sticky header and the page's first section. */
+.app > main > .hero.hero-top {
+  margin-top:8px!important;
+}
+@media (max-width:900px) {
+  .app > main > .hero.hero-top {
+    margin-top:8px!important;
+  }
+}
