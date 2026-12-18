@@ -1056,3 +1056,33 @@ html[data-mood="flower-pastel"] .app :focus-visible {outline-color:#b88acb!impor
 @media(max-width:700px){
   html[data-mood="flower-pastel"] .app .dashboard-card {box-shadow:0 4px 16px rgba(160,112,145,.07)!important}
 }
+
+
+/* Clean White — crisp, bright and minimal option in the shared theme selector. */
+html[data-mood="clean-white"] {
+  color-scheme:light;
+  --clay-bg:#ffffff; --clay-surface:#ffffff; --clay-raised:#f7f9fc; --clay-inset:#ffffff;
+  --clay-text:#172033; --clay-muted:#5d687a; --clay-accent:#3568d4; --clay-accent-soft:#edf3ff;
+  --clay-line:#e5eaf1; --clay-shadow:rgba(31,48,75,.07); --clay-shadow-deep:rgba(31,48,75,.11);
+  --clay-focus:#3568d4;
+}
+html[data-mood="clean-white"] body {
+  background-image:none!important;
+}
+html[data-mood="clean-white"] .app:before {
+  background:none!important; opacity:0!important;
+}
+html[data-mood="clean-white"] .dashboard-card,
+html[data-mood="clean-white"] .tile,
+html[data-mood="clean-white"] .card,
+html[data-mood="clean-white"] .wrap,
+html[data-mood="clean-white"] .article,
+html[data-mood="clean-white"] .band,
+html[data-mood="clean-white"] .prose {
+  box-shadow:0 2px 12px rgba(31,48,75,.045)!important;
+}
+html[data-mood="clean-white"] textarea,
+html[data-mood="clean-white"] input,
+html[data-mood="clean-white"] select {
+  box-shadow:none!important;
+}
