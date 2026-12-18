@@ -949,3 +949,110 @@ html[data-mood] .app a,
 html[data-mood] .app a:hover {
   text-underline-offset:3px;
 }
+
+
+/* Flower Pastel — soft rainbow palette inspired by the user's flower reference.
+   Kept as an additional theme; existing themes and app functionality are unchanged. */
+html[data-mood="flower-pastel"] {
+  color-scheme:light!important;
+  --clay-bg:#fffaf5!important;
+  --clay-surface:#ffffff!important;
+  --clay-raised:#fff2ed!important;
+  --clay-inset:#fff8f3!important;
+  --clay-text:#40384a!important;
+  --clay-muted:#756b7d!important;
+  --clay-accent:#b76b9b!important;
+  --clay-accent-soft:#f6e4ef!important;
+  --clay-line:#eadce6!important;
+  --clay-shadow:rgba(160,112,145,.11)!important;
+  --clay-shadow-deep:rgba(160,112,145,.15)!important;
+  --clay-focus:#9c6bb5!important;
+  --bg:#fffaf5!important;--surface:#fff!important;--surface-soft:#fff2ed!important;
+  --border:#eadce6!important;--text:#40384a!important;--muted:#756b7d!important;
+}
+html[data-mood="flower-pastel"] body,
+html[data-mood="flower-pastel"] .app {
+  background:#fffaf5!important;color:#40384a!important;
+}
+html[data-mood="flower-pastel"] body {
+  background-image:
+    radial-gradient(ellipse at 8% 3%,rgba(245,190,211,.30),transparent 34%),
+    radial-gradient(ellipse at 94% 8%,rgba(191,211,245,.30),transparent 32%),
+    linear-gradient(180deg,#fffaf5 0%,#fff 58%,#f7fbf6 100%)!important;
+}
+html[data-mood="flower-pastel"] .app:before {
+  background:linear-gradient(110deg,rgba(245,190,211,.20),rgba(207,194,239,.18),rgba(183,218,238,.18),rgba(193,222,196,.18))!important;
+  opacity:1!important;
+}
+html[data-mood="flower-pastel"] .app > header.nav.soft-header {
+  background:rgba(255,255,255,.94)!important;border-color:#eadce6!important;
+  box-shadow:0 5px 20px rgba(160,112,145,.08)!important;
+}
+html[data-mood="flower-pastel"] .brand-placeholder-mark {
+  background:#f8e4ef!important;color:#b76b9b!important;
+}
+html[data-mood="flower-pastel"] .header-nav>a[aria-current="page"],
+html[data-mood="flower-pastel"] .header-nav>a:hover {
+  color:#98527e!important;background:#fbedf4!important;
+}
+html[data-mood="flower-pastel"] .header-nav>a[aria-current="page"]:after {
+  background:#d88db6!important;
+}
+html[data-mood="flower-pastel"] .app .dashboard-card,
+html[data-mood="flower-pastel"] .app .density-card,
+html[data-mood="flower-pastel"] .app .quick-tools,
+html[data-mood="flower-pastel"] .app .tile,
+html[data-mood="flower-pastel"] .app .prose-card,
+html[data-mood="flower-pastel"] .app .feature-card,
+html[data-mood="flower-pastel"] .app .related-card,
+html[data-mood="flower-pastel"] .app .step-card,
+html[data-mood="flower-pastel"] .app .site-footer-v2-inner {
+  background:#fff!important;border-color:#eadce6!important;
+  box-shadow:0 7px 22px rgba(160,112,145,.075)!important;
+}
+html[data-mood="flower-pastel"] .app textarea,
+html[data-mood="flower-pastel"] .app input,
+html[data-mood="flower-pastel"] .app select {
+  background:#fffdfa!important;color:#40384a!important;border-color:#e8dce7!important;
+  box-shadow:inset 0 1px 3px rgba(160,112,145,.045)!important;
+}
+html[data-mood="flower-pastel"] .app .hero-pills span {
+  background:#fff!important;border-color:#eadce6!important;color:#65566b!important;
+  box-shadow:0 2px 8px rgba(160,112,145,.055)!important;
+}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n+1) .ico,
+html[data-mood="flower-pastel"] .app .mini-icon.blue {background:#d99abd!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n+2) .ico,
+html[data-mood="flower-pastel"] .app .mini-icon.orange {background:#b8a3dc!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n+3) .ico,
+html[data-mood="flower-pastel"] .app .mini-icon.green {background:#91c6df!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n+4) .ico,
+html[data-mood="flower-pastel"] .app .mini-icon.brown {background:#efb99f!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n+5) .ico,
+html[data-mood="flower-pastel"] .app .mini-icon.teal {background:#e7cf83!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .tile:nth-child(6n) .ico {background:#9fc7a5!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app .upload-btn,
+html[data-mood="flower-pastel"] .app .copy-btn,
+html[data-mood="flower-pastel"] .app .clear-btn,
+html[data-mood="flower-pastel"] .app .button {
+  background:#f6e4ef!important;color:#81516f!important;border-color:#e8cddd!important;
+  box-shadow:0 3px 10px rgba(160,112,145,.08)!important;
+}
+html[data-mood="flower-pastel"] .app .upload-btn {background:#d99abd!important;color:#fff!important;border-color:#d99abd!important}
+html[data-mood="flower-pastel"] .app .theme-toggle,
+html[data-mood="flower-pastel"] .app .menu-btn,
+html[data-mood="flower-pastel"] .app .quick-tools-grid button,
+html[data-mood="flower-pastel"] .app .editor-tool-btn {
+  background:#fff8f5!important;color:#62566b!important;border-color:#eadce6!important;
+  box-shadow:0 2px 8px rgba(160,112,145,.06)!important;
+}
+html[data-mood="flower-pastel"] .app .privacy-banner,
+html[data-mood="flower-pastel"] .app .tile.t-reading {
+  background:#f3f8f0!important;border-color:#dce9d8!important;color:#536b55!important;
+}
+html[data-mood="flower-pastel"] .app .privacy-shield {background:#9fc7a5!important;color:#fff!important}
+html[data-mood="flower-pastel"] .app a {color:#a45e8b!important}
+html[data-mood="flower-pastel"] .app :focus-visible {outline-color:#b88acb!important}
+@media(max-width:700px){
+  html[data-mood="flower-pastel"] .app .dashboard-card {box-shadow:0 4px 16px rgba(160,112,145,.07)!important}
+}
