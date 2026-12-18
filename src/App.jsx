@@ -592,31 +592,8 @@ export default function App() {
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>No signup</span>
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>Private in your browser</span>
             </div>
-            {!page && <a className="home-start-button" href="#counter">Start Using Countzy <span aria-hidden="true">→</span></a>}
           </div>
         </section>
-        {!page && <section className="home-shortcuts" aria-label="Popular Countzy tools">
-          <a className="home-shortcut-card shortcut-words" href="#counter">
-            <span className="shortcut-icon" aria-hidden="true">W</span>
-            <strong>Word Counter</strong><small>Count words instantly</small><span className="shortcut-arrow" aria-hidden="true">→</span>
-          </a>
-          <a className="home-shortcut-card shortcut-characters" href="/character-counter/">
-            <span className="shortcut-icon" aria-hidden="true">Aa</span>
-            <strong>Character Counter</strong><small>Count every character</small><span className="shortcut-arrow" aria-hidden="true">→</span>
-          </a>
-          <a className="home-shortcut-card shortcut-sentences" href="/sentence-counter/">
-            <span className="shortcut-icon" aria-hidden="true">☷</span>
-            <strong>Sentence Counter</strong><small>Count sentences</small><span className="shortcut-arrow" aria-hidden="true">→</span>
-          </a>
-          <a className="home-shortcut-card shortcut-reading" href="/read-time-calculator/">
-            <span className="shortcut-icon" aria-hidden="true">◷</span>
-            <strong>Reading Time</strong><small>Estimate reading time</small><span className="shortcut-arrow" aria-hidden="true">→</span>
-          </a>
-          <button className="home-shortcut-card shortcut-upload" type="button" onClick={() => document.getElementById('countzy-upload')?.click()}>
-            <span className="shortcut-icon" aria-hidden="true">⇧</span>
-            <strong>Upload File</strong><small>PDF, DOCX, TXT &amp; more</small><span className="shortcut-arrow" aria-hidden="true">→</span>
-          </button>
-        </section>}
         <section className="dashboard-wrap">
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
