@@ -1587,3 +1587,57 @@ html[data-mood="velvet-night-clay"] .app .menu-btn {
     -3px -3px 8px rgba(170,190,216,.04),
     inset 1px 1px 2px rgba(225,235,248,.05)!important;
 }
+
+
+/* Header navigation refinement: true centered desktop navigation and a pill-style active state. */
+@media (min-width:901px) {
+  .app > header.nav.soft-header {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important;
+    align-items:center!important;
+  }
+  .app > header.nav.soft-header > .brand-placeholder {
+    grid-column:1!important;
+    justify-self:start!important;
+  }
+  .app > header.nav.soft-header > .header-nav {
+    grid-column:2!important;
+    justify-self:center!important;
+    flex:0 1 auto!important;
+    width:max-content!important;
+    max-width:100%!important;
+    overflow:visible!important;
+  }
+  .app > header.nav.soft-header > .nav-tools {
+    grid-column:3!important;
+    justify-self:end!important;
+  }
+  .app > header.nav.soft-header .header-nav>a[aria-current=page] {
+    position:relative!important;
+    border:1px solid color-mix(in srgb,var(--primary) 24%,var(--border))!important;
+    border-radius:999px!important;
+    background:var(--surface-soft)!important;
+    color:var(--primary)!important;
+    box-shadow:0 2px 8px rgba(30,55,90,.08)!important;
+  }
+  .app > header.nav.soft-header .header-nav>a[aria-current=page]:after {
+    display:none!important;
+    content:none!important;
+  }
+  .app > header.nav.soft-header .header-nav>a:hover {
+    border-radius:999px!important;
+    background:var(--surface-soft)!important;
+    color:var(--primary)!important;
+  }
+}
+@media (min-width:901px) and (max-width:1100px) {
+  .app > header.nav.soft-header .header-nav { gap:2px!important; }
+  .app > header.nav.soft-header .header-nav>a {
+    padding-inline:5px!important;
+    font-size:.69rem!important;
+  }
+}
+@media (min-width:1101px) {
+  .app > header.nav.soft-header .header-nav { gap:clamp(4px,.65vw,10px)!important; }
+  .app > header.nav.soft-header .header-nav>a { padding-inline:clamp(7px,.8vw,12px)!important; }
+}
