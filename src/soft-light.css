@@ -1731,36 +1731,3 @@ html[data-mood="velvet-night-clay"] .app .menu-btn {
   }
 }
 
-
-/* Header-only vertical centering: align the logo, navigation cards and theme controls
-   to the exact middle of the desktop header. Mobile/tablet rules remain untouched. */
-@media (min-width:901px) {
-  .app > header.nav.soft-header {
-    align-items:center!important;
-  }
-  .app > header.nav.soft-header > .brand-placeholder,
-  .app > header.nav.soft-header > .header-nav,
-  .app > header.nav.soft-header > .nav-tools {
-    align-self:center!important;
-    margin-top:0!important;
-    margin-bottom:0!important;
-    transform:none!important;
-  }
-  .app > header.nav.soft-header > .brand-placeholder,
-  .app > header.nav.soft-header > .header-nav,
-  .app > header.nav.soft-header > .nav-tools,
-  .app > header.nav.soft-header .header-nav > a,
-  .app > header.nav.soft-header .mood-label,
-  .app > header.nav.soft-header .theme-toggle {
-    display:flex!important;
-    align-items:center!important;
-    justify-content:center!important;
-  }
-  .app > header.nav.soft-header .header-nav > a {
-    min-height:40px!important;
-  }
-  .app > header.nav.soft-header .theme-toggle {
-    align-self:center!important;
-    margin-block:0!important;
-  }
-}
