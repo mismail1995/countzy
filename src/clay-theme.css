@@ -1107,3 +1107,49 @@ html[data-mood="clean-white"] select {
     color:var(--clay-accent)!important;
   }
 }
+
+
+/* Final desktop-only vertical centering for the live Countzy header.
+   Keep all header groups on the same 40px center line; mobile rules are untouched. */
+@media (min-width:901px) {
+  .app > header.nav.soft-header {
+    display:grid!important;
+    grid-template-rows:64px!important;
+    align-items:center!important;
+    align-content:center!important;
+    padding-block:0!important;
+  }
+  .app > header.nav.soft-header > .brand-placeholder,
+  .app > header.nav.soft-header > .header-nav,
+  .app > header.nav.soft-header > .nav-tools {
+    align-self:center!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin-block:0!important;
+    transform:none!important;
+  }
+  .app > header.nav.soft-header > .brand-placeholder,
+  .app > header.nav.soft-header > .nav-tools {
+    display:flex!important;
+    align-items:center!important;
+  }
+  .app > header.nav.soft-header > .header-nav {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .app > header.nav.soft-header > .header-nav > a {
+    display:inline-flex!important;
+    align-items:center!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin-block:0!important;
+  }
+  .app > header.nav.soft-header .theme-toggle {
+    align-self:center!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+  }
+}
