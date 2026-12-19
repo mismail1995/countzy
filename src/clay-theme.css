@@ -1230,3 +1230,24 @@ html[data-mood="clean-white"] select {
     padding-right: clamp(12px, 1.1vw, 16px) !important;
   }
 }
+
+
+/* Keep the theme selector at the far right of the desktop header.
+   DOM and mobile menu behavior remain unchanged. */
+@media (min-width: 901px) {
+  .app > header.nav.soft-header > .brand-placeholder {
+    order: 1 !important;
+  }
+
+  .app > header.nav.soft-header > .header-nav {
+    order: 2 !important;
+    flex: 0 1 auto !important;
+    margin-right: 0 !important;
+  }
+
+  .app > header.nav.soft-header > .nav-tools {
+    order: 3 !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
