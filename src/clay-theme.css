@@ -1153,3 +1153,62 @@ html[data-mood="clean-white"] select {
     min-height:40px!important;
   }
 }
+
+
+/* Header vertical-centering follow-up.
+   Use the existing horizontal flex row on desktop so the logo, navigation,
+   theme controls, and their contents share one true vertical center line.
+   Tablet and mobile breakpoints remain unchanged. */
+@media (min-width: 901px) {
+  .app > header.nav.soft-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .app > header.nav.soft-header > .brand-placeholder,
+  .app > header.nav.soft-header > .header-nav,
+  .app > header.nav.soft-header > .nav-tools {
+    align-self: center !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+  }
+
+  .app > header.nav.soft-header > .brand-placeholder,
+  .app > header.nav.soft-header > .nav-tools,
+  .app > header.nav.soft-header > .header-nav {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .app > header.nav.soft-header > .header-nav {
+    justify-content: center !important;
+  }
+
+  .app > header.nav.soft-header > .header-nav > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .app > header.nav.soft-header .theme-toggle {
+    align-self: center !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    width: 40px !important;
+    flex: 0 0 40px !important;
+  }
+}
