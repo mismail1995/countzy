@@ -563,3 +563,46 @@ html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visibl
     font-size: 11px !important;
   }
 }
+
+/* Restore the subtle neon lift beneath Countzy cards without changing their
+   existing surfaces, borders, spacing or layout. */
+.app .dashboard-card,
+.app .tile,
+.app .density-card,
+.app .quick-tools,
+.app .analytics-panel,
+.app .readability-card,
+.app .character-limits,
+.app .writing-issues,
+.app .keyword-analytics,
+.app .feat,
+.app .band,
+.app .prose,
+.app .feedback-card,
+.app .countzy-feedback-card,
+.app .related-card,
+.app .feature-card,
+.app .step-card {
+  box-shadow:
+    0 9px 20px rgba(0, 170, 235, 0.10),
+    0 3px 8px rgba(30, 105, 220, 0.08) !important;
+}
+
+/* Upload is a label connected to the hidden file input. Keep its text white
+   on hover: the generic button hover rule was making it blue on blue. */
+.app .actions .upload-btn,
+.app .actions .upload-btn:hover,
+.app .actions .upload-btn:focus-visible {
+  color: #ffffff !important;
+  background: #145fc8 !important;
+  border-color: #145fc8 !important;
+  cursor: pointer !important;
+}
+.app .actions .upload-btn svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+.app .actions .upload-btn.is-processing {
+  cursor: wait !important;
+  opacity: 0.8;
+}
