@@ -54,6 +54,7 @@ export default defineConfig({
         essayGuide: resolve(process.cwd(), 'blog/how-to-count-words-in-an-essay.html'),
         countGuide: resolve(process.cwd(), 'blog/word-count-vs-character-count.html'),
         sentenceGuide: resolve(process.cwd(), 'blog/how-to-write-clear-sentences.html'),
+        analyticsGuide: resolve(process.cwd(), 'blog/how-to-use-analytics-panel.html'),
       },
     },
   },
