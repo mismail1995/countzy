@@ -122,12 +122,12 @@ for (const page of pages) {
             if (item?.['@type'] !== 'Question' || !item.name || item.acceptedAnswer?.['@type'] !== 'Answer' || !item.acceptedAnswer.text) errors.push(page + ': FAQPage question ' + (position + 1) + ' is incomplete')
           })
         }
-        if (types.includes('WebApplication') && (!entity.name || !entity.url || !entity.applicationCategory || !entity.offers)) errors.push(page + ': WebApplication schema is missing required fields')
+        if (types.some((type) => ['SoftwareApplication', 'WebApplication'].includes(type)) && (!entity.name || !entity.url || !entity.applicationCategory || !entity.offers)) errors.push(page + ': SoftwareApplication schema is missing required fields')
         if (['WebPage', 'ContactPage', 'AboutPage'].some((type) => types.includes(type)) && (!entity.name || !entity.url)) errors.push(page + ': WebPage schema is missing name or URL')
         if (types.includes('WebPage') && entity.url && canonical && entity.url !== canonical) {
-          errors.push(`${page}: structured-data page URL does not match canonical`)
+          errors.push(`${page}: structured-data application URL does not match canonical`)
         }
-        if (types.includes('WebApplication') && entity.url && canonical && entity.url !== canonical) {
+        if (types.some((type) => ['SoftwareApplication', 'WebApplication'].includes(type)) && entity.url && canonical && entity.url !== canonical) {
           errors.push(`${page}: WebApplication URL does not match canonical`)
         }
         if (types.includes('BreadcrumbList') && Array.isArray(entity.itemListElement)) {
