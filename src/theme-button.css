@@ -1,26 +1,21 @@
-/* Soft pastel Sun & Moon slider: exactly two modes, light and dark. */
+/* Final icon-only two-mode theme switch: sun on the left, moon on the right. */
 .theme-toggle.theme-name-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 138px;
-  min-width: 138px;
-  max-width: 138px;
-  height: 46px;
-  min-height: 46px;
-  flex: 0 0 138px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  box-shadow: none;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 112px !important;
+  min-width: 112px !important;
+  max-width: 112px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 112px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
   cursor: pointer;
-}
-
-.theme-toggle.theme-name-button:hover {
-  border: 0;
-  background: transparent;
 }
 
 .theme-toggle.theme-name-button:focus-visible {
@@ -28,189 +23,109 @@
   outline-offset: 3px;
 }
 
-.theme-slider-track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 138px;
-  height: 44px;
-  padding: 3px;
-  border: 1px solid #eadde8;
-  border-radius: 999px;
-  background: linear-gradient(110deg, #f7edf3 0%, #f4eaf0 55%, #f8eff2 100%);
-  box-shadow: inset 0 2px 5px rgba(95, 69, 91, 0.09), 0 3px 9px rgba(95, 69, 91, 0.08);
+.theme-toggle.theme-name-button .theme-slider-track {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  width: 112px !important;
+  min-width: 112px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 4px 9px !important;
+  border: 1px solid #eadde8 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg, #f7edf3 0%, #f4eaf0 55%, #f8eff2 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(95,69,91,.09), 0 3px 9px rgba(95,69,91,.08) !important;
+  overflow: hidden !important;
 }
 
-.theme-slider-sun {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  width: 23px;
-  height: 23px;
-  color: #b9a7b8;
-  transform: translateY(-50%);
-  transition: opacity 180ms ease;
+.theme-toggle.theme-name-button .theme-slider-icon {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 50% !important;
+  transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease !important;
 }
 
-.theme-slider-thumb {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 78px;
-  height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  background: linear-gradient(145deg, #fffafd 0%, #f9f0f7 100%);
-  color: #302342;
-  box-shadow: 0 3px 8px rgba(92, 68, 102, 0.16), inset 0 1px 0 #fff;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 1;
-  white-space: nowrap;
-  transition: left 220ms ease, right 220ms ease, background 180ms ease;
+.theme-toggle.theme-name-button .theme-slider-icon svg {
+  display: block !important;
+  width: 23px !important;
+  min-width: 23px !important;
+  height: 23px !important;
+  min-height: 23px !important;
 }
 
-.theme-slider-moon,
-.theme-slider-thumb-sun {
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
-  color: #8060a7;
-}
+.theme-toggle.theme-name-button .theme-slider-sun { color: #bd8a43 !important; }
+.theme-toggle.theme-name-button .theme-slider-moon { color: #8060a7 !important; }
 
-.theme-slider-thumb-sun {
-  display: none;
-}
-
-.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-thumb {
-  right: auto;
-  left: 2px;
-}
-
-.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-sun {
-  opacity: 0;
-}
-
-.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-moon {
-  display: none;
-}
-
-.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-thumb-sun {
-  display: block;
-  color: #c58b45;
+.theme-toggle.theme-name-button .theme-slider-thumb {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 3px !important;
+  left: 3px !important;
+  display: block !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg,#fffafd 0%,#f9f0f7 100%) !important;
+  box-shadow: 0 3px 8px rgba(92,68,102,.16), inset 0 1px 0 #fff !important;
+  transition: transform 220ms ease !important;
 }
 
 .theme-toggle.theme-name-button[data-mode="dark"] .theme-slider-thumb {
-  right: 2px;
-  left: auto;
+  transform: translateX(54px) !important;
+}
+
+.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-sun {
+  color: #9a6b2d !important;
+}
+.theme-toggle.theme-name-button[data-mode="dark"] .theme-slider-moon {
+  color: #69429a !important;
 }
 
 @media (max-width: 900px) {
   .theme-toggle.theme-name-button {
-    width: 128px;
-    min-width: 128px;
-    max-width: 128px;
-    flex-basis: 128px;
-    height: 42px;
-    min-height: 42px;
+    width: 104px !important;
+    min-width: 104px !important;
+    max-width: 104px !important;
+    flex: 0 0 104px !important;
+    height: 44px !important;
+    min-height: 44px !important;
   }
-
-  .theme-slider-track {
-    width: 128px;
-    height: 40px;
+  .theme-toggle.theme-name-button .theme-slider-track {
+    width: 104px !important;
+    min-width: 104px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 3px 7px !important;
   }
-
-  .theme-slider-thumb {
-    top: 1px;
-    width: 73px;
-    height: 36px;
-    font-size: 12px;
+  .theme-toggle.theme-name-button .theme-slider-thumb {
+    top: 2px !important;
+    left: 2px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 36px !important;
+    min-height: 36px !important;
   }
-
-  .theme-slider-sun {
-    left: 12px;
-    width: 21px;
-    height: 21px;
+  .theme-toggle.theme-name-button[data-mode="dark"] .theme-slider-thumb {
+    transform: translateX(50px) !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-slider-thumb,
-  .theme-slider-sun {
-    transition: none;
-  }
-}
-
-
-/* Final header override: keep the full slider visible on mobile.
-   The global header stylesheet sets .theme-toggle dimensions with !important;
-   this more-specific rule deliberately restores the capsule dimensions. */
-html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button {
-  display: inline-flex !important;
-  width: 138px !important;
-  min-width: 138px !important;
-  max-width: 138px !important;
-  height: 46px !important;
-  min-height: 46px !important;
-  flex: 0 0 138px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-}
-
-html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button .theme-slider-track {
-  display: flex !important;
-  position: relative !important;
-  width: 138px !important;
-  min-width: 138px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  overflow: visible !important;
-}
-
-html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button .theme-slider-thumb {
-  display: flex !important;
-  width: 78px !important;
-  min-width: 78px !important;
-  height: 38px !important;
-  min-height: 38px !important;
-}
-
-html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button svg {
-  width: 21px !important;
-  min-width: 21px !important;
-  height: 21px !important;
-  min-height: 21px !important;
-}
-
-@media (max-width: 900px) {
-  html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button {
-    width: 128px !important;
-    min-width: 128px !important;
-    max-width: 128px !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    flex: 0 0 128px !important;
-  }
-
-  html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button .theme-slider-track {
-    width: 128px !important;
-    min-width: 128px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-  }
-
-  html body .app > header.nav .nav-tools > button.theme-toggle.theme-name-button .theme-slider-thumb {
-    width: 73px !important;
-    min-width: 73px !important;
-    height: 36px !important;
-    min-height: 36px !important;
+  .theme-toggle.theme-name-button .theme-slider-thumb,
+  .theme-toggle.theme-name-button .theme-slider-icon {
+    transition: none !important;
   }
 }
