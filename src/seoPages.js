@@ -47,7 +47,7 @@ export const SEO_PAGES = {
     keyword: 'sentence counter',
   },
   '/character-counter.html': {
-    title: 'Character Counter – Count Text With or Without Spaces | Countzy',
+    title: 'Character Counter – Count With or Without Spaces | Countzy',
     description: 'Count characters with and without spaces for X posts, Instagram captions, LinkedIn updates and SEO text. Free, instant and browser-based.',
     h1: 'Character Counter',
     intro: 'Count characters in any text, with and without spaces. Check the length of social posts, SEO titles and descriptions before publishing.',
