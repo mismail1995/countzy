@@ -16,6 +16,7 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://getcountzy.com/blog/how-to-count-words-in-an-essay/</loc></url>
   <url><loc>https://getcountzy.com/blog/word-count-vs-character-count/</loc></url>
   <url><loc>https://getcountzy.com/blog/how-to-write-clear-sentences/</loc></url>
+  <url><loc>https://getcountzy.com/blog/how-to-use-analytics-panel/</loc></url>
 </urlset>`
 
 const SECURITY_HEADERS = {
