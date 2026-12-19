@@ -1399,3 +1399,27 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
   .app > footer.site-footer-v2 .site-footer-v2-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:22px 14px !important; }
   .app > footer.site-footer-v2 .site-footer-v2-bottom { align-items:flex-start !important; flex-direction:column !important; }
 }
+
+
+/* SEO reference tables: compact, readable and mobile-scrollable. */
+.seo-reference {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid var(--cz-border);
+  border-radius: 18px;
+  background: var(--cz-surface);
+  color: var(--cz-text);
+}
+.seo-reference h3 { margin: 0 0 8px; }
+.seo-reference > p { color: var(--cz-muted); line-height: 1.6; }
+.seo-reference-scroll { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.seo-reference table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.seo-reference th,
+.seo-reference td { padding: 11px 12px; border-bottom: 1px solid var(--cz-border); vertical-align: top; }
+.seo-reference th { color: var(--cz-text); font-size: .9rem; font-weight: 700; }
+.seo-reference td { color: var(--cz-muted); font-size: .9rem; line-height: 1.5; }
+.seo-reference tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  .seo-reference { margin: 22px 0; padding: 15px; }
+  .seo-reference-scroll { margin-inline: -2px; width: calc(100% + 4px); }
+}
