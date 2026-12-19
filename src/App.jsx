@@ -262,6 +262,8 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState('')
+  const [snapshots, setSnapshots] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('countzy-draft-snapshots') || '[]'); return Array.isArray(saved) ? saved.filter((item) => item && typeof item.text === 'string').slice(0, 5) : [] } catch { return [] } })
+  const [pendingClearText, setPendingClearText] = useState(null)
   const [undoStack, setUndoStack] = useState([])
   const [redoStack, setRedoStack] = useState([])
   const [findOpen, setFindOpen] = useState(false)
@@ -287,6 +289,24 @@ export default function App() {
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
+  const microMetrics = useMemo(() => {
+    const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []
+    const longestWord = words.reduce((longest, word) => word.length > longest.length ? word : longest, '')
+    return { averageSentence: s.sentences ? (s.words / s.sentences).toFixed(1) : '—', longestWord: longestWord || '—', speakingTime: formatReading(Math.ceil((s.words / 130) * 60)), readingTime: formatReading(Math.ceil((s.words / 200) * 60)) }
+  }, [text, s])
+
+  useEffect(() => { try { localStorage.setItem('countzy-draft-snapshots', JSON.stringify(snapshots)) } catch { /* storage unavailable or full */ } }, [snapshots])
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key === 'countzy-mood' && MOODS.some((item) => item.id === event.newValue)) setMood(event.newValue)
+      else if (event.key === 'countzy-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+        const currentIsDark = mood === 'velvet-night-clay'
+        if ((event.newValue === 'dark') !== currentIsDark) setMood(event.newValue === 'dark' ? 'velvet-night-clay' : 'cloud-frost')
+      }
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [mood])
 
   useEffect(() => {
     const isNight = mood === 'velvet-night-clay'
@@ -327,6 +347,7 @@ export default function App() {
   }
   const changeEditorText = (nextText) => {
     if (nextText === text) return
+    setPendingClearText(null)
     setUndoStack((stack) => [...stack.slice(-99), text])
     setRedoStack([])
     setText(nextText)
@@ -368,7 +389,32 @@ export default function App() {
     try { changeEditorText(await navigator.clipboard.readText()); flash('Pasted') }
     catch { areaRef.current?.focus(); flash('Press Ctrl+V or Cmd+V to paste') }
   }
-  const clear = () => { changeEditorText(''); setPdfTables([]); areaRef.current?.focus() }
+  const clear = () => {
+    if (!text) return
+    if (s.words >= 250) { setPendingClearText(text); flash('Draft cleared. You can undo this action below.') }
+    else setPendingClearText(null)
+    setUndoStack((stack) => [...stack.slice(-99), text])
+    setRedoStack([])
+    setText('')
+    setPdfTables([])
+    areaRef.current?.focus()
+  }
+  const undoClear = () => {
+    if (pendingClearText === null) return
+    const previous = pendingClearText
+    setPendingClearText(null)
+    changeEditorText(previous)
+    flash('Draft restored')
+    areaRef.current?.focus()
+  }
+  const saveSnapshot = () => {
+    if (!text.trim()) { flash('Add some text before saving a snapshot'); return }
+    const snapshot = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7), savedAt: new Date().toISOString(), text, words: s.words, chars: s.chars }
+    setSnapshots((current) => [snapshot, ...current].slice(0, 5))
+    flash('Snapshot saved on this device')
+  }
+  const restoreSnapshot = (snapshot) => { changeEditorText(snapshot.text); setPdfTables(extractMarkdownTables(snapshot.text)); flash('Snapshot restored'); areaRef.current?.focus() }
+  const clearSnapshots = () => { setSnapshots([]); try { localStorage.removeItem('countzy-draft-snapshots') } catch {}; flash('Local snapshots cleared') }
   const loadSampleText = () => {
     const sample = "Clear writing starts with a clear idea. Countzy helps writers check word count, character limits, reading time, and repeated keywords while they edit. A useful draft is easy to read, focused on its purpose, and organized into short paragraphs. Review your sentences, remove unnecessary words, and make every paragraph support the main message. Good writing is not only about reaching a word limit; it is about communicating useful information clearly.";
     changeEditorText(sample);
@@ -385,6 +431,7 @@ export default function App() {
   }
   const download = () => saveDownload(text, 'countzy-text.txt', 'text/plain;charset=utf-8')
   const downloadMarkdown = () => saveDownload('# Countzy Text\n\n' + text + '\n', 'countzy-text.md', 'text/markdown;charset=utf-8')
+  const downloadJson = () => saveDownload(JSON.stringify({ app: 'Countzy', exportedAt: new Date().toISOString(), text, stats: { words: s.words, characters: s.chars, charactersWithoutSpaces: s.charsNoSpace, sentences: s.sentences, paragraphs: s.paragraphs, readingTime: formatReading(s.readingSeconds), averageWordsPerSentence: microMetrics.averageSentence, longestWord: microMetrics.longestWord, estimatedSpeakingTime130Wpm: microMetrics.speakingTime, estimatedReadingTime200Wpm: microMetrics.readingTime } }, null, 2), 'countzy-draft.json', 'application/json;charset=utf-8')
   const copyStats = async () => {
     const summary = [
       'Countzy Writing Stats',
@@ -393,7 +440,10 @@ export default function App() {
       'Characters (without spaces): ' + s.charsNoSpace,
       'Sentences: ' + s.sentences,
       'Paragraphs: ' + s.paragraphs,
-      'Reading time: ' + formatReading(s.readingSeconds),
+      'Reading time (200 wpm): ' + microMetrics.readingTime,
+      'Speaking time (130 wpm): ' + microMetrics.speakingTime,
+      'Average words per sentence: ' + microMetrics.averageSentence,
+      'Longest word: ' + microMetrics.longestWord,
     ].join('\n')
     try { await navigator.clipboard.writeText(summary); flash('Writing stats copied') }
     catch { flash('Copy blocked by browser') }
@@ -784,6 +834,10 @@ export default function App() {
                 }} placeholder={t.placeholder} spellCheck="true" />
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
+                <section className="snapshot-panel" aria-label="Draft snapshots">
+                  <div className="snapshot-heading"><div><h3>Draft Snapshots</h3><p>Saved only in this browser. Up to 5 versions.</p></div><button type="button" className="editor-tool-btn" onClick={saveSnapshot} disabled={!text.trim()}>Save Snapshot</button></div>
+                  {snapshots.length ? <><ul className="snapshot-list">{snapshots.map((snapshot) => { const delta = s.words - snapshot.words; return <li key={snapshot.id}><span><strong>{snapshot.words.toLocaleString()} words</strong><small>{new Date(snapshot.savedAt).toLocaleString()}</small></span><span className={'snapshot-delta' + (delta > 0 ? ' is-positive' : delta < 0 ? ' is-negative' : '')}>{delta > 0 ? '+' + delta : delta} words</span><button type="button" className="editor-tool-btn" onClick={() => restoreSnapshot(snapshot)}>Restore</button></li> })}</ul><button type="button" className="editor-tool-btn snapshot-clear" onClick={clearSnapshots}>Clear Snapshots</button></> : <p className="snapshot-empty">No snapshots saved yet. Save a draft version to compare changes later.</p>}
+                </section>
                 <section className="smart-cleanup-panel" aria-label="Smart text cleanup">
                   <h3>Smart Text Cleanup</h3>
                   <div className="cleanup-actions">
@@ -796,9 +850,10 @@ export default function App() {
                 <section className="multi-export-panel" aria-label="Multi-format export">
                   <h3>Export &amp; Share</h3>
                   <div className="cleanup-actions">
-                    <button type="button" className="editor-tool-btn" onClick={copyStats}>Copy stats</button>
+                    <button type="button" className="editor-tool-btn" onClick={copyStats} disabled={!text}>Copy Stats Card</button>
                     <button type="button" className="editor-tool-btn" onClick={download} disabled={!text}>Download .TXT</button>
                     <button type="button" className="editor-tool-btn" onClick={downloadMarkdown} disabled={!text}>Download .MD</button>
+                    <button type="button" className="editor-tool-btn" onClick={downloadJson} disabled={!text}>Download .JSON</button>
                     <button type="button" className="editor-tool-btn" onClick={printText} disabled={!text}>Print / PDF</button>
                   </div>
                 </section>
@@ -839,6 +894,7 @@ export default function App() {
                   <p>Words: {s.words} | Characters: {s.chars} | Sentences: {s.sentences} | Paragraphs: {s.paragraphs} | Reading time: {formatReading(s.readingSeconds)}</p>
                 </section>
                 <p className="sr" aria-live="polite" aria-atomic="true">{announce}</p>
+                {pendingClearText !== null && <div className="clear-undo-notice" role="status"><span>Large draft cleared. Restore it?</span><button type="button" className="editor-tool-btn" onClick={undoClear}>Undo clear</button></div>}
                 <div className="editor-status-bar">
                   {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                   <p className="toast" role="status">{msg}</p>
@@ -868,6 +924,7 @@ export default function App() {
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
                 </div>
+                <section className="micro-metrics" aria-label="Reading and writing micro metrics"><h3>Writing Pace</h3><div className="micro-metrics-grid"><div><span>Avg Words/Sentence</span><strong>{microMetrics.averageSentence}</strong></div><div><span>Longest Word</span><strong title={microMetrics.longestWord}>{microMetrics.longestWord}</strong></div><div><span>Speaking · 130 wpm</span><strong>{microMetrics.speakingTime}</strong></div><div><span>Reading · 200 wpm</span><strong>{microMetrics.readingTime}</strong></div></div></section>
                 <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
                   <span>Advertisement</span>
                   <div className="ad-placeholder-box" aria-hidden="true"></div>
