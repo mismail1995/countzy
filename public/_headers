@@ -3,6 +3,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: DENY
+  Cache-Control: no-cache, max-age=0, must-revalidate
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
@@ -14,9 +15,6 @@
 
 /assets/*.mjs
   Content-Type: application/javascript
-
-/*
-  Cache-Control: no-cache, max-age=0, must-revalidate
 
 /*.html
   Cache-Control: no-cache, max-age=0, must-revalidate
