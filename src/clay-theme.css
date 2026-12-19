@@ -1241,10 +1241,13 @@ html[data-mood="clean-white"] select {
 
   .app > header.nav.soft-header > .header-nav {
     order: 2 !important;
+    flex: 0 1 auto !important;
+    margin-right: 0 !important;
   }
 
   .app > header.nav.soft-header > .nav-tools {
     order: 3 !important;
-    margin-left: 18px !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
   }
 }
