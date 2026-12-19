@@ -1,0 +1,20 @@
+/* Four-colour theme marker: four distinct quadrants inside the existing circle icon. */
+html[data-mood] .theme-toggle.theme-name-button svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  padding: 1px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: conic-gradient(
+    #e99a70 0deg 90deg,
+    #e6c45c 90deg 180deg,
+    #79ad8c 180deg 270deg,
+    #7298cf 270deg 360deg
+  ) !important;
+  color: #40352f !important;
+}
+html[data-mood="velvet-night-clay"] .theme-toggle.theme-name-button svg {
+  color: #263142 !important;
+}

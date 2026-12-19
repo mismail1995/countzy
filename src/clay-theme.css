@@ -1479,3 +1479,38 @@ html[data-mood] .theme-toggle.theme-name-button span {
     font-size:11px!important;
   }
 }
+
+
+/* Compact theme selector: fixed dimensions prevent long theme names
+   from widening the header or changing its vertical alignment. */
+html[data-mood] .theme-toggle.theme-name-button {
+  width: 92px !important;
+  min-width: 92px !important;
+  max-width: 92px !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding-inline: 9px !important;
+  overflow: hidden !important;
+}
+html[data-mood] .theme-toggle.theme-name-button span {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 48px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+}
+@media (max-width: 700px) {
+  html[data-mood] .theme-toggle.theme-name-button {
+    width: 86px !important;
+    min-width: 86px !important;
+    max-width: 86px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+  html[data-mood] .theme-toggle.theme-name-button span {
+    max-width: 42px !important;
+    font-size: 11px !important;
+  }
+}
