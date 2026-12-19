@@ -1110,3 +1110,176 @@ html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-
   .app > main .actions .copy-btn { margin-left:0 !important; }
   .app > main .editor-column textarea { min-height:240px !important; height:38vh !important; }
 }
+
+
+/* Below-editor writing tools drawer and lower content — Emerald / Forest glass */
+.app > main .secondary-tools-drawer {
+  order: 2 !important;
+  width: 100% !important;
+  margin: 8px 0 2px !important;
+  overflow: clip !important;
+  border: 1px solid rgba(110,231,183,.24) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg,rgba(18,55,42,.88),rgba(8,30,24,.82)) !important;
+  box-shadow: inset 0 1px 0 rgba(236,253,245,.06),0 10px 28px rgba(0,0,0,.16) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+}
+.app > main .secondary-tools-drawer > summary {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  min-height:46px !important;
+  padding:11px 15px !important;
+  color:#ECFDF5 !important;
+  font-size:13px !important;
+  font-weight:750 !important;
+  cursor:pointer !important;
+  list-style:none !important;
+}
+.app > main .secondary-tools-drawer > summary::-webkit-details-marker { display:none !important; }
+.app > main .secondary-tools-drawer > summary::after {
+  content:"+" !important;
+  display:grid !important;
+  place-items:center !important;
+  width:25px !important;
+  height:25px !important;
+  flex:0 0 25px !important;
+  border:1px solid rgba(110,231,183,.28) !important;
+  border-radius:50% !important;
+  color:#6EE7B7 !important;
+  font-size:18px !important;
+  line-height:1 !important;
+}
+.app > main .secondary-tools-drawer[open] > summary::after { content:"−" !important; }
+.app > main .secondary-tools-drawer > summary:focus-visible,
+.app > main #faq details > summary:focus-visible {
+  outline:3px solid #6EE7B7 !important;
+  outline-offset:3px !important;
+}
+.app > main .secondary-tools-drawer > section,
+.app > main .secondary-tools-drawer > .editor-toolbar,
+.app > main .secondary-tools-drawer > .find-replace-panel {
+  margin:0 12px 12px !important;
+  padding:12px !important;
+  border:1px solid rgba(167,243,208,.15) !important;
+  border-radius:11px !important;
+  background:rgba(236,253,245,.055) !important;
+}
+.app > main .secondary-tools-drawer h3 {
+  margin:0 0 9px !important;
+  color:#D1FAE5 !important;
+  font-size:13px !important;
+}
+.app > main .secondary-tools-drawer .editor-tool-btn {
+  border:1px solid rgba(110,231,183,.22) !important;
+  border-radius:9px !important;
+  background:rgba(6,78,59,.55) !important;
+  color:#ECFDF5 !important;
+}
+.app > main #features.band,
+.app > main #how.prose,
+.app > main #about-word-counts.prose,
+.app > main #faq.prose {
+  position:relative !important;
+  width:min(1200px,calc(100% - 40px)) !important;
+  margin:22px auto !important;
+  padding:clamp(20px,3vw,32px) !important;
+  border:1px solid rgba(110,231,183,.18) !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,rgba(17,52,40,.82),rgba(8,29,24,.78)) !important;
+  color:#E7F7EE !important;
+  box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(236,253,245,.045) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(135%) !important;
+  backdrop-filter:blur(14px) saturate(135%) !important;
+}
+html[data-theme="light"] .app > main #features.band,
+html[data-theme="light"] .app > main #how.prose,
+html[data-theme="light"] .app > main #about-word-counts.prose,
+html[data-theme="light"] .app > main #faq.prose {
+  background:linear-gradient(145deg,rgba(240,253,244,.94),rgba(220,252,231,.88)) !important;
+  color:#163A2B !important;
+  border-color:rgba(22,101,52,.18) !important;
+}
+.app > main #features h2,
+.app > main #how h2,
+.app > main #about-word-counts h2,
+.app > main #faq h2 {
+  margin:0 0 16px !important;
+  color:#A7F3D0 !important;
+  font-size:clamp(21px,2.2vw,28px) !important;
+  line-height:1.2 !important;
+  letter-spacing:-.025em !important;
+}
+html[data-theme="light"] .app > main #features h2,
+html[data-theme="light"] .app > main #how h2,
+html[data-theme="light"] .app > main #about-word-counts h2,
+html[data-theme="light"] .app > main #faq h2 { color:#065F46 !important; }
+.app > main #features .feat,
+.app > main #how .step-cards > li,
+.app > main #how .count-details,
+.app > main #how .related-tool-card {
+  border:1px solid rgba(110,231,183,.18) !important;
+  border-radius:13px !important;
+  background:rgba(236,253,245,.055) !important;
+  color:inherit !important;
+  box-shadow:inset 0 1px 0 rgba(236,253,245,.035),0 7px 18px rgba(0,0,0,.10) !important;
+}
+.app > main #features .feat h3,
+.app > main #how h3,
+.app > main #about-word-counts h3 {
+  color:#6EE7B7 !important;
+  font-size:15px !important;
+}
+html[data-theme="light"] .app > main #features .feat h3,
+html[data-theme="light"] .app > main #how h3,
+html[data-theme="light"] .app > main #about-word-counts h3 { color:#047857 !important; }
+.app > main #features .feat p,
+.app > main #how p,
+.app > main #how li,
+.app > main #about-word-counts p { color:inherit !important; line-height:1.7 !important; }
+.app > main #how .related-tools-heading { margin-bottom:14px !important; }
+.app > main #how .related-tool-card { text-decoration:none !important; }
+.app > main #faq details {
+  margin:9px 0 !important;
+  overflow:hidden !important;
+  border:1px solid rgba(110,231,183,.2) !important;
+  border-radius:12px !important;
+  background:rgba(236,253,245,.055) !important;
+}
+.app > main #faq details[open] {
+  border-color:rgba(52,211,153,.48) !important;
+  background:rgba(52,211,153,.085) !important;
+}
+.app > main #faq details > summary {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  padding:15px 17px !important;
+  color:#ECFDF5 !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+  list-style:none !important;
+}
+.app > main #faq details > summary::-webkit-details-marker { display:none !important; }
+.app > main #faq details[open] .faq-chevron { transform:rotate(180deg) !important; }
+.app > main #faq .faq-chevron { flex:0 0 auto !important; transition:transform .2s ease !important; color:#6EE7B7 !important; }
+.app > main #faq details > p {
+  margin:0 !important;
+  padding:0 17px 16px !important;
+  color:#C1D5CB !important;
+  line-height:1.7 !important;
+}
+html[data-theme="light"] .app > main #faq details > summary { color:#123B2B !important; }
+html[data-theme="light"] .app > main #faq details > p { color:#365548 !important; }
+@media (max-width:700px) {
+  .app > main #features.band,
+  .app > main #how.prose,
+  .app > main #about-word-counts.prose,
+  .app > main #faq.prose { width:calc(100% - 24px) !important; margin:14px auto !important; padding:18px !important; border-radius:16px !important; }
+  .app > main .secondary-tools-drawer > section,
+  .app > main .secondary-tools-drawer > .editor-toolbar,
+  .app > main .secondary-tools-drawer > .find-replace-panel { margin:0 8px 9px !important; padding:10px !important; }
+}
