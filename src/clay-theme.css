@@ -1212,3 +1212,21 @@ html[data-mood="clean-white"] select {
     flex: 0 0 40px !important;
   }
 }
+
+
+/* Give the desktop navigation a little more breathing room between the logo
+   and theme control, while keeping the full header on one centered row. */
+@media (min-width: 901px) {
+  .app > header.nav.soft-header > .header-nav {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin-inline: clamp(10px, 1.4vw, 22px) !important;
+    gap: clamp(10px, 1.15vw, 18px) !important;
+    justify-content: space-evenly !important;
+  }
+
+  .app > header.nav.soft-header > .header-nav > a {
+    padding-left: clamp(9px, 0.9vw, 14px) !important;
+    padding-right: clamp(9px, 0.9vw, 14px) !important;
+  }
+}
