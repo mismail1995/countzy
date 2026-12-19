@@ -477,3 +477,89 @@ html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visibl
  .app > main .mini-features small {font-size:.58rem!important;}
  .app > main .tile .lbl {font-size:.64rem!important;}
 }
+
+/* Readability spacing for the Social/SEO, Writing Style and Keyword Density
+   panels. Keep the existing layout, colors, text and tool behavior unchanged. */
+.app .analytics-panel {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 22px) !important;
+  gap: 16px !important;
+}
+.app .analytics-panel > .character-limits,
+.app .analytics-panel > .writing-issues,
+.app .analytics-panel > .keyword-analytics {
+  min-width: 0;
+  width: 100%;
+  padding: clamp(14px, 1.8vw, 20px) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.app .analytics-panel > .character-limits h3,
+.app .analytics-panel > .writing-issues h3,
+.app .analytics-panel > .keyword-analytics h3 {
+  margin: 0 0 12px !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere;
+}
+.app .analytics-panel .analytics-hint,
+.app .analytics-panel .analytics-empty {
+  margin: 0 0 12px !important;
+  line-height: 1.65 !important;
+  overflow-wrap: anywhere;
+}
+.app .analytics-panel .limit-row {
+  gap: 7px !important;
+  margin: 0 0 16px !important;
+}
+.app .analytics-panel .limit-heading {
+  gap: 12px !important;
+  flex-wrap: wrap;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+.app .analytics-panel .limit-row small {
+  line-height: 1.55 !important;
+  overflow-wrap: anywhere;
+}
+.app .analytics-panel .writing-issues ul,
+.app .analytics-panel .keyword-group ul {
+  min-width: 0;
+  gap: 9px !important;
+}
+.app .analytics-panel .issue-highlight-btn,
+.app .analytics-panel .keyword-highlight-btn {
+  min-width: 0;
+  padding: 12px 13px !important;
+  gap: 12px !important;
+  line-height: 1.55 !important;
+  box-sizing: border-box !important;
+}
+.app .analytics-panel .issue-highlight-btn > span,
+.app .analytics-panel .keyword-highlight-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app .analytics-panel .issue-highlight-btn small {
+  line-height: 1.55 !important;
+}
+.app .analytics-panel .keyword-group {
+  margin-top: 16px !important;
+}
+.app .analytics-panel .keyword-group h4 {
+  margin: 0 0 9px !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 760px) {
+  .app .analytics-panel {
+    padding: 12px !important;
+    gap: 12px !important;
+  }
+  .app .analytics-panel > .character-limits,
+  .app .analytics-panel > .writing-issues,
+  .app .analytics-panel > .keyword-analytics {
+    padding: 13px !important;
+  }
+  .app .analytics-panel .limit-heading {
+    font-size: 11px !important;
+  }
+}
