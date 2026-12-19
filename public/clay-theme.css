@@ -945,3 +945,47 @@ html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visibl
     transform:none!important;
   }
 }
+
+
+/* Countzy public pages and Learning Guides — readable rhythm in every mood. */
+html[data-mood] body {line-height:1.72!important;}
+html[data-mood] :is(.article,.wrap,.card) {min-width:0;overflow-wrap:break-word;}
+html[data-mood] .article {padding:clamp(22px,4vw,48px)!important;}
+html[data-mood] .article p,html[data-mood] .article li,
+html[data-mood] .wrap p,html[data-mood] .wrap li,
+html[data-mood] main > p,html[data-mood] main > li {
+ font-size:1rem!important;line-height:1.8!important;overflow-wrap:break-word;
+}
+html[data-mood] .article p,html[data-mood] .wrap p {margin-block:0 1.05em!important;}
+html[data-mood] .article h1,html[data-mood] .wrap h1,html[data-mood] main > h1 {
+ font-size:clamp(1.9rem,4.5vw,2.8rem)!important;line-height:1.18!important;
+ overflow-wrap:break-word;margin-block:0 18px!important;
+}
+html[data-mood] .article h2,html[data-mood] .wrap h2,html[data-mood] main > h2 {
+ font-size:clamp(1.25rem,2.5vw,1.65rem)!important;line-height:1.32!important;margin:2em 0 .55em!important;
+}
+html[data-mood] .article h3,html[data-mood] .wrap h3 {
+ font-size:1.12rem!important;line-height:1.4!important;margin:1.5em 0 .5em!important;
+}
+html[data-mood] .lead {font-size:clamp(1.02rem,2vw,1.18rem)!important;line-height:1.75!important;margin-bottom:1.2em!important;}
+html[data-mood] .crumb {line-height:1.6!important;overflow-wrap:anywhere;margin-bottom:12px!important;}
+html[data-mood] .cards {gap:18px!important;}
+html[data-mood] .cards .card {padding:clamp(16px,2.2vw,22px)!important;}
+html[data-mood] .cards .card h2 {line-height:1.35!important;}
+html[data-mood] .cards .card p {font-size:.94rem!important;line-height:1.65!important;}
+html[data-mood] .site-footer,html[data-mood] footer {
+ padding:24px clamp(14px,3vw,28px)!important;line-height:1.8!important;overflow-wrap:anywhere;
+}
+html[data-mood] :is(.article,.wrap) :is(p,li) {color:var(--clay-muted,#566575)!important;}
+html[data-mood] :is(.article,.wrap) :is(h1,h2,h3,h4,h5,h6) {color:var(--clay-text,#354253)!important;}
+@media(max-width:767px) {
+ html[data-mood] .article {padding:22px 17px!important;border-radius:16px!important;}
+ html[data-mood] .article p,html[data-mood] .article li,
+ html[data-mood] .wrap p,html[data-mood] .wrap li {font-size:.97rem!important;line-height:1.78!important;}
+ html[data-mood] .article h1,html[data-mood] .wrap h1 {font-size:clamp(1.8rem,7vw,2.35rem)!important;}
+}
+@media(max-width:380px) {
+ html[data-mood] .article {padding:19px 14px!important;}
+ html[data-mood] .article p,html[data-mood] .article li,
+ html[data-mood] .wrap p,html[data-mood] .wrap li {font-size:.95rem!important;}
+}
