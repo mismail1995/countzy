@@ -574,12 +574,12 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
-          <span className="mood-label" aria-live="polite">{MOODS.find((item) => item.id === mood)?.label || 'Cloud Frost'}</span>
-          <button type="button" className="theme-toggle" onClick={() => {
+          <button type="button" className="theme-toggle theme-name-button" onClick={() => {
             const current = MOODS.findIndex((item) => item.id === mood)
             setMood(MOODS[(current + 1) % MOODS.length].id)
-          }} aria-label={`Current mood: ${MOODS.find((item) => item.id === mood)?.label}. Switch to ${MOODS[(MOODS.findIndex((item) => item.id === mood) + 1) % MOODS.length].label}`} title="Switch between the five Countzy colour themes" aria-pressed={mood === 'velvet-night-clay'}>
+          }} aria-label={`Current theme: ${MOODS.find((item) => item.id === mood)?.label}. Switch to ${MOODS[(MOODS.findIndex((item) => item.id === mood) + 1) % MOODS.length].label}`} title="Click to switch Countzy colour themes" aria-pressed={mood === 'velvet-night-clay'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A8.8 8.8 0 0 0 12 3.2Z"/><path d="M12 3.2v17.6M3.2 12h17.6" /></svg>
+            <span aria-live="polite">{MOODS.find((item) => item.id === mood)?.label || 'Cloud Frost'}</span>
           </button>
           <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
