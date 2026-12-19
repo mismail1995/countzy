@@ -1295,3 +1295,132 @@ html[data-mood] .app > main > section.prose details {
     padding-block: 16px !important;
   }
 }
+
+
+/* Focus Today — warm ivory 3D surfaces with a calm emerald active accent.
+   Inspired by the supplied toggle reference; preserves all page structure. */
+html[data-mood="focus-today"] {
+  color-scheme: light;
+  --clay-bg:#172b2a;
+  --clay-surface:#f4eddf;
+  --clay-raised:#eee4d2;
+  --clay-inset:#e8ddca;
+  --clay-text:#29251f;
+  --clay-muted:#71685b;
+  --clay-accent:#087d50;
+  --clay-accent-soft:#d9eee2;
+  --clay-line:#d8c9ae;
+  --clay-shadow:rgba(63,48,28,.18);
+  --clay-shadow-deep:rgba(34,28,20,.24);
+  --clay-focus:#10a66a;
+}
+html[data-mood="focus-today"] body {
+  background-image:
+    radial-gradient(ellipse at 8% 12%,rgba(255,221,163,.28),transparent 34%),
+    radial-gradient(ellipse at 92% 82%,rgba(20,190,119,.20),transparent 30%),
+    linear-gradient(135deg,#102321 0%,#1c3330 55%,#0d1d1c 100%)!important;
+}
+html[data-mood="focus-today"] .app:before {
+  background:linear-gradient(135deg,rgba(255,245,224,.10),rgba(9,90,61,.08))!important;
+  opacity:1!important;
+}
+html[data-mood="focus-today"] .app > header.nav.soft-header,
+html[data-mood="focus-today"] .inner-page-header {
+  background:rgba(246,239,225,.97)!important;
+  border-color:#d8c9ae!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+html[data-mood="focus-today"] .dashboard-card,
+html[data-mood="focus-today"] .density-card,
+html[data-mood="focus-today"] .tile,
+html[data-mood="focus-today"] .card,
+html[data-mood="focus-today"] .wrap,
+html[data-mood="focus-today"] .article,
+html[data-mood="focus-today"] .band,
+html[data-mood="focus-today"] .prose,
+html[data-mood="focus-today"] .feedback-card,
+html[data-mood="focus-today"] .related-tool-card,
+html[data-mood="focus-today"] .step-card,
+html[data-mood="focus-today"] .site-footer-v2-inner {
+  background:linear-gradient(145deg,#fbf5e9 0%,#eee3d0 100%)!important;
+  border-color:#d8c9ae!important;
+  box-shadow:8px 8px 20px rgba(37,29,18,.16),-5px -5px 16px rgba(255,250,239,.72)!important;
+}
+html[data-mood="focus-today"] textarea,
+html[data-mood="focus-today"] input,
+html[data-mood="focus-today"] select {
+  background:#f8f1e5!important;
+  color:#29251f!important;
+  border-color:#d6c6aa!important;
+  box-shadow:inset 3px 3px 8px rgba(74,56,31,.12),inset -3px -3px 8px rgba(255,255,255,.8)!important;
+}
+html[data-mood="focus-today"] .btn,
+html[data-mood="focus-today"] button:not(.upload-btn):not(.copy-btn):not(.clear-btn),
+html[data-mood="focus-today"] .theme-toggle,
+html[data-mood="focus-today"] .menu-btn,
+html[data-mood="focus-today"] .editor-tool-btn,
+html[data-mood="focus-today"] .page-theme-toggle {
+  background:linear-gradient(145deg,#f9f2e5,#e8ddca)!important;
+  color:#29251f!important;
+  border:1px solid #d8c9ae!important;
+  box-shadow:4px 4px 10px rgba(65,49,27,.16),-3px -3px 9px rgba(255,255,255,.78)!important;
+}
+html[data-mood="focus-today"] .upload-btn,
+html[data-mood="focus-today"] .copy-btn,
+html[data-mood="focus-today"] .clear-btn,
+html[data-mood="focus-today"] .button,
+html[data-mood="focus-today"] .countzy-feedback-submit {
+  background:linear-gradient(145deg,#0d9a62,#056b46)!important;
+  color:#fff!important;
+  border-color:#087d50!important;
+  box-shadow:0 0 0 1px rgba(19,170,105,.12),0 5px 16px rgba(0,120,75,.24)!important;
+}
+html[data-mood="focus-today"] .hero-pills span,
+html[data-mood="focus-today"] .status-pill,
+html[data-mood="focus-today"] .status-chip,
+html[data-mood="focus-today"] .pill {
+  background:#f8f1e5!important;
+  color:#514638!important;
+  border:1px solid #d8c9ae!important;
+  box-shadow:3px 3px 8px rgba(65,49,27,.12)!important;
+}
+html[data-mood="focus-today"] .tile.t-reading,
+html[data-mood="focus-today"] .privacy-banner {
+  background:linear-gradient(145deg,#e2f1e5,#cfe7d7)!important;
+  border-color:#a8d0b5!important;
+}
+html[data-mood="focus-today"] .tile.t-reading .ico,
+html[data-mood="focus-today"] .privacy-shield {
+  background:#087d50!important;
+  color:#fff!important;
+  box-shadow:0 0 14px rgba(16,190,111,.28)!important;
+}
+html[data-mood="focus-today"] a { color:#087d50!important; }
+html[data-mood="focus-today"] h1,
+html[data-mood="focus-today"] h2,
+html[data-mood="focus-today"] h3,
+html[data-mood="focus-today"] h4,
+html[data-mood="focus-today"] strong { color:#29251f!important; }
+html[data-mood="focus-today"] p,
+html[data-mood="focus-today"] li,
+html[data-mood="focus-today"] small,
+html[data-mood="focus-today"] .lbl { color:#71685b!important; }
+html[data-mood="focus-today"] .site-footer-v2,
+html[data-mood="focus-today"] footer {
+  background:rgba(18,39,36,.94)!important;
+  color:#e9e1d2!important;
+  border-color:rgba(238,228,210,.18)!important;
+}
+html[data-mood="focus-today"] .site-footer-v2 h2,
+html[data-mood="focus-today"] .site-footer-v2 a { color:#f4eddf!important; }
+html[data-mood="focus-today"] :focus-visible {
+  outline:3px solid rgba(8,125,80,.38)!important;
+  outline-offset:2px!important;
+}
+@media(max-width:700px) {
+  html[data-mood="focus-today"] .dashboard-card,
+  html[data-mood="focus-today"] .wrap,
+  html[data-mood="focus-today"] .article {
+    box-shadow:5px 5px 14px rgba(37,29,18,.14),-3px -3px 10px rgba(255,250,239,.65)!important;
+  }
+}
