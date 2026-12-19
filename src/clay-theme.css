@@ -1639,3 +1639,33 @@ html[data-mood] .app .actions > label.upload-btn svg,
 html[data-mood] .app .actions > label.upload-btn:hover svg {
   stroke: #ffffff !important;
 }
+
+
+/* Always-on neon glow beneath every Countzy content card (not hover-only). */
+html[data-mood] .app .dashboard-card,
+html[data-mood] .app .tile,
+html[data-mood] .app .density-card,
+html[data-mood] .app .quick-tools,
+html[data-mood] .app .analytics-panel,
+html[data-mood] .app .readability-card,
+html[data-mood] .app .smart-cleanup-panel,
+html[data-mood] .app .multi-export-panel,
+html[data-mood] .app .find-replace-panel,
+html[data-mood] .app .ad-placeholder-box,
+html[data-mood] .app .band,
+html[data-mood] .app .prose,
+html[data-mood] .app .feat,
+html[data-mood] .app .step-cards > li,
+html[data-mood] .app .related-tool-card,
+html[data-mood] .app .character-limits,
+html[data-mood] .app .writing-issues,
+html[data-mood] .app .keyword-analytics,
+html[data-mood] .app .feedback-card,
+html[data-mood] .app .countzy-feedback-card,
+html[data-mood] .app .feature-card,
+html[data-mood] .app .step-card,
+html[data-mood] .app .card {
+  box-shadow:
+    0 9px 20px rgba(32,191,255,.20),
+    0 3px 8px rgba(32,191,255,.13) !important;
+}
