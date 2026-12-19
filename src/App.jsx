@@ -950,6 +950,20 @@ export default function App() {
             <h2>{x.how}</h2>
             <p className="how-intro-copy">{page?.body || 'Countzy is a word counter free of signups, limits and installs. Paste your text above to count words online, along with characters, sentences, paragraphs and an estimated reading time.'}</p>
           </div>
+          {page?.reference && (
+            <section className="seo-reference" aria-labelledby="seo-reference-heading">
+              <h3 id="seo-reference-heading">{page.reference.heading}</h3>
+              <p>{page.reference.note}</p>
+              <div className="seo-reference-scroll">
+                <table>
+                  <thead><tr>{page.reference.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+                  <tbody>{page.reference.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            </section>
+          )}
           <div className="how-steps">
             <h3>{x.howto}</h3>
             <ol className="step-cards">{x.tips.map((tip, index) => (
