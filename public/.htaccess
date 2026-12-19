@@ -2,3 +2,14 @@
   AddType application/javascript .mjs
   AddType application/wasm .wasm
 </IfModule>
+
+# Countzy release cache hygiene: Vite-hashed /assets remain fingerprinted;
+# revalidate HTML and root-level styles/scripts so deployments are visible promptly.
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(html?)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\\.(css|js|mjs)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
