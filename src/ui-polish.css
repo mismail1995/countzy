@@ -170,6 +170,7 @@ html[data-theme] .ad-placeholder { width:100%!important; min-width:0!important; 
 html[data-theme] .ad-placeholder-box { min-height:90px!important; }
 html[data-theme] .band,
 html[data-theme] .prose {
+  width:min(calc(100% - 40px),1040px)!important;
   overflow-wrap:anywhere!important; word-break:normal!important;
 }
 html[data-theme] .features,
