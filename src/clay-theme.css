@@ -1251,3 +1251,47 @@ html[data-mood="clean-white"] select {
     flex: 0 0 auto !important;
   }
 }
+
+
+/* Slightly tighten vertical spacing between content sections.
+   Header, logo, theme control, text, and counter behavior remain unchanged. */
+html[data-mood] .app > main > section.band,
+html[data-mood] .app > main > section.prose {
+  margin-block: 22px !important;
+}
+
+html[data-mood] .app > main > section.band {
+  padding-block: 22px !important;
+}
+
+html[data-mood] .app > main > section.prose {
+  padding-block: 20px !important;
+}
+
+html[data-mood] .app > main > section.prose > h2,
+html[data-mood] .app > main > section.band > h2 {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+html[data-mood] .app > main > section.prose p,
+html[data-mood] .app > main > section.band p {
+  margin-block: 8px !important;
+}
+
+html[data-mood] .app > main > section.prose h3 {
+  margin-top: 18px !important;
+  margin-bottom: 8px !important;
+}
+
+html[data-mood] .app > main > section.prose details {
+  margin-block: 8px !important;
+}
+
+@media (max-width: 700px) {
+  html[data-mood] .app > main > section.band,
+  html[data-mood] .app > main > section.prose {
+    margin-block: 16px !important;
+    padding-block: 16px !important;
+  }
+}
