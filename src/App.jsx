@@ -392,7 +392,10 @@ export default function App() {
   const clear = () => {
     if (!text) return
     if (s.words >= 250) { setPendingClearText(text); flash('Draft cleared. You can undo this action below.') }
-    changeEditorText('')
+    else setPendingClearText(null)
+    setUndoStack((stack) => [...stack.slice(-99), text])
+    setRedoStack([])
+    setText('')
     setPdfTables([])
     areaRef.current?.focus()
   }
