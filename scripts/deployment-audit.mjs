@@ -101,9 +101,9 @@ if (existsSync(homepagePath)) {
         failures.push('Built homepage contains invalid JSON-LD structured data.')
       }
     }
-    const appSchema = homepageGraph?.find((entity) => entity?.['@type'] === 'WebApplication')
+    const appSchema = homepageGraph?.find((entity) => ['SoftwareApplication', 'WebApplication'].includes(entity?.['@type']))
     const faqSchema = homepageGraph?.find((entity) => entity?.['@type'] === 'FAQPage')
-    if (!appSchema) failures.push('Built homepage JSON-LD is missing WebApplication schema.')
+    if (!appSchema) failures.push('Built homepage JSON-LD is missing SoftwareApplication schema.')
     if (!faqSchema) failures.push('Built homepage JSON-LD is missing FAQPage schema.')
     else {
       const questions = faqSchema.mainEntity
