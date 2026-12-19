@@ -1220,13 +1220,13 @@ html[data-mood="clean-white"] select {
   .app > header.nav.soft-header > .header-nav {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    margin-inline: clamp(10px, 1.4vw, 22px) !important;
-    gap: clamp(10px, 1.15vw, 18px) !important;
+    margin-inline: clamp(20px, 2.2vw, 36px) !important;
+    gap: clamp(14px, 1.6vw, 24px) !important;
     justify-content: space-evenly !important;
   }
 
   .app > header.nav.soft-header > .header-nav > a {
-    padding-left: clamp(9px, 0.9vw, 14px) !important;
-    padding-right: clamp(9px, 0.9vw, 14px) !important;
+    padding-left: clamp(12px, 1.1vw, 16px) !important;
+    padding-right: clamp(12px, 1.1vw, 16px) !important;
   }
 }
