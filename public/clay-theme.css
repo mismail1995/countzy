@@ -848,3 +848,134 @@ html[data-mood] .article li a {
   text-underline-offset:3px!important;
   text-decoration-thickness:1px!important;
 }
+
+
+
+/* Countzy readability + restrained neon polish (shared visual layer).
+   Glow is reserved for interactive accents; body copy remains crisp and calm. */
+html[data-mood] body {
+  font-size:16px!important;
+  line-height:1.72!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[data-mood] p,
+html[data-mood] li,
+html[data-mood] label,
+html[data-mood] .lead,
+html[data-mood] .note,
+html[data-mood] .date {
+  line-height:1.75!important;
+  letter-spacing:0!important;
+}
+html[data-mood] p { margin-block:0 1em; }
+html[data-mood] li { margin-block:.28em; }
+html[data-mood] h1,
+html[data-mood] h2,
+html[data-mood] h3,
+html[data-mood] h4,
+html[data-mood] h5,
+html[data-mood] h6 {
+  line-height:1.24!important;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+html[data-mood] .article,
+html[data-mood] .prose,
+html[data-mood] .wrap,
+html[data-mood] .content,
+html[data-mood] .page-content {
+  overflow-wrap:break-word;
+}
+html[data-mood] .article p,
+html[data-mood] .article li,
+html[data-mood] .prose p,
+html[data-mood] .prose li {
+  max-width:76ch;
+  font-size:1rem!important;
+  line-height:1.82!important;
+}
+html[data-mood] .article h2 { margin-top:2em!important; margin-bottom:.55em!important; }
+html[data-mood] .article h3 { margin-top:1.45em!important; margin-bottom:.4em!important; }
+html[data-mood] a:not(.card):not(.brand-placeholder) {
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+html[data-mood] :focus-visible {
+  outline:2px solid #48dfff!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 4px rgba(72,223,255,.16),0 0 16px rgba(72,223,255,.28)!important;
+  border-radius:8px;
+}
+/* Neon accents: soft cyan/blue in light mode, brighter cyan/violet on dark. */
+html[data-mood] {
+  --neon-cyan:#16a9c6;
+  --neon-blue:#526dff;
+  --neon-glow:rgba(22,169,198,.17);
+  --neon-glow-strong:rgba(82,109,255,.24);
+}
+html[data-mood="velvet-night-clay"] {
+  --neon-cyan:#48e5ff;
+  --neon-blue:#9a83ff;
+  --neon-glow:rgba(72,229,255,.24);
+  --neon-glow-strong:rgba(154,131,255,.28);
+}
+html[data-mood] .app .actions .btn,
+html[data-mood] .app .upload-btn,
+html[data-mood] .app .copy-btn,
+html[data-mood] .app .clear-btn,
+html[data-mood] .app .button,
+html[data-mood] .page-theme-toggle,
+html[data-mood] .back-home-link {
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-mood] .app .actions .btn:hover:not(:disabled),
+  html[data-mood] .app .upload-btn:hover:not(:disabled),
+  html[data-mood] .app .copy-btn:hover:not(:disabled),
+  html[data-mood] .app .clear-btn:hover:not(:disabled),
+  html[data-mood] .app .button:hover,
+  html[data-mood] .page-theme-toggle:hover,
+  html[data-mood] .back-home-link:hover {
+    border-color:var(--neon-cyan)!important;
+    box-shadow:0 0 0 1px var(--neon-glow),0 0 14px var(--neon-glow),0 5px 16px rgba(0,0,0,.08)!important;
+    filter:saturate(1.08);
+    transform:translateY(-1px);
+  }
+  html[data-mood] .cards .card:hover,
+  html[data-mood] .feature-card:hover,
+  html[data-mood] .related-card:hover,
+  html[data-mood] .step-card:hover {
+    border-color:var(--neon-cyan)!important;
+    box-shadow:0 0 0 1px var(--neon-glow),0 0 20px var(--neon-glow),0 12px 28px var(--clay-shadow)!important;
+  }
+}
+html[data-mood] .app textarea:focus,
+html[data-mood] .app input:focus,
+html[data-mood] .app select:focus,
+html[data-mood] .countzy-feedback-textarea:focus,
+html[data-mood] .countzy-feedback-input:focus {
+  border-color:var(--neon-cyan)!important;
+  box-shadow:0 0 0 3px var(--neon-glow),0 0 16px var(--neon-glow)!important;
+}
+html[data-mood] .header-nav a[aria-current="page"],
+html[data-mood] .site-nav a.active,
+html[data-mood] .site-nav a[aria-current="page"] {
+  box-shadow:inset 0 -2px 0 var(--neon-cyan),0 4px 14px -10px var(--neon-cyan)!important;
+}
+html[data-mood] .hero-top,
+html[data-mood] .dashboard-card,
+html[data-mood] .analytics-panel,
+html[data-mood] .article,
+html[data-mood] .wrap {
+  box-shadow:0 10px 28px var(--clay-shadow),0 0 0 1px color-mix(in srgb,var(--neon-cyan) 9%,transparent)!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-mood] *,
+  html[data-mood] *::before,
+  html[data-mood] *::after {
+    transition:none!important;
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
+}
