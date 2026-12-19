@@ -274,7 +274,7 @@ export default function App() {
   const [mood, setMood] = useState(() => {
     try {
       const saved = localStorage.getItem('countzy-mood')
-      return MOODS.some((item) => item.id === saved) ? saved : 'cloud-frost'
+      return saved === 'velvet-night-clay' ? 'velvet-night-clay' : 'cloud-frost'
     } catch { return 'cloud-frost' }
   })
   const [msg, setMsg] = useState('')
@@ -574,10 +574,9 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
-          <button type="button" className="theme-toggle theme-name-button" onClick={() => {
-            const current = MOODS.findIndex((item) => item.id === mood)
-            setMood(MOODS[(current + 1) % MOODS.length].id)
-          }} aria-label={`Current theme: ${MOODS.find((item) => item.id === mood)?.label}. Switch to ${MOODS[(MOODS.findIndex((item) => item.id === mood) + 1) % MOODS.length].label}`} title="Click to switch Countzy colour themes" aria-pressed={mood === 'velvet-night-clay'}>
+          <button type="button" className="theme-toggle theme-name-button" data-mode={mood === 'velvet-night-clay' ? 'dark' : 'light'} onClick={() => {
+            setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
+          }} aria-label={mood === 'velvet-night-clay' ? 'Switch to light theme' : 'Switch to dark theme'} title="Switch between light and dark themes" aria-pressed={mood === 'velvet-night-clay'}>
             <span className="theme-slider-track" aria-hidden="true">
               <svg className="theme-slider-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
                 <circle cx="12" cy="12" r="4" />
@@ -586,6 +585,10 @@ export default function App() {
               <span className="theme-slider-thumb">
                 <svg className="theme-slider-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" />
+                </svg>
+                <svg className="theme-slider-thumb-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
                 </svg>
                 <span>Theme</span>
               </span>
