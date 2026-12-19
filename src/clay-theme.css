@@ -1424,3 +1424,58 @@ html[data-mood="focus-today"] :focus-visible {
     box-shadow:5px 5px 14px rgba(37,29,18,.14),-3px -3px 10px rgba(255,250,239,.65)!important;
   }
 }
+
+
+/* Stable theme-name button: keep the header controls on one vertical line. */
+html[data-mood] .nav-tools {
+  display:flex!important;
+  align-items:center!important;
+  align-self:center!important;
+  flex-wrap:nowrap!important;
+  min-height:40px!important;
+}
+html[data-mood] .theme-toggle.theme-name-button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:40px!important;
+  max-width:176px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 12px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  border-radius:999px!important;
+  box-sizing:border-box!important;
+}
+html[data-mood] .theme-toggle.theme-name-button svg {
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  flex:0 0 17px!important;
+}
+html[data-mood] .theme-toggle.theme-name-button span {
+  display:block!important;
+  max-width:126px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1!important;
+}
+@media(max-width:700px) {
+  html[data-mood] .theme-toggle.theme-name-button {
+    max-width:150px!important;
+    height:38px!important;
+    min-height:38px!important;
+    padding:0 9px!important;
+  }
+  html[data-mood] .theme-toggle.theme-name-button span {
+    max-width:98px!important;
+    font-size:11px!important;
+  }
+}
