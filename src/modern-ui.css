@@ -443,3 +443,37 @@ html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visibl
     transform:none!important;
   }
 }
+
+
+/* Countzy readability polish — scoped to the React app only. */
+.app > main > section.band,
+.app > main > section.prose {padding-inline:clamp(18px,3vw,32px)!important;line-height:1.75!important;}
+.app > main > section.prose p,.app > main > section.prose li,
+.app > main > section.band p,.app > main > section.band li {
+  font-size:1rem!important;line-height:1.78!important;overflow-wrap:break-word;
+}
+.app > main > section.prose p,.app > main > section.band p {margin-block:12px!important;}
+.app > main > section.prose h2,.app > main > section.band h2 {line-height:1.3!important;margin-bottom:14px!important;}
+.app > main > section.prose h3,.app > main > section.band h3 {line-height:1.35!important;margin:22px 0 9px!important;}
+.app > main .feat {padding:clamp(13px,1.5vw,18px)!important;}
+.app > main .feat h3,.app > main .feat h4 {line-height:1.35!important;overflow-wrap:break-word;}
+.app > main .feat p,.app > main .feat li {font-size:.92rem!important;line-height:1.65!important;}
+.app > main .mini-features strong {font-size:.68rem!important;line-height:1.3!important;}
+.app > main .mini-features small {font-size:.62rem!important;line-height:1.4!important;}
+.app > main .tile .lbl {font-size:.68rem!important;line-height:1.3!important;letter-spacing:.015em!important;}
+.app > main .quick-tools p {font-size:.78rem!important;line-height:1.5!important;}
+.app > main .quick-tools-grid button,.app > main .actions > .btn,.app > main .actions > label.btn {line-height:1.35!important;overflow-wrap:anywhere;}
+.app > main .privacy-banner span {font-size:.72rem!important;line-height:1.5!important;}
+.app > main .hero.hero-top .hero-copy > p:not(.eyebrow) {font-size:clamp(.94rem,1.15vw,1.04rem)!important;line-height:1.7!important;}
+@media(max-width:767px) {
+ .app > main > section.band,.app > main > section.prose {padding:20px 16px!important;}
+ .app > main .mini-features strong {font-size:.65rem!important;}
+ .app > main .mini-features small {font-size:.6rem!important;}
+ .app > main .tile .lbl {font-size:.66rem!important;}
+ .app > main .hero.hero-top .hero-copy > p:not(.eyebrow) {font-size:.94rem!important;line-height:1.65!important;}
+}
+@media(max-width:380px) {
+ .app > main > section.band,.app > main > section.prose {padding:18px 14px!important;}
+ .app > main .mini-features small {font-size:.58rem!important;}
+ .app > main .tile .lbl {font-size:.64rem!important;}
+}
