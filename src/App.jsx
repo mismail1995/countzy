@@ -992,14 +992,55 @@ export default function App() {
         </section>
       </main>
       {!page && <Suspense fallback={null}><FeedbackSection /></Suspense>}
-      <footer id="contact" className="site-footer-v2"><div className="site-footer-v2-inner">
-        <div className="site-footer-v2-grid">
-          <div className="site-footer-v2-brand"><a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a><p>Free online text tools. Your text stays in your browser.</p></div>
-          <div className="site-footer-v2-column"><h2>Tools</h2><nav aria-label="Footer tools"><a href="/">Word counter</a><a href="/essay-word-counter/">Essay word counter</a><a href="/sentence-counter/">Sentence counter</a><a href="/character-counter/">Character counter</a><a href="/read-time-calculator/">Read time calculator</a></nav></div>
-          <div className="site-footer-v2-column"><h2>Company</h2><nav aria-label="Company links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Guides</a></nav></div>
-          <div className="site-footer-v2-column"><h2>Legal</h2><nav aria-label="Legal links"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a></nav></div>
-        </div><div className="site-footer-v2-bottom"><span>© 2026 Countzy. All rights reserved.</span><span className="site-footer-v2-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Private by design</span></div>
-      </div></footer>
+      <footer id="contact" className="site-footer-v2">
+        <div className="site-footer-v2-inner">
+          <div className="site-footer-v2-grid">
+            <div className="site-footer-v2-brand">
+              <a className="site-footer-v2-logo" href="/" aria-label="Countzy home"><LogoMark size={32}/><span>Countzy</span></a>
+              <p>Free online writing tools to help you write with clarity. Your text stays in your browser.</p>
+            </div>
+            <div className="site-footer-v2-column">
+              <h2>Tools</h2>
+              <nav aria-label="Footer tools">
+                <a href="/">Word Counter</a>
+                <a href="/essay-word-counter/">Essay Counter</a>
+                <a href="/character-counter/">Character Counter</a>
+                <a href="/sentence-counter/">Sentence Counter</a>
+                <a href="/read-time-calculator/">Reading Time</a>
+              </nav>
+            </div>
+            <div className="site-footer-v2-column">
+              <h2>Guides</h2>
+              <nav aria-label="Writing guides">
+                <a href="/blog/">All Guides</a>
+                <a href="/blog/how-to-count-words-in-an-essay/">Essay Word Count</a>
+                <a href="/blog/word-count-vs-character-count/">Words vs Characters</a>
+                <a href="/blog/how-to-write-clear-sentences/">Clear Sentences</a>
+                <a href="/about/">About Countzy</a>
+              </nav>
+            </div>
+            <div className="site-footer-v2-column">
+              <h2>Privacy</h2>
+              <nav aria-label="Privacy and legal links">
+                <a href="/privacy-policy/">Privacy Policy</a>
+                <a href="/terms-of-use/">Terms of Use</a>
+                <a href="/disclaimer/">Disclaimer</a>
+              </nav>
+            </div>
+            <div className="site-footer-v2-column">
+              <h2>Contact</h2>
+              <nav aria-label="Contact links">
+                <a href="/contact/">Contact Countzy</a>
+              </nav>
+              <p className="site-footer-v2-contact-note">Questions or feedback? Visit our contact page.</p>
+            </div>
+          </div>
+          <div className="site-footer-v2-bottom">
+            <span>© ${new Date().getFullYear()} Countzy. All rights reserved.</span>
+            <span className="site-footer-v2-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Private by design</span>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
