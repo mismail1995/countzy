@@ -290,7 +290,7 @@ export default function App() {
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
   const microMetrics = useMemo(() => {
-    const words = text.match(/[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*/gu) || []
+    const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []
     const longestWord = words.reduce((longest, word) => word.length > longest.length ? word : longest, '')
     return { averageSentence: s.sentences ? (s.words / s.sentences).toFixed(1) : '—', longestWord: longestWord || '—', speakingTime: formatReading(Math.ceil((s.words / 130) * 60)), readingTime: formatReading(Math.ceil((s.words / 200) * 60)) }
   }, [text, s])
