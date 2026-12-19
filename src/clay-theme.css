@@ -1611,3 +1611,31 @@ html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visibl
     transform:none!important;
   }
 }
+
+
+/* FINAL FIX: keep the upload label readable when hovered in every mood.
+   This stylesheet is imported by main.jsx; modern-ui.css is not. */
+html[data-mood] .app .actions > label.upload-btn,
+html[data-mood] .app .actions > label.upload-btn:hover,
+html[data-mood] .app .actions > label.upload-btn:focus,
+html[data-mood] .app .actions > label.upload-btn:focus-visible,
+html[data-mood] .app .actions > label.upload-btn:active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: var(--clay-accent) !important;
+  border-color: var(--clay-accent) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+html[data-mood] .app .actions > label.upload-btn *,
+html[data-mood] .app .actions > label.upload-btn:hover * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html[data-mood] .app .actions > label.upload-btn svg,
+html[data-mood] .app .actions > label.upload-btn:hover svg {
+  stroke: #ffffff !important;
+}
