@@ -47,6 +47,7 @@ const MOODS = [
   { id: 'velvet-night-clay', label: 'Velvet Night Clay' },
   { id: 'flower-pastel', label: 'Flower Pastel' },
   { id: 'clean-white', label: 'Clean White' },
+  { id: 'focus-today', label: 'Focus Today' },
 ]
 
 const FEATURES = [
