@@ -32,9 +32,9 @@ export const SEO_PAGES = {
     keyword: 'essay word counter',
   },
   '/sentence-counter.html': {
-    title: 'Sentence Counter – Count Sentences & Paragraphs | Countzy',
+    title: 'Sentence Counter – Count Sentences and Paragraphs | Countzy',
     description: 'Count sentences and paragraphs in essays, articles and drafts. Check your writing structure instantly in your browser, free and without signup.',
-    h1: 'Sentence & Paragraph Counter',
+    h1: 'Sentence Counter and Paragraph Counter',
     intro: 'Count sentences and paragraphs in essays, articles and drafts. Paste your writing to review sentence totals, paragraph structure and pacing instantly.',
     heading: 'How the sentence counter works',
     body: 'A sentence is usually a group of words that expresses a complete thought and ends with punctuation. Countzy estimates sentence boundaries using periods, question marks, exclamation marks and common equivalents in Urdu and other supported scripts. It protects several common abbreviations, initials and decimal numbers from being mistaken for sentence endings. For Chinese, Japanese and Korean text, the counter uses the browser’s sentence segmentation support when available. Sentence counting is still an estimate: headings, bullet fragments, quotations, missing punctuation and unusual abbreviations can affect the total. For a more useful result, paste a complete passage with its original punctuation rather than a fragment of each line. If you are editing a long article, compare the sentence total before and after revision to spot major structural changes. A high sentence count does not automatically mean the writing is clear: combine fragments where needed and split sentences that contain too many separate ideas. Treat the result as an editing aid and read the passage aloud to check its flow.',
