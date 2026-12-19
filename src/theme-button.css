@@ -1,4 +1,4 @@
-/* Sun & Moon slider theme control — compact version of concept #2. */
+/* Soft pastel Sun & Moon slider: exactly two modes, light and dark. */
 .theme-toggle.theme-name-button {
   display: inline-flex;
   align-items: center;
@@ -49,6 +49,7 @@
   height: 23px;
   color: #b9a7b8;
   transform: translateY(-50%);
+  transition: opacity 180ms ease;
 }
 
 .theme-slider-thumb {
@@ -70,13 +71,42 @@
   font-weight: 650;
   line-height: 1;
   white-space: nowrap;
+  transition: left 220ms ease, right 220ms ease, background 180ms ease;
 }
 
-.theme-slider-moon {
+.theme-slider-moon,
+.theme-slider-thumb-sun {
   width: 21px;
   height: 21px;
   flex: 0 0 21px;
   color: #8060a7;
+}
+
+.theme-slider-thumb-sun {
+  display: none;
+}
+
+.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-thumb {
+  right: auto;
+  left: 2px;
+}
+
+.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-sun {
+  opacity: 0;
+}
+
+.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-moon {
+  display: none;
+}
+
+.theme-toggle.theme-name-button[data-mode="light"] .theme-slider-thumb-sun {
+  display: block;
+  color: #c58b45;
+}
+
+.theme-toggle.theme-name-button[data-mode="dark"] .theme-slider-thumb {
+  right: 2px;
+  left: auto;
 }
 
 @media (max-width: 900px) {
@@ -96,7 +126,6 @@
 
   .theme-slider-thumb {
     top: 1px;
-    right: 1px;
     width: 73px;
     height: 36px;
     font-size: 12px;
@@ -106,5 +135,12 @@
     left: 12px;
     width: 21px;
     height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-slider-thumb,
+  .theme-slider-sun {
+    transition: none;
   }
 }
