@@ -772,6 +772,8 @@ export default function App() {
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/></svg>{t.clear}</button>
                   <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Export TXT</button>
                 </div>
+                <details className="secondary-tools-drawer">
+                  <summary>More writing tools</summary>
                 <section className="smart-cleanup-panel" aria-label="Smart text cleanup">
                   <h3>Smart Text Cleanup</h3>
                   <div className="cleanup-actions">
@@ -808,6 +810,7 @@ export default function App() {
                   <label>Replace with <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replacement text" /></label>
                   <button type="button" className="btn copy-btn" onClick={replaceAll} disabled={!findText}>Replace All</button>
                 </div>}
+                </details>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
@@ -857,9 +860,10 @@ export default function App() {
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
                 </div>
-                
-
-              
+                <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
+                  <span>Advertisement</span>
+                  <div className="ad-placeholder-box" aria-hidden="true"></div>
+                </section>
                 <section className="analytics-panel" aria-label="Writing analytics">
                   <h2>Analytics Panel</h2>
                   <div className="readability-card">
@@ -913,6 +917,10 @@ export default function App() {
 </aside>
             </div>
           </div>
+          <section className="ad-placeholder ad-banner" aria-label="Advertisement space">
+            <span>Advertisement</span>
+            <div className="ad-placeholder-box" aria-hidden="true"></div>
+          </section>
           <div className="mini-features trust-strip" aria-label="Countzy benefits">
             <div><span className="mini-icon blue" aria-hidden="true">✓</span><strong>{x.privateTitle}</strong></div>
             <div><span className="mini-icon orange" aria-hidden="true">ϟ</span><strong>{x.fast}</strong></div>
