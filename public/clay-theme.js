@@ -9,6 +9,15 @@
     { id: 'clean-white', label: 'Clean White' }
   ];
   var root = document.documentElement;
+  // Keep exactly one visible theme control if a page/template injects duplicates.
+  function removeDuplicateThemeControls() {
+    var buttons = document.querySelectorAll('.page-theme-toggle');
+    for (var i = 1; i < buttons.length; i += 1) {
+      buttons[i].remove();
+    }
+  }
+  removeDuplicateThemeControls();
+
   function readMood() {
     try {
       var saved = localStorage.getItem('countzy-mood');
