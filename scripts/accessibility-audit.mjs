@@ -35,16 +35,17 @@ for (const [label, passed] of feedbackChecks) console.log(`${passed ? 'PASS' : '
 const feedbackFailed = feedbackChecks.filter(([, passed]) => !passed)
 if (feedbackFailed.length) process.exit(1)
 
+
 const metaDescription = readFileSync('src/MetaDescriptionChecker.jsx', 'utf8')
 const metaDescriptionCss = readFileSync('src/meta-description-checker.css', 'utf8')
 const metaDescriptionChecks = [
   ['Meta description editor has an associated visible label', /htmlFor="meta-description-input"/.test(metaDescription) && /id="meta-description-input"/.test(metaDescription)],
   ['Meta description textarea supports automatic text direction', /dir="auto"/.test(metaDescription)],
-  ['Copy and Clear controls declare button type', [...metaDescription.matchAll(/<button\\b[^>]*>/g)].every(([tag]) => /type="button"/.test(tag))],
+  ['Copy and Clear controls declare button type', [...metaDescription.matchAll(/<button\b[^>]*>/g)].length >= 2 && [...metaDescription.matchAll(/<button\b[^>]*>/g)].every(([tag]) => /type="button"/.test(tag))],
   ['Live count and copy feedback are announced', /aria-live="polite"/.test(metaDescription) && /role="status"/.test(metaDescription)],
-  ['Theme control has an accessible name and pressed state', /aria-label=\\{dark \\? 'Switch to light theme' : 'Switch to dark theme'\\}/.test(metaDescription) && /aria-pressed=\\{dark\\}/.test(metaDescription)],
+  ['Theme control has an accessible name and pressed state', metaDescription.includes("aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}") && metaDescription.includes('aria-pressed={dark}')],
   ['Navigation has an accessible name', /<nav aria-label="Main navigation">/.test(metaDescription)],
-  ['Editor focus treatment is defined', /\\.mdc-card textarea:focus/.test(metaDescriptionCss)],
+  ['Editor focus treatment is defined', metaDescriptionCss.includes('.mdc-card textarea:focus')],
 ]
-for (const [label, passed] of metaDescriptionChecks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
+for (const [label, passed] of metaDescriptionChecks) console.log((passed ? 'PASS: ' : 'FAIL: ') + label)
 if (metaDescriptionChecks.some(([, passed]) => !passed)) process.exit(1)
