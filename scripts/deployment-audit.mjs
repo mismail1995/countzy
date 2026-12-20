@@ -7,6 +7,8 @@ const required = [
   'dist/sentence-counter.html',
   'dist/character-counter.html',
   'dist/read-time-calculator.html',
+  'dist/meta-description-checker.html',
+  'dist/meta-description-checker/index.html',
   'dist/privacy-policy.html',
   'dist/terms-of-use.html',
   'dist/disclaimer.html',
