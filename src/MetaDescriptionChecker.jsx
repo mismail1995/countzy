@@ -91,7 +91,7 @@ function MetaDescriptionChecker() {
         <nav aria-label="Main navigation">
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
-          <a href="/meta-title-counter/">Meta Title Counter</a>
+          <a href="/read-time-calculator/">Reading Time</a>
         </nav>
         <button className="mdc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
       </header>
