@@ -39,5 +39,5 @@ export function countTitleCharacters(value) {
 }
 
 export function countTitleWords(value) {
-  return (value.trim().match(/[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*/gu) || []).length
+  return (value.trim().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length
 }
