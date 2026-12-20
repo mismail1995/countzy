@@ -81,35 +81,6 @@ html[data-theme] .header-nav a[aria-current="page"] {
 }
 html[data-theme] .nav-tools { gap:10px!important; }
 
-/* Small icon-only day/night switch; existing React state/localStorage is unchanged. */
-html[data-theme] .theme-toggle.theme-name-button {
-  width:64px!important; min-width:64px!important; max-width:64px!important;
-  height:38px!important; min-height:38px!important; flex:0 0 64px!important;
-  padding:0!important; border:0!important; background:transparent!important;
-  box-shadow:none!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-track {
-  width:60px!important; min-width:60px!important; height:34px!important; min-height:34px!important;
-  padding:3px!important; border:1px solid #E7DCEC!important;
-  border-radius:999px!important;
-  background:linear-gradient(110deg,#F7EAF3,#EEE9FA)!important;
-  box-shadow:inset 0 1px 3px rgba(80,55,100,.08)!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb {
-  top:4px!important; left:4px!important; width:24px!important; min-width:24px!important;
-  height:24px!important; min-height:24px!important; border:1px solid rgba(255,255,255,.9)!important;
-  border-radius:50%!important; background:#fff!important;
-  box-shadow:0 2px 5px rgba(45,35,70,.18)!important; transform:translateX(0)!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
-  transform:translateX(26px)!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-active-icon {
-  width:15px!important; min-width:15px!important; height:15px!important; min-height:15px!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-active-sun { color:#C18A35!important; }
-html[data-theme] .theme-toggle.theme-name-button .theme-active-moon { color:#8060A7!important; }
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb span { display:none!important; }
 
 html[data-theme] .hero.hero-top {
   max-width:1120px!important;
@@ -346,102 +317,7 @@ html[data-theme] .site-footer-v2-column h2 { color:var(--cz-text)!important; }
     scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important;
   }
 }
-
-
-/* Countzy site-wide neon interaction layer — visible in every saved mood. */
-html[data-mood] {
-  --cz-neon:#20bfff;
-  --cz-neon-soft:rgba(32,191,255,.22);
-  --cz-neon-strong:rgba(32,191,255,.42);
-}
-html[data-mood="velvet-night-clay"] {
-  --cz-neon:#55dcff;
-  --cz-neon-soft:rgba(85,220,255,.28);
-  --cz-neon-strong:rgba(85,220,255,.55);
-}
-/* Primary actions and theme controls get a clear, restrained neon edge. */
-html[data-mood] .btn,
-html[data-mood] .upload-btn,
-html[data-mood] .copy-btn,
-html[data-mood] .clear-btn,
-html[data-mood] .button,
-html[data-mood] .theme-toggle,
-html[data-mood] .page-theme-toggle,
-html[data-mood] .menu-btn,
-html[data-mood] .editor-tool-btn,
-html[data-mood] .quick-tools-grid button,
-html[data-mood] .countzy-feedback-submit,
-html[data-mood] .actions button {
-  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease,filter .2s ease!important;
-}
-html[data-mood] .btn:hover,
-html[data-mood] .upload-btn:hover,
-html[data-mood] .copy-btn:hover,
-html[data-mood] .clear-btn:hover,
-html[data-mood] .button:hover,
-html[data-mood] .theme-toggle:hover,
-html[data-mood] .page-theme-toggle:hover,
-html[data-mood] .menu-btn:hover,
-html[data-mood] .editor-tool-btn:hover,
-html[data-mood] .quick-tools-grid button:hover,
-html[data-mood] .countzy-feedback-submit:hover,
-html[data-mood] .actions button:hover {
-  border-color:var(--cz-neon)!important;
-  box-shadow:0 0 0 1px var(--cz-neon-soft),0 0 9px var(--cz-neon-soft),0 0 20px var(--cz-neon-strong)!important;
-  filter:brightness(1.035);
-  transform:translateY(-1px);
-}
-/* Neon underline and glow for navigation and text links on hover. */
-html[data-mood] a {
-  transition:color .18s ease,text-decoration-color .18s ease,filter .18s ease!important;
-}
-html[data-mood] .header-nav a:hover,
-html[data-mood] .site-nav a:hover,
-html[data-mood] .nav a:hover,
-html[data-mood] .inner-page-nav a:hover,
-html[data-mood] .site-footer-v2 a:hover,
-html[data-mood] .article a:hover,
-html[data-mood] .wrap a:hover {
-  color:var(--cz-neon)!important;
-  text-decoration-color:var(--cz-neon)!important;
-  filter:drop-shadow(0 0 5px var(--cz-neon-soft));
-}
-/* Card glow appears only on hover; normal surfaces remain calm and readable. */
-html[data-mood] .feature-card,
-html[data-mood] .related-tool-card,
-html[data-mood] .step-card,
-html[data-mood] .tile,
-html[data-mood] .dashboard-card,
-html[data-mood] .analytics-card,
-html[data-mood] .density-card,
-html[data-mood] .card,
-html[data-mood] .article {
-  transition:box-shadow .22s ease,border-color .22s ease!important;
-}
-html[data-mood] .feature-card:hover,
-html[data-mood] .related-tool-card:hover,
-html[data-mood] .step-card:hover,
-html[data-mood] .tile:hover,
-html[data-mood] .dashboard-card:hover,
-html[data-mood] .analytics-card:hover,
-html[data-mood] .density-card:hover,
-html[data-mood] .card:hover,
-html[data-mood] .article:hover {
-  border-color:var(--cz-neon-soft)!important;
-  box-shadow:0 0 0 1px var(--cz-neon-soft),0 0 16px var(--cz-neon-soft)!important;
-}
-/* Clear keyboard focus for links, buttons and form controls. */
-html[data-mood] :is(a,button,input,select,textarea,[role="button"]):focus-visible {
-  outline:2px solid var(--cz-neon)!important;
-  outline-offset:3px!important;
-  box-shadow:0 0 0 4px var(--cz-neon-soft),0 0 15px var(--cz-neon-strong)!important;
-}
 @media(prefers-reduced-motion:reduce) {
-  html[data-mood] *,html[data-mood] *::before,html[data-mood] *::after {
-    transition-duration:.01ms!important;
-    animation-duration:.01ms!important;
-    transform:none!important;
-  }
 }
 
 
@@ -702,55 +578,6 @@ html[data-theme="light"] .app > header.nav.soft-header .header-nav > a {
   gap:8px !important;
   margin:0 !important;
 }
-.app > header.nav.soft-header .theme-toggle.theme-name-button {
-  display:grid !important;
-  place-items:center !important;
-  width:44px !important;
-  min-width:44px !important;
-  max-width:44px !important;
-  height:44px !important;
-  min-height:44px !important;
-  flex:0 0 44px !important;
-  padding:0 !important;
-  border:1px solid var(--glass-border-strong, rgba(209,250,229,.26)) !important;
-  border-radius:50% !important;
-  background:var(--glass-bg-strong, rgba(18,43,35,.9)) !important;
-  color:var(--text-primary, #F0FDF4) !important;
-  box-shadow:none !important;
-  cursor:pointer !important;
-}
-html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-button {
-  background:rgba(255,255,255,.92) !important;
-  color:var(--light-text-primary, #10251C) !important;
-  border-color:var(--light-glass-border, rgba(22,101,52,.22)) !important;
-}
-.app > header.nav.soft-header .theme-slider-track {
-  width:34px !important;
-  min-width:34px !important;
-  height:34px !important;
-  min-height:34px !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:50% !important;
-  background:transparent !important;
-  box-shadow:none !important;
-}
-.app > header.nav.soft-header .theme-slider-thumb {
-  position:static !important;
-  display:grid !important;
-  place-items:center !important;
-  width:32px !important;
-  min-width:32px !important;
-  height:32px !important;
-  min-height:32px !important;
-  transform:none !important;
-  border:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-}
-.app > header.nav.soft-header .theme-active-icon { width:19px !important; height:19px !important; }
-.app > header.nav.soft-header .theme-active-sun { color:#9A6500 !important; }
-.app > header.nav.soft-header .theme-active-moon { color:#34D399 !important; }
 .app > header.nav.soft-header .menu-btn {
   display:none !important;
   width:42px !important;

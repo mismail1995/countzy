@@ -41,6 +41,12 @@ function AdminApp() {
   const [contactChannel, setContactChannel] = useState('email')
   const [contactDestination, setContactDestination] = useState('')
   const [contactCode, setContactCode] = useState('')
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem('countzy-theme')
+      return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+    } catch { return false }
+  })
 
   const loadReviews = useCallback(async (nextStatus = status) => {
     setBusy(true); setError('')
@@ -63,6 +69,20 @@ function AdminApp() {
   }, [loadReviews])
 
   useEffect(() => { checkSession() }, [checkSession])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+    try { localStorage.setItem('countzy-theme', isDark ? 'dark' : 'light') } catch {}
+  }, [isDark])
+
+  useEffect(() => {
+    const syncTheme = event => {
+      if (event.key === 'countzy-theme' && event.newValue) setIsDark(event.newValue === 'dark')
+    }
+    window.addEventListener('storage', syncTheme)
+    return () => window.removeEventListener('storage', syncTheme)
+  }, [])
 
   async function signIn(event) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('')
@@ -157,7 +177,12 @@ function AdminApp() {
     <main className="admin-shell">
       <header className="admin-header">
         <a className="admin-brand" href="/" aria-label="Countzy home"><span className="brand-mark">C</span><span>Countzy <small>PRIVATE ADMIN</small></span></a>
-        {admin && <button className="button button-quiet" onClick={signOut} disabled={busy}>Sign out</button>}
+        <div className="admin-header-actions">
+          <button className="admin-theme-toggle" type="button" onClick={() => setIsDark(value => !value)} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} title={isDark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={isDark}>
+            {isDark ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" /></svg>}
+          </button>
+          {admin && <button className="button button-quiet" onClick={signOut} disabled={busy}>Sign out</button>}
+        </div>
       </header>
 
       {error && <div className="notice notice-error" role="alert">{error}</div>}

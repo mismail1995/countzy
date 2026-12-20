@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getcountzy.com/sitemap.xml
+Sitemap: https://www.getcountzy.com/sitemap.xml

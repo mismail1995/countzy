@@ -7,7 +7,7 @@ const checks = [
   ['Main navigation has an accessible name', /<nav[^>]*aria-label="Main navigation"/.test(app)],
   ['Text editor has an associated label', /<label[^>]*htmlFor="text"/.test(app) && /<textarea[^>]*id="text"/.test(app)],
   ['Mobile menu exposes expanded state and controls', /aria-expanded=\{menuOpen\}/.test(app) && /aria-controls="site-nav"/.test(app)],
-  ['Two-mode light/dark theme control exposes an accessible name and selected state', /className="theme-toggle theme-name-button"/.test(app) && /aria-label=\{mood === 'velvet-night-clay' \? 'Switch to light theme' : 'Switch to dark theme'\}/.test(app) && /data-mode=\{mood === 'velvet-night-clay' \? 'dark' : 'light'\}/.test(app) && /setMood\(\(current\) => current === 'velvet-night-clay' \? 'cloud-frost' : 'velvet-night-clay'\)/.test(app)],
+  ['Two-mode light/dark theme control exposes an accessible name and selected state', /className="theme-toggle theme-icon-button"/.test(app) && /aria-label=\{isDark \? 'Switch to light mode' : 'Switch to dark mode'\}/.test(app) && /aria-pressed=\{isDark\}/.test(app) && /setIsDark\(\(current\) => !current\)/.test(app)],
   ['Upload input has a visible label association', /htmlFor="countzy-upload"/.test(app) && /id="countzy-upload"/.test(app)],
   ['Processing status is announced', /className="upload-progress"[^>]*role="status"[^>]*aria-live="polite"/.test(app)],
   ['Keyboard focus indicators are defined', /:where\(a,button,input,select,textarea,summary,\[tabindex\]\):focus-visible/.test(css)],
@@ -34,3 +34,40 @@ const feedbackChecks = [
 for (const [label, passed] of feedbackChecks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
 const feedbackFailed = feedbackChecks.filter(([, passed]) => !passed)
 if (feedbackFailed.length) process.exit(1)
+
+const admin = readFileSync('src/admin.jsx', 'utf8')
+const adminCss = readFileSync('src/admin.css', 'utf8')
+const adminChecks = [
+  ['Admin theme toggle exposes an accessible name and pressed state', /className="admin-theme-toggle"/.test(admin) && /aria-label=\{isDark \? "Switch to light mode" : "Switch to dark mode"\}/.test(admin) && /aria-pressed=\{isDark\}/.test(admin)],
+  ['Admin theme toggle has a visible keyboard focus indicator', /\.admin-theme-toggle:focus-visible/.test(adminCss)],
+  ['Admin dark theme has explicit page and control styling', /html\[data-theme="dark"\] body/.test(adminCss) && /html\[data-theme="dark"\] \.admin-theme-toggle/.test(adminCss)],
+]
+for (const [label, passed] of adminChecks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
+if (adminChecks.some(([, passed]) => !passed)) process.exit(1)
+
+const pageTheme = readFileSync('public/clay-theme.js', 'utf8')
+const staticPages = [
+  'about.html',
+  'contact.html',
+  'privacy-policy.html',
+  'terms-of-use.html',
+  'disclaimer.html',
+  'blog/index.html',
+  'blog/how-to-count-words-in-an-essay.html',
+  'blog/word-count-vs-character-count.html',
+  'blog/how-to-write-clear-sentences.html',
+  '404.html',
+]
+const pageChecks = [
+  ['Shared static-page controller reads and persists the two-mode theme', /localStorage\.getItem\('countzy-theme'\)/.test(pageTheme) && /localStorage\.setItem\('countzy-theme'/.test(pageTheme)],
+  ['Shared static-page controller updates accessible toggle state', /setAttribute\('aria-label'/.test(pageTheme) && /setAttribute\('aria-pressed'/.test(pageTheme)],
+  ['Shared static-page controller synchronizes theme changes across tabs', /addEventListener\('storage'/.test(pageTheme) && /event\.key === 'countzy-theme'/.test(pageTheme)],
+]
+for (const page of staticPages) {
+  const html = readFileSync(page, 'utf8')
+  pageChecks.push([`${page} includes exactly one accessible theme toggle`, (html.match(/class="page-theme-toggle"/g) || []).length === 1 && /aria-label=/.test(html)])
+  pageChecks.push([`${page} loads the shared theme controller`, /src="\/clay-theme\.js(?:\?[^"]*)?"/.test(html)])
+}
+for (const [label, passed] of pageChecks) console.log(`${passed ? 'PASS' : 'FAIL'}: ${label}`)
+if (pageChecks.some(([, passed]) => !passed)) process.exit(1)
+console.log(`Theme accessibility/source audit passed (${adminChecks.length + pageChecks.length} additional checks). These checks inspect source markup and do not replace browser or assistive-technology testing.`)
