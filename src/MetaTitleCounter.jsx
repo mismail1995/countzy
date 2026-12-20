@@ -61,7 +61,21 @@ function MetaTitleCounter() {
   const copyTitle = async () => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(title)
+        try {
+          await navigator.clipboard.writeText(title)
+        } catch {
+          // Continue to the legacy fallback if clipboard permission is denied.
+          const temporary = document.createElement('textarea')
+          temporary.value = title
+          temporary.setAttribute('readonly', '')
+          temporary.style.position = 'absolute'
+          temporary.style.left = '-9999px'
+          document.body.appendChild(temporary)
+          temporary.select()
+          const successful = document.execCommand('copy')
+          temporary.remove()
+          if (!successful) throw new Error('Clipboard copy was not available')
+        }
       } else {
         const temporary = document.createElement('textarea')
         temporary.value = title
@@ -124,7 +138,7 @@ function MetaTitleCounter() {
         </section>
         <section className="mtc-preview-section">
           <div><p className="mtc-eyebrow">SEARCH PREVIEW</p><h2>Google-style result preview</h2><p className="mtc-muted">A visual estimate only. Google may rewrite or display a different title depending on the query, device and available space.</p></div>
-          <div className="mtc-search-preview"><div className="mtc-url"><span className="mtc-favicon">C</span><span>https://example.com › page</span></div><div className="mtc-result-title">{previewTitle}</div><p className="mtc-result-description">Add your page's meta description to help people understand what they can expect to find.</p></div>
+          <div className="mtc-search-preview"><div className="mtc-url"><span className="mtc-favicon">C</span><span>https://example.com › page</span></div><div className="mtc-result-title" dir="auto">{previewTitle}</div><p className="mtc-result-description">Add your page's meta description to help people understand what they can expect to find.</p></div>
         </section>
         <section className="mtc-info">
           <h2>How to use the meta title counter</h2>
