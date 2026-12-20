@@ -7,6 +7,7 @@ const pages = [
   'sentence-counter.html',
   'character-counter.html',
   'read-time-calculator.html',
+  'meta-title-counter.html',
   'privacy-policy.html',
   'terms-of-use.html',
   'disclaimer.html',
