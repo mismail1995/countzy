@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
 
-const DEFAULT_TITLE = 'Free Word Counter Online – Instant Private Results | Countzy'
-
 function graphemes(value) {
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
     return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(value)].length
@@ -12,6 +10,7 @@ function graphemes(value) {
 function MetaTitleCounter() {
   const [title, setTitle] = useState('')
   const [copied, setCopied] = useState(false)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const metrics = useMemo(() => {
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d')
@@ -38,7 +37,7 @@ function MetaTitleCounter() {
       <header className="mtc-header">
         <a className="mtc-brand" href="/" aria-label="Countzy home"><span className="mtc-mark">C</span> Countzy</a>
         <nav aria-label="Main navigation"><a href="/">Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/read-time-calculator/">Reading Time</a></nav>
-        <button className="mtc-theme" type="button" aria-label="Toggle light and dark theme" onClick={() => { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('countzy-theme', dark ? 'dark' : 'light') } catch {} }}>{document.documentElement.dataset.theme === 'dark' ? '☀' : '☾'}</button>
+        <button className="mtc-theme" type="button" aria-label="Toggle light and dark theme" onClick={() => { const next = !dark; setDark(next); document.documentElement.dataset.theme = next ? 'dark' : 'light'; try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light') } catch {} }}>{dark ? '☀' : '☾'}</button>
       </header>
       <main className="mtc-main">
         <p className="mtc-eyebrow">FREE SEO WRITING TOOL</p>
