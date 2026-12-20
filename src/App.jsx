@@ -40,16 +40,6 @@ function Tile({ k, value, label, big }) {
 
 const PILLS = ['Instant results', 'Private text processing', 'Free, no signup']
 
-const MOODS = [
-  { id: 'cloud-frost', label: 'Cloud Frost' },
-  { id: 'warm-peach-cream', label: 'Warm Peach Cream' },
-  { id: 'matcha-mist', label: 'Matcha Mist' },
-  { id: 'velvet-night-clay', label: 'Velvet Night Clay' },
-  { id: 'flower-pastel', label: 'Flower Pastel' },
-  { id: 'clean-white', label: 'Clean White' },
-  { id: 'focus-today', label: 'Focus Today' },
-]
-
 const FEATURES = [
   ['Instant results', 'Counts update in real time as you type or paste.'],
   ['Free to use', 'No signup is required, and there are no hidden fees.'],
@@ -273,11 +263,8 @@ export default function App() {
   const t = DICT.en
   const x = EXTRA.en
   useEffect(() => { document.documentElement.lang = 'en-US'; document.documentElement.dir = 'ltr' }, [])
-  const [mood, setMood] = useState(() => {
-    try {
-      const saved = localStorage.getItem('countzy-mood')
-      return saved === 'velvet-night-clay' ? 'velvet-night-clay' : 'cloud-frost'
-    } catch { return 'cloud-frost' }
+  const [isDark, setIsDark] = useState(() => {
+    try { const saved = localStorage.getItem('countzy-theme'); return saved === 'dark' || (saved !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) } catch { return false }
   })
   const [msg, setMsg] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
@@ -297,26 +284,15 @@ export default function App() {
 
   useEffect(() => { try { localStorage.setItem('countzy-draft-snapshots', JSON.stringify(snapshots)) } catch { /* storage unavailable or full */ } }, [snapshots])
   useEffect(() => {
-    const onStorage = (event) => {
-      if (event.key === 'countzy-mood' && MOODS.some((item) => item.id === event.newValue)) setMood(event.newValue)
-      else if (event.key === 'countzy-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
-        const currentIsDark = mood === 'velvet-night-clay'
-        if ((event.newValue === 'dark') !== currentIsDark) setMood(event.newValue === 'dark' ? 'velvet-night-clay' : 'cloud-frost')
-      }
-    }
+    const onStorage = (event) => { if (event.key === 'countzy-theme' && (event.newValue === 'dark' || event.newValue === 'light')) setIsDark(event.newValue === 'dark') }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
-  }, [mood])
-
+  }, [])
   useEffect(() => {
-    const isNight = mood === 'velvet-night-clay'
-    document.documentElement.dataset.mood = mood
-    document.documentElement.dataset.theme = isNight ? 'dark' : 'light'
-    try {
-      localStorage.setItem('countzy-mood', mood)
-      localStorage.setItem('countzy-theme', isNight ? 'dark' : 'light')
-    } catch { /* private mode */ }
-  }, [mood])
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+    try { localStorage.setItem('countzy-theme', isDark ? 'dark' : 'light'); localStorage.removeItem('countzy-mood') } catch { /* private mode */ }
+  }, [isDark])
 
   // Tell screen-reader users the totals only after they pause typing.
   useEffect(() => {
@@ -630,23 +606,8 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
-          <button type="button" className="theme-toggle theme-name-button" data-mode={mood === 'velvet-night-clay' ? 'dark' : 'light'} onClick={() => {
-            setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
-          }} aria-label={mood === 'velvet-night-clay' ? 'Switch to light theme' : 'Switch to dark theme'} title="Switch between light and dark themes" aria-pressed={mood === 'velvet-night-clay'}>
-            <span className="theme-slider-track" aria-hidden="true">
-              <span className="theme-slider-thumb" data-mode={mood === 'velvet-night-clay' ? 'dark' : 'light'}>
-                {mood === 'velvet-night-clay' ? (
-                  <svg className="theme-active-icon theme-active-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" />
-                  </svg>
-                ) : (
-                  <svg className="theme-active-icon theme-active-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42" />
-                  </svg>
-                )}
-              </span>
-            </span>
+          <button type="button" className="theme-toggle theme-icon-button" onClick={() => setIsDark((current) => !current)} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'} title={isDark ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={isDark}>
+            {isDark ? <svg className="theme-active-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg className="theme-active-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>}
           </button>
           <button ref={menuBtnRef} type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
