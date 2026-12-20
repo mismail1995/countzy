@@ -40,6 +40,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(process.cwd(), 'index.html'),
+        notFound: resolve(process.cwd(), '404.html'),
         admin: resolve(process.cwd(), 'admin.html'),
         essay: resolve(process.cwd(), 'essay-word-counter.html'),
         sentence: resolve(process.cwd(), 'sentence-counter.html'),
