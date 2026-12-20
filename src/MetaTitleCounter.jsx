@@ -1,43 +1,5 @@
 import { useMemo, useState } from 'react'
-
-function graphemes(value) {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(value)].length
-  }
-
-  // Fallback for browsers without Intl.Segmenter: keep combining marks,
-  // emoji modifiers, variation selectors, ZWJ sequences and flag pairs together.
-  const points = Array.from(value)
-  let count = 0
-  let joinNext = false
-  let regionalRun = 0
-
-  for (const point of points) {
-    if (point === '\u200D') {
-      joinNext = true
-      continue
-    }
-
-    const isMark = /\p{M}/u.test(point)
-      || /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}\u{1F3FB}-\u{1F3FF}\u20E3]/u.test(point)
-
-    if (isMark || joinNext) {
-      joinNext = false
-      continue
-    }
-
-    if (/\p{Regional_Indicator}/u.test(point)) {
-      if (regionalRun % 2 === 0) count += 1
-      regionalRun += 1
-      continue
-    }
-
-    regionalRun = 0
-    count += 1
-  }
-
-  return count
-}
+import { countTitleCharacters, countTitleWords } from './metaTitleUtils.js'
 
 function MetaTitleCounter() {
   const [title, setTitle] = useState('')
@@ -48,10 +10,10 @@ function MetaTitleCounter() {
   const metrics = useMemo(() => {
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d')
-    const words = (title.trim().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length
+    const words = countTitleWords(title)
     if (context) {
       context.font = '20px Arial'
-      return { characters: graphemes(title), words, pixels: Math.round(context.measureText(title).width) }
+      return { characters: countTitleCharacters(title), words, pixels: Math.round(context.measureText(title).width) }
     }
     return { characters: graphemes(title), words, pixels: 0 }
   }, [title])
