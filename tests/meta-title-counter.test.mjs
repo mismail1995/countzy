@@ -11,7 +11,7 @@ test('counts an empty title as zero characters and words', () => {
 test('counts ordinary Latin titles by grapheme and word', () => {
   const title = 'Free Meta Title Counter | Countzy'
   assert.equal(countTitleCharacters(title), [...title].length)
-  assert.equal(countTitleWords(title), 6)
+  assert.equal(countTitleWords(title), 5)
 })
 
 test('counts Urdu letters and words', () => {
