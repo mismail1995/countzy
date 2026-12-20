@@ -112,4 +112,3 @@ body,.app {background:var(--cz-bg)!important;color:var(--cz-ink)!important}
  *,*::before,*::after {scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
-/* Six-mood palette support: keep every theme visually distinct. */
