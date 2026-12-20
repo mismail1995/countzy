@@ -91,7 +91,7 @@ export const SEO_PAGES = {
     keyword: 'reading time calculator',
   },,
   '/meta-title-counter.html': {
-    title: 'Meta Title Character Counter – Free SEO Title Checker | Countzy',
+    title: 'Meta Title Counter – Free SEO Title Checker | Countzy',
     description: 'Check SEO title characters, words and estimated pixel width. Preview a Google-style result with Countzy’s free meta title counter.',
     h1: 'Meta Title Character Counter',
     intro: 'Write and check an SEO page title before publishing. Count characters and words, estimate its pixel width, and preview how the title could appear in a Google-style search result.',
