@@ -178,3 +178,9 @@ body:has(.inner-page-header) .cards .card h2 { font-size: 1.08rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Full palette support for all six shared moods. */
+html[data-mood="warm-peach-cream"] { --cz-page-bg:#fff7f1; --cz-page-surface:#fffdfa; --cz-page-ink:#4b3027; --cz-page-muted:#80665d; --cz-page-line:#f0d8cb; --cz-page-accent:#bd6845; --cz-page-shadow:0 18px 55px rgba(135,75,48,.09); }
+html[data-mood="matcha-mist"] { --cz-page-bg:#f3f8f1; --cz-page-surface:#fcfff9; --cz-page-ink:#263d2d; --cz-page-muted:#607565; --cz-page-line:#d8e6d4; --cz-page-accent:#4d805b; --cz-page-shadow:0 18px 55px rgba(48,91,59,.08); }
+html[data-mood="flower-pastel"] { --cz-page-bg:#fbf6fc; --cz-page-surface:#fffaff; --cz-page-ink:#3d2d4c; --cz-page-muted:#766681; --cz-page-line:#e9dcef; --cz-page-accent:#9467b5; --cz-page-shadow:0 18px 55px rgba(105,70,130,.08); }
+html[data-mood="clean-white"] { --cz-page-bg:#fafcff; --cz-page-surface:#fff; --cz-page-ink:#17243a; --cz-page-muted:#5e6d82; --cz-page-line:#e1e7f0; --cz-page-accent:#285fc4; --cz-page-shadow:0 18px 55px rgba(35,59,95,.06); }
