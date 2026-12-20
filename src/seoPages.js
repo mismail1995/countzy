@@ -89,7 +89,7 @@ export const SEO_PAGES = {
       ['Can I estimate the reading time of an article before publishing?', 'Yes. Paste the article text into the editor and use the Reading Time result as a planning guide. Exclude navigation or other page elements that readers will not read if you want a closer estimate.'],
     ],
     keyword: 'reading time calculator',
-  },,
+  },
   '/meta-title-counter.html': {
     title: 'Meta Title Character Counter | Countzy',
     description: 'Check SEO title characters, words and estimated pixel width. Preview a Google-style result with Countzy’s free meta title counter.',
