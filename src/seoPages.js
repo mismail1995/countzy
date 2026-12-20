@@ -75,6 +75,22 @@ export const SEO_PAGES = {
     ],
     keyword: 'character counter',
   },
+  '/meta-description-checker.html': {
+    title: 'Meta Description Checker – Free SEO Tool | Countzy',
+    description: 'Check meta description characters, words and estimated pixel width. Preview a Google-style search snippet with Countzy’s free SEO description checker.',
+    h1: 'Meta Description Length Checker',
+    intro: 'Write and review a search description for your page. Count characters and words, estimate its pixel width, and see a Google-style snippet preview as you edit.',
+    heading: 'How to write and check a meta description',
+    body: 'A useful meta description gives readers a concise, accurate summary of the page. Explain what someone can expect to find, use natural wording and make the description specific to that page. Avoid repeating keywords, adding unrelated claims or writing text that does not match the page content. A length around 150–160 characters is often used as an editorial planning reference, but Google does not enforce a fixed character limit. Search snippets can vary by query, device and available display space, and Google may generate snippet text from the page instead of using the supplied description. Countzy displays a Unicode-aware character total, a word count and an estimated pixel width measured in the browser. The preview is illustrative rather than an exact reproduction of a search result. Review the wording for clarity and accuracy before adding it to your page settings.',
+    tips: ['Paste or type your proposed meta description into the editor.', 'Review the character count, word count and estimated pixel width.', 'Read the search snippet preview and revise the wording if needed.', 'Copy the final description into your page’s SEO settings.'],
+    faq: [
+      ['Is there a fixed Google meta description character limit?', 'No. Google does not set a fixed character limit for meta descriptions. Search snippets are generated dynamically and may be shortened or rewritten for different searches.'],
+      ['Is 150–160 characters a Google rule?', 'No. It is a common editorial planning range, not an official limit. Write a helpful summary and review how it appears in search rather than trying to meet an exact number.'],
+      ['Does this checker show the exact Google snippet?', 'No. The preview is illustrative. Google may use the meta description, page content or other text, and the displayed snippet can change by query and device.'],
+      ['Does Countzy save my meta description?', 'This checker processes the text in your browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.'],
+    ],
+    keyword: 'meta description checker',
+  },
   '/read-time-calculator.html': {
     title: 'Reading Time Calculator – Estimate Read Time Free | Countzy',
     description: 'Estimate how long an article, script or presentation takes to read. Get an instant word-based estimate in your browser, free and private.',
