@@ -89,5 +89,20 @@ export const SEO_PAGES = {
       ['Can I estimate the reading time of an article before publishing?', 'Yes. Paste the article text into the editor and use the Reading Time result as a planning guide. Exclude navigation or other page elements that readers will not read if you want a closer estimate.'],
     ],
     keyword: 'reading time calculator',
+  },,
+  '/meta-title-counter.html': {
+    title: 'Meta Title Character Counter – Free SEO Title Checker | Countzy',
+    description: 'Check SEO title characters, words and estimated pixel width. Preview a Google-style result with Countzy’s free meta title counter.',
+    h1: 'Meta Title Character Counter',
+    intro: 'Write and check an SEO page title before publishing. Count characters and words, estimate its pixel width, and preview how the title could appear in a Google-style search result.',
+    heading: 'Check your SEO title before publishing',
+    body: 'Enter a proposed page title to see its character count, word count and estimated display width. The counter updates in your browser as you type, so you can compare different versions and copy the one that best describes your page. A title around 50–60 characters can be a useful editorial starting point, but Google does not enforce a fixed character limit. Search result titles are displayed according to available space and may be rewritten or shortened for different queries and devices. The pixel-width estimate uses browser text measurement and a common font. It is a guide rather than an exact reproduction of Google’s search results. Write naturally, describe the page accurately, place important wording where it makes sense, and avoid repeating keywords or making misleading claims. Countzy processes the title in your browser and does not need an account. Use the live preview to review the title visually, then copy it into your website’s SEO settings. Check the published page and search appearance again after saving. For the final display, search engines remain in control of how title links appear.',
+    tips: ['Enter or paste your proposed SEO title.', 'Review the character and word counts as you make changes.', 'Use the estimated pixel width as a rough visual guide, not a guaranteed Google measurement.', 'Copy your finished title into your page’s SEO settings.'],
+    faq: [
+      ['Is there a fixed Google title character limit?', 'No. Search titles are displayed according to available pixel width and other systems. Google may generate a different title link for a result.'],
+      ['Does this tool show the exact Google preview?', 'No. The pixel width is measured in the browser using a common font as an estimate. Google’s actual display can differ.'],
+      ['Does Countzy save my title?', 'The counter does not send the title to a Countzy server. It is processed in your browser; copying uses your browser’s clipboard permission.'],
+    ],
+    keyword: 'meta title character counter',
   },
 }
