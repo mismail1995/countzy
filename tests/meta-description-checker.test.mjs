@@ -27,7 +27,7 @@ test('counts English and Urdu words', () => {
 })
 
 test('counts punctuation, apostrophes and mixed numerals consistently', () => {
-  assert.equal(countDescriptionWords("A page's title: SEO 2027 and tools!"), 6)
+  assert.equal(countDescriptionWords("A page's title: SEO 2027 and tools!"), 7)
   assert.equal(countDescriptionWords('SEO 2027 کاؤنٹر 123abc'), 4)
 })
 
