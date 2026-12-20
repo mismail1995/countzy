@@ -15,7 +15,7 @@ function MetaTitleCounter() {
       context.font = '20px Arial'
       return { characters: countTitleCharacters(title), words, pixels: Math.round(context.measureText(title).width) }
     }
-    return { characters: graphemes(title), words, pixels: 0 }
+    return { characters: countTitleCharacters(title), words, pixels: 0 }
   }, [title])
 
   const status = metrics.characters === 0 ? 'Add a title to begin' : metrics.characters <= 30 ? 'Short title' : metrics.characters <= 50 ? 'Getting closer' : metrics.characters <= 60 ? 'Within a common guideline' : metrics.characters <= 70 ? 'May be truncated' : 'Long title'
