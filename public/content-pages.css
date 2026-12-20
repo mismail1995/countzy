@@ -17,10 +17,6 @@ html[data-theme="dark"] {
   --cz-page-accent: #9bb8ff;
   --cz-page-shadow: 0 18px 55px rgba(0, 0, 0, .22);
 }
-html[data-mood="warm-peach-cream"] { --cz-page-accent: #b65b37; }
-html[data-mood="matcha-mist"] { --cz-page-accent: #427b5a; }
-html[data-mood="flower-pastel"] { --cz-page-accent: #8757a8; }
-html[data-mood="clean-white"] { --cz-page-accent: #2459d3; }
 
 body:has(.inner-page-header),
 body:has(.site-header):has(main .article) {
