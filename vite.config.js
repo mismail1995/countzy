@@ -48,6 +48,7 @@ export default defineConfig({
         metaDescription: resolve(process.cwd(), 'meta-description-checker.html'),
         metaTitle: resolve(process.cwd(), 'meta-title-counter.html'),
         seoCharacter: resolve(process.cwd(), 'seo-character-counter.html'),
+        socialMediaCharacter: resolve(process.cwd(), 'social-media-character-counter.html'),
         privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
         disclaimer: resolve(process.cwd(), 'disclaimer.html'),
         termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
