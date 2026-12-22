@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { countTitleCharacters, countTitleWords } from './metaTitleUtils.js'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 function MetaTitleCounter() {
   const [title, setTitle] = useState('')
@@ -69,7 +70,8 @@ function MetaTitleCounter() {
     const next = !dark
     setDark(next)
     document.documentElement.dataset.theme = next ? 'dark' : 'light'
-    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light') } catch {}
+    document.documentElement.dataset.mood = next ? 'velvet-night-clay' : 'cloud-frost'
+    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light'); localStorage.setItem('countzy-mood', next ? 'velvet-night-clay' : 'cloud-frost') } catch {}
   }
 
   const previewTitle = title.trim() || 'Your page title will appear here'
@@ -79,7 +81,7 @@ function MetaTitleCounter() {
       <header className="mtc-header">
         <a className="mtc-brand" href="/" aria-label="Countzy home"><span className="mtc-mark">C</span> Countzy</a>
         <nav aria-label="Main navigation"><a href="/">Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/read-time-calculator/">Reading Time</a></nav>
-        <button className="mtc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
+        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
       <main className="mtc-main">
         <p className="mtc-eyebrow">FREE SEO WRITING TOOL</p>
