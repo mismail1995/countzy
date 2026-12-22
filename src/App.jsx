@@ -1079,6 +1079,7 @@ export default function App() {
                 <a href="/sentence-counter/">Sentence Counter</a>
                 <a href="/read-time-calculator/">Reading Time</a>
                 <a href="/meta-description-checker/">Meta Description Checker</a>
+                <a href="/meta-title-counter/">Meta Title Counter</a>
               </nav>
             </div>
             <div className="site-footer-v2-column">
