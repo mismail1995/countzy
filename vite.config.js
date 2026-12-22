@@ -47,6 +47,7 @@ export default defineConfig({
         readingTime: resolve(process.cwd(), 'read-time-calculator.html'),
         metaDescription: resolve(process.cwd(), 'meta-description-checker.html'),
         metaTitle: resolve(process.cwd(), 'meta-title-counter.html'),
+        seoCharacter: resolve(process.cwd(), 'seo-character-counter.html'),
         privacyPolicy: resolve(process.cwd(), 'privacy-policy.html'),
         disclaimer: resolve(process.cwd(), 'disclaimer.html'),
         termsOfUse: resolve(process.cwd(), 'terms-of-use.html'),
