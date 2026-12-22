@@ -22,11 +22,11 @@ function faqSchema() {
       // Load Google Fonts without blocking the first render; avoid duplicate
       // media/onload attributes when index.html already uses the async pattern.
       return withFaq.replace(
-        /<link\\b(?=[^>]*href=["']https:\\/\\/fonts\\.googleapis\\.com\\/css2\\?)[^>]*rel=["']stylesheet["'][^>]*\\/?>/i,
+        /<link\b(?=[^>]*href=["']https:\/\/fonts\.googleapis\.com\/css2\?)[^>]*rel=["']stylesheet["'][^>]*\/?>/i,
         (tag) => {
-          if (/\\bmedia=["']print["']/i.test(tag) && /\\bonload=/i.test(tag)) return tag
-          const cleanTag = tag.replace(/\\s*media=["'][^"']*["']/i, '').replace(/\\s*onload=["'][^"']*["']/i, '')
-          const asyncTag = cleanTag.replace(/\\s*\\/?>$/, ' media="print" onload="this.media=' + "'" + 'all' + "'" + '" />')
+          if (/\bmedia=["']print["']/i.test(tag) && /\bonload=/i.test(tag)) return tag
+          const cleanTag = tag.replace(/\s*media=["'][^"']*["']/i, '').replace(/\s*onload=["'][^"']*["']/i, '')
+          const asyncTag = cleanTag.replace(/\s*\/?>$/, ' media="print" onload="this.media=' + "'" + 'all' + "'" + '" />')
           return asyncTag + String.fromCharCode(10) + '  <noscript>' + cleanTag + '</noscript>'
         }
       )
