@@ -4,6 +4,7 @@ import {
   countDescriptionWords,
   measureDescriptionPixels,
 } from './metaDescriptionUtils.js'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 const GUIDANCE = [
   { max: 0, label: 'Add a description', detail: 'Enter a description to see its length.' },
@@ -81,7 +82,8 @@ function MetaDescriptionChecker() {
     const next = !dark
     setDark(next)
     document.documentElement.dataset.theme = next ? 'dark' : 'light'
-    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light') } catch {}
+    document.documentElement.dataset.mood = next ? 'velvet-night-clay' : 'cloud-frost'
+    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light'); localStorage.setItem('countzy-mood', next ? 'velvet-night-clay' : 'cloud-frost') } catch {}
   }
 
   return (
@@ -93,7 +95,7 @@ function MetaDescriptionChecker() {
           <a href="/character-counter/">Character Counter</a>
           <a href="/read-time-calculator/">Reading Time</a>
         </nav>
-        <button className="mdc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
+        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
 
       <main className="mdc-main">

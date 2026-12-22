@@ -8,6 +8,18 @@
   <meta name="theme-color" content="#102b59" />
   <title>Private Admin | Countzy</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261219" />
+  <script>
+    (function () {
+      var mood = 'cloud-frost';
+      try {
+        var saved = localStorage.getItem('countzy-mood');
+        if (saved === 'velvet-night-clay' || saved === 'cloud-frost') mood = saved;
+        else if (localStorage.getItem('countzy-theme') === 'dark') mood = 'velvet-night-clay';
+      } catch (error) {}
+      document.documentElement.setAttribute('data-mood', mood);
+      document.documentElement.setAttribute('data-theme', mood === 'velvet-night-clay' ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <div id="admin-root"></div>

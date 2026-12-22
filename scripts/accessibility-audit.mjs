@@ -7,7 +7,7 @@ const checks = [
   ['Main navigation has an accessible name', /<nav[^>]*aria-label="Main navigation"/.test(app)],
   ['Text editor has an associated label', /<label[^>]*htmlFor="text"/.test(app) && /<textarea[^>]*id="text"/.test(app)],
   ['Mobile menu exposes expanded state and controls', /aria-expanded=\{menuOpen\}/.test(app) && /aria-controls="site-nav"/.test(app)],
-  ['Two-mode light/dark theme control exposes an accessible name and selected state', /className="theme-toggle theme-name-button"/.test(app) && /aria-label=\{mood === 'velvet-night-clay' \? 'Switch to light theme' : 'Switch to dark theme'\}/.test(app) && /data-mode=\{mood === 'velvet-night-clay' \? 'dark' : 'light'\}/.test(app) && /setMood\(\(current\) => current === 'velvet-night-clay' \? 'cloud-frost' : 'velvet-night-clay'\)/.test(app)],
+  ['Two-mode light/dark theme control exposes an accessible name and selected state', /import ThemeToggle from '\.\/components\/ThemeToggle\.jsx'/.test(app) && /<ThemeToggle dark=\{mood === 'velvet-night-clay'\} onToggle=/.test(app) && /aria-label=\{dark \? 'Switch to light theme' : 'Switch to dark theme'\}/.test(readFileSync('src/components/ThemeToggle.jsx', 'utf8')) && /aria-pressed=\{dark\}/.test(readFileSync('src/components/ThemeToggle.jsx', 'utf8'))],
   ['Upload input has a visible label association', /htmlFor="countzy-upload"/.test(app) && /id="countzy-upload"/.test(app)],
   ['Processing status is announced', /className="upload-progress"[^>]*role="status"[^>]*aria-live="polite"/.test(app)],
   ['Keyboard focus indicators are defined', /:where\(a,button,input,select,textarea,summary,\[tabindex\]\):focus-visible/.test(css)],
@@ -43,7 +43,7 @@ const metaDescriptionChecks = [
   ['Meta description textarea supports automatic text direction', /dir="auto"/.test(metaDescription)],
   ['Copy and Clear controls declare button type', [...metaDescription.matchAll(/<button\b[^>]*>/g)].length >= 2 && [...metaDescription.matchAll(/<button\b[^>]*>/g)].every(([tag]) => /type="button"/.test(tag))],
   ['Live count and copy feedback are announced', /aria-live="polite"/.test(metaDescription) && /role="status"/.test(metaDescription)],
-  ['Theme control has an accessible name and pressed state', metaDescription.includes("aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}") && metaDescription.includes('aria-pressed={dark}')],
+  ['Theme control has an accessible name and pressed state', /import ThemeToggle from '\.\/components\/ThemeToggle\.jsx'/.test(metaDescription) && /<ThemeToggle dark=\{dark\} onToggle=\{toggleTheme\}/.test(metaDescription) && /aria-label=\{dark \? 'Switch to light theme' : 'Switch to dark theme'\}/.test(readFileSync('src/components/ThemeToggle.jsx', 'utf8')) && /aria-pressed=\{dark\}/.test(readFileSync('src/components/ThemeToggle.jsx', 'utf8'))],
   ['Navigation has an accessible name', /<nav aria-label="Main navigation">/.test(metaDescription)],
   ['Editor focus treatment is defined', metaDescriptionCss.includes('.mdc-card textarea:focus')],
 ]

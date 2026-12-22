@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
+import ThemeToggle from './components/ThemeToggle.jsx'
+import LogoMark from './components/LogoMark.jsx'
 
 const MODES = {
   title: { label: 'SEO Title', limit: 60, guide: 'Around 50–60 characters is a common editorial guide, not a Google limit.', placeholder: 'Example: Free Online Word Counter | Countzy' },
@@ -7,12 +9,23 @@ const MODES = {
   general: { label: 'General Text', limit: null, guide: 'No character limit is applied in this mode.', placeholder: 'Type or paste any text here...' },
 }
 
+function getInitialMood() {
+  const savedMood = document.documentElement.dataset.mood
+  if (savedMood === 'velvet-night-clay' || savedMood === 'cloud-frost') return savedMood
+  try {
+    if (localStorage.getItem('countzy-mood') === 'velvet-night-clay') return 'velvet-night-clay'
+    if (localStorage.getItem('countzy-theme') === 'dark') return 'velvet-night-clay'
+  } catch {}
+  return 'cloud-frost'
+}
+
 function SeoCharacterCounter() {
   const [mode, setMode] = useState('title')
   const [value, setValue] = useState('')
   const [copied, setCopied] = useState(false)
   const [message, setMessage] = useState('')
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const [mood, setMood] = useState(getInitialMood)
+  const dark = mood === 'velvet-night-clay'
   const settings = MODES[mode]
   const metrics = useMemo(() => ({
     characters: countSeoCharacters(value),
@@ -22,6 +35,28 @@ function SeoCharacterCounter() {
   const status = !value ? 'Ready when you are' : settings.limit === null ? 'No limit' : remaining >= 0 ? 'Within the planning range' : 'Above the planning range'
   const previewTitle = mode === 'title' ? (value.trim() || 'Your SEO title preview') : 'Example page title | Countzy'
   const previewDescription = mode === 'description' ? (value.trim() || 'Your meta description preview will appear here.') : 'A short, accurate summary helps readers understand what this page offers.'
+
+  useEffect(() => {
+    const isNight = mood === 'velvet-night-clay'
+    document.documentElement.dataset.mood = mood
+    document.documentElement.dataset.theme = isNight ? 'dark' : 'light'
+    try {
+      localStorage.setItem('countzy-mood', mood)
+      localStorage.setItem('countzy-theme', isNight ? 'dark' : 'light')
+    } catch {}
+  }, [mood])
+
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key === 'countzy-mood' && (event.newValue === 'cloud-frost' || event.newValue === 'velvet-night-clay')) {
+        setMood(event.newValue)
+      } else if (event.key === 'countzy-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+        setMood(event.newValue === 'dark' ? 'velvet-night-clay' : 'cloud-frost')
+      }
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   async function copyText() {
     try {
@@ -49,23 +84,31 @@ function SeoCharacterCounter() {
   }
 
   function toggleTheme() {
-    const next = !dark
-    setDark(next)
-    document.documentElement.dataset.theme = next ? 'dark' : 'light'
-    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light') } catch {}
+    setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
   }
 
   return (
     <div className="scc-shell">
       <header className="scc-header">
-        <a className="scc-brand" href="/" aria-label="Countzy home"><span className="scc-mark">C</span> Countzy</a>
-        <nav aria-label="Main navigation"><a href="/">Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/meta-title-counter/">Meta Title Counter</a></nav>
-        <button className="scc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
+        <a className="scc-brand" href="/" aria-label="Countzy home"><LogoMark size={38} /><span>Countzy</span></a>
+        <nav className="scc-header-nav" aria-label="Main navigation">
+          <a href="/">Word Counter</a>
+          <a href="/character-counter/">Character Counter</a>
+          <a href="/sentence-counter/">Sentence Counter</a>
+          <a href="/read-time-calculator/">Reading Time</a>
+          <a href="/seo-character-counter/" aria-current="page">SEO Character Counter</a>
+          <a href="/blog/">Guides</a>
+        </nav>
+        <div className="scc-nav-tools">
+          <ThemeToggle dark={dark} onToggle={toggleTheme} />
+        </div>
       </header>
       <main className="scc-main">
-        <p className="scc-eyebrow">FREE SEO & WRITING TOOL</p>
-        <h1>SEO Character Counter</h1>
-        <p className="scc-intro">Check character and word counts for SEO titles, meta descriptions or any text. Switch modes to see useful planning guidance and a live preview while you write.</p>
+        <div className="scc-hero">
+          <p className="scc-eyebrow">FREE SEO & WRITING TOOL</p>
+          <h1>SEO Character Counter</h1>
+          <p className="scc-intro">Check character and word counts for SEO titles, meta descriptions or any text. Switch modes to see useful planning guidance and a live preview while you write.</p>
+        </div>
         <section className="scc-card" aria-labelledby="scc-editor-heading">
           <div className="scc-card-heading"><div><h2 id="scc-editor-heading">Choose a counting mode</h2><p>Counts update instantly as you type or paste.</p></div><span className="scc-live">LIVE COUNTER</span></div>
           <div className="scc-mode-tabs" role="group" aria-label="Character counter mode">

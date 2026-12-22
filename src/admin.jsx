@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './admin.css'
+import './theme-button.css'
+import './admin-theme.css'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 const csrfCookie = () => {
   const entry = document.cookie.split('; ').find(item => item.startsWith('countzy_admin_csrf='))
@@ -24,6 +27,7 @@ async function api(path, options = {}) {
 function AdminApp() {
   const [admin, setAdmin] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [currentPassword, setCurrentPassword] = useState('')
@@ -151,12 +155,24 @@ function AdminApp() {
     finally { setBusy(false) }
   }
 
+  const toggleTheme = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.dataset.theme = next ? 'dark' : 'light'
+    document.documentElement.dataset.mood = next ? 'velvet-night-clay' : 'cloud-frost'
+    try {
+      localStorage.setItem('countzy-theme', next ? 'dark' : 'light')
+      localStorage.setItem('countzy-mood', next ? 'velvet-night-clay' : 'cloud-frost')
+    } catch {}
+  }
+
   if (loading) return <main className="admin-shell"><div className="admin-card"><p>Loading secure admin session…</p></div></main>
 
   return (
     <main className="admin-shell">
       <header className="admin-header">
         <a className="admin-brand" href="/" aria-label="Countzy home"><span className="brand-mark">C</span><span>Countzy <small>PRIVATE ADMIN</small></span></a>
+        <ThemeToggle dark={dark} onToggle={toggleTheme} />
         {admin && <button className="button button-quiet" onClick={signOut} disabled={busy}>Sign out</button>}
       </header>
 
