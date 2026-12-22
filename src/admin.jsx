@@ -1,3 +1,4 @@
+import LogoMark from './components/LogoMark.jsx'
 import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './admin.css'
@@ -156,7 +157,7 @@ function AdminApp() {
   return (
     <main className="admin-shell">
       <header className="admin-header">
-        <a className="admin-brand" href="/" aria-label="Countzy home"><span className="brand-mark">C</span><span>Countzy <small>PRIVATE ADMIN</small></span></a>
+        <a className="admin-brand" href="/" aria-label="Countzy home"><LogoMark size={34} /><span>Countzy <small>PRIVATE ADMIN</small></span></a>
         {admin && <button className="button button-quiet" onClick={signOut} disabled={busy}>Sign out</button>}
       </header>
 
