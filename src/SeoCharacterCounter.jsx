@@ -1,3 +1,4 @@
+import LogoMark from './components/LogoMark.jsx'
 import { useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
 
