@@ -10,6 +10,7 @@ const pages = [
   'meta-description-checker.html',
   'meta-title-counter.html',
   'seo-character-counter.html',
+  'social-media-character-counter.html',
   'privacy-policy.html',
   'terms-of-use.html',
   'disclaimer.html',
