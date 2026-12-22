@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 const PLATFORMS = {
   instagram: {
@@ -86,7 +87,8 @@ function SocialMediaCharacterCounter() {
     const next = !dark
     setDark(next)
     document.documentElement.dataset.theme = next ? 'dark' : 'light'
-    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light') } catch {}
+    document.documentElement.dataset.mood = next ? 'velvet-night-clay' : 'cloud-frost'
+    try { localStorage.setItem('countzy-theme', next ? 'dark' : 'light'); localStorage.setItem('countzy-mood', next ? 'velvet-night-clay' : 'cloud-frost') } catch {}
   }
 
   return (
@@ -98,7 +100,7 @@ function SocialMediaCharacterCounter() {
           <a href="/character-counter/">Character Counter</a>
           <a href="/seo-character-counter/">SEO Character Counter</a>
         </nav>
-        <button className="smc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
+        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
 
       <main className="smc-main">
