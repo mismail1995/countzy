@@ -87,7 +87,7 @@ function MetaDescriptionChecker() {
   return (
     <div className="mdc-shell">
       <header className="mdc-header">
-        <a className="mdc-brand" href="/" aria-label="Countzy home"><span className="mdc-mark">C</span> Countzy</a>
+        <a className="mdc-brand" href="/" aria-label="Countzy home"><LogoMark size={32} /> Countzy</a>
         <nav aria-label="Main navigation">
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
