@@ -4,6 +4,7 @@ import {
   countDescriptionWords,
   measureDescriptionPixels,
 } from './metaDescriptionUtils.js'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 const GUIDANCE = [
   { max: 0, label: 'Add a description', detail: 'Enter a description to see its length.' },
