@@ -58,7 +58,7 @@ function SeoCharacterCounter() {
   return (
     <div className="scc-shell">
       <header className="scc-header">
-        <a className="scc-brand" href="/" aria-label="Countzy home"><span className="scc-mark">C</span> Countzy</a>
+        <a className="scc-brand" href="/" aria-label="Countzy home"><LogoMark size={32} /> Countzy</a>
         <nav aria-label="Main navigation"><a href="/">Word Counter</a><a href="/character-counter/">Character Counter</a><a href="/meta-title-counter/">Meta Title Counter</a></nav>
         <button className="scc-theme" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} onClick={toggleTheme}>{dark ? '☀' : '☾'}</button>
       </header>
