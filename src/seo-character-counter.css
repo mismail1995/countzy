@@ -143,7 +143,7 @@ button,textarea { font:inherit; }
   text-decoration:none; white-space:nowrap; border-radius:8px;
 }
 .scc-header .header-nav a:hover,.scc-header .header-nav a[aria-current="page"] {
-  color:#fff; background:#145fc8;
+  color:var(--scc-text); background:var(--scc-raised);
 }
 .scc-header .nav-tools { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex:0 0 auto; }
 .scc-header .menu-btn { display:none; place-items:center; width:40px; height:40px; border:1px solid var(--scc-line); border-radius:50%; background:var(--scc-raised); color:var(--scc-text); cursor:pointer; }
