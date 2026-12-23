@@ -121,3 +121,40 @@ button,textarea { font:inherit; }
   .scc-stats { grid-template-columns:1fr; }
 }
 @media(prefers-reduced-motion:reduce) { .scc-theme-toggle .theme-slider-thumb { transition:none; } }
+
+
+/* Match the homepage header geometry and responsive navigation. */
+.scc-header.nav.soft-header {
+  position:relative; top:auto; min-height:76px; width:100%; max-width:none;
+  margin:0; padding:9px max(22px,calc((100% - 1240px)/2));
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  background:var(--scc-surface); border-bottom:1px solid var(--scc-line);
+}
+.scc-header .brand-placeholder {
+  display:inline-flex; align-items:center; gap:10px; flex:0 0 auto;
+  color:var(--scc-text); font-size:1.25rem; font-weight:800;
+  letter-spacing:-.04em; text-decoration:none; white-space:nowrap;
+}
+.scc-header .countzy-brand-mark { display:block; flex:0 0 36px; color:var(--scc-accent); }
+.scc-header .header-nav { display:flex; align-items:center; justify-content:center; gap:6px; margin:0 auto; flex:1; min-width:0; }
+.scc-header .header-nav a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+  padding:8px 10px; color:var(--scc-text); font-size:12px; font-weight:700;
+  text-decoration:none; white-space:nowrap; border-radius:8px;
+}
+.scc-header .header-nav a:hover,.scc-header .header-nav a[aria-current="page"] {
+  color:var(--scc-text); background:var(--scc-raised);
+}
+.scc-header .nav-tools { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex:0 0 auto; }
+.scc-header .menu-btn { display:none; place-items:center; width:40px; height:40px; border:1px solid var(--scc-line); border-radius:50%; background:var(--scc-raised); color:var(--scc-text); cursor:pointer; }
+@media(max-width:1000px) {
+  .scc-header.nav.soft-header { flex-wrap:wrap; padding:9px 20px; gap:10px; }
+  .scc-header .menu-btn { display:grid; }
+  .scc-header .header-nav { display:none; order:3; flex:0 0 100%; width:100%; align-items:stretch; flex-direction:column; gap:2px; padding:8px 0 4px; }
+  .scc-header .header-nav.open { display:flex; }
+  .scc-header .header-nav a { justify-content:flex-start; padding:9px 12px; font-size:14px; }
+}
+@media(max-width:600px) {
+  .scc-header.nav.soft-header { min-height:64px; padding:9px 14px; gap:8px; }
+  .scc-header .brand-placeholder { font-size:1.15rem; }
+}
