@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
 import ThemeToggle from './components/ThemeToggle.jsx'
-import LogoMark from './components/LogoMark.jsx'
 
 const MODES = {
   title: { label: 'SEO Title', limit: 60, guide: 'Around 50–60 characters is a common editorial guide, not a Google limit.', placeholder: 'Example: Free Online Word Counter | Countzy' },
@@ -89,9 +88,9 @@ function SeoCharacterCounter() {
 
   return (
     <div className="scc-shell">
-      <header className="scc-header">
-        <a className="scc-brand" href="/" aria-label="Countzy home"><LogoMark size={38} /><span>Countzy</span></a>
-        <nav className="scc-header-nav" aria-label="Main navigation">
+      <header className="nav soft-header scc-header">
+        <a className="brand-placeholder" href="/" aria-label="Countzy home"><svg className="countzy-brand-mark" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" /><path d="M27.5 13.5a10 10 0 1 0 0 13M13 16h13M13 21h10M13 26h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg><span>Countzy</span></a>
+        <nav className="header-nav scc-header-nav" aria-label="Main navigation">
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
           <a href="/sentence-counter/">Sentence Counter</a>
@@ -99,7 +98,7 @@ function SeoCharacterCounter() {
           <a href="/seo-character-counter/" aria-current="page">SEO Character Counter</a>
           <a href="/blog/">Guides</a>
         </nav>
-        <div className="scc-nav-tools">
+        <div className="nav-tools scc-nav-tools">
           <ThemeToggle dark={dark} onToggle={toggleTheme} />
         </div>
       </header>
