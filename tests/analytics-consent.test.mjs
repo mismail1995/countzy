@@ -18,6 +18,7 @@ function setup(saved = null) {
 test('analytics remains blocked until accepted', () => {
   const s = setup();
   assert.equal(s.loads, 0);
+  assert.equal(s.focus, undefined);
   s.choose('rejected');
   assert.equal(s.loads, 0);
   s.open();
