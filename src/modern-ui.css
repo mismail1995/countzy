@@ -1363,58 +1363,6 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
   .app > main .micro-metrics-grid > div { padding:8px; }
 }
 
-/* Local draft workflow, export pack and secondary writing metrics. */
-.app > main .snapshot-panel,
-.app > main .micro-metrics {
-  min-width:0; border:1px solid rgba(110,231,183,.2); border-radius:12px;
-  background:rgba(236,253,245,.045); color:var(--cz-text,#ECFDF5); padding:12px;
-}
-.app > main .snapshot-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-.app > main .snapshot-heading h3,
-.app > main .micro-metrics h3 { margin:0 0 5px; color:inherit; font-size:13px; }
-.app > main .snapshot-heading p,
-.app > main .snapshot-empty { margin:0; color:var(--cz-muted,#B7D0C2); font-size:11px; line-height:1.45; }
-.app > main .snapshot-list { display:grid; gap:7px; margin:12px 0 8px; padding:0; list-style:none; }
-.app > main .snapshot-list li {
-  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px;
-  min-width:0; padding:8px; border:1px solid rgba(167,243,208,.13);
-  border-radius:9px; background:rgba(6,78,59,.2);
-}
-.app > main .snapshot-list li > span:first-child { display:grid; min-width:0; gap:3px; }
-.app > main .snapshot-list strong,
-.app > main .snapshot-list small,
-.app > main .snapshot-delta { font-variant-numeric:tabular-nums; }
-.app > main .snapshot-list small { color:var(--cz-muted,#B7D0C2); font-size:10px; }
-.app > main .snapshot-delta { color:#D1FAE5; font-size:11px; white-space:nowrap; }
-.app > main .snapshot-delta.is-positive { color:#6EE7B7; }
-.app > main .snapshot-delta.is-negative { color:#FCA5A5; }
-.app > main .snapshot-clear { margin-top:5px; }
-.app > main .micro-metrics h3 { margin-bottom:9px; }
-.app > main .micro-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.app > main .micro-metrics-grid > div {
-  display:grid; gap:5px; min-width:0; padding:9px; border:1px solid rgba(167,243,208,.13);
-  border-radius:9px; background:rgba(6,78,59,.2);
-}
-.app > main .micro-metrics-grid span { color:var(--cz-muted,#B7D0C2); font-size:10px; line-height:1.3; }
-.app > main .micro-metrics-grid strong {
-  color:var(--cz-text,#ECFDF5); font-size:clamp(13px,1.2vw,17px); line-height:1.2;
-  font-variant-numeric:tabular-nums lining-nums; overflow-wrap:anywhere;
-}
-.app > main .clear-undo-notice {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px;
-  margin:8px 0; padding:10px 12px; border:1px solid rgba(110,231,183,.3);
-  border-radius:10px; background:rgba(6,78,59,.24); color:var(--cz-text,#ECFDF5); font-size:12px;
-}
-@media (max-width:480px) {
-  .app > main .snapshot-list li { grid-template-columns:minmax(0,1fr) auto; }
-  .app > main .snapshot-list li .snapshot-delta { grid-column:1; }
-  .app > main .snapshot-list li .editor-tool-btn { grid-column:2; grid-row:1 / span 2; }
-  .app > main .snapshot-heading { align-items:flex-start; }
-  .app > main .snapshot-heading > .editor-tool-btn { width:100%; }
-  .app > main .micro-metrics-grid { gap:6px; }
-  .app > main .micro-metrics-grid > div { padding:8px; }
-}
-
 /* Homepage SaaS workspace only */
 .app .countzy-home-workspace{max-width:1200px!important;width:calc(100% - 40px)!important;margin:24px auto 48px!important}
 .app .countzy-home-workspace>.dashboard-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
