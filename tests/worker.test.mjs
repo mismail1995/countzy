@@ -373,3 +373,68 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+
+test('admin session authentication enforces idle timeout and refreshes activity', async () => {
+  const sessionToken = 'a'.repeat(64)
+  const csrfToken = 'b'.repeat(64)
+  const digest = async (value) => {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+    return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('')
+  }
+  const calls = []
+  const db = {
+    prepare(sql) {
+      calls.push({ sql })
+      return {
+        bind(...values) {
+          calls.push({ values })
+          if (sql.startsWith('SELECT s.id AS session_id')) {
+            return {
+              first: async () => ({
+                session_id: 9,
+                admin_user_id: 2,
+                csrf_token_hash: await digest(csrfToken),
+                expires_at: '2099-01-01T00:00:00.000Z',
+                last_seen_at: new Date().toISOString(),
+                username: 'admin',
+                display_name: 'Admin',
+                must_change_password: 0,
+                email: null,
+                phone: null,
+                email_verified_at: null,
+                phone_verified_at: null,
+              }),
+            }
+          }
+          return { run: async () => ({ meta: { changes: 1 } }) }
+        },
+      }
+    },
+  }
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/me', {
+      headers: { Cookie: 'countzy_admin_session=' + sessionToken + '; countzy_admin_csrf=' + csrfToken },
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 200)
+  assert.match(calls[0].sql, /julianday\(s\.last_seen_at\) > julianday\('now', '-30 minutes'\)/)
+  assert.match(calls[1].sql, /UPDATE admin_sessions SET last_seen_at/)
+})
+
+test('scheduled cleanup removes only old expired sessions and recovery codes', async () => {
+  const statements = []
+  const db = {
+    prepare(sql) {
+      statements.push(sql)
+      return { run: async () => ({ success: true }) }
+    },
+  }
+  await worker.scheduled({}, { REVIEWS_DB: db })
+  assert.equal(statements.length, 2)
+  assert.match(statements[0], /DELETE FROM admin_sessions/)
+  assert.match(statements[0], /-30 days/)
+  assert.match(statements[1], /DELETE FROM admin_password_resets/)
+  assert.match(statements[1], /-30 days/)
+})
