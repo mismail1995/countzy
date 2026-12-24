@@ -373,3 +373,27 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+
+test('scheduled cleanup removes old expired OTPs and sessions but preserves audit logs', async () => {
+  const calls = []
+  const db = {
+    prepare(sql) {
+      calls.push(sql)
+      return { run: async () => ({ success: true }) }
+    },
+  }
+
+  await worker.scheduled({}, { REVIEWS_DB: db })
+
+  assert.equal(calls.length, 2)
+  assert.match(calls[0], /DELETE FROM admin_password_resets/)
+  assert.match(calls[0], /-24 hours/)
+  assert.match(calls[1], /DELETE FROM admin_sessions/)
+  assert.match(calls[1], /-30 days/)
+  assert.equal(calls.some(sql => /DELETE FROM admin_audit_log/.test(sql)), false)
+})
+
+test('scheduled cleanup safely skips when the D1 binding is unavailable', async () => {
+  await assert.doesNotReject(() => worker.scheduled({}, {}))
+})
