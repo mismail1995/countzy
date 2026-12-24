@@ -101,7 +101,7 @@ function SeoCharacterCounter() {
           <a href="/blog/">Guides</a>
         </nav>
         <div className="nav-tools scc-nav-tools">
-          <a className="countzy-all-tools" href="/">All Tools</a>
+          <a className="countzy-all-tools" href="#footer-tools">All Tools</a>
           <ThemeToggle dark={dark} onToggle={toggleTheme} />
           <button type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen(open => !open)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close menu" : "Open menu"}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
@@ -149,7 +149,7 @@ function SeoCharacterCounter() {
           <h3>Does Countzy save my text?</h3><p>The counter processes your text in the browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.</p>
         </section>
       </main>
-      <footer className="scc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+      <footer id="footer-tools" className="scc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/essay-word-counter/">Essay Word Counter</a> · <a href="/character-counter/">Character Counter</a> · <a href="/sentence-counter/">Sentence Counter</a> · <a href="/read-time-calculator/">Read Time Calculator</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
     </div>
   )
 }
