@@ -177,6 +177,17 @@ async function handleReviews(request, env, url) {
 }
 
 export default {
+  async scheduled(_controller, env) {
+    if (!env.REVIEWS_DB) return
+    const cutoff = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 days')"
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_sessions WHERE expires_at < " + cutoff + " OR (revoked_at IS NOT NULL AND revoked_at < " + cutoff + ")"
+    ).run()
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_password_resets WHERE expires_at < " + cutoff + " OR (consumed_at IS NOT NULL AND consumed_at < " + cutoff + ")"
+    ).run()
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url)
 
