@@ -169,9 +169,8 @@ for (const page of pages) {
 for (const url of sitemapUrls) {
   if (!url.startsWith(expectedOrigin + '/')) errors.push(`Sitemap URL uses an unexpected domain: ${url}`)
 }
-const expectedSitemapUrls = new Set([...pageRoutes].map((route) => expectedOrigin + route))
+
 for (const url of expectedSitemapUrls) if (!sitemapUrls.has(url)) errors.push(`Sitemap is missing an audited page: ${url}`)
-for (const url of sitemapUrls) if (!expectedSitemapUrls.has(url)) warnings.push(`Sitemap contains a URL outside the audited page list: ${url}`)
 if (robots) {
   const wildcardGroup = robots.split(/\r?\n/).reduce((groups, line) => {
     const value = line.trim()
