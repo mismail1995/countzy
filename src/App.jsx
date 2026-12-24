@@ -262,7 +262,9 @@ export default function App() {
     const ogUrl = document.querySelector('meta[property="og:url"]')
     if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
-  const [text, setText] = useState('')
+  const [text, setText] = useState(() => { try { return window.location.pathname === '/' ? localStorage.getItem('countzy-home-draft') || '' : '' } catch { return '' } })
+  const [wordTarget, setWordTarget] = useState(() => { try { return Number(localStorage.getItem('countzy-word-target')) || 1500 } catch { return 1500 } })
+  const [draftSaved, setDraftSaved] = useState(true)
   const [snapshots, setSnapshots] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('countzy-draft-snapshots') || '[]'); return Array.isArray(saved) ? saved.filter((item) => item && typeof item.text === 'string').slice(0, 5) : [] } catch { return [] } })
   const [pendingClearText, setPendingClearText] = useState(null)
   const [undoStack, setUndoStack] = useState([])
@@ -319,6 +321,11 @@ export default function App() {
     } catch { /* private mode */ }
   }, [mood])
 
+  useEffect(() => {
+    if (window.location.pathname !== '/') return
+    try { localStorage.setItem('countzy-home-draft', text); setDraftSaved(true) } catch { setDraftSaved(false) }
+  }, [text])
+  useEffect(() => { try { localStorage.setItem('countzy-word-target', String(wordTarget)) } catch {} }, [wordTarget])
   // Tell screen-reader users the totals only after they pause typing.
   useEffect(() => {
     const t = setTimeout(() => {
@@ -894,6 +901,7 @@ export default function App() {
                 <div className="editor-status-bar">
                   {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                   <p className="toast" role="status">{msg}</p>
+                  {!page && <div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.max(1, Number(e.target.value) || 1))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
                 </div>
   
 
