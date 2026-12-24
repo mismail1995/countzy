@@ -61,7 +61,7 @@
     if (!target) return;
     var button = createButton();
     if (existing) existing.replaceWith(button);
-    else target.appendChild(button);
+    else target.insertBefore(button, target.querySelector('.menu-btn'));
     applyMood(savedMood(), false);
   }
 
