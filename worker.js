@@ -192,7 +192,7 @@ export default {
 
     // Retain expired or revoked sessions for 30 days before cleanup.
     await env.REVIEWS_DB.prepare(
-      "DELETE FROM admin_sessions WHERE expires_at <= " + sessionCutoff + " OR (revoked_at IS NOT NULL AND revoked_at <= " + sessionCutoff + ")"
+      "DELETE FROM admin_sessions WHERE COALESCE(revoked_at, expires_at) <= " + sessionCutoff
     ).run()
 
     // Audit logs are intentionally retained; do not delete security evidence
