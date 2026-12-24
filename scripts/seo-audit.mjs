@@ -53,6 +53,11 @@ if (!robots) errors.push('Missing public/robots.txt')
 if (sitemap && !/<urlset\b[^>]*xmlns=["']https?:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/i.test(sitemap)) errors.push('Sitemap is missing the standard sitemap namespace')
 if (robots && !robots.split('\n').some((line) => line.trim().toLowerCase() === `sitemap: ${expectedOrigin}/sitemap.xml`.toLowerCase())) errors.push('robots.txt Sitemap directive does not match the canonical sitemap URL')
 if (sitemapEntries.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs')
+const expectedSitemapUrls = new Set([...pageRoutes].map((route) => expectedOrigin + route))
+for (const url of sitemapUrls) {
+  if (!expectedSitemapUrls.has(url)) errors.push(`Sitemap contains a URL without an audited public page: ${url}`)
+}
+
 
 for (const page of pages) {
   const path = resolve(page)
