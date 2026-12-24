@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { chromium, firefox, webkit } from 'playwright'
 
 const base = 'http://127.0.0.1:4173'
-const browser = await chromium.launch()
+const name = process.argv[2] || 'chromium'
+const engine = { chromium, firefox, webkit }[name]
+assert.ok(engine, 'Unsupported browser: ' + name)
+const browser = await engine.launch()
 const context = await browser.newContext()
 const requests = []
 try {
@@ -47,7 +50,7 @@ try {
   await page.reload()
   await page.waitForFunction(mode => document.querySelector('.theme-toggle')?.getAttribute('data-mode') !== mode, before)
 
-  const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true })
+  const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, ...(name === 'firefox' ? {} : { isMobile: true, hasTouch: true }) })
   try {
     const phone = await mobile.newPage()
     await phone.route('**/gtag/js**', route => route.abort())
@@ -56,7 +59,7 @@ try {
     const dimensions = await phone.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }))
     assert.ok(dimensions.content <= dimensions.viewport, 'mobile page must not overflow horizontally: ' + JSON.stringify(dimensions))
   } finally { await mobile.close() }
-  console.log('Chromium smoke checks passed: consent, counter, text upload, theme and mobile width.')
+  console.log(name + ' smoke checks passed: consent, counter, text upload, theme and narrow viewport width.')
 } finally {
   await context.close()
   await browser.close()
