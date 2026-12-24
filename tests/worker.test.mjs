@@ -373,3 +373,41 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+test('password recovery does not overwrite concurrently changed credentials', async () => {
+  const calls = []
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  const db = { prepare(sql) {
+    return { bind(...values) {
+      calls.push({ sql, values })
+      return {
+        first: async () => sql.startsWith('SELECT id, email_verified_at') ? user : { id: 9, otp_hash: 'invalid-hash', attempts: 0 },
+        run: async () => ({ meta: { changes: sql.startsWith('UPDATE admin_users') ? 0 : 1 } }),
+      }
+    } }
+  } }
+  // Verify the conditional write and side-effect guard with a valid OTP HMAC.
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const prepare = db.prepare.bind(db)
+  db.prepare = sql => {
+    const stmt = prepare(sql)
+    if (sql.startsWith('SELECT id, otp_hash')) {
+      return { bind: (...values) => { const bound = stmt.bind(...values); return { ...bound, first: async () => ({ id: 9, otp_hash: otpHash, attempts: 0 }) } } }
+    }
+    return stmt
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+  assert.equal(response.status, 409)
+  const write = calls.find(c => c.sql.startsWith('UPDATE admin_users'))
+  assert.match(write.sql, /password_hash = \? AND password_salt = \? AND password_iterations = \? AND is_active = 1/)
+  assert.deepEqual(write.values.slice(-4), [7, 'old-hash', 'old-salt', 100000])
+  assert.equal(calls.some(c => c.sql.startsWith('UPDATE admin_sessions')), false)
+  assert.equal(calls.some(c => c.sql.startsWith('INSERT INTO admin_audit_log')), false)
+})
