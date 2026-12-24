@@ -36,10 +36,10 @@
     settings.hidden = true;
     document.body.appendChild(panel);
     document.body.appendChild(settings);
-    function show() { panel.hidden = false; settings.hidden = true; panel.querySelector('[data-choice="rejected"]').focus(); }
+    function show(moveFocus) { panel.hidden = false; settings.hidden = true; if (moveFocus) panel.querySelector('[data-choice="rejected"]').focus(); }
     function hide() { panel.hidden = true; settings.hidden = false; }
     if (choice === null) show(); else hide();
-    settings.addEventListener('click', show);
+    settings.addEventListener('click', function () { show(true); });
     panel.addEventListener('click', function (event) {
       var value = event.target.getAttribute('data-choice');
       if (!value) return;
