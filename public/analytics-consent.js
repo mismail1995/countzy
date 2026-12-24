@@ -20,6 +20,18 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(script);
   }
+  function clearAnalyticsCookies() {
+    var host = window.location.hostname;
+    var domains = [null, host];
+    if (host === 'getcountzy.com' || host.endsWith('.getcountzy.com')) domains.push('getcountzy.com');
+    document.cookie.split(';').forEach(function (part) {
+      var name = part.trim().split('=')[0];
+      if (!/^(_ga(?:_|$)|_gid$|_gat(?:_|$))/.test(name)) return;
+      domains.forEach(function (domain) {
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : '');
+      });
+    });
+  }
   window['ga-disable-' + id] = choice !== 'accepted';
   if (choice === 'accepted') loadAnalytics();
 
@@ -50,6 +62,7 @@
       hide();
       if (value === 'accepted') loadAnalytics();
       settings.focus();
+      if (value === 'rejected') clearAnalyticsCookies();
       if (value === 'rejected' && previous === 'accepted') window.location.reload();
     });
   }
