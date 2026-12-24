@@ -906,7 +906,7 @@ export default function App() {
   
 
               
-              <section className="density-card" aria-label="Top five word density">
+              {page && <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
                   {density.items.length ? <>
                     <div className="density-content word-frequency-list">
@@ -917,9 +917,10 @@ export default function App() {
                       </li>)}</ul>
                     </div>
                   </> : <p className="density-empty">Your keyword frequency will appear here when you enter or load text.</p>}
-                </section>
+                </section>}
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
+                {!page && <h2>Advanced Text Analysis</h2>}
                 {page && <div className="stats-grid">
                   <Tile k="words" value={n(s.words)} label={t.words} />
                   <Tile k="chars" value={n(s.chars)} label={t.chars} />
@@ -934,10 +935,10 @@ export default function App() {
                   <div className="ad-placeholder-box" aria-hidden="true"></div>
                 </section>
                 <section className="analytics-panel" aria-label="Writing analytics">
-                  <h2>Analytics Panel</h2>
+                  <h2>{page ? "Analytics Panel" : "Readability & writing style"}</h2>
                   <div className="readability-card">
                     <div><strong>Flesch Reading Ease</strong><span>{readability.grade}</span></div>
-                    <b>{readability.score === null ? '—' : readability.score}</b>
+                    <b className="readability-ring" style={{ "--score": `${Math.max(0, Math.min(100, readability.score || 0))}%` }}>{readability.score === null ? '—' : readability.score}</b>
                     <p>{readability.score === null ? (text.trim() ? readability.grade : "Add text or load the sample to calculate reading ease.") : 'Higher scores indicate easier-to-read English text.'}</p>
                   </div>
                   <div className="character-limits">
@@ -983,7 +984,19 @@ export default function App() {
                     </div>)}
                   </div>
                 </section>
-</aside>
+{!page && <section className="density-card" aria-label="Top five word density">
+                  <h2>{t.density}</h2>
+                  {density.items.length ? <>
+                    <div className="density-content word-frequency-list">
+                      <ul aria-label="Most frequently used words">{density.items.map(([word, count]) => <li key={word}>
+                        <span className="word-frequency-name">{word}</span>
+                        <span className="word-frequency-track" aria-hidden="true"><span style={{ width: `${(count / Math.max(1, density.items[0]?.[1] || 1)) * 100}%` }} /></span>
+                        <b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b>
+                      </li>)}</ul>
+                    </div>
+                  </> : <p className="density-empty">Your keyword frequency will appear here when you enter or load text.</p>}
+                </section>}
+              </aside>
             </div>
           </div>
           <section className="ad-placeholder ad-banner" aria-label="Advertisement space">
