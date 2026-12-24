@@ -1,5 +1,4 @@
 const SESSION_SECONDS = 60 * 60 * 8
-const SESSION_IDLE_SECONDS = 30 * 60
 const COOKIE_NAME = "countzy_admin_session"
 const CSRF_COOKIE = "countzy_admin_csrf"
 const PASSWORD_ITERATIONS = 100000
