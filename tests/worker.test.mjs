@@ -373,3 +373,153 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+
+async function digestHex(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+async function makeSessionDb(options = {}) {
+  const calls = []
+  const token = 'a'.repeat(64)
+  const csrf = 'b'.repeat(64)
+  const session = {
+    session_id: 41,
+    admin_user_id: 7,
+    csrf_token_hash: await digestHex(csrf),
+    expires_at: '2099-01-01T00:00:00.000Z',
+    username: 'admin',
+    display_name: 'Countzy Admin',
+    must_change_password: 0,
+    email: '',
+    phone: '',
+    email_verified_at: null,
+    phone_verified_at: null,
+  }
+  const db = {
+    prepare(sql) {
+      calls.push({ sql })
+      return {
+        bind(...values) {
+          calls.push({ sql, values })
+          return {
+            first: async () => options.invalidSession ? null : session,
+            run: async () => ({ success: true, meta: { changes: 1 } }),
+          }
+        },
+      }
+    },
+  }
+  return { db, calls, token, csrf, session }
+}
+
+function adminRequest(path, { method = 'GET', token, csrf, csrfHeader, origin = 'https://countzy.test' } = {}) {
+  const headers = {}
+  if (origin) headers.Origin = origin
+  const cookieParts = []
+  if (token) cookieParts.push('countzy_admin_session=' + token)
+  if (csrf) cookieParts.push('countzy_admin_csrf=' + csrf)
+  if (cookieParts.length) headers.Cookie = cookieParts.join('; ')
+  if (csrfHeader) headers['X-Admin-CSRF'] = csrfHeader
+  if (method !== 'GET') {
+    headers['Content-Type'] = 'application/json'
+  }
+  return new Request('https://countzy.test' + path, {
+    method,
+    headers,
+    ...(method === 'GET' ? {} : { body: '{}' }),
+  })
+}
+
+test('admin session rejects a missing or invalid CSRF cookie', async () => {
+  for (const csrf of [undefined, 'not-a-valid-token']) {
+    const { db, token } = await makeSessionDb()
+    const response = await worker.fetch(
+      adminRequest('/api/admin/me', { token, csrf }),
+      { REVIEWS_DB: db },
+    )
+    assert.equal(response.status, 401)
+  }
+})
+
+test('admin session rejects a valid-format CSRF cookie with the wrong value', async () => {
+  const { db, token } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/me', { token, csrf: 'c'.repeat(64) }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+})
+
+test('admin mutation rejects a cross-origin request before changing session data', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', {
+      method: 'POST',
+      token,
+      csrf,
+      csrfHeader: csrf,
+      origin: 'https://attacker.example',
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(calls.length, 0)
+})
+
+test('admin mutation rejects a valid-format but incorrect CSRF header', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', {
+      method: 'POST',
+      token,
+      csrf,
+      csrfHeader: 'c'.repeat(64),
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions')), false)
+})
+
+test('admin mutation rejects a missing CSRF header without changing session data', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', { method: 'POST', token, csrf }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions')), false)
+})
+
+test('admin session rejects a session that the database does not consider active', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb({ invalidSession: true })
+  const response = await worker.fetch(
+    adminRequest('/api/admin/me', { token, csrf }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+  assert.match(calls[0].sql, /revoked_at IS NULL/)
+  assert.match(calls[0].sql, /expires_at >/)
+})
+
+test('admin logout revokes the current session and clears both cookies', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', {
+      method: 'POST',
+      token,
+      csrf,
+      csrfHeader: csrf,
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), { ok: true })
+  assert.ok(calls.some(call => call.sql.startsWith('UPDATE admin_sessions')))
+  assert.ok(calls.some(call => Array.isArray(call.values) && call.values.length === 1 && call.values[0] === 41))
+  const setCookie = response.headers.get('Set-Cookie')
+  assert.match(setCookie, /countzy_admin_session=;[^,]*Max-Age=0/)
+  assert.match(setCookie, /countzy_admin_csrf=;[^,]*Max-Age=0/)
+})
