@@ -652,7 +652,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className="dashboard-wrap">
+        <section className={`dashboard-wrap${page ? "" : " countzy-home-workspace"}`}>
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
@@ -821,6 +821,13 @@ export default function App() {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
                 }} placeholder={t.placeholder} spellCheck="true" />
+                {!page && <div className="stats-grid">
+                  <Tile k="words" value={n(s.words)} label={t.words} />
+                  <Tile k="chars" value={n(s.chars)} label={t.chars} />
+                  <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
+                  <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
+                  <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
+                </div>}
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
@@ -905,14 +912,14 @@ export default function App() {
                 </section>
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
-                <div className="stats-grid">
+                {page && <div className="stats-grid">
                   <Tile k="words" value={n(s.words)} label={t.words} />
                   <Tile k="chars" value={n(s.chars)} label={t.chars} />
-                  <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
                   <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
-                </div>
+                </div>}
+                {!page && <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />}
                 <section className="micro-metrics" aria-label="Reading and writing micro metrics"><h3>Writing Pace</h3><div className="micro-metrics-grid"><div><span>Avg Words/Sentence</span><strong>{microMetrics.averageSentence}</strong></div><div><span>Longest Word</span><strong title={microMetrics.longestWord}>{microMetrics.longestWord}</strong></div><div><span>Speaking · 130 wpm</span><strong>{microMetrics.speakingTime}</strong></div><div><span>Reading · 200 wpm</span><strong>{microMetrics.readingTime}</strong></div></div></section>
                 <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
                   <span>Advertisement</span>
