@@ -10,6 +10,11 @@ const context = await browser.newContext()
 const requests = []
 try {
   const page = await context.newPage()
+  const sitemapResponse = await page.request.get(base + '/sitemap.xml')
+  assert.ok(sitemapResponse.ok(), 'built sitemap must be served')
+  const sitemapXml = await sitemapResponse.text()
+  assert.equal((sitemapXml.match(/<loc>/g) || []).length, 18, 'built sitemap must contain all 18 URLs')
+  assert.ok(sitemapXml.includes('https://getcountzy.com/meta-description-checker/'))
   await page.route('**/gtag/js**', async route => {
     requests.push(route.request().url())
     await route.abort()
