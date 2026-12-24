@@ -443,6 +443,46 @@ test('admin session rejects a missing or invalid CSRF cookie', async () => {
   }
 })
 
+test('admin session rejects a valid-format CSRF cookie with the wrong value', async () => {
+  const { db, token } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/me', { token, csrf: 'c'.repeat(64) }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+})
+
+test('admin mutation rejects a cross-origin request before changing session data', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', {
+      method: 'POST',
+      token,
+      csrf,
+      csrfHeader: csrf,
+      origin: 'https://attacker.example',
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(calls.length, 0)
+})
+
+test('admin mutation rejects a valid-format but incorrect CSRF header', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/logout', {
+      method: 'POST',
+      token,
+      csrf,
+      csrfHeader: 'c'.repeat(64),
+    }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 403)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions')), false)
+})
+
 test('admin mutation rejects a missing CSRF header without changing session data', async () => {
   const { db, calls, token, csrf } = await makeSessionDb()
   const response = await worker.fetch(
