@@ -36,7 +36,7 @@
     settings.hidden = true;
     document.body.appendChild(panel);
     document.body.appendChild(settings);
-    function show() { panel.hidden = false; settings.hidden = true; }
+    function show() { panel.hidden = false; settings.hidden = true; panel.querySelector('[data-choice="rejected"]').focus(); }
     function hide() { panel.hidden = true; settings.hidden = false; }
     if (choice === null) show(); else hide();
     settings.addEventListener('click', show);
@@ -48,8 +48,8 @@
       try { localStorage.setItem(key, value); } catch (e) {}
       window['ga-disable-' + id] = value !== 'accepted';
       hide();
-      settings.focus();
       if (value === 'accepted') loadAnalytics();
+      settings.focus();
       if (value === 'rejected' && previous === 'accepted') window.location.reload();
     });
   }
