@@ -1,0 +1,58 @@
+(function () {
+  'use strict';
+  var key = 'countzy-analytics-consent-v1';
+  var id = 'G-R5SPTQKP4B';
+  var choice = null;
+  var started = false;
+  try { choice = localStorage.getItem(key); } catch (e) {}
+  if (choice !== 'accepted' && choice !== 'rejected') choice = null;
+
+  function loadAnalytics() {
+    if (started) return;
+    started = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+  window['ga-disable-' + id] = choice !== 'accepted';
+  if (choice === 'accepted') loadAnalytics();
+
+  function init() {
+    var panel = document.createElement('section');
+    panel.className = 'cz-consent';
+    panel.setAttribute('aria-label', 'Analytics privacy choices');
+    panel.hidden = true;
+    panel.innerHTML = '<p>Allow optional Google Analytics cookies to help improve Countzy? The counter works without analytics.</p><a href="/privacy-policy/">Privacy policy</a><div class="cz-consent-actions"><button type="button" data-choice="rejected">Reject analytics</button><button type="button" data-choice="accepted">Accept analytics</button></div>';
+    var settings = document.createElement('button');
+    settings.type = 'button';
+    settings.className = 'cz-consent-settings';
+    settings.textContent = 'Privacy settings';
+    settings.hidden = true;
+    document.body.appendChild(panel);
+    document.body.appendChild(settings);
+    function show() { panel.hidden = false; settings.hidden = true; }
+    function hide() { panel.hidden = true; settings.hidden = false; }
+    if (choice === null) show(); else hide();
+    settings.addEventListener('click', show);
+    panel.addEventListener('click', function (event) {
+      var value = event.target.getAttribute('data-choice');
+      if (!value) return;
+      var previous = choice;
+      choice = value;
+      try { localStorage.setItem(key, value); } catch (e) {}
+      window['ga-disable-' + id] = value !== 'accepted';
+      hide();
+      settings.focus();
+      if (value === 'accepted') loadAnalytics();
+      if (value === 'rejected' && previous === 'accepted') window.location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}());
