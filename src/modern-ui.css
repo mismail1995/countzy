@@ -1434,3 +1434,13 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
 .app .countzy-home-workspace .home-draft-status{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;color:var(--text-muted);font-size:12px}
 .home-draft-status label{display:flex;align-items:center;gap:6px}.home-draft-status input{width:80px;min-width:0;padding:4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}.home-draft-status progress{grid-column:2/-1;width:100%;height:6px;accent-color:var(--primary)}
 @media(max-width:900px){.app .countzy-home-workspace .dashboard-tool{grid-template-columns:1fr!important}.app .countzy-home-workspace{width:calc(100% - 24px)!important}.app .countzy-home-workspace .editor-column,.app .countzy-home-workspace .stats-column{padding:12px!important}.app .countzy-home-workspace textarea{min-height:260px!important;height:260px!important}.app .countzy-home-workspace .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.app .countzy-home-workspace .stats-grid .tile:last-child{grid-column:1/-1}.app .countzy-home-workspace .home-draft-status{grid-template-columns:1fr 1fr}}
+
+.app .countzy-home-workspace .stats-column>h2{margin:0;color:var(--text);font-size:18px}
+.app .countzy-home-workspace .stats-column .readability-card{display:grid;grid-template-columns:1fr 56px;gap:8px;align-items:center}
+.app .countzy-home-workspace .readability-ring{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(var(--surface) 60%,transparent 62%),conic-gradient(var(--success) var(--score),var(--border) 0);color:var(--text);font-size:13px}
+.app .countzy-home-workspace .readability-card p{grid-column:1/-1;margin:0;color:var(--text-muted);font-size:12px}
+.app .countzy-home-workspace .word-frequency-list ul{display:grid;gap:8px;padding:0;list-style:none}
+.app .countzy-home-workspace .word-frequency-list li{display:grid;grid-template-columns:minmax(50px,1fr) minmax(40px,1fr) auto;gap:8px;align-items:center}
+.app .countzy-home-workspace .word-frequency-track{height:5px;background:var(--border);border-radius:5px;overflow:hidden}
+.app .countzy-home-workspace .word-frequency-track>span{display:block;height:100%;background:var(--primary);border-radius:5px}
+.app .countzy-home-workspace .ad-sidebar{min-height:0}
