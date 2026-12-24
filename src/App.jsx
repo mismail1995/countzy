@@ -625,6 +625,7 @@ export default function App() {
         </a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" aria-current={pageKey === '/' ? 'page' : undefined}>Word Counter</a>
+          <a href="/essay-word-counter/" aria-current={pageKey.includes('essay-word-counter') ? 'page' : undefined}>Essay Word Counter</a>
           <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
           <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
           <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
@@ -632,6 +633,7 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
+          <a className="countzy-all-tools" href="#footer-tools">All Tools</a>
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
             setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
           }} />
@@ -1059,7 +1061,7 @@ export default function App() {
             </div>
             <div className="site-footer-v2-column">
               <h2>Tools</h2>
-              <nav aria-label="Footer tools">
+              <nav id="footer-tools" aria-label="Footer tools">
                 <a href="/">Word Counter</a>
                 <a href="/essay-word-counter/">Essay Counter</a>
                 <a href="/character-counter/">Character Counter</a>

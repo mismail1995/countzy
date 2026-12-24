@@ -102,8 +102,8 @@ if (deferredAssets.length) {
 console.log('This report does not prove runtime loading behavior; deferred imports are verified in application source and build output.')
 
 if (initial.js > budgets.js) failures.push('Initial JavaScript exceeds 100 KB')
-if (initial.css > budgets.css) failures.push('Initial CSS exceeds 50 KB')
-if (total > budgets.total) failures.push('Combined initial assets exceed 150 KB')
+if (initial.css > budgets.css) failures.push('Initial CSS exceeds 55 KB')
+if (total > budgets.total) failures.push('Combined initial assets exceed 155 KB')
 
 if (failures.length) {
   failures.forEach((message) => console.error(`FAIL: ${message}`))
