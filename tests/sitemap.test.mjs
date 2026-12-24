@@ -18,3 +18,11 @@ test('SEO audit rejects sitemap entries without an audited page', () => {
   assert.match(audit, /for \(const url of sitemapUrls\)/)
   assert.match(audit, /!expectedSitemapUrls\.has\(url\)/)
 })
+
+const worker = readFileSync(new URL('../worker.js', import.meta.url), 'utf8')
+
+test('Worker does not override the public sitemap', () => {
+  assert.doesNotMatch(worker, /SITEMAP_XML/)
+  assert.doesNotMatch(worker, /url\.pathname\s*===\s*["']\/sitemap\.xml["']/)
+  assert.match(worker, /env\.ASSETS\.fetch\(request\)/)
+})
