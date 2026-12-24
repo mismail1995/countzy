@@ -420,7 +420,7 @@ test('admin session authentication enforces idle timeout and refreshes activity'
   )
   assert.equal(response.status, 200)
   assert.match(calls[0].sql, /julianday\(s\.last_seen_at\) > julianday\('now', '-30 minutes'\)/)
-  assert.match(calls[1].sql, /UPDATE admin_sessions SET last_seen_at/)
+  assert.match(calls.find((call) => call.sql?.startsWith('UPDATE admin_sessions'))?.sql || '', /UPDATE admin_sessions SET last_seen_at/)
 })
 
 test('scheduled cleanup removes only old expired sessions and recovery codes', async () => {
