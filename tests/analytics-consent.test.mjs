@@ -8,8 +8,8 @@ function setup(saved = null) {
   const state = { saved, loads: 0, reloads: 0 };
   const panel = { setAttribute() {}, addEventListener(type, fn) { state.click = fn; }, querySelector() { return { focus() { state.focus = 'reject'; } }; } };
   const settings = { addEventListener(type, fn) { state.open = fn; }, focus() { state.focus = 'settings'; } };
-  const document = { readyState: 'complete', createElement(tag) { return tag === 'section' ? panel : tag === 'button' ? settings : {}; }, head: { appendChild() { state.loads++; } }, body: { appendChild() {} } };
-  const window = { location: { reload() { state.reloads++; } } };
+  const document = { cookie: '', readyState: 'complete', createElement(tag) { return tag === 'section' ? panel : tag === 'button' ? settings : {}; }, head: { appendChild() { state.loads++; } }, body: { appendChild() {} } };
+  const window = { location: { hostname: 'getcountzy.com', reload() { state.reloads++; } } };
   const localStorage = { getItem() { return state.saved; }, setItem(key, value) { state.saved = value; } };
   vm.runInNewContext(source, { window, document, localStorage });
   state.panel = panel;
