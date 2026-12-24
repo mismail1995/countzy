@@ -263,7 +263,7 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState(() => { try { return window.location.pathname === '/' ? localStorage.getItem('countzy-home-draft') || '' : '' } catch { return '' } })
-  const [wordTarget, setWordTarget] = useState(() => { try { return Number(localStorage.getItem('countzy-word-target')) || 1500 } catch { return 1500 } })
+  const [wordTarget, setWordTarget] = useState(() => { try { const saved = Number(localStorage.getItem('countzy-word-target')); return Number.isFinite(saved) && saved >= 1 ? Math.min(10000000, Math.floor(saved)) : 1500 } catch { return 1500 } })
   const [draftSaved, setDraftSaved] = useState(true)
   const [snapshots, setSnapshots] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('countzy-draft-snapshots') || '[]'); return Array.isArray(saved) ? saved.filter((item) => item && typeof item.text === 'string').slice(0, 5) : [] } catch { return [] } })
   const [pendingClearText, setPendingClearText] = useState(null)
@@ -363,6 +363,7 @@ export default function App() {
   }
   const undo = () => {
     if (!undoStack.length) return
+    setPendingClearText(null)
     const previous = undoStack[undoStack.length - 1]
     setRedoStack((stack) => [...stack, text])
     setUndoStack((stack) => stack.slice(0, -1))
@@ -371,6 +372,7 @@ export default function App() {
   }
   const redo = () => {
     if (!redoStack.length) return
+    setPendingClearText(null)
     const next = redoStack[redoStack.length - 1]
     setUndoStack((stack) => [...stack, text])
     setRedoStack((stack) => stack.slice(0, -1))
@@ -901,7 +903,7 @@ export default function App() {
                 <div className="editor-status-bar">
                   {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                   <p className="toast" role="status">{msg}</p>
-                  {!page && <div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.max(1, Number(e.target.value) || 1))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
+                  {!page && <div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.min(10000000, Math.max(1, Math.floor(Number(e.target.value) || 1))))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
                 </div>
   
 
