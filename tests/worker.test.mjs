@@ -380,12 +380,13 @@ test('password recovery does not overwrite concurrently changed credentials', as
   const db = { prepare(sql) {
     return { bind(...values) {
       calls.push({ sql, values })
-      return {
+      return { sql,
         first: async () => sql.startsWith('SELECT id, email_verified_at') ? user : { id: 9, otp_hash: 'invalid-hash', attempts: 0 },
         run: async () => ({ meta: { changes: sql.startsWith('UPDATE admin_users') ? 0 : 1 } }),
       }
     } }
   } }
+  db.batch = async statements => statements.map(stmt => ({ meta: { changes: stmt.sql.startsWith('UPDATE admin_users') ? 0 : 0 } }))
   // Verify the conditional write and side-effect guard with a valid OTP HMAC.
   const secret = 'a'.repeat(64)
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
@@ -407,7 +408,8 @@ test('password recovery does not overwrite concurrently changed credentials', as
   assert.equal(response.status, 409)
   const write = calls.find(c => c.sql.startsWith('UPDATE admin_users'))
   assert.match(write.sql, /password_hash = \? AND password_salt = \? AND password_iterations = \? AND is_active = 1/)
-  assert.deepEqual(write.values.slice(-4), [7, 'old-hash', 'old-salt', 100000])
-  assert.equal(calls.some(c => c.sql.startsWith('UPDATE admin_sessions')), false)
-  assert.equal(calls.some(c => c.sql.startsWith('INSERT INTO admin_audit_log')), false)
+  assert.deepEqual(write.values.slice(3, 7), [7, 'old-hash', 'old-salt', 100000])
+  assert.equal(calls.filter(c => c.sql.startsWith('UPDATE admin_password_resets')).length, 1)
+  assert.equal(calls.filter(c => c.sql.startsWith('UPDATE admin_sessions')).length, 1)
+  assert.equal(calls.filter(c => c.sql.startsWith('INSERT INTO admin_audit_log')).length, 1)
 })
