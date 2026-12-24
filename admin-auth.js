@@ -388,7 +388,8 @@ async function handleAdmin(request, env, url) {
     if (!safeEqual(currentHash, user.password_hash)) return response({ ok: false, message: "Current password is incorrect." }, 401)
     const salt = randomToken(16)
     const hash = await passwordHash(newPassword, salt)
-    await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
+    const changed = await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ?").bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations).run()
+    if (!changed.meta?.changes) return response({ ok: false, message: "Password changed in another request. Please sign in again." }, 409)
     // Keep the current session active, but revoke every other device session after a password change.
     await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND id != ? AND revoked_at IS NULL").bind(user.id, guard.session.session_id).run()
     await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_changed')").bind(user.id).run()
