@@ -262,7 +262,9 @@ export default function App() {
     const ogUrl = document.querySelector('meta[property="og:url"]')
     if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
-  const [text, setText] = useState('')
+  const [text, setText] = useState(() => { try { return window.location.pathname === '/' ? localStorage.getItem('countzy-home-draft') || '' : '' } catch { return '' } })
+  const [wordTarget, setWordTarget] = useState(() => { try { return Number(localStorage.getItem('countzy-word-target')) || 1500 } catch { return 1500 } })
+  const [draftSaved, setDraftSaved] = useState(true)
   const [snapshots, setSnapshots] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('countzy-draft-snapshots') || '[]'); return Array.isArray(saved) ? saved.filter((item) => item && typeof item.text === 'string').slice(0, 5) : [] } catch { return [] } })
   const [pendingClearText, setPendingClearText] = useState(null)
   const [undoStack, setUndoStack] = useState([])
@@ -319,6 +321,11 @@ export default function App() {
     } catch { /* private mode */ }
   }, [mood])
 
+  useEffect(() => {
+    if (window.location.pathname !== '/') return
+    try { localStorage.setItem('countzy-home-draft', text); setDraftSaved(true) } catch { setDraftSaved(false) }
+  }, [text])
+  useEffect(() => { try { localStorage.setItem('countzy-word-target', String(wordTarget)) } catch {} }, [wordTarget])
   // Tell screen-reader users the totals only after they pause typing.
   useEffect(() => {
     const t = setTimeout(() => {
@@ -652,7 +659,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className="dashboard-wrap">
+        <section className={`dashboard-wrap${page ? "" : " countzy-home-workspace"}`}>
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
@@ -821,6 +828,13 @@ export default function App() {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
                 }} placeholder={t.placeholder} spellCheck="true" />
+                {!page && <div className="stats-grid">
+                  <Tile k="words" value={n(s.words)} label={t.words} />
+                  <Tile k="chars" value={n(s.chars)} label={t.chars} />
+                  <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
+                  <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
+                  <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
+                </div>}
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
@@ -887,11 +901,12 @@ export default function App() {
                 <div className="editor-status-bar">
                   {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                   <p className="toast" role="status">{msg}</p>
+                  {!page && <div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.max(1, Number(e.target.value) || 1))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
                 </div>
   
 
               
-              <section className="density-card" aria-label="Top five word density">
+              {page && <section className="density-card" aria-label="Top five word density">
                   <h2>{t.density}</h2>
                   {density.items.length ? <>
                     <div className="density-content word-frequency-list">
@@ -902,27 +917,29 @@ export default function App() {
                       </li>)}</ul>
                     </div>
                   </> : <p className="density-empty">Your keyword frequency will appear here when you enter or load text.</p>}
-                </section>
+                </section>}
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
-                <div className="stats-grid">
+                {!page && <h2>Advanced Text Analysis</h2>}
+                {page && <div className="stats-grid">
                   <Tile k="words" value={n(s.words)} label={t.words} />
                   <Tile k="chars" value={n(s.chars)} label={t.chars} />
                   <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
                   <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
-                </div>
+                </div>}
+                {!page && <div className="secondary-character-stat"><Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} /></div>}
                 <section className="micro-metrics" aria-label="Reading and writing micro metrics"><h3>Writing Pace</h3><div className="micro-metrics-grid"><div><span>Avg Words/Sentence</span><strong>{microMetrics.averageSentence}</strong></div><div><span>Longest Word</span><strong title={microMetrics.longestWord}>{microMetrics.longestWord}</strong></div><div><span>Speaking · 130 wpm</span><strong>{microMetrics.speakingTime}</strong></div><div><span>Reading · 200 wpm</span><strong>{microMetrics.readingTime}</strong></div></div></section>
                 <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
                   <span>Advertisement</span>
                   <div className="ad-placeholder-box" aria-hidden="true"></div>
                 </section>
                 <section className="analytics-panel" aria-label="Writing analytics">
-                  <h2>Analytics Panel</h2>
+                  <h2>{page ? "Analytics Panel" : "Readability & writing style"}</h2>
                   <div className="readability-card">
                     <div><strong>Flesch Reading Ease</strong><span>{readability.grade}</span></div>
-                    <b>{readability.score === null ? '—' : readability.score}</b>
+                    <b className="readability-ring" style={{ "--score": `${Math.max(0, Math.min(100, readability.score || 0))}%` }}>{readability.score === null ? '—' : readability.score}</b>
                     <p>{readability.score === null ? (text.trim() ? readability.grade : "Add text or load the sample to calculate reading ease.") : 'Higher scores indicate easier-to-read English text.'}</p>
                   </div>
                   <div className="character-limits">
@@ -968,7 +985,19 @@ export default function App() {
                     </div>)}
                   </div>
                 </section>
-</aside>
+{!page && <section className="density-card" aria-label="Top five word density">
+                  <h2>{t.density}</h2>
+                  {density.items.length ? <>
+                    <div className="density-content word-frequency-list">
+                      <ul aria-label="Most frequently used words">{density.items.map(([word, count]) => <li key={word}>
+                        <span className="word-frequency-name">{word}</span>
+                        <span className="word-frequency-track" aria-hidden="true"><span style={{ width: `${(count / Math.max(1, density.items[0]?.[1] || 1)) * 100}%` }} /></span>
+                        <b>{Math.round((count / Math.max(1, density.total)) * 100)}%</b>
+                      </li>)}</ul>
+                    </div>
+                  </> : <p className="density-empty">Your keyword frequency will appear here when you enter or load text.</p>}
+                </section>}
+              </aside>
             </div>
           </div>
           <section className="ad-placeholder ad-banner" aria-label="Advertisement space">
