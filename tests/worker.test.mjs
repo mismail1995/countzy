@@ -373,3 +373,62 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+
+test('admin password change does not overwrite a password changed concurrently', async () => {
+  const currentPassword = 'a-long-current-password'
+  const salt = 'current-password-salt'
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(currentPassword), 'PBKDF2', false, ['deriveBits'],
+  )
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 100000, hash: 'SHA-256' },
+    key,
+    256,
+  )
+  const currentHash = Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('')
+  const sessionToken = 'a'.repeat(64)
+  const csrfToken = 'b'.repeat(64)
+  const digest = async value => {
+    const result = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+    return Array.from(new Uint8Array(result), byte => byte.toString(16).padStart(2, '0')).join('')
+  }
+  const calls = []
+  const user = { id: 12, password_hash: currentHash, password_salt: salt, password_iterations: 100000 }
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          calls.push({ sql, values })
+          if (sql.startsWith('SELECT s.id AS session_id')) {
+            return { first: async () => ({ session_id: 44, admin_user_id: 12, csrf_token_hash: await digest(csrfToken), username: 'admin-user', display_name: 'Admin User', must_change_password: 0 }) }
+          }
+          if (sql.startsWith('SELECT id, password_hash')) return { first: async () => user }
+          if (sql.startsWith('UPDATE admin_users SET password_hash')) return { run: async () => ({ meta: { changes: 0 } }) }
+          return { run: async () => ({ meta: { changes: 1 } }) }
+        },
+      }
+    },
+  }
+  const response = await worker.fetch(
+    new Request('https://countzy.test/api/admin/change-password', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://countzy.test',
+        'Content-Type': 'application/json',
+        Cookie: 'countzy_admin_session=' + sessionToken + '; countzy_admin_csrf=' + csrfToken,
+        'X-Admin-CSRF': csrfToken,
+      },
+      body: JSON.stringify({ currentPassword, newPassword: 'a-different-new-password' }),
+    }),
+    { REVIEWS_DB: db },
+  )
+  const body = await response.json()
+  const update = calls.find(call => call.sql.startsWith('UPDATE admin_users SET password_hash'))
+  assert.equal(response.status, 409)
+  assert.match(body.message, /changed in another request/)
+  assert.match(update.sql, /AND password_hash = \? AND password_salt = \? AND password_iterations = \?$/)
+  assert.deepEqual(update.values.slice(4), [currentHash, salt, 100000])
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions SET revoked_at')), false)
+  assert.equal(calls.some(call => call.sql.startsWith('INSERT INTO admin_audit_log')), false)
+})
