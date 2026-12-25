@@ -373,3 +373,36 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+
+test('admin login rejects a session when verified credentials change before insertion', async () => {
+  const password = 'a-long-current-password'
+  const salt = 'current-password-salt'
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 100000, hash: 'SHA-256' }, key, 256)
+  const hash = Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('')
+  const calls = []
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          calls.push({ sql, values })
+          if (sql.startsWith('SELECT id, username')) return { first: async () => ({ id: 12, username: 'admin-user', display_name: 'Admin User', password_hash: hash, password_salt: salt, password_iterations: 100000, must_change_password: 0 }) }
+          return { run: async () => ({ meta: { changes: 0 } }) }
+        },
+      }
+    },
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/login', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin-user', password }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() })
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.has('Set-Cookie'), false)
+  const insert = calls.find(call => call.sql.startsWith('INSERT INTO admin_sessions'))
+  assert.ok(insert)
+  assert.match(insert.sql, /is_active = 1 AND password_hash = \? AND password_salt = \? AND password_iterations = \?$/)
+  assert.deepEqual(insert.values.slice(4), [12, hash, salt, 100000])
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_users SET last_login_at')), false)
+})
