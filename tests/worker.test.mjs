@@ -552,8 +552,9 @@ test('successful admin password change invalidates outstanding recovery codes at
   assert.equal(response.status, 200)
   const batch = calls.find(call => call.batch)?.batch
   assert.equal(batch.length, 4)
-  const reset = batch.find(statement => statement.sql?.includes("purpose = 'password_reset'"))
+  const reset = calls.find(call => call.sql?.includes("purpose = 'password_reset'"))
   assert.ok(reset)
+  assert.equal(calls.indexOf(reset), calls.indexOf(calls.find(call => call.batch)) - 2)
   assert.match(reset.sql, /consumed_at IS NULL AND EXISTS/)
   assert.deepEqual(reset.values.slice(0, 2), [12, 12])
   assert.equal(reset.values[2], update.values[1])
