@@ -102,12 +102,19 @@ async function authenticate(request, env) {
   if (!rawToken || !/^[a-f0-9]{64}$/.test(rawToken)) return null
   const tokenHash = await sha256(rawToken)
   const session = await env.REVIEWS_DB.prepare(
-    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND u.is_active = 1"
+    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, s.last_seen_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND s.last_seen_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 minutes') AND u.is_active = 1"
   ).bind(tokenHash).first()
   if (!session) return null
   const csrf = cookie[CSRF_COOKIE]
   if (!csrf || !/^[a-f0-9]{64}$/.test(csrf)) return null
   if (!safeEqual(await sha256(csrf), session.csrf_token_hash)) return null
+
+  // Refresh activity only while the session is still inside both expiry limits.
+  // The conditional update prevents an expired idle session from being revived.
+  const refreshed = await env.REVIEWS_DB.prepare(
+    "UPDATE admin_sessions SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND revoked_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND last_seen_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 minutes') AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND is_active = 1)"
+  ).bind(session.session_id, session.admin_user_id).run()
+  if (!refreshed.meta?.changes) return null
   return { ...session, csrf }
 }
 
