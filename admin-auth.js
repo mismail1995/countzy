@@ -173,9 +173,11 @@ async function handleLogin(request, env, url) {
   const rawSession = randomToken()
   const csrf = randomToken()
   const expiresAt = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString()
-  await env.REVIEWS_DB.prepare(
-    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) VALUES (?, ?, ?, ?, ?)"
-  ).bind(user.id, await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300)).run()
+  // Create the session only if the verified credentials are still current.
+  const inserted = await env.REVIEWS_DB.prepare(
+    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) SELECT id, ?, ?, ?, ? FROM admin_users WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+  ).bind(await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300), user.id, user.password_hash, user.password_salt, user.password_iterations).run()
+  if (!inserted.meta?.changes) return response({ ok: false, message: "Username or password is incorrect." }, 401)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(user.id).run()
   return response({
     ok: true,
