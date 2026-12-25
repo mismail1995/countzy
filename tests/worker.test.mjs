@@ -937,3 +937,47 @@ test('scheduled cleanup preserves recent OTPs, sessions, and audit records in SQ
     db.close()
   }
 })
+
+
+test('password recovery rejects an older OTP after a newer code is issued', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, '0')).join('')
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 600000 }
+  let statements = []
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          return {
+            sql,
+            values,
+            first: async () => sql.startsWith('SELECT id, email_verified_at')
+              ? user
+              : { id: 9, otp_hash: otpHash, attempts: 0 },
+          }
+        },
+      }
+    },
+    batch: async batchStatements => {
+      statements = batchStatements
+      // The SQL's NOT EXISTS predicate must reject the selected OTP if a
+      // higher reset ID was inserted after the initial SELECT.
+      return batchStatements.map(() => ({ meta: { changes: 0 } }))
+    },
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+
+  assert.equal(response.status, 409)
+  assert.match(statements[0].sql, /purpose = 'password_reset'/)
+  assert.match(statements[0].sql, /NOT EXISTS \\(SELECT 1 FROM admin_password_resets newer/)
+  assert.deepEqual(statements[0].values.slice(-2), [user.id, 9])
+  assert.match(statements[1].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
+  assert.match(statements[2].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
+  assert.match(statements[3].sql, /SELECT id, 'password_reset' FROM admin_users/)
+})
