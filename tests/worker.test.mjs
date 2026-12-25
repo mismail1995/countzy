@@ -916,7 +916,8 @@ test('scheduled cleanup preserves recent OTPs, sessions, and audit records in SQ
       VALUES
         (1, 'old', 'csrf1', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days'), NULL),
         (1, 'recent', 'csrf2', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-29 days'), NULL),
-        (1, 'revoked', 'csrf3', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+1 day'), strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days'));
+        (1, 'revoked', 'csrf3', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+1 day'), strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days')),
+        (1, 'recently-revoked', 'csrf4', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days'), strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 day'));
       INSERT INTO admin_audit_log (admin_user_id, action) VALUES (1, 'test_audit');
     `)
     const binding = {
@@ -926,7 +927,11 @@ test('scheduled cleanup preserves recent OTPs, sessions, and audit records in SQ
     }
     await worker.scheduled({}, { REVIEWS_DB: binding })
     assert.deepEqual(db.prepare('SELECT otp_hash FROM admin_password_resets ORDER BY id').all().map(row => row.otp_hash), ['recent', 'active'])
-    assert.deepEqual(db.prepare('SELECT token_hash FROM admin_sessions ORDER BY id').all().map(row => row.token_hash), ['recent'])
+    assert.deepEqual(db.prepare('SELECT token_hash FROM admin_sessions ORDER BY id').all().map(row => row.token_hash), ['recent', 'recently-revoked'])
+    assert.equal(db.prepare('SELECT count(*) AS count FROM admin_audit_log').get().count, 1)
+    await worker.scheduled({}, { REVIEWS_DB: binding })
+    assert.deepEqual(db.prepare('SELECT otp_hash FROM admin_password_resets ORDER BY id').all().map(row => row.otp_hash), ['recent', 'active'])
+    assert.deepEqual(db.prepare('SELECT token_hash FROM admin_sessions ORDER BY id').all().map(row => row.token_hash), ['recent', 'recently-revoked'])
     assert.equal(db.prepare('SELECT count(*) AS count FROM admin_audit_log').get().count, 1)
   } finally {
     db.close()
