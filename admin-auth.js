@@ -177,8 +177,8 @@ async function handleLogin(request, env, url) {
     const upgradedSalt = randomToken(16)
     const upgradedHash = await passwordHash(password, upgradedSalt, PASSWORD_ITERATIONS)
     const upgraded = await env.REVIEWS_DB.prepare(
-      "UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ? WHERE id = ? AND password_hash = ? AND password_iterations = ?"
-    ).bind(upgradedHash, upgradedSalt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_iterations).run()
+      "UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ? WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+    ).bind(upgradedHash, upgradedSalt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations).run()
 
     if (!upgraded.meta?.changes) {
       // Another login may have upgraded the same password first. Re-check
