@@ -120,11 +120,11 @@ function MetaTitleCounter() {
         </section>
         <section className="mtc-preview-section">
           <div><p className="mtc-eyebrow">SEARCH PREVIEW</p><h2>Google-style result preview</h2><p className="mtc-muted">A visual estimate only. Google may rewrite or display a different title depending on the query, device and available space.</p></div>
-          <div className="mtc-search-preview"><div className="mtc-url"><span className="mtc-favicon">C</span><span>https://example.com › page</span></div><div className="mtc-result-title" dir="auto">{previewTitle}</div><p className="mtc-result-description">Add your page's meta description to help people understand what they can expect to find.</p></div>
+          <div className="mtc-search-preview"><div className="mtc-url"><span className="mtc-favicon">C</span><span>https://example.com › page</span></div><div className="mtc-result-title" dir="auto">{previewTitle}</div><p className="mtc-result-description">Add your page's <a href="/meta-description-checker/">meta description</a> to help people understand what they can expect to find.</p></div>
         </section>
         <section className="mtc-info">
           <h2>How to use the meta title counter</h2>
-          <ol><li>Enter or paste your proposed SEO title in the editor.</li><li>Review the character and word counts as you make changes.</li><li>Use the estimated pixel width as a rough visual guide, not a guaranteed Google measurement.</li><li>Copy your finished title and add it to your page's SEO settings.</li></ol>
+          <ol><li>Enter or paste your proposed SEO title in the editor.</li><li>Review the <a href="/seo-character-counter/">character and word counts</a> as you make changes.</li><li>Use the estimated pixel width as a rough visual guide, not a guaranteed Google measurement.</li><li>Copy your finished title and add it to your page's SEO settings.</li></ol>
           <h2>What makes a useful SEO title?</h2>
           <p>Write a clear, accurate title that describes the page and helps searchers understand its purpose. Include the main topic naturally, keep wording specific, and avoid repeating keywords or making promises the page does not fulfil. A title around 50–60 characters can be a useful editorial starting point, but character count is not a fixed Google ranking rule. Search snippets are generated dynamically and may vary by query and device.</p>
           <h2>Frequently asked questions</h2>
