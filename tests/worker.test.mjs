@@ -1007,3 +1007,33 @@ test('password recovery rejects an older OTP after a newer code is issued', asyn
   assert.match(statements[2].sql, /EXISTS \(SELECT 1 FROM admin_users/)
   assert.match(statements[3].sql, /SELECT id, 'password_reset' FROM admin_users/)
 })
+
+
+test('contact verification rejects an older code sent to a previous destination', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, '0')).join('')
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const originalPrepare = db.prepare.bind(db)
+  db.prepare = sql => {
+    if (sql.startsWith('SELECT id, otp_hash, attempts, destination')) {
+      return { bind: (...values) => ({ first: async () => ({ id: 9, otp_hash: otpHash, attempts: 0, destination: 'new@example.com' }) }) }
+    }
+    return originalPrepare(sql)
+  }
+
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/contact/verify', {
+    method: 'POST',
+    headers: {
+      Origin: 'https://countzy.test',
+      'Content-Type': 'application/json',
+      Cookie: 'countzy_admin_session=' + token + '; countzy_admin_csrf=' + csrf,
+      'X-Admin-CSRF': csrf,
+    },
+    body: JSON.stringify({ channel: 'email', destination: 'old@example.com', code: '123456' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+
+  assert.equal(response.status, 400)
+  assert.equal(calls.some(call => call.sql?.startsWith('UPDATE admin_users SET email =')), false)
+})
