@@ -737,6 +737,7 @@ async function makeSessionDb(options = {}) {
     admin_user_id: 7,
     csrf_token_hash: await digestHex(csrf),
     expires_at: '2099-01-01T00:00:00.000Z',
+    last_seen_at: '2099-01-01T00:00:00.000Z',
     username: 'admin',
     display_name: 'Countzy Admin',
     must_change_password: 0,
@@ -752,7 +753,7 @@ async function makeSessionDb(options = {}) {
         bind(...values) {
           calls.push({ sql, values })
           return {
-            first: async () => options.invalidSession ? null : session,
+            first: async () => (options.invalidSession || options.idleSession) ? null : session,
             run: async () => ({ success: true, meta: { changes: 1 } }),
           }
         },
@@ -850,6 +851,30 @@ test('admin session rejects a session that the database does not consider active
   assert.equal(response.status, 401)
   assert.match(calls[0].sql, /revoked_at IS NULL/)
   assert.match(calls[0].sql, /expires_at >/)
+})
+
+test('admin session rejects idle sessions and does not refresh them', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb({ idleSession: true })
+  const response = await worker.fetch(
+    adminRequest('/api/admin/me', { token, csrf }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 401)
+  assert.match(calls[0].sql, /s\.last_seen_at > strftime/)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions SET last_seen_at')), false)
+})
+
+test('admin session refreshes last activity after valid authentication', async () => {
+  const { db, calls, token, csrf } = await makeSessionDb()
+  const response = await worker.fetch(
+    adminRequest('/api/admin/me', { token, csrf }),
+    { REVIEWS_DB: db },
+  )
+  assert.equal(response.status, 200)
+  const refresh = calls.find(call => call.sql.startsWith('UPDATE admin_sessions SET last_seen_at'))
+  assert.ok(refresh)
+  assert.match(refresh.sql, /last_seen_at > strftime/)
+  assert.deepEqual(refresh.values, [41, 7])
 })
 
 test('admin logout revokes the current session and clears both cookies', async () => {
