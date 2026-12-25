@@ -124,7 +124,7 @@ function MetaTitleCounter() {
         </section>
         <section className="mtc-info">
           <h2>How to use the meta title counter</h2>
-          <ol><li>Enter or paste your proposed SEO title in the editor.</li><li>Review the character and word counts as you make changes.</li><li>Use the estimated pixel width as a rough visual guide, not a guaranteed Google measurement.</li><li>Copy your finished title and add it to your page's SEO settings.</li></ol>
+          <ol><li>Enter or paste your proposed SEO title in the editor.</li><li>Review the <a href="/seo-character-counter/">character and word counts</a> as you make changes.</li><li>Use the estimated pixel width as a rough visual guide, not a guaranteed Google measurement.</li><li>Copy your finished title and add it to your page's SEO settings.</li></ol>
           <h2>What makes a useful SEO title?</h2>
           <p>Write a clear, accurate title that describes the page and helps searchers understand its purpose. Include the main topic naturally, keep wording specific, and avoid repeating keywords or making promises the page does not fulfil. A title around 50–60 characters can be a useful editorial starting point, but character count is not a fixed Google ranking rule. Search snippets are generated dynamically and may vary by query and device.</p>
           <h2>Frequently asked questions</h2>

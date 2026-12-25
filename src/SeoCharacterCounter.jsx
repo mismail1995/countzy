@@ -141,8 +141,8 @@ function SeoCharacterCounter() {
           <h2>Character counting and Unicode text</h2>
           <p>The counter counts user-perceived characters (grapheme clusters) where the browser supports Unicode text segmentation. This helps avoid counting many emoji or combined characters as several visible characters. Word totals are estimates based on groups of letters and numbers. Different applications can use different counting rules, so check the requirements of the platform where you plan to publish.</p>
           <h2>Frequently asked questions</h2>
-          <h3>What is a useful SEO title length?</h3><p>Around 50–60 characters is a common editorial starting point. It is not a fixed Google limit, and actual display depends on pixel width and other factors.</p>
-          <h3>What is a useful meta description length?</h3><p>Around 150–160 characters is often used for planning, but search engines do not enforce a fixed character limit and may shorten or rewrite snippets.</p>
+          <h3>What is a useful <a href="/meta-title-counter/">SEO title</a> length?</h3><p>Around 50–60 characters is a common editorial starting point. It is not a fixed Google limit, and actual display depends on pixel width and other factors.</p>
+          <h3>What is a useful <a href="/meta-description-checker/">meta description</a> length?</h3><p>Around 150–160 characters is often used for planning, but search engines do not enforce a fixed character limit and may shorten or rewrite snippets.</p>
           <h3>Does this tool count emoji?</h3><p>It uses Unicode grapheme segmentation when available, which generally counts a combined emoji sequence as one user-perceived character.</p>
           <h3>Does Countzy save my text?</h3><p>The counter processes your text in the browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.</p>
         </section>

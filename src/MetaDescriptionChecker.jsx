@@ -148,7 +148,7 @@ function MetaDescriptionChecker() {
           <h2>How to use the meta description checker</h2>
           <ol>
             <li>Paste or type your proposed meta description into the editor.</li>
-            <li>Review the character count, word count and estimated pixel width.</li>
+            <li>Review the <a href="/seo-character-counter/">character count</a>, word count and estimated pixel width.</li>
             <li>Read the search snippet preview and revise the wording if needed.</li>
             <li>Copy the final description into your page’s SEO settings.</li>
           </ol>
