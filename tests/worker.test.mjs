@@ -475,9 +475,9 @@ test('password recovery rejects an older OTP if a newer code was issued after se
 
   assert.equal(response.status, 409)
   assert.match(batchStatements[0].sql, /purpose = 'password_reset'/)
-  assert.match(batchStatements[0].sql, /NOT EXISTS \\(SELECT 1 FROM admin_password_resets newer/)
+  assert.match(batchStatements[0].sql, /NOT EXISTS \(SELECT 1 FROM admin_password_resets newer/)
   assert.deepEqual(batchStatements[0].values.slice(-2), [user.id, 9])
-  assert.match(batchStatements[1].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
-  assert.match(batchStatements[2].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[1].sql, /EXISTS \(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[2].sql, /EXISTS \(SELECT 1 FROM admin_users/)
   assert.match(batchStatements[3].sql, /SELECT id, 'password_reset' FROM admin_users/)
 })
