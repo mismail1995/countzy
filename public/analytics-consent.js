@@ -4,7 +4,18 @@
   var id = 'G-R5SPTQKP4B';
   var choice = null;
   var started = false;
+  var fallbackKey = 'countzy_analytics_consent';
+  function readFallback() {
+    try {
+      var match = document.cookie.match(/(?:^|;\\s*)countzy_analytics_consent=(accepted|rejected)(?:;|$)/);
+      return match ? match[1] : null;
+    } catch (e) { return null; }
+  }
+  function writeFallback(value) {
+    try { document.cookie = fallbackKey + '=' + (value || '') + '; Max-Age=' + (value ? '31536000' : '0') + '; Path=/; SameSite=Lax' + (window.location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+  }
   try { choice = localStorage.getItem(key); } catch (e) {}
+  choice = readFallback() || choice;
   if (choice !== 'accepted' && choice !== 'rejected') choice = null;
 
   function loadAnalytics() {
@@ -16,6 +27,7 @@
     window.gtag('js', new Date());
     window.gtag('config', id);
     var script = document.createElement('script');
+    script.id = 'cz-analytics-script';
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(script);
@@ -57,13 +69,19 @@
       if (!value) return;
       var previous = choice;
       choice = value;
-      try { localStorage.setItem(key, value); } catch (e) {}
+      var stored = false;
+      try { localStorage.setItem(key, value); stored = localStorage.getItem(key) === value; } catch (e) {}
+      writeFallback(stored ? null : value);
       window['ga-disable-' + id] = value !== 'accepted';
       hide();
       if (value === 'accepted') loadAnalytics();
       settings.focus();
       if (value === 'rejected') clearAnalyticsCookies();
-      if (value === 'rejected' && previous === 'accepted') window.location.reload();
+      if (value === 'rejected' && previous === 'accepted') {
+        var script = document.getElementById('cz-analytics-script');
+        if (script) script.remove();
+        if (stored || readFallback() === 'rejected') window.location.reload();
+      }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
