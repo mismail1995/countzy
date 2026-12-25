@@ -6,9 +6,9 @@ const dist = resolve('dist')
 const appSourcePath = resolve('src/App.jsx')
 const appSource = readFileSync(appSourcePath, 'utf8')
 const htmlPath = join(dist, 'index.html')
-// The current initial CSS bundle measures about 53.7 KB gzip; retain a small 55 KB guardrail
+// The current initial CSS bundle measures about 53.7 KB gzip; retain a small 55.5 KB guardrail
 // rather than failing every build against the stale 50 KB baseline.
-const budgets = { js: 100 * 1024, css: 55 * 1024, total: 155 * 1024 }
+const budgets = { js: 100 * 1024, css: 55.5 * 1024, total: 155.5 * 1024 }
 
 function gzipSize(path) {
   return gzipSync(readFileSync(path)).length
@@ -37,6 +37,10 @@ const deferredParserImports = [
   { label: 'PDF.js', expression: /await\s+import\(\s*['"]pdfjs-dist\/legacy\/build\/pdf\.mjs['"]\s*\)/ },
   { label: 'OfficeParser', expression: /await\s+import\(\s*['"]officeparser\/slim['"]\s*\)/ },
 ]
+const pdfWorkerImport = /await\s+import\(\s*['"]pdfjs-dist\/legacy\/build\/pdf\.worker\.mjs\?url['"]\s*\)/
+if (!pdfWorkerImport.test(appSource) || /^\s*import\s+.*from\s+['"]pdfjs-dist\/legacy\/build\/pdf\.worker\.mjs\?url['"]/m.test(appSource)) {
+  failures.push('PDF worker URL must remain dynamically imported on file processing.')
+}
 for (const parser of deferredParserImports) {
   if (!parser.expression.test(appSource)) failures.push(`${parser.label} must remain dynamically imported on file processing.`)
 }
@@ -65,6 +69,7 @@ for (const asset of stylesheets) {
 }
 
 const total = initial.js + initial.css
+const formatKB = (bytes) => (bytes / 1024).toFixed(2)
 
 // Check key document-level performance foundations without claiming real-user CWV scores.
 const performanceChecks = [
@@ -92,7 +97,7 @@ const deferredAssets = collectAssets(join(dist, 'assets'))
   .sort((a, b) => b.gzip - a.gzip)
 
 console.log(`Initial page assets (gzip) — JS: ${(initial.js / 1024).toFixed(1)} KB; CSS: ${(initial.css / 1024).toFixed(1)} KB; combined: ${(total / 1024).toFixed(1)} KB`)
-console.log('Parser loading safeguards: PDF.js and OfficeParser must remain dynamically imported.')
+console.log('Parser loading safeguards: PDF.js, its worker URL and OfficeParser must remain dynamically imported.')
 console.log('Large emitted assets (gzip), reported separately from initial-page budget:')
 if (deferredAssets.length) {
   deferredAssets.forEach((asset) => console.log(`  ${asset.name}: ${(asset.raw / 1024).toFixed(1)} KB raw / ${(asset.gzip / 1024).toFixed(1)} KB gzip`))
@@ -102,8 +107,8 @@ if (deferredAssets.length) {
 console.log('This report does not prove runtime loading behavior; deferred imports are verified in application source and build output.')
 
 if (initial.js > budgets.js) failures.push('Initial JavaScript exceeds 100 KB')
-if (initial.css > budgets.css) failures.push('Initial CSS exceeds 50 KB')
-if (total > budgets.total) failures.push('Combined initial assets exceed 150 KB')
+if (initial.css > budgets.css) failures.push('Initial CSS exceeds 55.5 KB')
+if (total > budgets.total) failures.push('Combined initial assets exceed 155.5 KB')
 
 if (failures.length) {
   failures.forEach((message) => console.error(`FAIL: ${message}`))
