@@ -485,3 +485,31 @@ test('concurrent login upgrade rechecks current credentials before creating a se
   const session = calls.find(call => call.sql.startsWith('INSERT INTO admin_sessions'))
   assert.deepEqual(session.values.slice(4), [user.id, latest.password_hash, latest.password_salt, latest.password_iterations])
 })
+
+test('concurrent password change rejects login after legacy upgrade loses the race', async () => {
+  const password = 'a-long-temporary-password'
+  const derive = async (value, salt, iterations) => {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(value), 'PBKDF2', false, ['deriveBits'])
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations, hash: 'SHA-256' }, key, 256)
+    return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('')
+  }
+  const user = { id: 9, username: 'admin-user', display_name: 'Admin User', password_hash: await derive(password, 'legacy-test-salt', 100000), password_salt: 'legacy-test-salt', password_iterations: 100000, must_change_password: 0 }
+  const latest = { password_hash: await derive('different-new-password', 'changed-password-salt', 600000), password_salt: 'changed-password-salt', password_iterations: 600000 }
+  const calls = []
+  const db = { prepare(sql) { return { bind(...values) {
+    calls.push({ sql, values })
+    if (sql.startsWith('SELECT id, username')) return { first: async () => user }
+    if (sql.startsWith('SELECT password_hash')) return { first: async () => latest }
+    if (sql.startsWith('UPDATE admin_users SET password_hash')) return { run: async () => ({ meta: { changes: 0 } }) }
+    return { run: async () => ({ success: true }) }
+  } } } }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/login', {
+    method: 'POST', headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: user.username, password }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() })
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get('set-cookie'), null)
+  assert.ok(calls.some(call => call.sql.startsWith('SELECT password_hash')))
+  assert.equal(calls.some(call => call.sql.startsWith('INSERT INTO admin_sessions')), false)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_users SET last_login_at')), false)
+})
