@@ -413,3 +413,27 @@ test('password recovery does not overwrite concurrently changed credentials', as
   assert.equal(calls.filter(c => c.sql.startsWith('UPDATE admin_sessions')).length, 1)
   assert.equal(calls.filter(c => c.sql.startsWith('INSERT INTO admin_audit_log')).length, 1)
 })
+
+test('successful password recovery invalidates all outstanding reset codes for the account', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  const calls = []
+  const db = { prepare(sql) { return { bind(...values) {
+    const stmt = { sql, values }
+    calls.push(stmt)
+    return { ...stmt, first: async () => sql.startsWith('SELECT id, email_verified_at') ? user : { id: 9, otp_hash: otpHash, attempts: 0 } }
+  } } }, batch: async statements => statements.map(() => ({ meta: { changes: 1 } })) }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST', headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+  assert.equal(response.status, 200)
+  const write = calls.find(c => c.sql.startsWith('UPDATE admin_users'))
+  const invalidate = calls.find(c => c.sql.startsWith('UPDATE admin_password_resets'))
+  assert.match(invalidate.sql, /WHERE admin_user_id = \? AND purpose = 'password_reset' AND consumed_at IS NULL/)
+  assert.match(invalidate.sql, /EXISTS \(SELECT 1 FROM admin_users WHERE id = \? AND password_salt = \?\)/)
+  assert.deepEqual(invalidate.values, [user.id, user.id, write.values[1]])
+})
