@@ -874,7 +874,8 @@ test('admin session refreshes last activity after valid authentication', async (
   const refresh = calls.find(call => call.sql.startsWith('UPDATE admin_sessions SET last_seen_at'))
   assert.ok(refresh)
   assert.match(refresh.sql, /last_seen_at > strftime/)
-  assert.deepEqual(refresh.values, [41, 7])
+  const refreshValues = calls.find(call => call.sql.startsWith('UPDATE admin_sessions SET last_seen_at') && Array.isArray(call.values))
+  assert.deepEqual(refreshValues.values, [41, 7])
 })
 
 test('admin logout revokes the current session and clears both cookies', async () => {
