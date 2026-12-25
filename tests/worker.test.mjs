@@ -661,6 +661,11 @@ test('current password hash still rejects a session when credentials change befo
   assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_users SET last_login_at')), false)
 })
 
+async function digestHex(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
 async function makeSessionDb(options = {}) {
   const calls = []
   const token = 'a'.repeat(64)
