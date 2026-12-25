@@ -1,7 +1,7 @@
 const SESSION_SECONDS = 60 * 60 * 8
 const COOKIE_NAME = "countzy_admin_session"
 const CSRF_COOKIE = "countzy_admin_csrf"
-const PASSWORD_ITERATIONS = 100000
+const PASSWORD_ITERATIONS = 600000
 
 function response(data, status = 200, extraHeaders = {}) {
   const headers = new Headers({
@@ -170,12 +170,42 @@ async function handleLogin(request, env, url) {
   // Perform a password derivation even for unknown users to reduce timing differences.
   const candidate = await passwordHash(password, user?.password_salt || "countzy-invalid-user-salt", user?.password_iterations || PASSWORD_ITERATIONS)
   if (!user || !safeEqual(candidate, user.password_hash)) return response({ ok: false, message: "Username or password is incorrect." }, 401)
+
+  let verifiedCredentials = user
+  // Upgrade older password hashes after a successful login. The conditional
+  // update prevents a concurrent password change from being overwritten.
+  if (user.password_iterations < PASSWORD_ITERATIONS) {
+    const upgradedSalt = randomToken(16)
+    const upgradedHash = await passwordHash(password, upgradedSalt, PASSWORD_ITERATIONS)
+    const upgraded = await env.REVIEWS_DB.prepare(
+      "UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ? WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+    ).bind(upgradedHash, upgradedSalt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations).run()
+
+    if (!upgraded.meta?.changes) {
+      // Another login may have upgraded the same password first. Re-check
+      // against the current record; never issue a session for a stale password.
+      const latest = await env.REVIEWS_DB.prepare(
+        "SELECT password_hash, password_salt, password_iterations FROM admin_users WHERE id = ? AND is_active = 1"
+      ).bind(user.id).first()
+      if (!latest) return response({ ok: false, message: "Username or password is incorrect." }, 401)
+      const latestCandidate = await passwordHash(password, latest.password_salt, latest.password_iterations)
+      if (!safeEqual(latestCandidate, latest.password_hash)) {
+        return response({ ok: false, message: "Username or password is incorrect." }, 401)
+      }
+      verifiedCredentials = latest
+    } else {
+      verifiedCredentials = { ...user, password_hash: upgradedHash, password_salt: upgradedSalt, password_iterations: PASSWORD_ITERATIONS }
+    }
+  }
+
   const rawSession = randomToken()
   const csrf = randomToken()
   const expiresAt = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString()
-  await env.REVIEWS_DB.prepare(
-    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) VALUES (?, ?, ?, ?, ?)"
-  ).bind(user.id, await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300)).run()
+  // Create the session only if the verified credentials are still current.
+  const inserted = await env.REVIEWS_DB.prepare(
+    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) SELECT id, ?, ?, ?, ? FROM admin_users WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+  ).bind(await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300), user.id, verifiedCredentials.password_hash, verifiedCredentials.password_salt, verifiedCredentials.password_iterations).run()
+  if (!inserted.meta?.changes) return response({ ok: false, message: "Username or password is incorrect." }, 401)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(user.id).run()
   return response({
     ok: true,
