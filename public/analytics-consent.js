@@ -78,7 +78,7 @@
       settings.focus();
       if (value === 'rejected') clearAnalyticsCookies();
       if (value === 'rejected' && previous === 'accepted') {
-        var script = document.getElementById('cz-analytics-script');
+        var script = document.getElementById && document.getElementById('cz-analytics-script');
         if (script) script.remove();
         if (stored || readFallback() === 'rejected') window.location.reload();
       }
