@@ -371,11 +371,12 @@ async function handleRecoveryComplete(request, env, url) {
   }
   const salt = randomToken(16)
   const hash = await passwordHash(newPassword, salt)
-  // D1 executes batch statements in one transaction. A unique new salt gates
-  // the remaining writes, so stale credentials or an expired/used OTP do nothing.
+  // D1 executes batch statements in one transaction. The final write requires
+  // the selected OTP to remain the newest issued password-reset code. A unique
+  // new salt gates the remaining writes, so stale credentials or OTPs do nothing.
   const results = await env.REVIEWS_DB.batch([
-    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))")
-      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id),
+    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.purpose = 'password_reset' AND newer.id > ?)")
+      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id, user.id, reset.id),
     env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
       .bind(user.id, user.id, salt),
     env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
