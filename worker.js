@@ -1,23 +1,5 @@
 import { handleAdmin } from "./admin-auth.js"
 
-const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://getcountzy.com/</loc></url>
-  <url><loc>https://getcountzy.com/essay-word-counter/</loc></url>
-  <url><loc>https://getcountzy.com/sentence-counter/</loc></url>
-  <url><loc>https://getcountzy.com/character-counter/</loc></url>
-  <url><loc>https://getcountzy.com/read-time-calculator/</loc></url>
-  <url><loc>https://getcountzy.com/privacy-policy/</loc></url>
-  <url><loc>https://getcountzy.com/terms-of-use/</loc></url>
-  <url><loc>https://getcountzy.com/disclaimer/</loc></url>
-  <url><loc>https://getcountzy.com/contact/</loc></url>
-  <url><loc>https://getcountzy.com/about/</loc></url>
-  <url><loc>https://getcountzy.com/blog/</loc></url>
-  <url><loc>https://getcountzy.com/blog/how-to-count-words-in-an-essay/</loc></url>
-  <url><loc>https://getcountzy.com/blog/word-count-vs-character-count/</loc></url>
-  <url><loc>https://getcountzy.com/blog/how-to-write-clear-sentences/</loc></url>
-</urlset>`
-
 const SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
@@ -177,15 +159,30 @@ async function handleReviews(request, env, url) {
 }
 
 export default {
+  // Run low-frequency maintenance without affecting visitor or admin requests.
+  async scheduled(_controller, env) {
+    if (!env.REVIEWS_DB) return
+
+    const otpCutoff = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-24 hours')"
+    const sessionCutoff = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 days')"
+
+    // Keep expired OTP records for 24 hours after expiry for short-term
+    // operational review, then remove them.
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_password_resets WHERE expires_at <= " + otpCutoff
+    ).run()
+
+    // Retain expired or revoked sessions for 30 days before cleanup.
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_sessions WHERE COALESCE(revoked_at, expires_at) <= " + sessionCutoff
+    ).run()
+
+    // Audit logs are intentionally retained; do not delete security evidence
+    // until a separately reviewed retention policy is approved.
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url)
-
-    if (url.pathname === "/sitemap.xml" && request.method === "GET") {
-      return new Response(SITEMAP_XML, {
-        status: 200,
-        headers: { ...SECURITY_HEADERS, "Content-Type": "application/xml; charset=utf-8" }
-      })
-    }
 
     if (url.pathname === "/api/reviews") {
       return handleReviews(request, env, url)
