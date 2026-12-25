@@ -313,10 +313,12 @@ async function handleContactVerify(request, env, url) {
   const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
   const code = typeof data?.code === "string" ? data.code.trim() : ""
   if (channel !== "email" || !validDestination(channel, destination) || !/^\d{6}$/.test(code)) return response({ ok: false, message: "Verification details are invalid." }, 400)
+  // Only the newest contact-verification code for this account is valid,
+  // even when a newer code was sent to a different destination or was consumed.
   const reset = await env.REVIEWS_DB.prepare(
-    "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND destination = ? AND purpose = 'contact_verify' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
-  ).bind(guard.session.admin_user_id, channel, destination).first()
-  if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
+    "SELECT id, otp_hash, attempts, destination FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'contact_verify' AND id = (SELECT MAX(id) FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'contact_verify') AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+  ).bind(guard.session.admin_user_id, channel, guard.session.admin_user_id, channel).first()
+  if (!reset || reset.destination !== destination || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   const candidate = await recoveryHash(env, reset.id, code)
   if (!safeEqual(candidate, reset.otp_hash)) {
     await env.REVIEWS_DB.prepare(
@@ -325,8 +327,8 @@ async function handleContactVerify(request, env, url) {
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
   const consumed = await env.REVIEWS_DB.prepare(
-    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
-  ).bind(reset.id).run()
+    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND destination = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.channel = ? AND newer.purpose = 'contact_verify' AND newer.id > ?)"
+  ).bind(reset.id, destination, guard.session.admin_user_id, channel, reset.id).run()
   if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET email = ?, email_verified_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
     .bind(destination, guard.session.admin_user_id).run()
@@ -386,8 +388,8 @@ async function handleRecoveryComplete(request, env, url) {
   // the selected OTP to remain the newest issued password-reset code. A unique
   // new salt gates the remaining writes, so stale credentials or OTPs do nothing.
   const results = await env.REVIEWS_DB.batch([
-    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.purpose = 'password_reset' AND newer.id > ?)")
-      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id, user.id, reset.id),
+    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND purpose = 'password_reset' AND destination = (SELECT email FROM admin_users WHERE id = ? AND email_verified_at IS NOT NULL) AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.purpose = 'password_reset' AND newer.id > ?)")
+      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id, user.id, user.id, reset.id),
     env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
       .bind(user.id, user.id, salt),
     env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
