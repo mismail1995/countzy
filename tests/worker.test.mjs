@@ -408,7 +408,7 @@ test('admin login upgrades legacy password hashes after successful authenticatio
           calls.push({ sql, values })
           if (sql.startsWith('SELECT id, username')) return { first: async () => user }
           if (sql.startsWith('UPDATE admin_users SET password_hash')) return { run: async () => ({ meta: { changes: 1 } }) }
-          if (sql.startsWith('INSERT INTO admin_sessions')) return { run: async () => ({ success: true }) }
+          if (sql.startsWith('INSERT INTO admin_sessions')) return { run: async () => ({ meta: { changes: 1 } }) }
           return { run: async () => ({ success: true }) }
         },
       }
@@ -426,5 +426,32 @@ test('admin login upgrades legacy password hashes after successful authenticatio
   const upgrade = calls.find(call => call.sql.startsWith('UPDATE admin_users SET password_hash'))
   assert.ok(upgrade)
   assert.equal(upgrade.values[2], 600000)
-  assert.equal(calls.some(call => call.sql.startsWith('INSERT INTO admin_sessions')), true)
+  const session = calls.find(call => call.sql.startsWith('INSERT INTO admin_sessions'))
+  assert.ok(session)
+  assert.deepEqual(session.values.slice(5), [user.id, upgrade.values[0], upgrade.values[1], 600000])
 })
+
+test('admin login does not issue a session if upgraded credentials change before session creation', async () => {
+  const password = 'a-long-temporary-password'
+  const salt = 'legacy-test-salt'
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 100000, hash: 'SHA-256' }, key, 256)
+  const hash = Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('')
+  const user = { id: 9, username: 'admin-user', display_name: 'Admin User', password_hash: hash, password_salt: salt, password_iterations: 100000, must_change_password: 0 }
+  const calls = []
+  const db = { prepare(sql) { return { bind(...values) {
+    calls.push({ sql, values })
+    if (sql.startsWith('SELECT id, username')) return { first: async () => user }
+    if (sql.startsWith('UPDATE admin_users SET password_hash')) return { run: async () => ({ meta: { changes: 1 } }) }
+    if (sql.startsWith('INSERT INTO admin_sessions')) return { run: async () => ({ meta: { changes: 0 } }) }
+    return { run: async () => ({ success: true }) }
+  } } } }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/login', {
+    method: 'POST', headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: user.username, password }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter() })
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get('set-cookie'), null)
+  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_users SET last_login_at')), false)
+})
+
