@@ -1,23 +1,5 @@
 import { handleAdmin } from "./admin-auth.js"
 
-const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://getcountzy.com/</loc></url>
-  <url><loc>https://getcountzy.com/essay-word-counter/</loc></url>
-  <url><loc>https://getcountzy.com/sentence-counter/</loc></url>
-  <url><loc>https://getcountzy.com/character-counter/</loc></url>
-  <url><loc>https://getcountzy.com/read-time-calculator/</loc></url>
-  <url><loc>https://getcountzy.com/privacy-policy/</loc></url>
-  <url><loc>https://getcountzy.com/terms-of-use/</loc></url>
-  <url><loc>https://getcountzy.com/disclaimer/</loc></url>
-  <url><loc>https://getcountzy.com/contact/</loc></url>
-  <url><loc>https://getcountzy.com/about/</loc></url>
-  <url><loc>https://getcountzy.com/blog/</loc></url>
-  <url><loc>https://getcountzy.com/blog/how-to-count-words-in-an-essay/</loc></url>
-  <url><loc>https://getcountzy.com/blog/word-count-vs-character-count/</loc></url>
-  <url><loc>https://getcountzy.com/blog/how-to-write-clear-sentences/</loc></url>
-</urlset>`
-
 const SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
@@ -201,13 +183,6 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url)
-
-    if (url.pathname === "/sitemap.xml" && request.method === "GET") {
-      return new Response(SITEMAP_XML, {
-        status: 200,
-        headers: { ...SECURITY_HEADERS, "Content-Type": "application/xml; charset=utf-8" }
-      })
-    }
 
     if (url.pathname === "/api/reviews") {
       return handleReviews(request, env, url)

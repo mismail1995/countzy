@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { FAQ } from './content.js'
 import { SEO_PAGES } from './seoPages.js'
 import { analyze, formatReading } from './counter.js'
-import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
 import LogoMark from './components/LogoMark.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 const FeedbackSection = lazy(() => import('./components/FeedbackSection.jsx'))
@@ -690,6 +689,7 @@ export default function App() {
                           // PDF.js extracts embedded Unicode text independent of the document language.
                           // This handles searchable PDFs; scanned/image-only PDFs need OCR separately.
                           const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+                          const { default: pdfWorkerUrl } = await import('pdfjs-dist/legacy/build/pdf.worker.mjs?url')
                           // Vite must emit the PDF.js worker as an asset URL for Cloudflare Pages/Workers.
                           pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
                           const data = new Uint8Array(await file.arrayBuffer())
