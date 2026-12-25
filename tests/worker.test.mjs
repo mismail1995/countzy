@@ -396,6 +396,7 @@ test('admin password change does not overwrite a password changed concurrently',
   const calls = []
   const user = { id: 12, password_hash: currentHash, password_salt: salt, password_iterations: 100000 }
   const db = {
+    batch: async statements => { calls.push({ batch: statements }); return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }, { meta: { changes: 0 } }] },
     prepare(sql) {
       return {
         bind(...values) {
@@ -426,9 +427,10 @@ test('admin password change does not overwrite a password changed concurrently',
   const body = await response.json()
   const update = calls.find(call => call.sql.startsWith('UPDATE admin_users SET password_hash'))
   assert.equal(response.status, 409)
-  assert.match(body.message, /changed in another request/)
-  assert.match(update.sql, /AND password_hash = \? AND password_salt = \? AND password_iterations = \?$/)
-  assert.deepEqual(update.values.slice(4), [currentHash, salt, 100000])
-  assert.equal(calls.some(call => call.sql.startsWith('UPDATE admin_sessions SET revoked_at')), false)
-  assert.equal(calls.some(call => call.sql.startsWith('INSERT INTO admin_audit_log')), false)
+  assert.match(body.message, /session expired/)
+  assert.match(update.sql, /AND password_hash = \? AND password_salt = \? AND password_iterations = \? AND EXISTS/)
+  assert.deepEqual(update.values.slice(4), [currentHash, salt, 100000, 44, 12])
+  assert.equal(calls.some(call => call.batch?.length === 3), true)
+  assert.ok(calls.some(call => call.sql.startsWith('UPDATE admin_sessions SET revoked_at')))
+  assert.ok(calls.some(call => call.sql.startsWith('INSERT INTO admin_audit_log')))
 })
