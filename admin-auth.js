@@ -346,8 +346,8 @@ async function handleRecoveryComplete(request, env, url) {
   const results = await env.REVIEWS_DB.batch([
     env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))")
       .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id),
-    env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND admin_user_id = ? AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
-      .bind(reset.id, user.id, user.id, salt),
+    env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
+      .bind(user.id, user.id, salt),
     env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
       .bind(user.id, user.id, salt),
     env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) SELECT id, 'password_reset' FROM admin_users WHERE id = ? AND password_salt = ?")
