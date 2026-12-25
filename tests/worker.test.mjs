@@ -428,7 +428,7 @@ test('admin login upgrades legacy password hashes after successful authenticatio
   assert.equal(upgrade.values[2], 600000)
   const session = calls.find(call => call.sql.startsWith('INSERT INTO admin_sessions'))
   assert.ok(session)
-  assert.deepEqual(session.values.slice(5), [user.id, upgrade.values[0], upgrade.values[1], 600000])
+  assert.deepEqual(session.values.slice(4), [user.id, upgrade.values[0], upgrade.values[1], 600000])
 })
 
 test('admin login does not issue a session if upgraded credentials change before session creation', async () => {
