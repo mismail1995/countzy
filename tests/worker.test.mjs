@@ -373,3 +373,111 @@ test('admin account setup rejects a weak setup secret', async () => {
   )
   assert.equal(response.status, 503)
 })
+
+test('password recovery does not overwrite concurrently changed credentials', async () => {
+  const calls = []
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  const db = { prepare(sql) {
+    return { bind(...values) {
+      calls.push({ sql, values })
+      return { sql,
+        first: async () => sql.startsWith('SELECT id, email_verified_at') ? user : { id: 9, otp_hash: 'invalid-hash', attempts: 0 },
+        run: async () => ({ meta: { changes: sql.startsWith('UPDATE admin_users') ? 0 : 1 } }),
+      }
+    } }
+  } }
+  db.batch = async statements => statements.map(stmt => ({ meta: { changes: stmt.sql.startsWith('UPDATE admin_users') ? 0 : 0 } }))
+  // Verify the conditional write and side-effect guard with a valid OTP HMAC.
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const prepare = db.prepare.bind(db)
+  db.prepare = sql => {
+    const stmt = prepare(sql)
+    if (sql.startsWith('SELECT id, otp_hash')) {
+      return { bind: (...values) => { const bound = stmt.bind(...values); return { ...bound, first: async () => ({ id: 9, otp_hash: otpHash, attempts: 0 }) } } }
+    }
+    return stmt
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+  assert.equal(response.status, 409)
+  const write = calls.find(c => c.sql.startsWith('UPDATE admin_users'))
+  assert.match(write.sql, /password_hash = \? AND password_salt = \? AND password_iterations = \? AND is_active = 1/)
+  assert.deepEqual(write.values.slice(3, 7), [7, 'old-hash', 'old-salt', 100000])
+  assert.equal(calls.filter(c => c.sql.startsWith('UPDATE admin_password_resets')).length, 1)
+  assert.equal(calls.filter(c => c.sql.startsWith('UPDATE admin_sessions')).length, 1)
+  assert.equal(calls.filter(c => c.sql.startsWith('INSERT INTO admin_audit_log')).length, 1)
+})
+
+test('successful password recovery invalidates all outstanding reset codes for the account', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  const calls = []
+  const db = { prepare(sql) { return { bind(...values) {
+    const stmt = { sql, values }
+    calls.push(stmt)
+    return { ...stmt, first: async () => sql.startsWith('SELECT id, email_verified_at') ? user : { id: 9, otp_hash: otpHash, attempts: 0 } }
+  } } }, batch: async statements => statements.map(() => ({ meta: { changes: 1 } })) }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST', headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+  assert.equal(response.status, 200)
+  const write = calls.find(c => c.sql.startsWith('UPDATE admin_users'))
+  const invalidate = calls.find(c => c.sql.startsWith('UPDATE admin_password_resets'))
+  assert.match(invalidate.sql, /WHERE admin_user_id = \? AND purpose = 'password_reset' AND consumed_at IS NULL/)
+  assert.match(invalidate.sql, /EXISTS \(SELECT 1 FROM admin_users WHERE id = \? AND password_salt = \?\)/)
+  assert.deepEqual(invalidate.values, [user.id, user.id, write.values[1]])
+})
+
+
+test('password recovery rejects an older OTP if a newer code was issued after selection', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  let batchStatements
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          return {
+            sql,
+            values,
+            first: async () => sql.startsWith('SELECT id, email_verified_at')
+              ? user
+              : { id: 9, otp_hash: otpHash, attempts: 0 },
+          }
+        },
+      }
+    },
+    batch: async statements => {
+      batchStatements = statements
+      // Simulate a newer OTP having been inserted after the SELECT but before
+      // the atomic password update: the latest-issued predicate rejects it.
+      return statements.map((stmt, index) => ({ meta: { changes: index === 0 ? 0 : 0 } }))
+    },
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+
+  assert.equal(response.status, 409)
+  assert.match(batchStatements[0].sql, /purpose = 'password_reset'/)
+  assert.match(batchStatements[0].sql, /NOT EXISTS \(SELECT 1 FROM admin_password_resets newer/)
+  assert.deepEqual(batchStatements[0].values.slice(-2), [user.id, 9])
+  assert.match(batchStatements[1].sql, /EXISTS \(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[2].sql, /EXISTS \(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[3].sql, /SELECT id, 'password_reset' FROM admin_users/)
+})

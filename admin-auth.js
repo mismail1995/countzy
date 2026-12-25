@@ -326,7 +326,7 @@ async function handleRecoveryComplete(request, env, url) {
   if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || channel !== "email" || !/^\d{6}$/.test(code) || newPassword.length < 14 || newPassword.length > 128) {
     return response({ ok: false, message: "Account, code or new password is invalid." }, 400)
   }
-  const user = await env.REVIEWS_DB.prepare("SELECT id, email_verified_at FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
+  const user = await env.REVIEWS_DB.prepare("SELECT id, email_verified_at, password_hash, password_salt, password_iterations FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
   if (!user || !user.email_verified_at) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const reset = await env.REVIEWS_DB.prepare(
     "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
@@ -339,16 +339,22 @@ async function handleRecoveryComplete(request, env, url) {
     ).bind(reset.id).run()
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
-  const consumed = await env.REVIEWS_DB.prepare(
-    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
-  ).bind(reset.id).run()
-  if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const salt = randomToken(16)
   const hash = await passwordHash(newPassword, salt)
-  await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
-    .bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
-  await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL").bind(user.id).run()
-  await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_reset')").bind(user.id).run()
+  // D1 executes batch statements in one transaction. The final write requires
+  // the selected OTP to still be the newest issued password-reset code. A unique
+  // new salt gates the remaining writes, so stale credentials or OTPs do nothing.
+  const results = await env.REVIEWS_DB.batch([
+    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.purpose = 'password_reset' AND newer.id > ?)")
+      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id, user.id, reset.id),
+    env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
+      .bind(user.id, user.id, salt),
+    env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
+      .bind(user.id, user.id, salt),
+    env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) SELECT id, 'password_reset' FROM admin_users WHERE id = ? AND password_salt = ?")
+      .bind(user.id, salt),
+  ])
+  if (!results[0].meta?.changes) return response({ ok: false, message: "Password or code changed during recovery. Request a new code and try again." }, 409)
   return response({ ok: true, message: "Password reset successfully. Please sign in with your new password." })
 }
 
