@@ -4,13 +4,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../public/analytics-consent.js', import.meta.url), 'utf8');
-function setup(saved = null) {
-  const state = { saved, loads: 0, reloads: 0 };
+function setup(saved = null, options = {}) {
+  const state = { saved, loads: 0, reloads: 0, cookie: options.cookie || '' };
   const panel = { setAttribute() {}, addEventListener(type, fn) { state.click = fn; }, querySelector() { return { focus() { state.focus = 'reject'; } }; } };
   const settings = { addEventListener(type, fn) { state.open = fn; }, focus() { state.focus = 'settings'; } };
-  const document = { cookie: '', readyState: 'complete', createElement(tag) { return tag === 'section' ? panel : tag === 'button' ? settings : {}; }, head: { appendChild() { state.loads++; } }, body: { appendChild() {} } };
+  const document = { get cookie() { return state.cookie; }, set cookie(value) { if (!options.cookieBlocked && value.startsWith('countzy_analytics_consent=')) state.cookie = value.includes('Max-Age=0') ? '' : value.split(';')[0]; }, readyState: 'complete', createElement(tag) { return tag === 'section' ? panel : tag === 'button' ? settings : {}; }, head: { appendChild() { state.loads++; } }, body: { appendChild() {} } };
   const window = { location: { hostname: 'getcountzy.com', reload() { state.reloads++; } } };
-  const localStorage = { getItem() { return state.saved; }, setItem(key, value) { state.saved = value; } };
+  const localStorage = { getItem() { if (options.storageBlocked) throw new Error('blocked'); return state.saved; }, setItem(key, value) { if (options.storageBlocked) throw new Error('blocked'); state.saved = value; } };
   vm.runInNewContext(source, { window, document, localStorage });
   state.panel = panel;
   state.settings = settings;
@@ -60,4 +60,23 @@ test('withdrawing stored consent blocks analytics on the next page load', () => 
   assert.equal(next.loads, 0);
   assert.equal(next.window['ga-disable-G-R5SPTQKP4B'], true);
   assert.equal(next.settings.hidden, false);
+});
+
+test('cookie fallback preserves consent when local storage is blocked', () => {
+  const first = setup(null, { storageBlocked: true });
+  first.choose('accepted');
+  assert.equal(first.loads, 1);
+  assert.equal(first.cookie, 'countzy_analytics_consent=accepted');
+  const next = setup(null, { storageBlocked: true, cookie: first.cookie });
+  assert.equal(next.loads, 1);
+  next.choose('rejected');
+  assert.equal(next.cookie, 'countzy_analytics_consent=rejected');
+  assert.equal(next.reloads, 1);
+  const third = setup(null, { storageBlocked: true, cookie: next.cookie });
+  assert.equal(third.loads, 0);
+});
+
+test('fallback rejection overrides stale local acceptance', () => {
+  const s = setup('accepted', { cookie: 'countzy_analytics_consent=rejected' });
+  assert.equal(s.loads, 0);
 });
