@@ -109,13 +109,16 @@ async function authenticate(request, env) {
   if (!csrf || !/^[a-f0-9]{64}$/.test(csrf)) return null
   if (!safeEqual(await sha256(csrf), session.csrf_token_hash)) return null
 
-  // Refresh activity only while the session is still inside both expiry limits.
+  return { ...session, csrf }
+}
+
+async function refreshSession(env, session) {
+  // Refresh only after the request has passed its CSRF checks.
   // The conditional update prevents an expired idle session from being revived.
   const refreshed = await env.REVIEWS_DB.prepare(
     "UPDATE admin_sessions SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND revoked_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND last_seen_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 minutes') AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND is_active = 1)"
   ).bind(session.session_id, session.admin_user_id).run()
-  if (!refreshed.meta?.changes) return null
-  return { ...session, csrf }
+  return Boolean(refreshed.meta?.changes)
 }
 
 async function requireMutation(request, url, env) {
@@ -124,6 +127,7 @@ async function requireMutation(request, url, env) {
   if (!session) return { error: response({ ok: false, message: "Please sign in again." }, 401) }
   const header = request.headers.get("X-Admin-CSRF") || ""
   if (!safeEqual(header, session.csrf)) return { error: response({ ok: false, message: "Security token is invalid. Refresh and try again." }, 403) }
+  if (!await refreshSession(env, session)) return { error: response({ ok: false, message: "Please sign in again." }, 401) }
   return { session }
 }
 
@@ -404,7 +408,7 @@ async function handleAdmin(request, env, url) {
   if (url.pathname === "/api/admin/login") return handleLogin(request, env, url)
   if (url.pathname === "/api/admin/me" && request.method === "GET") {
     const session = await authenticate(request, env)
-    if (!session) return response({ ok: false, message: "Not signed in." }, 401)
+    if (!session || !await refreshSession(env, session)) return response({ ok: false, message: "Not signed in." }, 401)
     return response({ ok: true, admin: { username: session.username, displayName: session.display_name, mustChangePassword: Boolean(session.must_change_password), emailVerified: Boolean(session.email_verified_at), email: session.email || "" } })
   }
   if (url.pathname === "/api/admin/logout" && request.method === "POST") {
@@ -444,7 +448,7 @@ async function handleAdmin(request, env, url) {
   const reviewMatch = url.pathname.match(/^\/api\/admin\/reviews(?:\/(\d+))?$/)
   if (reviewMatch && request.method === "GET" && !reviewMatch[1]) {
     const session = await authenticate(request, env)
-    if (!session) return response({ ok: false, message: "Not signed in." }, 401)
+    if (!session || !await refreshSession(env, session)) return response({ ok: false, message: "Not signed in." }, 401)
     if (session.must_change_password) return response({ ok: false, code: "PASSWORD_CHANGE_REQUIRED", message: "Change your temporary password before managing reviews." }, 403)
     const status = url.searchParams.get("status") || "pending"
     if (!["pending", "approved", "rejected"].includes(status)) return response({ ok: false, message: "Invalid review status." }, 400)
