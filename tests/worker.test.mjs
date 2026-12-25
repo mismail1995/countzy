@@ -437,3 +437,47 @@ test('successful password recovery invalidates all outstanding reset codes for t
   assert.match(invalidate.sql, /EXISTS \(SELECT 1 FROM admin_users WHERE id = \? AND password_salt = \?\)/)
   assert.deepEqual(invalidate.values, [user.id, user.id, write.values[1]])
 })
+
+
+test('password recovery rejects an older OTP if a newer code was issued after selection', async () => {
+  const secret = 'a'.repeat(64)
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('9:123456'))
+  const otpHash = Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('')
+  const user = { id: 7, email_verified_at: '2026-01-01', password_hash: 'old-hash', password_salt: 'old-salt', password_iterations: 100000 }
+  let batchStatements
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          return {
+            sql,
+            values,
+            first: async () => sql.startsWith('SELECT id, email_verified_at')
+              ? user
+              : { id: 9, otp_hash: otpHash, attempts: 0 },
+          }
+        },
+      }
+    },
+    batch: async statements => {
+      batchStatements = statements
+      // Simulate a newer OTP having been inserted after the SELECT but before
+      // the atomic password update: the latest-issued predicate rejects it.
+      return statements.map((stmt, index) => ({ meta: { changes: index === 0 ? 0 : 0 } }))
+    },
+  }
+  const response = await worker.fetch(new Request('https://countzy.test/api/admin/recovery/complete', {
+    method: 'POST',
+    headers: { Origin: 'https://countzy.test', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'admin', channel: 'email', code: '123456', newPassword: 'A-new-secure-password-123' }),
+  }), { REVIEWS_DB: db, REVIEW_SUBMISSION_LIMITER: makeLimiter(), ADMIN_RECOVERY_SECRET: secret })
+
+  assert.equal(response.status, 409)
+  assert.match(batchStatements[0].sql, /purpose = 'password_reset'/)
+  assert.match(batchStatements[0].sql, /NOT EXISTS \\(SELECT 1 FROM admin_password_resets newer/)
+  assert.deepEqual(batchStatements[0].values.slice(-2), [user.id, 9])
+  assert.match(batchStatements[1].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[2].sql, /EXISTS \\(SELECT 1 FROM admin_users/)
+  assert.match(batchStatements[3].sql, /SELECT id, 'password_reset' FROM admin_users/)
+})
