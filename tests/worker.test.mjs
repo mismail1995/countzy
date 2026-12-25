@@ -894,3 +894,41 @@ test('scheduled cleanup removes old expired OTPs and sessions but preserves audi
 test('scheduled cleanup safely skips when the D1 binding is unavailable', async () => {
   await assert.doesNotReject(() => worker.scheduled({}, {}))
 })
+
+
+test('scheduled cleanup preserves recent OTPs, sessions, and audit records in SQLite', async () => {
+  const { DatabaseSync } = await import('node:sqlite')
+  const { readFile } = await import('node:fs/promises')
+  const db = new DatabaseSync(':memory:')
+  try {
+    for (const migration of ['0002_create_admin_auth.sql', '0003_admin_recovery_purpose.sql']) {
+      db.exec(await readFile(new URL('../migrations/' + migration, import.meta.url), 'utf8'))
+    }
+    db.exec(`
+      INSERT INTO admin_users (id, username, display_name, password_hash, password_salt)
+      VALUES (1, 'test-admin', 'Test Admin', 'hash', 'salt');
+      INSERT INTO admin_password_resets (admin_user_id, channel, otp_hash, expires_at)
+      VALUES
+        (1, 'email', 'old', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-25 hours')),
+        (1, 'email', 'recent', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-23 hours')),
+        (1, 'email', 'active', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+1 hour'));
+      INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, revoked_at)
+      VALUES
+        (1, 'old', 'csrf1', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days'), NULL),
+        (1, 'recent', 'csrf2', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-29 days'), NULL),
+        (1, 'revoked', 'csrf3', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+1 day'), strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-31 days'));
+      INSERT INTO admin_audit_log (admin_user_id, action) VALUES (1, 'test_audit');
+    `)
+    const binding = {
+      prepare(sql) {
+        return { run: async () => db.prepare(sql).run() }
+      },
+    }
+    await worker.scheduled({}, { REVIEWS_DB: binding })
+    assert.deepEqual(db.prepare('SELECT otp_hash FROM admin_password_resets ORDER BY id').all().map(row => row.otp_hash), ['recent', 'active'])
+    assert.deepEqual(db.prepare('SELECT token_hash FROM admin_sessions ORDER BY id').all().map(row => row.token_hash), ['recent'])
+    assert.equal(db.prepare('SELECT count(*) AS count FROM admin_audit_log').get().count, 1)
+  } finally {
+    db.close()
+  }
+})
