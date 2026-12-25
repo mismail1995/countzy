@@ -1,7 +1,7 @@
 const SESSION_SECONDS = 60 * 60 * 8
 const COOKIE_NAME = "countzy_admin_session"
 const CSRF_COOKIE = "countzy_admin_csrf"
-const PASSWORD_ITERATIONS = 100000
+const PASSWORD_ITERATIONS = 600000
 
 function response(data, status = 200, extraHeaders = {}) {
   const headers = new Headers({
@@ -102,13 +102,23 @@ async function authenticate(request, env) {
   if (!rawToken || !/^[a-f0-9]{64}$/.test(rawToken)) return null
   const tokenHash = await sha256(rawToken)
   const session = await env.REVIEWS_DB.prepare(
-    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND u.is_active = 1"
+    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, s.last_seen_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND s.last_seen_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 minutes') AND u.is_active = 1"
   ).bind(tokenHash).first()
   if (!session) return null
   const csrf = cookie[CSRF_COOKIE]
   if (!csrf || !/^[a-f0-9]{64}$/.test(csrf)) return null
   if (!safeEqual(await sha256(csrf), session.csrf_token_hash)) return null
+
   return { ...session, csrf }
+}
+
+async function refreshSession(env, session) {
+  // Refresh only after the request has passed its CSRF checks.
+  // The conditional update prevents an expired idle session from being revived.
+  const refreshed = await env.REVIEWS_DB.prepare(
+    "UPDATE admin_sessions SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND revoked_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND last_seen_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 minutes') AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND is_active = 1)"
+  ).bind(session.session_id, session.admin_user_id).run()
+  return Boolean(refreshed.meta?.changes)
 }
 
 async function requireMutation(request, url, env) {
@@ -117,6 +127,7 @@ async function requireMutation(request, url, env) {
   if (!session) return { error: response({ ok: false, message: "Please sign in again." }, 401) }
   const header = request.headers.get("X-Admin-CSRF") || ""
   if (!safeEqual(header, session.csrf)) return { error: response({ ok: false, message: "Security token is invalid. Refresh and try again." }, 403) }
+  if (!await refreshSession(env, session)) return { error: response({ ok: false, message: "Please sign in again." }, 401) }
   return { session }
 }
 
@@ -170,12 +181,42 @@ async function handleLogin(request, env, url) {
   // Perform a password derivation even for unknown users to reduce timing differences.
   const candidate = await passwordHash(password, user?.password_salt || "countzy-invalid-user-salt", user?.password_iterations || PASSWORD_ITERATIONS)
   if (!user || !safeEqual(candidate, user.password_hash)) return response({ ok: false, message: "Username or password is incorrect." }, 401)
+
+  let verifiedCredentials = user
+  // Upgrade older password hashes after a successful login. The conditional
+  // update prevents a concurrent password change from being overwritten.
+  if (user.password_iterations < PASSWORD_ITERATIONS) {
+    const upgradedSalt = randomToken(16)
+    const upgradedHash = await passwordHash(password, upgradedSalt, PASSWORD_ITERATIONS)
+    const upgraded = await env.REVIEWS_DB.prepare(
+      "UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ? WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+    ).bind(upgradedHash, upgradedSalt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations).run()
+
+    if (!upgraded.meta?.changes) {
+      // Another login may have upgraded the same password first. Re-check
+      // against the current record; never issue a session for a stale password.
+      const latest = await env.REVIEWS_DB.prepare(
+        "SELECT password_hash, password_salt, password_iterations FROM admin_users WHERE id = ? AND is_active = 1"
+      ).bind(user.id).first()
+      if (!latest) return response({ ok: false, message: "Username or password is incorrect." }, 401)
+      const latestCandidate = await passwordHash(password, latest.password_salt, latest.password_iterations)
+      if (!safeEqual(latestCandidate, latest.password_hash)) {
+        return response({ ok: false, message: "Username or password is incorrect." }, 401)
+      }
+      verifiedCredentials = latest
+    } else {
+      verifiedCredentials = { ...user, password_hash: upgradedHash, password_salt: upgradedSalt, password_iterations: PASSWORD_ITERATIONS }
+    }
+  }
+
   const rawSession = randomToken()
   const csrf = randomToken()
   const expiresAt = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString()
-  await env.REVIEWS_DB.prepare(
-    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) VALUES (?, ?, ?, ?, ?)"
-  ).bind(user.id, await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300)).run()
+  // Create the session only if the verified credentials are still current.
+  const inserted = await env.REVIEWS_DB.prepare(
+    "INSERT INTO admin_sessions (admin_user_id, token_hash, csrf_token_hash, expires_at, user_agent) SELECT id, ?, ?, ?, ? FROM admin_users WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ?"
+  ).bind(await sha256(rawSession), await sha256(csrf), expiresAt, (request.headers.get("User-Agent") || "").slice(0, 300), user.id, verifiedCredentials.password_hash, verifiedCredentials.password_salt, verifiedCredentials.password_iterations).run()
+  if (!inserted.meta?.changes) return response({ ok: false, message: "Username or password is incorrect." }, 401)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(user.id).run()
   return response({
     ok: true,
@@ -272,10 +313,12 @@ async function handleContactVerify(request, env, url) {
   const destination = typeof data?.destination === "string" ? data.destination.trim() : ""
   const code = typeof data?.code === "string" ? data.code.trim() : ""
   if (channel !== "email" || !validDestination(channel, destination) || !/^\d{6}$/.test(code)) return response({ ok: false, message: "Verification details are invalid." }, 400)
+  // Only the newest contact-verification code for this account is valid,
+  // even when a newer code was sent to a different destination or was consumed.
   const reset = await env.REVIEWS_DB.prepare(
-    "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND destination = ? AND purpose = 'contact_verify' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
-  ).bind(guard.session.admin_user_id, channel, destination).first()
-  if (!reset || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
+    "SELECT id, otp_hash, attempts, destination FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'contact_verify' AND id = (SELECT MAX(id) FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'contact_verify') AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+  ).bind(guard.session.admin_user_id, channel, guard.session.admin_user_id, channel).first()
+  if (!reset || reset.destination !== destination || reset.attempts >= 5) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   const candidate = await recoveryHash(env, reset.id, code)
   if (!safeEqual(candidate, reset.otp_hash)) {
     await env.REVIEWS_DB.prepare(
@@ -284,8 +327,8 @@ async function handleContactVerify(request, env, url) {
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
   const consumed = await env.REVIEWS_DB.prepare(
-    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
-  ).bind(reset.id).run()
+    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND destination = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.channel = ? AND newer.purpose = 'contact_verify' AND newer.id > ?)"
+  ).bind(reset.id, destination, guard.session.admin_user_id, channel, reset.id).run()
   if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired. Request a new one." }, 400)
   await env.REVIEWS_DB.prepare("UPDATE admin_users SET email = ?, email_verified_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
     .bind(destination, guard.session.admin_user_id).run()
@@ -326,7 +369,7 @@ async function handleRecoveryComplete(request, env, url) {
   if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username) || channel !== "email" || !/^\d{6}$/.test(code) || newPassword.length < 14 || newPassword.length > 128) {
     return response({ ok: false, message: "Account, code or new password is invalid." }, 400)
   }
-  const user = await env.REVIEWS_DB.prepare("SELECT id, email_verified_at FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
+  const user = await env.REVIEWS_DB.prepare("SELECT id, email_verified_at, password_hash, password_salt, password_iterations FROM admin_users WHERE username = ? COLLATE NOCASE AND is_active = 1").bind(username).first()
   if (!user || !user.email_verified_at) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const reset = await env.REVIEWS_DB.prepare(
     "SELECT id, otp_hash, attempts FROM admin_password_resets WHERE admin_user_id = ? AND channel = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY id DESC LIMIT 1"
@@ -339,16 +382,22 @@ async function handleRecoveryComplete(request, env, url) {
     ).bind(reset.id).run()
     return response({ ok: false, message: "Code is incorrect." }, 400)
   }
-  const consumed = await env.REVIEWS_DB.prepare(
-    "UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
-  ).bind(reset.id).run()
-  if (!consumed.meta?.changes) return response({ ok: false, message: "Code is invalid or expired." }, 400)
   const salt = randomToken(16)
   const hash = await passwordHash(newPassword, salt)
-  await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
-    .bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
-  await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL").bind(user.id).run()
-  await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_reset')").bind(user.id).run()
+  // D1 executes batch statements in one transaction. The final write requires
+  // the selected OTP to remain the newest issued password-reset code. A unique
+  // new salt gates the remaining writes, so stale credentials or OTPs do nothing.
+  const results = await env.REVIEWS_DB.batch([
+    env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND is_active = 1 AND EXISTS (SELECT 1 FROM admin_password_resets WHERE id = ? AND admin_user_id = ? AND purpose = 'password_reset' AND destination = (SELECT email FROM admin_users WHERE id = ? AND email_verified_at IS NOT NULL) AND consumed_at IS NULL AND attempts < 5 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) AND NOT EXISTS (SELECT 1 FROM admin_password_resets newer WHERE newer.admin_user_id = ? AND newer.purpose = 'password_reset' AND newer.id > ?)")
+      .bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, reset.id, user.id, user.id, user.id, reset.id),
+    env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
+      .bind(user.id, user.id, salt),
+    env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)")
+      .bind(user.id, user.id, salt),
+    env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) SELECT id, 'password_reset' FROM admin_users WHERE id = ? AND password_salt = ?")
+      .bind(user.id, salt),
+  ])
+  if (!results[0].meta?.changes) return response({ ok: false, message: "Password or code changed during recovery. Request a new code and try again." }, 409)
   return response({ ok: true, message: "Password reset successfully. Please sign in with your new password." })
 }
 
@@ -361,7 +410,7 @@ async function handleAdmin(request, env, url) {
   if (url.pathname === "/api/admin/login") return handleLogin(request, env, url)
   if (url.pathname === "/api/admin/me" && request.method === "GET") {
     const session = await authenticate(request, env)
-    if (!session) return response({ ok: false, message: "Not signed in." }, 401)
+    if (!session || !await refreshSession(env, session)) return response({ ok: false, message: "Not signed in." }, 401)
     return response({ ok: true, admin: { username: session.username, displayName: session.display_name, mustChangePassword: Boolean(session.must_change_password), emailVerified: Boolean(session.email_verified_at), email: session.email || "" } })
   }
   if (url.pathname === "/api/admin/logout" && request.method === "POST") {
@@ -388,16 +437,20 @@ async function handleAdmin(request, env, url) {
     if (!safeEqual(currentHash, user.password_hash)) return response({ ok: false, message: "Current password is incorrect." }, 401)
     const salt = randomToken(16)
     const hash = await passwordHash(newPassword, salt)
-    await env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(hash, salt, PASSWORD_ITERATIONS, user.id).run()
-    // Keep the current session active, but revoke every other device session after a password change.
-    await env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND id != ? AND revoked_at IS NULL").bind(user.id, guard.session.session_id).run()
-    await env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) VALUES (?, 'password_changed')").bind(user.id).run()
+    // Keep the current session active; commit the password, other-session revocation and audit together.
+    const results = await env.REVIEWS_DB.batch([
+      env.REVIEWS_DB.prepare("UPDATE admin_users SET password_hash = ?, password_salt = ?, password_iterations = ?, must_change_password = 0, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND is_active = 1 AND password_hash = ? AND password_salt = ? AND password_iterations = ? AND EXISTS (SELECT 1 FROM admin_sessions WHERE id = ? AND admin_user_id = ? AND revoked_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))").bind(hash, salt, PASSWORD_ITERATIONS, user.id, user.password_hash, user.password_salt, user.password_iterations, guard.session.session_id, user.id),
+      env.REVIEWS_DB.prepare("UPDATE admin_sessions SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND id != ? AND revoked_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)").bind(user.id, guard.session.session_id, user.id, salt),
+      env.REVIEWS_DB.prepare("UPDATE admin_password_resets SET consumed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE admin_user_id = ? AND purpose = 'password_reset' AND consumed_at IS NULL AND EXISTS (SELECT 1 FROM admin_users WHERE id = ? AND password_salt = ?)").bind(user.id, user.id, salt),
+      env.REVIEWS_DB.prepare("INSERT INTO admin_audit_log (admin_user_id, action) SELECT id, 'password_changed' FROM admin_users WHERE id = ? AND password_salt = ?").bind(user.id, salt),
+    ])
+    if (!results[0].meta?.changes) return response({ ok: false, message: "Password changed or session expired. Please sign in again." }, 409)
     return response({ ok: true, message: "Password changed successfully. Other devices have been signed out." })
   }
   const reviewMatch = url.pathname.match(/^\/api\/admin\/reviews(?:\/(\d+))?$/)
   if (reviewMatch && request.method === "GET" && !reviewMatch[1]) {
     const session = await authenticate(request, env)
-    if (!session) return response({ ok: false, message: "Not signed in." }, 401)
+    if (!session || !await refreshSession(env, session)) return response({ ok: false, message: "Not signed in." }, 401)
     if (session.must_change_password) return response({ ok: false, code: "PASSWORD_CHANGE_REQUIRED", message: "Change your temporary password before managing reviews." }, 403)
     const status = url.searchParams.get("status") || "pending"
     if (!["pending", "approved", "rejected"].includes(status)) return response({ ok: false, message: "Invalid review status." }, 400)

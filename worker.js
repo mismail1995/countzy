@@ -177,6 +177,28 @@ async function handleReviews(request, env, url) {
 }
 
 export default {
+  // Run low-frequency maintenance without affecting visitor or admin requests.
+  async scheduled(_controller, env) {
+    if (!env.REVIEWS_DB) return
+
+    const otpCutoff = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-24 hours')"
+    const sessionCutoff = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 days')"
+
+    // Keep expired OTP records for 24 hours after expiry for short-term
+    // operational review, then remove them.
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_password_resets WHERE expires_at <= " + otpCutoff
+    ).run()
+
+    // Retain expired or revoked sessions for 30 days before cleanup.
+    await env.REVIEWS_DB.prepare(
+      "DELETE FROM admin_sessions WHERE COALESCE(revoked_at, expires_at) <= " + sessionCutoff
+    ).run()
+
+    // Audit logs are intentionally retained; do not delete security evidence
+    // until a separately reviewed retention policy is approved.
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url)
 
