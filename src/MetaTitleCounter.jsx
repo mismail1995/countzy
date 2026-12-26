@@ -90,6 +90,8 @@ function MetaTitleCounter() {
           <a href="/sentence-counter/">Sentence Counter</a>
           <a href="/read-time-calculator/">Reading Time</a>
           <a href="/seo-character-counter/">SEO Character Counter</a>
+          <a href="/meta-description-checker/">Meta Description Checker</a>
+          <a href="/social-media-character-counter/">Social Media Character Counter</a>
           <a href="/blog/">Guides</a>
         </nav>
         <div className="nav-tools">
