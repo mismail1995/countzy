@@ -94,6 +94,8 @@ function MetaDescriptionChecker() {
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
           <a href="/read-time-calculator/">Reading Time</a>
+          <a href="/meta-title-counter/">Meta Title Counter</a>
+          <a href="/social-media-character-counter/">Social Media Character Counter</a>
         </nav>
         <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
