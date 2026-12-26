@@ -99,6 +99,8 @@ function SocialMediaCharacterCounter() {
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
           <a href="/seo-character-counter/">SEO Character Counter</a>
+          <a href="/meta-description-checker/">Meta Description Checker</a>
+          <a href="/meta-title-counter/">Meta Title Counter</a>
         </nav>
         <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
