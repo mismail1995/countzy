@@ -182,7 +182,7 @@ if (robots) {
 const appSourcePath = resolve('src/App.jsx')
 if (existsSync(appSourcePath)) {
   const appSource = readFileSync(appSourcePath, 'utf8')
-  // Privacy guard: only theme preferences and the explicitly local, five-entry draft snapshot list may use localStorage.
+  // Privacy guard: only theme preferences and documented browser-local writing preferences/drafts may use localStorage.
   const storageSources = [
     { label: 'src/App.jsx', source: appSource },
     { label: 'index.html', source: readFileSync(resolve('index.html'), 'utf8') },
@@ -193,7 +193,7 @@ if (existsSync(appSourcePath)) {
       errors.push(item.label + ': sessionStorage is not documented and must not be used for user content')
     }
     for (const [, method, key] of item.source.matchAll(/\blocalStorage\.(getItem|setItem)\(\s*['"]([^'"]+)['"]/g)) {
-      if (!['countzy-theme', 'countzy-mood', 'countzy-draft-snapshots'].includes(key)) {
+      if (!['countzy-theme', 'countzy-mood', 'countzy-draft-snapshots', 'countzy-home-draft', 'countzy-word-target'].includes(key)) {
         errors.push(item.label + ': localStorage may only store the documented theme or mood preference; found key ' + key)
       }
     }
