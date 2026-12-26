@@ -7,6 +7,10 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://getcountzy.com/sentence-counter/</loc></url>
   <url><loc>https://getcountzy.com/character-counter/</loc></url>
   <url><loc>https://getcountzy.com/read-time-calculator/</loc></url>
+  <url><loc>https://getcountzy.com/meta-description-checker/</loc></url>
+  <url><loc>https://getcountzy.com/meta-title-counter/</loc></url>
+  <url><loc>https://getcountzy.com/seo-character-counter/</loc></url>
+  <url><loc>https://getcountzy.com/social-media-character-counter/</loc></url>
   <url><loc>https://getcountzy.com/privacy-policy/</loc></url>
   <url><loc>https://getcountzy.com/terms-of-use/</loc></url>
   <url><loc>https://getcountzy.com/disclaimer/</loc></url>
