@@ -651,8 +651,10 @@ export default function App() {
       <main>
         <section className={`hero hero-top ${page ? "tool-hero" : "home-hero"}`}>
           <div className="hero-copy">
-            <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>
-            <p>{page?.intro || 'Count words, characters, sentences and reading time instantly — free and private in your browser.'}</p>
+            {!page && <h1 className="countzy-reference-title">Free Online Word Counter &amp; Text Analysis Tool</h1>}
+            {!page && <p className="countzy-reference-intro">Count words, characters, sentences, lines, paragraphs, and reading time in real-time.</p>}
+            {page && <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>
+            {page && <p>{page.intro}</p>}
             <div className="hero-pills" aria-label="Tool benefits">
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>100% Free</span>
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>No Signup</span>
@@ -828,7 +830,7 @@ export default function App() {
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
-                }} placeholder={t.placeholder} spellCheck="true" />
+                }} placeholder={page ? t.placeholder : "Start typing or paste your content here...\n(Get real-time word count, paragraph metrics, and smart writing statistics instantly)"} spellCheck="true" />
 
                 <div className="editor-trust-strip" aria-label="Privacy and access"><span>✓ 100% Free</span><span>✓ No Signup</span><span>✓ Private in Browser</span></div>
                 <details className="secondary-tools-drawer">
@@ -931,8 +933,9 @@ export default function App() {
                   <Tile k="chars" value={n(s.chars)} label={t.chars} />
                   <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
+                  <Tile k="lines" value={n(s.lines)} label={t.lines} />
+                  <Tile k="spaces" value={n(s.spaces)} label={t.spaces} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
-                  <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
                 </div>}
                 <section className="micro-metrics" aria-label="Reading and writing micro metrics"><h3>Writing Pace</h3><div className="micro-metrics-grid"><div><span>Avg Words/Sentence</span><strong>{microMetrics.averageSentence}</strong></div><div><span>Longest Word</span><strong title={microMetrics.longestWord}>{microMetrics.longestWord}</strong></div><div><span>Speaking · 130 wpm</span><strong>{microMetrics.speakingTime}</strong></div><div><span>Reading · 200 wpm</span><strong>{microMetrics.readingTime}</strong></div></div></section>
                 <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
