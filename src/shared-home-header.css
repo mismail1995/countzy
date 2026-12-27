@@ -181,3 +181,33 @@ html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-
 @media (prefers-reduced-motion: reduce) {
   .app > header.nav.soft-header .header-nav > a { transition:none !important; }
 }
+
+/* Shared Countzy blue header for the standalone SEO tool and Guides. */
+html[data-theme="light"] .app > header.nav.soft-header {
+  background:#fff!important;border-color:#C9DDF1!important;
+  box-shadow:0 12px 32px rgba(0,51,102,.09)!important;
+}
+html[data-theme="light"] .app > header.nav.soft-header .brand-placeholder,
+html[data-theme="light"] .app > header.nav.soft-header .header-nav > a {color:#001F3F!important;}
+html[data-theme="light"] .app > header.nav.soft-header .header-nav {background:#F4F9FF!important;border-color:#C9DDF1!important;}
+html[data-theme="light"] .app > header.nav.soft-header .header-nav > a:hover {background:#EBF5FF!important;color:#0047AB!important;}
+html[data-theme="light"] .app > header.nav.soft-header .header-nav > a[aria-current="page"] {background:#003366!important;border-color:#003366!important;color:#fff!important;}
+.app > header.nav.soft-header .countzy-brand-text {display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.05;}
+.app > header.nav.soft-header .countzy-brand-text small {font-size:10px;font-weight:500;white-space:nowrap;}
+html[data-theme="light"] .app > header.nav.soft-header .countzy-brand-text small {color:#003366;}
+html[data-theme="light"] .app > header.nav.soft-header .countzy-brand-mark {color:#0066CC;}
+.app > header.nav.soft-header :is(a,button):focus-visible {outline:3px solid #3399FF!important;outline-offset:3px;}
+/* Guides uses the same content framing as the tool pages. */
+html[data-theme="light"] body.countzy-guides {background:#F4F9FF;color:#001F3F;}
+html[data-theme="light"] .countzy-guides main {max-width:1120px;}
+html[data-theme="light"] .countzy-guides :is(h1,h2,h3) {color:#001F3F;}
+html[data-theme="light"] .countzy-guides .lead {color:#36536F;}
+html[data-theme="light"] .countzy-guides :is(.article,.card) {background:#fff;border:1px solid #C9DDF1;box-shadow:0 12px 32px rgba(0,51,102,.09);}
+html[data-theme="light"] .countzy-guides .article :is(p,li),html[data-theme="light"] .countzy-guides .card p {color:#36536F;}
+html[data-theme="light"] .countzy-guides .card {transition:transform .18s ease,border-color .18s ease;}
+html[data-theme="light"] .countzy-guides .card:hover {transform:translateY(-2px);border-color:#0047AB;}
+html[data-theme="light"] .countzy-guides :is(.article a,.site-footer a) {color:#0047AB;}
+html[data-theme="light"] .countzy-guides .site-footer {background:#fff;border-color:#C9DDF1;color:#36536F;}
+.countzy-guides :is(a,button):focus-visible {outline:3px solid #3399FF;outline-offset:3px;}
+@media(max-width:420px){.app > header.nav.soft-header .countzy-brand-text small{display:none;}}
+@media(prefers-reduced-motion:reduce){.countzy-guides .card{transition:none;}}
