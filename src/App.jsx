@@ -653,7 +653,7 @@ export default function App() {
           <div className="hero-copy">
             {!page && <h1 className="countzy-reference-title">Free Online Word Counter &amp; Text Analysis Tool</h1>}
             {!page && <p className="countzy-reference-intro">Count words, characters, sentences, lines, paragraphs, and reading time in real-time.</p>}
-            {page && <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>
+            {page && <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>}
             {page && <p>{page.intro}</p>}
             <div className="hero-pills" aria-label="Tool benefits">
               <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" /></svg>100% Free</span>
