@@ -399,11 +399,6 @@ html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-
 }
 
 
-/* Countzy homepage hero + editor-first workspace — scoped to main only */
-.app > main > .hero.home-hero {
-  width:100% !important;
-  max-width:1200px !important;
-  margin:0 auto !important;
 html[data-theme="light"] .app > header.nav.soft-header .countzy-brand-text {
   display: flex !important;
   flex-direction: column;
@@ -422,7 +417,6 @@ html[data-theme="light"] .app > header.nav.soft-header .header-nav > a[aria-curr
   color: #FFFFFF !important;
   border-radius: 8px;
 }
-@media (max-width: 900px) {
 html[data-theme="light"] .nav.soft-header{background:var(--cz-canvas)!important;border-bottom:1px solid var(--cz-border)!important;box-shadow:0 4px 20px #0033660a!important}
 html[data-theme="light"] .header-nav a{color:var(--cz-royal)!important;border-radius:8px!important}
 html[data-theme="light"] .header-nav a[aria-current="page"]{background:var(--cz-royal)!important;color:var(--cz-canvas)!important}
