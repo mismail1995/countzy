@@ -292,6 +292,7 @@ export default function App() {
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
   const s = useMemo(() => analyze(text, 'auto'), [text])
+  useEffect(() => { if (!page) import('./home-reference-workspace.css') }, [page])
   const microMetrics = useMemo(() => {
     const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []
     const longestWord = words.reduce((longest, word) => word.length > longest.length ? word : longest, '')
