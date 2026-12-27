@@ -1,3 +1,4 @@
+import SharedFooter from './components/SharedFooter.jsx'
 import { useMemo, useState } from 'react'
 import { countTitleCharacters, countTitleWords } from './metaTitleUtils.js'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -135,7 +136,7 @@ function MetaTitleCounter() {
           <h3>Does Countzy save my title?</h3><p>The counter does not send the title to a Countzy server. It is processed in your browser; copying uses your browser's clipboard permission.</p>
         </section>
       </main>
-      <footer className="mtc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+      <SharedFooter />
     </div>
   )
 }

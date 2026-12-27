@@ -1,3 +1,4 @@
+import SharedFooter from './components/SharedFooter.jsx'
 import { useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -172,7 +173,7 @@ function SocialMediaCharacterCounter() {
         </section>
       </main>
 
-      <footer className="smc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+      <SharedFooter />
     </div>
   )
 }

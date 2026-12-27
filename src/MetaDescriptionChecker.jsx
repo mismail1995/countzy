@@ -1,3 +1,4 @@
+import SharedFooter from './components/SharedFooter.jsx'
 import { useMemo, useState } from 'react'
 import {
   countDescriptionCharacters,
@@ -168,7 +169,7 @@ function MetaDescriptionChecker() {
         </section>
       </main>
 
-      <footer className="mdc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+      <SharedFooter />
     </div>
   )
 }
