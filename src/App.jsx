@@ -830,6 +830,7 @@ export default function App() {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
                 }} placeholder={t.placeholder} spellCheck="true" />
 
+                <div className="editor-trust-strip" aria-label="Privacy and access"><span>✓ 100% Free</span><span>✓ No Signup</span><span>✓ Private in Browser</span></div>
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
@@ -896,7 +897,7 @@ export default function App() {
                 <div className="editor-status-bar">
                   {isProcessing && <div className="upload-progress" role="status" aria-live="polite"><span className="upload-progress-spinner" aria-hidden="true" /><span>{processingMessage || "Processing your file..."}</span></div>}
                   <p className="toast" role="status">{msg}</p>
-                  {!page && <div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.min(10000000, Math.max(1, Math.floor(Number(e.target.value) || 1))))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
+                  {<div className="home-draft-status"><span>{draftSaved ? "✓ Auto-save: Enabled" : "Auto-save unavailable"}</span><label>Target words <input type="number" min="1" max="10000000" value={wordTarget} onChange={e => setWordTarget(Math.min(10000000, Math.max(1, Math.floor(Number(e.target.value) || 1))))} /></label><span>{Math.round(s.words / wordTarget * 100)}% reached</span><progress max={wordTarget} value={Math.min(s.words, wordTarget)} aria-label="Word target progress" /></div>}
                 </div>
   
 
