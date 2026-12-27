@@ -44,3 +44,24 @@ html[data-mood="velvet-night-clay"] :where(.countzy-content-page,.mtc-shell,.mdc
 .countzy-content-page :where(.callout){background:var(--cz-ui-bg)!important;border-color:var(--cz-ui-primary)!important;color:var(--cz-ui-text)!important}
 .countzy-content-page :where(.callout p){color:var(--cz-ui-text)!important}
 @media(max-width:600px){.countzy-content-page :where(.wrap:has(>main),main:has(>article.article)){width:calc(100% - 24px)!important;margin:20px auto!important}.countzy-content-page :where(main.wrap,.wrap>main.card,main>article.article){padding:18px!important;border-radius:16px!important}}
+
+/* Shared standalone footer: same navigation and layout as the main app. */
+.countzy-shared-footer{box-sizing:border-box!important;display:block!important;position:relative!important;width:100%!important;max-width:none!important;margin:34px 0 0!important;padding:34px 20px 18px!important;border:0!important;border-top:1px solid #dbeafe!important;background:#eff6ff!important;color:#0f172a!important;box-shadow:none!important}
+.countzy-shared-footer *{box-sizing:border-box}
+.countzy-shared-footer .site-footer-v2-inner{width:min(1200px,100%)!important;max-width:none!important;margin:0 auto!important}
+.countzy-shared-footer .site-footer-v2-grid{display:grid!important;grid-template-columns:minmax(210px,1.5fr) repeat(4,minmax(125px,1fr))!important;gap:clamp(16px,2.6vw,34px)!important;padding:0 0 26px!important}
+.countzy-shared-footer .site-footer-v2-logo{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#0f172a!important;font-size:19px!important;font-weight:800!important;text-decoration:none!important}
+.countzy-shared-footer .site-footer-v2-logo img{display:block;width:32px;height:32px}
+.countzy-shared-footer .site-footer-v2-column h2{margin:3px 0 13px!important;color:#0f172a!important;font-size:12px!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
+.countzy-shared-footer .site-footer-v2-column nav{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important}
+.countzy-shared-footer .site-footer-v2-column nav a{color:#1d4ed8!important;font-size:12px!important;line-height:1.45!important;text-decoration:none!important}
+.countzy-shared-footer .site-footer-v2-column nav a:hover{color:#2563eb!important;text-decoration:underline!important}
+.countzy-shared-footer .site-footer-v2-brand p,.countzy-shared-footer .site-footer-v2-contact-note{max-width:260px!important;margin:12px 0 0!important;color:#475569!important;font-size:12px!important;line-height:1.7!important}
+.countzy-shared-footer .site-footer-v2-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:16px 0 0!important;border-top:1px solid #dbeafe!important;color:#475569!important;font-size:11px!important}
+.countzy-shared-footer a:focus-visible{outline:2px solid #2563eb!important;outline-offset:4px;border-radius:3px}
+html[data-theme="dark"] .countzy-shared-footer{background:#0f172a!important;border-color:#334155!important;color:#e2e8f0!important}
+html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-logo,html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-column h2{color:#f8fafc!important}
+html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-column nav a{color:#93c5fd!important}
+html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-brand p,html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-contact-note,html[data-theme="dark"] .countzy-shared-footer .site-footer-v2-bottom{color:#cbd5e1!important;border-color:#334155!important}
+@media(max-width:900px){.countzy-shared-footer .site-footer-v2-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 20px!important}.countzy-shared-footer .site-footer-v2-brand{grid-column:1/-1!important}}
+@media(max-width:520px){.countzy-shared-footer{padding:27px 16px 16px!important}.countzy-shared-footer .site-footer-v2-grid{gap:22px 14px!important}.countzy-shared-footer .site-footer-v2-bottom{align-items:flex-start!important;flex-direction:column!important}}

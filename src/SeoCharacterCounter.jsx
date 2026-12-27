@@ -1,3 +1,4 @@
+import SharedFooter from './components/SharedFooter.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -147,7 +148,7 @@ function SeoCharacterCounter() {
           <h3>Does Countzy save my text?</h3><p>The counter processes your text in the browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.</p>
         </section>
       </main>
-      <footer className="scc-footer"><a href="/">Countzy</a> · Free online text tools · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+      <SharedFooter />
     </div>
   )
 }
