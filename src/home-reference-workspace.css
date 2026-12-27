@@ -30,3 +30,21 @@
 .app:has(.home-hero) .countzy-home-workspace .home-density-card .word-frequency-track>span{background:var(--home-blue)!important}
 @media(max-width:850px){.app:has(.home-hero) .countzy-home-workspace .dashboard-tool{grid-template-columns:minmax(0,1fr)!important}.app:has(.home-hero) .countzy-home-workspace .editor-column textarea{min-height:260px!important}}
 @media(max-width:600px){.app:has(.home-hero) .home-hero{padding:24px 16px 12px}.app:has(.home-hero) .countzy-home-workspace{padding:12px 16px!important}.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile{min-height:70px!important;padding:10px!important}.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong{font-size:23px}.app:has(.home-hero) .countzy-home-workspace .actions .btn{flex:1 1 auto}}
+
+
+/* Keep all existing homepage content in the same visual system as the workspace. */
+.app:has(.home-hero){background:#fff;color:#152235}
+.app:has(.home-hero) main>section.band,
+.app:has(.home-hero) main>section.prose,
+.app:has(.home-hero) main>section.ad-banner{width:calc(100% - 48px);max-width:1152px;margin:20px auto;padding:24px;border:1px solid #d9e1ea;border-radius:16px;background:#f8fafc;color:#152235;box-sizing:border-box}
+.app:has(.home-hero) main>section.band h2,
+.app:has(.home-hero) main>section.prose h2{color:#152235;font-size:clamp(24px,3vw,32px);line-height:1.2;margin-top:0}
+.app:has(.home-hero) main>section.prose p{color:#526174;line-height:1.7}
+.app:has(.home-hero) main>section.prose details,
+.app:has(.home-hero) .related-tool-card,
+.app:has(.home-hero) .step-cards li{border:1px solid #d9e1ea;border-radius:12px;background:#fff;padding:14px;box-shadow:0 2px 5px #1522350d}
+.app:has(.home-hero) main>section.prose details+details{margin-top:8px}
+.app:has(.home-hero) .related-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.app:has(.home-hero) .related-tool-card{display:flex;align-items:center;gap:10px}
+.app:has(.home-hero) .related-tool-card:hover{border-color:#1e60d5}
+@media(max-width:600px){.app:has(.home-hero) main>section.band,.app:has(.home-hero) main>section.prose,.app:has(.home-hero) main>section.ad-banner{width:calc(100% - 32px);padding:16px;margin:14px auto}}
