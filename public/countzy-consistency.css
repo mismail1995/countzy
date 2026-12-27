@@ -31,3 +31,16 @@ html[data-mood="velvet-night-clay"] :where(.countzy-content-page,.mtc-shell,.mdc
 :where(.mtc-shell,.mdc-shell,.smc-shell,.scc-shell) :where(button){min-height:40px;border-radius:12px;font:inherit}
 :where(.countzy-content-page,.mtc-shell,.mdc-shell,.smc-shell,.scc-shell) :focus-visible{outline:2px solid var(--cz-ui-primary);outline-offset:3px}
 @media(max-width:600px){.countzy-content-page :where(main.wrap,main.card,.wrap>main.card,article.article){width:calc(100% - 24px);margin:20px auto;padding:18px;border-radius:16px}.countzy-content-page :where(footer,.site-footer){width:calc(100% - 24px)}}
+
+/* Correct legacy nested wrappers and late !important theme rules. */
+.countzy-content-page{--primary:var(--cz-ui-primary);--primary-hover:var(--cz-ui-hover);--surface:var(--cz-ui-surface);--text:var(--cz-ui-text);--muted:var(--cz-ui-muted);--border:var(--cz-ui-border)}
+.countzy-content-page :where(main.wrap,.wrap>main.card,main>article.article){box-sizing:border-box;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:clamp(20px,4vw,40px)!important;background:var(--cz-ui-surface)!important;border:1px solid var(--cz-ui-border)!important;border-radius:20px!important;box-shadow:var(--cz-ui-shadow)!important}
+.countzy-content-page :where(main.wrap,main.card,.wrap>main.card,article.article) :where(p,li,.lead,.note,.date){color:var(--cz-ui-muted)!important}
+.countzy-content-page :where(main.wrap,main.card,.wrap>main.card,article.article) :where(h1,h2,h3){color:var(--cz-ui-text)!important}
+.countzy-content-page :where(.wrap:has(>main),main:has(>article.article)){box-sizing:border-box;width:min(100% - 32px,900px)!important;max-width:900px!important;margin:32px auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.countzy-content-page :where(.button,button[type="submit"]){background:var(--cz-ui-primary)!important;border-color:var(--cz-ui-primary)!important;color:#fff!important}
+.countzy-content-page :where(.button,button[type="submit"]):hover{background:var(--cz-ui-hover)!important;border-color:var(--cz-ui-hover)!important}
+.countzy-content-page :where(.cards .card){background:var(--cz-ui-surface)!important;border-color:var(--cz-ui-border)!important;color:var(--cz-ui-text)!important}
+.countzy-content-page :where(.callout){background:var(--cz-ui-bg)!important;border-color:var(--cz-ui-primary)!important;color:var(--cz-ui-text)!important}
+.countzy-content-page :where(.callout p){color:var(--cz-ui-text)!important}
+@media(max-width:600px){.countzy-content-page :where(.wrap:has(>main),main:has(>article.article)){width:calc(100% - 24px)!important;margin:20px auto!important}.countzy-content-page :where(main.wrap,.wrap>main.card,main>article.article){padding:18px!important;border-radius:16px!important}}
