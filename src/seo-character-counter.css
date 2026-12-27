@@ -158,3 +158,19 @@ button,textarea { font:inherit; }
   .scc-header.nav.soft-header { min-height:64px; padding:9px 14px; gap:8px; }
   .scc-header .brand-placeholder { font-size:1.15rem; }
 }
+
+/* Same blue design tokens as the Countzy homepage; existing tool behavior stays unchanged. */
+html[data-theme="light"] {
+  --scc-bg:#F4F9FF;--scc-surface:#FFFFFF;--scc-raised:#EBF5FF;--scc-inset:#FFFFFF;
+  --scc-text:#001F3F;--scc-muted:#36536F;--scc-accent:#0047AB;--scc-line:#C9DDF1;
+  --scc-shadow:rgba(0,51,102,.09);
+}
+html[data-theme="light"] .scc-hero h1 {color:#001F3F;}
+html[data-theme="light"] .scc-mode-tabs button.active,
+html[data-theme="light"] .scc-actions button:not(.scc-secondary),
+html[data-theme="light"] .scc-favicon {background:#003366;border-color:#003366;color:#fff;}
+html[data-theme="light"] .scc-mode-tabs button:hover,
+html[data-theme="light"] .scc-actions button:not(:disabled):hover {border-color:#0047AB;}
+html[data-theme="light"] .scc-progress {background:#EBF5FF;}
+html[data-theme="light"] .scc-progress span:not(.over) {background:#0066CC;}
+.scc-shell :is(button,a,textarea):focus-visible {outline:3px solid #3399FF;outline-offset:3px;}
