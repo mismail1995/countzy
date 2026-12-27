@@ -631,7 +631,7 @@ export default function App() {
             <rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" />
             <path d="M27.5 13.5a10 10 0 1 0 0 13M13 16h13M13 21h10M13 26h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span>Countzy</span>
+          <span className="countzy-brand-text">Countzy<small>Free, private in browser</small></span>
         </a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" aria-current={pageKey === '/' ? 'page' : undefined}>Word Counter</a>
@@ -829,13 +829,7 @@ export default function App() {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
                 }} placeholder={t.placeholder} spellCheck="true" />
-                {!page && <div className="stats-grid home-inline-stats">
-                  <Tile k="words" value={n(s.words)} label={t.words} />
-                  <Tile k="chars" value={n(s.chars)} label={t.chars} />
-                  <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
-                  <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
-                  <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
-                </div>}
+
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
@@ -930,7 +924,14 @@ export default function App() {
                   <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
                   <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
                 </div>}
-                {!page && <div className="secondary-character-stat"><Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} /></div>}
+                {!page && <div className="stats-grid home-inline-stats">
+                  <Tile k="words" value={n(s.words)} label={t.words} />
+                  <Tile k="chars" value={n(s.chars)} label={t.chars} />
+                  <Tile k="sentences" value={n(s.sentences)} label={t.sentences} />
+                  <Tile k="paragraphs" value={n(s.paragraphs)} label={t.paragraphs} />
+                  <Tile k="reading" value={formatReading(s.readingSeconds)} label={t.time} />
+                  <Tile k="nospace" value={n(s.charsNoSpace)} label={t.nospace} />
+                </div>}
                 <section className="micro-metrics" aria-label="Reading and writing micro metrics"><h3>Writing Pace</h3><div className="micro-metrics-grid"><div><span>Avg Words/Sentence</span><strong>{microMetrics.averageSentence}</strong></div><div><span>Longest Word</span><strong title={microMetrics.longestWord}>{microMetrics.longestWord}</strong></div><div><span>Speaking · 130 wpm</span><strong>{microMetrics.speakingTime}</strong></div><div><span>Reading · 200 wpm</span><strong>{microMetrics.readingTime}</strong></div></div></section>
                 <section className="ad-placeholder ad-sidebar" aria-label="Advertisement space">
                   <span>Advertisement</span>
