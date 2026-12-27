@@ -916,7 +916,7 @@ export default function App() {
                 </section>}
               </div>
               <aside className="stats-column" aria-label="Live text statistics">
-                {!page && <h2>Advanced Text Analysis</h2>}
+                <h2>Advanced Text Analysis</h2>
                 {page && <div className="stats-grid">
                   <Tile k="words" value={n(s.words)} label={t.words} />
                   <Tile k="chars" value={n(s.chars)} label={t.chars} />
