@@ -660,7 +660,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className={`dashboard-wrap${page ? "" : " countzy-home-workspace"}`}>
+        <section className="dashboard-wrap countzy-home-workspace">
           <div className="dashboard-card">
             <div className="dashboard-tool" id="counter">
               <div className="editor-column">
