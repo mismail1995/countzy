@@ -212,3 +212,76 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
   html[data-theme="light"] .countzy-density-ring { width: 72px; }
   html[data-theme="light"] .countzy-density-ring > span { width: 52px; }
 }
+
+/* Phase 4: guides, FAQ, feedback and trust strip (light mode only). */
+html[data-theme="light"] .countzy-home-workspace .mini-features.trust-strip {
+  border: 1px solid var(--cz-border) !important;
+  border-radius: 14px !important;
+  background: var(--cz-frame) !important;
+  color: var(--cz-navy) !important;
+}
+html[data-theme="light"] .countzy-home-workspace .mini-features.trust-strip .mini-icon {
+  background: var(--cz-frame-strong) !important;
+  color: var(--cz-royal) !important;
+}
+html[data-theme="light"] .app > main #how .section-kicker,
+html[data-theme="light"] .app > main #features h2 {
+  color: var(--cz-royal) !important;
+}
+html[data-theme="light"] .app > main #how .related-tool-card,
+html[data-theme="light"] .app > main #features .feat {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cz-border) !important;
+  border-radius: 14px !important;
+  color: var(--cz-navy) !important;
+}
+html[data-theme="light"] .app > main #how .related-tool-card:hover {
+  background: var(--cz-frame) !important;
+  border-color: var(--cz-cobalt) !important;
+}
+html[data-theme="light"] .app > main #how .related-tool-icon,
+html[data-theme="light"] .app > main #how .step-number {
+  background: var(--cz-frame-strong) !important;
+  color: var(--cz-royal) !important;
+}
+html[data-theme="light"] .app > main #how .related-arrow { color: var(--cz-royal) !important; }
+html[data-theme="light"] .app > main #faq.prose {
+  background: var(--cz-frame) !important;
+  border: 1px solid var(--cz-border) !important;
+}
+html[data-theme="light"] .app > main #faq h2,
+html[data-theme="light"] .app > main #faq details > summary { color: var(--cz-navy) !important; }
+html[data-theme="light"] .app > main #faq details {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cz-border) !important;
+}
+html[data-theme="light"] .app > main #faq details[open] { border-color: var(--cz-cobalt) !important; }
+html[data-theme="light"] .app > main #faq details > p { color: var(--cz-royal) !important; }
+html[data-theme="light"] .app > main #faq .faq-chevron { color: var(--cz-royal) !important; }
+html[data-theme="light"] .countzy-feedback-section .countzy-feedback-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--cz-border) !important;
+  color: var(--cz-navy) !important;
+  box-shadow: var(--cz-shadow) !important;
+}
+html[data-theme="light"] .countzy-feedback-section :is(h2,.countzy-feedback-eyebrow,.countzy-feedback-review-title) { color: var(--cz-navy) !important; }
+html[data-theme="light"] .countzy-feedback-section :is(.countzy-feedback-submit,.countzy-feedback-heading-mark) {
+  background: var(--cz-royal) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cz-royal) !important;
+}
+html[data-theme="light"] .countzy-feedback-section .countzy-feedback-submit:hover:not(:disabled) {
+  background: var(--cz-cobalt) !important;
+  border-color: var(--cz-cobalt) !important;
+}
+html[data-theme="light"] .countzy-feedback-section :is(input,textarea,select) {
+  background: #FFFFFF !important;
+  border-color: var(--cz-border) !important;
+  color: var(--cz-navy) !important;
+}
+html[data-theme="light"] .countzy-feedback-section :is(button,input,textarea,select):focus-visible,
+html[data-theme="light"] .app > main #faq summary:focus-visible,
+html[data-theme="light"] .app > main #how .related-tool-card:focus-visible {
+  outline: 3px solid var(--cz-cobalt) !important;
+  outline-offset: 3px !important;
+}
