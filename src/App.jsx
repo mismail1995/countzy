@@ -643,6 +643,7 @@ export default function App() {
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
         </nav>
         <div className="nav-tools">
+          {!page && <a className="home-analyze-link" href="#counter">Analyze Text</a>}
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
             setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
           }} />
@@ -834,6 +835,7 @@ export default function App() {
                 }} placeholder={page ? t.placeholder : "Start typing or paste your content here...\n(Get real-time word count, paragraph metrics, and smart writing statistics instantly)"} spellCheck="true" />
 
                 <div className="editor-trust-strip" aria-label="Privacy and access"><span>✓ 100% Free</span><span>✓ No Signup</span><span>✓ Private in Browser</span></div>
+                {!page && <div className="home-reference-features"><span><b>◷</b>Real-Time Counter</span><span><b>A✓</b>Writing Tools</span><span><b>◷</b>Reading Time</span><span><b>☷</b>Word Density Analysis</span></div>}
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
