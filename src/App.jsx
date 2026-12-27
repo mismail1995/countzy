@@ -605,7 +605,7 @@ export default function App() {
     { label: 'X / Twitter', limit: 280, note: 'Post character limit 280' },
     { label: 'LinkedIn', limit: 3000, note: 'Post character limit 3,000' },
   ]
-  const densityColors = ['#6552df', '#18aa91', '#e7ad63', '#83a9f4', '#c4b8f3']
+  const densityColors = ['#001F3F', '#003366', '#0047AB', '#0066CC', '#3399FF']
   const densitySegments = density.items.map(([word, count], index) => ({
     word,
     count,
@@ -905,6 +905,7 @@ export default function App() {
                   <h2>{t.density}</h2>
                   {density.items.length ? <>
                     <div className="density-content word-frequency-list">
+                      <div className="countzy-density-ring" style={{ background: densityGradient }} aria-hidden="true"><span>{Math.round(densityTopShare)}%<small>Top 5 share</small></span></div>
                       <ul aria-label="Most frequently used words">{density.items.map(([word, count]) => <li key={word}>
                         <span className="word-frequency-name">{word}</span>
                         <span className="word-frequency-track" aria-hidden="true"><span style={{ width: `${(count / Math.max(1, density.items[0]?.[1] || 1)) * 100}%` }} /></span>
