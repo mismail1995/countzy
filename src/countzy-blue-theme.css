@@ -403,3 +403,6 @@ html[data-theme="dark"] .dashboard-wrap.countzy-home-workspace{padding:12px!impo
 html[data-theme="dark"] .countzy-home-workspace .editor-column textarea{height:240px!important;min-height:240px!important}
 html[data-theme="dark"] .countzy-home-workspace :is(.stats,.stats-grid,.home-inline-stats){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Homepage: hide the redundant Analyze Text shortcut in dark mode only. */
+html[data-theme="dark"] .app:has(.home-hero)>header .home-analyze-link{display:none!important}
