@@ -317,3 +317,61 @@ html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-co
 html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile{min-height:70px!important;padding:10px!important;gap:8px!important}
 html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong{font-size:23px!important}
 }
+
+
+/* Responsive homepage: keep the editor usable at real phone and tablet widths. */
+@media (max-width:1100px){
+html[data-theme="light"] .app:has(.home-hero){width:100%;max-width:100%;padding:0;overflow-x:clip}
+html[data-theme="light"] .app:has(.home-hero)>header.nav.soft-header{width:calc(100% - 32px);max-width:none;min-height:64px;margin:16px auto 0;padding:10px 16px;box-sizing:border-box;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;position:relative;border-radius:16px}
+html[data-theme="light"] .app:has(.home-hero)>header .brand-placeholder{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:8px;text-decoration:none}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-mark{width:36px;height:36px;flex:0 0 36px}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-text{font-size:19px;line-height:1.1;white-space:nowrap}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-text small{display:block;font-size:10px;margin-top:3px}
+html[data-theme="light"] .app:has(.home-hero)>header .nav-tools{display:flex!important;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:6px;margin:0!important}
+html[data-theme="light"] .app:has(.home-hero)>header .home-analyze-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;font-size:12px;white-space:nowrap}
+html[data-theme="light"] .app:has(.home-hero)>header .nav-tools button{width:36px;height:36px;min-width:36px;min-height:36px;padding:6px;display:grid;place-items:center}
+html[data-theme="light"] .app:has(.home-hero)>header .menu-btn{display:grid!important}
+html[data-theme="light"] .app:has(.home-hero)>header .header-nav:not(.open){display:none!important}
+html[data-theme="light"] .app:has(.home-hero)>header .header-nav.open{display:flex!important;position:static;width:100%;flex:0 0 100%;order:3;flex-direction:column;align-items:stretch;gap:4px;padding:8px 0 0;background:transparent;box-shadow:none}
+html[data-theme="light"] .app:has(.home-hero)>header .header-nav.open a{display:block;width:100%;box-sizing:border-box;padding:10px 12px;text-align:left;font-size:14px}
+html[data-theme="light"] .app:has(.home-hero)>main{width:calc(100% - 32px);max-width:none;margin:0 auto;min-width:0;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .home-hero{width:100%;max-width:none;margin:0;padding:28px 20px 12px!important;box-sizing:border-box;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme="light"] .app:has(.home-hero) .home-hero .hero-copy{display:block!important;width:100%;max-width:none!important;text-align:left!important;min-width:0}
+html[data-theme="light"] .app:has(.home-hero) .home-hero .countzy-reference-title{font-size:clamp(26px,4vw,34px)!important;line-height:1.16!important;white-space:normal!important;overflow-wrap:anywhere}
+html[data-theme="light"] .app:has(.home-hero) .home-hero .countzy-reference-intro{display:block!important;width:100%;max-width:none!important;margin:8px 0 0!important;font-size:14px!important;line-height:1.5!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html[data-theme="light"] .app:has(.home-hero) .home-language{display:inline-flex;max-width:100%;box-sizing:border-box;margin-top:18px!important}
+html[data-theme="light"] .app:has(.home-hero) .dashboard-wrap.countzy-home-workspace{width:100%;max-width:none;margin:0;padding:12px 20px 24px!important;box-sizing:border-box;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .dashboard-card{width:100%;max-width:none;min-width:0;margin:0;padding:0!important;box-sizing:border-box;background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .dashboard-tool{width:100%;max-width:none;min-width:0;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace :is(.editor-column,.stats-column){width:100%;max-width:none;min-width:0;margin:0;padding:0!important;box-sizing:border-box;background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-column{display:flex!important;flex-direction:column;gap:12px!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-column>textarea{display:block;width:100%!important;max-width:100%!important;min-width:0;min-height:240px!important;height:240px!important;padding:14px!important;box-sizing:border-box;background:#fff!important;border:1px solid #d2d9e1!important;border-radius:8px!important;box-shadow:0 2px 4px #17203312!important;font-size:15px!important;line-height:1.5!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-column>.actions{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:8px!important;width:100%;min-width:0}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .actions .btn{flex:0 1 auto!important;min-height:36px!important;padding:6px 9px!important;font-size:12px!important;white-space:nowrap}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-column>.home-reference-features{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;padding:12px;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .stats-column{display:flex!important;flex-direction:column;gap:10px!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%;min-width:0;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile{min-width:0;min-height:72px!important;padding:10px!important;gap:8px!important;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong{font-size:clamp(20px,5vw,27px)!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl{white-space:normal!important;overflow-wrap:anywhere;font-size:10px!important}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace :is(.home-density-card,.micro-metrics,.analytics-panel,.ad-sidebar){width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace :is(.micro-metrics-grid,.character-limits,.keyword-analytics){min-width:0;max-width:100%}
+}
+@media (max-width:480px){
+html[data-theme="light"] .app:has(.home-hero)>header.nav.soft-header{width:calc(100% - 24px);margin-top:12px;padding:8px 10px}
+html[data-theme="light"] .app:has(.home-hero)>main{width:calc(100% - 24px)}
+html[data-theme="light"] .app:has(.home-hero) .home-hero{padding:22px 14px 10px!important}
+html[data-theme="light"] .app:has(.home-hero) .dashboard-wrap.countzy-home-workspace{padding:10px 14px 20px!important}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-text small{display:none}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-text{font-size:17px}
+html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-mark{width:32px;height:32px;flex-basis:32px}
+html[data-theme="light"] .app:has(.home-hero)>header .nav-tools{gap:4px}
+html[data-theme="light"] .app:has(.home-hero)>header .home-analyze-link{min-height:32px;padding:0 7px;font-size:11px}
+html[data-theme="light"] .app:has(.home-hero)>header .nav-tools button{width:32px;height:32px;min-width:32px;min-height:32px;padding:5px}
+html[data-theme="light"] .app:has(.home-hero) .home-hero .countzy-reference-title{font-size:26px!important}
+}
+@media (max-width:340px){
+html[data-theme="light"] .app:has(.home-hero)>header .home-analyze-link{display:none}
+html[data-theme="light"] .app:has(.home-hero) .home-hero .countzy-reference-title{font-size:23px!important}
+html[data-theme="light"] .app:has(.home-hero) .dashboard-wrap.countzy-home-workspace{padding-inline:10px!important}
+}
