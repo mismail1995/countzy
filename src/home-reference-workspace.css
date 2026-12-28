@@ -801,3 +801,158 @@ html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .secondary-
     overflow-wrap: break-word;
   }
 }
+
+/* PHASE 1 — Homepage alignment to Phase 0 shared design tokens.
+   Homepage only. Preserve existing layout and verified Step 1/2 rules. */
+.app:has(.home-hero) {
+  --home-page-bg: var(--cz-ds-canvas);
+  --home-surface: var(--cz-ds-surface);
+  --home-surface-soft: var(--cz-ds-surface-muted);
+  --home-text: var(--cz-ds-text);
+  --home-muted: var(--cz-ds-text-muted);
+  --home-line: var(--cz-ds-border);
+  --home-accent: var(--cz-ds-brand);
+  --home-accent-soft: var(--cz-ds-surface-muted);
+  font-family: var(--cz-ds-font-body);
+  color: var(--cz-ds-text);
+  background: var(--cz-ds-canvas) !important;
+}
+
+.app:has(.home-hero) :is(h1,h2,h3,h4) {
+  font-family: var(--cz-ds-font-heading);
+}
+
+/* Header and brand */
+.app:has(.home-hero) .nav.soft-header {
+  background: var(--cz-ds-surface) !important;
+  border-color: var(--cz-ds-border) !important;
+  border-radius: var(--cz-ds-radius-panel) !important;
+  box-shadow: var(--cz-ds-shadow-card) !important;
+}
+.app:has(.home-hero) .countzy-brand-mark {
+  color: var(--cz-ds-brand) !important;
+}
+.app:has(.home-hero) .countzy-brand-text {
+  color: var(--cz-ds-text) !important;
+  font-family: var(--cz-ds-font-heading) !important;
+}
+.app:has(.home-hero) .header-nav a {
+  color: var(--cz-ds-text-muted) !important;
+}
+.app:has(.home-hero) .header-nav a:hover,
+.app:has(.home-hero) .header-nav a[aria-current="page"] {
+  color: var(--cz-ds-brand) !important;
+}
+
+/* Hero typography */
+.app:has(.home-hero) .home-hero .countzy-reference-title {
+  color: var(--cz-ds-text) !important;
+  font-family: var(--cz-ds-font-heading) !important;
+  font-weight: var(--cz-ds-weight-extrabold) !important;
+  line-height: var(--cz-ds-line-height-heading) !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-intro {
+  color: var(--cz-ds-text-muted) !important;
+  font-family: var(--cz-ds-font-body) !important;
+  line-height: var(--cz-ds-line-height-body) !important;
+}
+
+/* Editor, toolbar and actions */
+.app:has(.home-hero) .countzy-home-workspace .dashboard-card {
+  background: var(--cz-ds-surface) !important;
+  border-color: var(--cz-ds-border) !important;
+  border-radius: var(--cz-ds-radius-panel) !important;
+  box-shadow: var(--cz-ds-shadow-card) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column textarea {
+  background: var(--cz-ds-surface) !important;
+  color: var(--cz-ds-text) !important;
+  border-color: var(--cz-ds-border-strong) !important;
+  border-radius: var(--cz-ds-radius-card) !important;
+  font-family: var(--cz-ds-font-body) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .btn {
+  color: var(--cz-ds-text) !important;
+  background: var(--cz-ds-surface) !important;
+  border-color: var(--cz-ds-border) !important;
+  border-radius: var(--cz-ds-radius-control) !important;
+  font-family: var(--cz-ds-font-body) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .btn:focus-visible,
+.app:has(.home-hero) .home-analyze-link:focus-visible {
+  outline-color: var(--cz-ds-focus) !important;
+}
+
+/* Stats and supporting cards */
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile,
+.app:has(.home-hero) .countzy-home-workspace .home-density-card,
+.app:has(.home-hero) .countzy-home-workspace .micro-metrics,
+.app:has(.home-hero) .countzy-home-workspace .analytics-panel,
+.app:has(.home-hero) .countzy-home-workspace .home-reference-features {
+  color: var(--cz-ds-text) !important;
+  background: var(--cz-ds-surface) !important;
+  border-color: var(--cz-ds-border) !important;
+  border-radius: var(--cz-ds-radius-card) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong {
+  color: var(--cz-ds-brand) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl,
+.app:has(.home-hero) .countzy-home-workspace .editor-trust-strip {
+  color: var(--cz-ds-text-muted) !important;
+  font-size: var(--cz-ds-font-size-label);
+}
+
+/* Homepage content sections and footer */
+.app:has(.home-hero) main > section.band,
+.app:has(.home-hero) main > section.prose,
+.app:has(.home-hero) main > section.ad-banner {
+  color: var(--cz-ds-text) !important;
+  background: var(--cz-ds-surface) !important;
+  border-color: var(--cz-ds-border) !important;
+  border-radius: var(--cz-ds-radius-panel) !important;
+}
+.app:has(.home-hero) main > section.prose p {
+  color: var(--cz-ds-text-muted) !important;
+  line-height: var(--cz-ds-line-height-body);
+}
+.app:has(.home-hero) .countzy-shared-footer {
+  background: var(--cz-ds-surface) !important;
+  color: var(--cz-ds-text) !important;
+  border-color: var(--cz-ds-border) !important;
+}
+.app:has(.home-hero) .countzy-shared-footer :is(.site-footer-v2-logo,.site-footer-v2-column h2) {
+  color: var(--cz-ds-text) !important;
+}
+.app:has(.home-hero) .countzy-shared-footer :is(p,.site-footer-v2-bottom) {
+  color: var(--cz-ds-text-muted) !important;
+}
+.app:has(.home-hero) .countzy-shared-footer a {
+  color: var(--cz-ds-brand) !important;
+}
+
+/* Dark theme: use the same shared token system. */
+:is(html[data-theme="dark"],html[data-mood="velvet-night-clay"]) .app:has(.home-hero) {
+  --home-page-bg: var(--cz-ds-canvas);
+  --home-surface: var(--cz-ds-surface);
+  --home-surface-soft: var(--cz-ds-surface-muted);
+  --home-text: var(--cz-ds-text);
+  --home-muted: var(--cz-ds-text-muted);
+  --home-line: var(--cz-ds-border);
+  --home-accent: var(--cz-ds-brand);
+  --home-accent-soft: var(--cz-ds-surface-muted);
+}
+
+/* Safe mobile control sizing; no layout or ordering changes. */
+@media (max-width: 600px) {
+  .app:has(.home-hero) .countzy-home-workspace .actions .btn {
+    min-height: 44px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column textarea {
+    font-size: 16px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+}
