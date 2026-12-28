@@ -63,44 +63,6 @@ html[data-theme="light"] .countzy-home-workspace .dashboard-card {
   box-shadow: none !important;
   background: transparent !important;
 }
-html[data-theme="light"] .countzy-home-workspace .dashboard-tool {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr) !important;
-  gap: clamp(14px, 2vw, 24px) !important;
-}
-html[data-theme="light"] .countzy-home-workspace .editor-column {
-  padding: clamp(12px, 2vw, 20px);
-}
-html[data-theme="light"] .countzy-home-workspace .editor-column textarea {
-  min-height: 360px !important;
-  border-color: var(--cz-border) !important;
-  color: var(--cz-navy) !important;
-}
-html[data-theme="light"] .countzy-home-workspace .stats-column {
-  gap: 14px;
-}
-html[data-theme="light"] .countzy-home-workspace .stats-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
-}
-html[data-theme="light"] .countzy-home-workspace .tile {
-  min-height: 78px !important;
-  background: var(--cz-frame) !important;
-  border-color: var(--cz-border) !important;
-  box-shadow: none !important;
-}
-html[data-theme="light"] .countzy-home-workspace .tile .ico {
-  background: var(--cz-royal) !important;
-  color: #FFFFFF !important;
-}
-html[data-theme="light"] .countzy-home-workspace .tile strong,
-html[data-theme="light"] .countzy-home-workspace .tile .lbl {
-  color: var(--cz-navy) !important;
-}
-html[data-theme="light"] .countzy-home-workspace .actions :is(.paste-btn,.upload-btn) {
-  background: var(--cz-royal) !important;
-  border-color: var(--cz-royal) !important;
-  color: #FFFFFF !important;
-}
 html[data-theme="light"] .countzy-home-workspace .actions :is(.paste-btn,.upload-btn):hover {
   background: var(--cz-cobalt) !important;
   border-color: var(--cz-cobalt) !important;
