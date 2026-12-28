@@ -673,3 +673,31 @@ html[data-theme=dark] .app:has(.home-hero) main>section.band h2,
 html[data-theme=dark] .app:has(.home-hero) main>section.prose h2{color:var(--home-text)!important}
 html[data-theme=dark] .app:has(.home-hero) .countzy-home-workspace .home-density-card .word-frequency-track{background:#2b3c56!important}
 html[data-theme=dark] .app:has(.home-hero) .countzy-home-workspace .home-density-card .word-frequency-track>span{background:var(--home-accent)!important}
+
+
+/* Light/dark layout parity: theme changes colors only, never the workspace geometry. */
+@media (min-width:601px) and (max-width:900px) {
+  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .stats-column,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column {
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .editor-column {
+    min-width:0!important;
+  }
+}
+@media (max-width:600px) {
+  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
