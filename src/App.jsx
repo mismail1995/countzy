@@ -263,6 +263,7 @@ export default function App() {
     if (ogUrl) ogUrl.content = `https://getcountzy.com${canonicalPath}`
   }, [page, canonicalPath])
   const [text, setText] = useState(() => { try { return window.location.pathname === '/' ? localStorage.getItem('countzy-home-draft') || '' : '' } catch { return '' } })
+  const [countLocale, setCountLocale] = useState('en')
   const [wordTarget, setWordTarget] = useState(() => { try { const saved = Number(localStorage.getItem('countzy-word-target')); return Number.isFinite(saved) && saved >= 1 ? Math.min(10000000, Math.floor(saved)) : 1500 } catch { return 1500 } })
   const [draftSaved, setDraftSaved] = useState(true)
   const [snapshots, setSnapshots] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('countzy-draft-snapshots') || '[]'); return Array.isArray(saved) ? saved.filter((item) => item && typeof item.text === 'string').slice(0, 5) : [] } catch { return [] } })
@@ -291,7 +292,7 @@ export default function App() {
   const headerRef = useRef(null)
   const areaRef = useRef(null)
   const toastTimer = useRef(null)
-  const s = useMemo(() => analyze(text, 'auto'), [text])
+  const s = useMemo(() => analyze(text, page ? 'auto' : countLocale), [text, page, countLocale])
   useEffect(() => { if (!page) import('./home-reference-workspace.css') }, [page])
   const microMetrics = useMemo(() => {
     const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []
@@ -641,10 +642,11 @@ export default function App() {
           <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
           <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
           <a href="/seo-character-counter/" aria-current={pageKey.includes('seo-character-counter') ? 'page' : undefined}>SEO Character Counter</a>
-          <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
+          <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Blog</a>
           {!page && <a href="/contact/">Contact</a>}
         </nav>
         <div className="nav-tools">
+          {!page && <div className="home-social" aria-label="Share Countzy"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on Facebook">f</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on X">𝕏</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on LinkedIn">in</a></div>}
           {!page && <a className="home-analyze-link" href="#counter">Analyze Text</a>}
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
             setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
@@ -657,6 +659,7 @@ export default function App() {
           <div className="hero-copy">
             {!page && <h1 className="countzy-reference-title">Free Online Word Counter &amp; Text Analysis Tool</h1>}
             {!page && <p className="countzy-reference-intro">Count words, characters, sentences, lines, paragraphs, and reading time in real-time.</p>}
+            {!page && <label className="home-language"><span>Select Language</span><select value={countLocale} onChange={e => setCountLocale(e.target.value)} aria-label="Select counting language">{[['auto','Auto'],['en','English'],['ur','Urdu'],['ar','Arabic'],['es','Spanish'],['de','German'],['hi','Hindi'],['zh','Chinese'],['ja','Japanese'],['ko','Korean']].map(([code,name]) => <option key={code} value={code}>{name}</option>)}</select></label>}
             {page && <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>}
             {page && <p>{page.intro}</p>}
             <div className="hero-pills" aria-label="Tool benefits">
@@ -827,11 +830,11 @@ export default function App() {
                       }
                     }}
                   />
-                  <button type="button" className="btn copy-btn" onClick={copy} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button>
+                  <button type="button" className="btn copy-btn" onClick={copy} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy Text</button>
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/></svg>{t.clear}</button>
-                  <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Export TXT</button>
+                  <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Download Text</button>
                   {!page && <button type="button" className="btn home-case-action" onClick={() => document.querySelector('.editor-case-tools')?.scrollIntoView({behavior:'smooth',block:'center'})}>Case Converter</button>}
-                  {!page && <button type="button" className="btn home-grammar-action" onClick={() => document.querySelector('.writing-issues')?.scrollIntoView({behavior:'smooth',block:'center'})}>Writing Style Check</button>}
+                  {!page && <button type="button" className="btn home-grammar-action" onClick={() => document.querySelector('.writing-issues')?.scrollIntoView({behavior:'smooth',block:'center'})}>Check Grammar</button>}
                 </div>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
@@ -839,7 +842,8 @@ export default function App() {
                 }} placeholder={page ? t.placeholder : "Start typing or paste your content here...\n(Get real-time word count, paragraph metrics, and smart writing statistics instantly)"} spellCheck="true" />
 
                 <div className="editor-trust-strip" aria-label="Privacy and access"><span>✓ 100% Free</span><span>✓ No Signup</span><span>✓ Private in Browser</span></div>
-                {!page && <div className="home-reference-features"><span><b><Icon name="words" /></b>Real-Time Counter</span><span><b><Icon name="chars" /></b>Writing Tools</span><span><b><Icon name="reading" /></b>Reading Time</span><span><b><Icon name="lines" /></b>Word Density Analysis</span></div>}
+                {!page && <div className="home-reference-features"><span><b><Icon name="words" /></b>Real-Time Counter</span><span><b><Icon name="chars" /></b>Grammar &amp; Spell Check</span><span><b><Icon name="reading" /></b>Reading Time</span><span><b><Icon name="lines" /></b>Word Density Analysis</span></div>}
+                {!page && <div className="home-mobile-feature"><Icon name="chars" /> Mobile Friendly</div>}
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
