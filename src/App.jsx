@@ -646,7 +646,6 @@ export default function App() {
           {!page && <a href="/contact/">Contact</a>}
         </nav>
         <div className="nav-tools">
-          {!page && <div className="home-social" aria-label="Share Countzy"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on Facebook">f</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on X">𝕏</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgetcountzy.com" target="_blank" rel="noreferrer" aria-label="Share on LinkedIn">in</a></div>}
           {!page && <a className="home-analyze-link" href="#counter">Analyze Text</a>}
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
             setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
