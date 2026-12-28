@@ -704,7 +704,7 @@ html[data-theme=dark] .app:has(.home-hero) .countzy-home-workspace .home-density
 
 
 /* STEP 1 — Word Counter only: Light/Dark visual parity */
-.app:has(.home-hero) {
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace {
   --wc-accent: #eab308;
   --wc-text: #f8fafc;
   --wc-muted: #94a3b8;
@@ -712,34 +712,41 @@ html[data-theme=dark] .app:has(.home-hero) .countzy-home-workspace .home-density
   --wc-border: rgba(148, 163, 184, 0.22);
 }
 
-:is([data-theme="light"], .light, .theme-light) .app:has(.home-hero),
-.app:has(.home-hero):is([data-theme="light"], .light, .theme-light) {
+html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace {
   --wc-accent: #ca8a04;
-  --wc-text: #0f172a;
+  --wc-text: #1e293b;
   --wc-muted: #475569;
-  --wc-surface: #f1f5f9;
-  --wc-border: rgba(15, 23, 42, 0.16);
+  --wc-surface: #ffffff;
+  --wc-border: #cbd5e1;
 }
 
-.app:has(.home-hero) :is([class*="more-writing"], [class*="MoreWriting"]) {
-  color: var(--wc-text);
-  background: var(--wc-surface);
-  border-color: var(--wc-border);
+/* Secondary tools drawer — override existing high-specificity theme rules. */
+.app:has(.home-hero) .countzy-home-workspace .secondary-tools-drawer {
+  color: var(--wc-text) !important;
+  background: var(--wc-surface) !important;
+  border-color: var(--wc-border) !important;
 }
 
-.app:has(.home-hero) :is([class*="stat-value"], [class*="stat-number"]) {
-  color: var(--wc-accent);
+.app:has(.home-hero) .countzy-home-workspace .secondary-tools-drawer > summary {
+  color: var(--wc-text) !important;
 }
 
-.app:has(.home-hero) :is([class*="stat-label"], [class*="stat-title"]) {
-  color: var(--wc-muted);
+/* Key metrics and labels — override existing !important declarations. */
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong {
+  color: var(--wc-accent) !important;
 }
 
-.app:has(.home-hero) :is([class*="toolbar"], [class*="Toolbar"]) button:empty {
-  display: none;
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl {
+  color: var(--wc-muted) !important;
 }
 
-.app:has(.home-hero) :is([class*="toolbar"], [class*="Toolbar"], [class*="stats"], [class*="Stats"]) {
+/* Consistent box sizing and toolbar spacing, without changing layout structure. */
+.app:has(.home-hero) .countzy-home-workspace :is(.home-inline-stats, [class*="toolbar"], [class*="Toolbar"]) {
   box-sizing: border-box;
-  gap: 12px;
+  gap: 12px !important;
+}
+
+/* Hide only truly empty buttons; icon-only buttons remain untouched. */
+.app:has(.home-hero) .countzy-home-workspace :is([class*="toolbar"], [class*="Toolbar"]) button:empty {
+  display: none;
 }
