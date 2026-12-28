@@ -635,12 +635,14 @@ export default function App() {
           <span className="countzy-brand-text">Countzy<small>Free, private in browser</small></span>
         </a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <a href="/" aria-current={pageKey === '/' ? 'page' : undefined}>Word Counter</a>
+          {!page && <a href="/" aria-current="page">Home</a>}
+          <a href="/" aria-current={page ? undefined : "page"}>Word Counter</a>
           <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
           <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
           <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
           <a href="/seo-character-counter/" aria-current={pageKey.includes('seo-character-counter') ? 'page' : undefined}>SEO Character Counter</a>
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Guides</a>
+          {!page && <a href="/contact/">Contact</a>}
         </nav>
         <div className="nav-tools">
           {!page && <a className="home-analyze-link" href="#counter">Analyze Text</a>}
@@ -828,6 +830,8 @@ export default function App() {
                   <button type="button" className="btn copy-btn" onClick={copy} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button>
                   <button type="button" className="btn clear-btn" onClick={clear} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6"/><path d="m6 7 1 13h10l1-13M9 7V4h6v3"/></svg>{t.clear}</button>
                   <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Export TXT</button>
+                  {!page && <button type="button" className="btn home-case-action" onClick={() => document.querySelector('.editor-case-tools')?.scrollIntoView({behavior:'smooth',block:'center'})}>Case Converter</button>}
+                  {!page && <button type="button" className="btn home-grammar-action" onClick={() => document.querySelector('.writing-issues')?.scrollIntoView({behavior:'smooth',block:'center'})}>Writing Style Check</button>}
                 </div>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
