@@ -743,3 +743,15 @@ html[data-theme=dark] .app:has(.home-hero) .countzy-home-workspace .home-density
   box-sizing: border-box;
   gap: 12px;
 }
+
+
+/* STEP 1 — Dark theme fix for the secondary tools drawer only. */
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .secondary-tools-drawer {
+  background: #172437 !important;
+  border-color: #34445b !important;
+  color: #e5edf8 !important;
+}
+
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .secondary-tools-drawer > summary {
+  color: #e5edf8 !important;
+}
