@@ -10,13 +10,8 @@
 @media(max-width:360px){.app>header.nav{padding-inline:7px}.logo img{width:105px}.theme-toggle,.menu-btn{width:32px;height:32px;flex-basis:32px}.dashboard-wrap{padding-inline:6px}.dashboard-card{padding:7px}.btn{font-size:.59rem}.mini-features strong{font-size:.48rem}.mini-features small{font-size:.44rem}.density-content{gap:7px}.density-donut{width:72px;height:72px;flex-basis:72px}.density-donut:after{inset:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
+/* Superseded live-clock base declarations removed; refined block below is authoritative. */
 /* Country-selectable live clock in the header */
-.visitor-clock{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
-.visitor-clock-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:8px;background:#145fc8;color:#fff;font-size:1.15rem}
-.visitor-clock-copy{display:flex;flex-direction:column;min-width:66px;line-height:1.15}
-.visitor-time{font-size:.82rem;font-weight:850;font-variant-numeric:tabular-nums}
-.visitor-date{margin-top:3px;color:var(--muted);font-size:.58rem;white-space:nowrap}
-.visitor-country-label{display:block;min-width:0}
 .visitor-country-label select{width:126px;max-width:100%;padding:5px 18px 5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:.64rem;font-weight:700;cursor:pointer}
 textarea{color:#172b49}
 [data-theme=dark] textarea{color:#edf5ff}
