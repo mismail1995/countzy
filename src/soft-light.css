@@ -217,28 +217,28 @@ html[data-theme=dark] .step-number{background:#1C3154!important;color:#93C5FD!im
 
 /* Countzy focused polish: horizontal navigation, centered hero and aligned editor. */
 .app > header.nav.soft-header{
-  position:sticky!important;top:0!important;left:auto!important;right:auto!important;inset:auto 0 auto 0!important;
-  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  top:0!important;left:auto!important;right:auto!important;inset:auto 0 auto 0!important;
+  
   width:100%!important;max-width:none!important;height:64px!important;min-height:64px!important;max-height:64px!important;
   margin:0!important;padding:0 max(20px,calc((100% - 1120px)/2))!important;gap:12px!important;
-  overflow:visible!important;background:rgba(255,255,255,.94)!important;
+  background:rgba(255,255,255,.94)!important;
   border:0!important;border-bottom:1px solid #DCE6F5!important;border-radius:0!important;
   box-shadow:none!important;backdrop-filter:blur(14px)!important;
 }
 html[data-theme=dark] .app > header.nav.soft-header{background:rgba(16,27,51,.96)!important;border-bottom-color:#1F2E4D!important}
 .app > header.nav.soft-header .brand-placeholder{
-  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;
-  gap:10px!important;margin:0!important;padding:0!important;border:0!important;
+  justify-content:flex-start!important;
+  gap:10px!important;padding:0!important;border:0!important;
 }
 .app > header.nav.soft-header .header-nav{
-  display:flex!important;flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;
-  gap:8px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+  flex:0 1 auto!important;justify-content:flex-end!important;
+  gap:8px!important;padding:0!important;
 }
 .app > header.nav.soft-header .header-nav>a{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;
+  min-height:40px!important;
   padding:7px 9px!important;border:0!important;border-radius:10px!important;background:transparent!important;
-  color:#0F2A52!important;font-size:15px!important;font-weight:500!important;line-height:1.2!important;
-  text-decoration:none!important;white-space:nowrap!important;
+  color:#0F2A52!important;font-size:15px!important;font-weight:500!important;
+  
 }
 html[data-theme=dark] .app > header.nav.soft-header .header-nav>a{color:#E8EEFB!important}
 .app > header.nav.soft-header .header-nav>a:hover{color:#2563EB!important;background:#EFF5FF!important}
@@ -249,8 +249,8 @@ html[data-theme=dark] .app > header.nav.soft-header .header-nav>a:hover{color:#9
   border:0!important;border-radius:2px!important;background:#2563EB!important;content:""!important;
 }
 .app > header.nav.soft-header .nav-tools{
-  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;
-  gap:8px!important;margin:0!important;padding:0!important;border:0!important;border-top:0!important;
+  
+  border-top:0!important;
 }
 .app > header.nav.soft-header .nav-tools:before,
 .app > header.nav.soft-header .nav-tools:after,
