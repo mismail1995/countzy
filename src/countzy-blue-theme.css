@@ -358,3 +358,93 @@ html[data-theme="light"] .countzy-home-workspace :is(.tile,.editor-column,.stats
 .app>header .countzy-brand-text small{display:none!important}
 .app>header .countzy-brand-text{display:block!important;line-height:1.15!important}
 
+
+
+/* PHASE 2 — Core Counter Pages: Phase 0 token alignment.
+   Scoped only to Essay, Sentence, Character and Reading Time pages.
+   Preserve all existing layout structure and counter functionality. */
+
+html:has(.app .header-nav a[href="/essay-word-counter/"][aria-current="page"]),
+html:has(.app .header-nav a[href="/sentence-counter/"][aria-current="page"]),
+html:has(.app .header-nav a[href="/character-counter/"][aria-current="page"]),
+html:has(.app .header-nav a[href="/read-time-calculator/"][aria-current="page"]) {
+  --cz-bg: var(--cz-ds-canvas);
+  --cz-surface: var(--cz-ds-surface);
+  --cz-alt: var(--cz-ds-surface-muted);
+  --cz-text: var(--cz-ds-text);
+  --cz-muted: var(--cz-ds-text-muted);
+  --cz-border: var(--cz-ds-border);
+  --cz-accent: var(--cz-ds-brand);
+  --cz-radius: var(--cz-ds-radius-card);
+  --cz-shadow: var(--cz-ds-shadow-card);
+}
+
+html:has(.app .header-nav a[href="/essay-word-counter/"][aria-current="page"]) .app,
+html:has(.app .header-nav a[href="/sentence-counter/"][aria-current="page"]) .app,
+html:has(.app .header-nav a[href="/character-counter/"][aria-current="page"]) .app,
+html:has(.app .header-nav a[href="/read-time-calculator/"][aria-current="page"]) .app {
+  font-family: var(--cz-ds-font-body);
+  color: var(--cz-ds-text);
+  background: var(--cz-ds-canvas);
+}
+
+/* Typography */
+html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app .hero-copy h1,
+html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app .hero-copy h1,
+html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app .hero-copy h1,
+html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app .hero-copy h1 {
+  font-family: var(--cz-ds-font-heading);
+  line-height: var(--cz-ds-line-height-heading);
+}
+
+/* Editor and controls */
+html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app .editor-column textarea,
+html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app .editor-column textarea,
+html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app .editor-column textarea,
+html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app .editor-column textarea {
+  font-family: var(--cz-ds-font-body);
+  font-size: 16px;
+  border-color: var(--cz-ds-border);
+  border-radius: var(--cz-ds-radius-control);
+}
+
+/* Minimum touch target */
+html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app .actions .btn,
+html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app .actions .btn,
+html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app .actions .btn,
+html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app .actions .btn {
+  min-height: 44px;
+}
+
+/* Statistics labels */
+html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app .tile .lbl,
+html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app .tile .lbl,
+html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app .tile .lbl,
+html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app .tile .lbl {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Prevent grid and text overflow on mobile */
+@media (max-width: 600px) {
+  html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app,
+  html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app,
+  html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app,
+  html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app {
+    min-width: 0;
+  }
+
+  html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app .dashboard-tool,
+  html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app .dashboard-tool,
+  html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app .dashboard-tool,
+  html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app .dashboard-tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:has(.app .header-nav a[aria-current="page"][href="/essay-word-counter/"]) .app :is(.editor-column,.stats-column,.tile,.actions),
+  html:has(.app .header-nav a[aria-current="page"][href="/sentence-counter/"]) .app :is(.editor-column,.stats-column,.tile,.actions),
+  html:has(.app .header-nav a[aria-current="page"][href="/character-counter/"]) .app :is(.editor-column,.stats-column,.tile,.actions),
+  html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"]) .app :is(.editor-column,.stats-column,.tile,.actions) {
+    min-width: 0;
+  }
+}
