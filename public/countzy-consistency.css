@@ -1,3 +1,5 @@
+@import url("/countzy-design-tokens.css");
+
 /* Countzy shared visual consistency layer. Scoped to secondary content and standalone tools. */
 :where(.countzy-content-page,.mtc-shell,.mdc-shell,.smc-shell,.scc-shell){
   --cz-ui-bg:#F8FAFC;--cz-ui-surface:#FFFFFF;--cz-ui-text:#0F172A;--cz-ui-muted:#475569;
