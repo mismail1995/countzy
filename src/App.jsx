@@ -643,10 +643,8 @@ export default function App() {
           <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
           <a href="/seo-character-counter/" aria-current={pageKey.includes('seo-character-counter') ? 'page' : undefined}>SEO Character Counter</a>
           <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Blog</a>
-          {!page && <a href="/contact/">Contact</a>}
         </nav>
         <div className="nav-tools">
-          {!page && <a className="home-analyze-link" href="#counter">Analyze Text</a>}
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
             setMood((current) => current === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay')
           }} />
