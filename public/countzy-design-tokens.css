@@ -1,0 +1,75 @@
+/* Countzy Phase 0 — shared design tokens only.
+   Intentionally defines variables without applying component styles.
+   Page-specific styling remains unchanged until its approved phase. */
+
+:root,
+html[data-theme="light"] {
+  /* Typography */
+  --cz-ds-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cz-ds-font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cz-ds-font-size-body: 1rem;
+  --cz-ds-font-size-body-mobile: 0.9375rem;
+  --cz-ds-font-size-label: 0.75rem;
+  --cz-ds-line-height-body: 1.65;
+  --cz-ds-line-height-heading: 1.2;
+  --cz-ds-weight-regular: 400;
+  --cz-ds-weight-medium: 500;
+  --cz-ds-weight-semibold: 600;
+  --cz-ds-weight-bold: 700;
+  --cz-ds-weight-extrabold: 800;
+
+  /* Light surfaces and text */
+  --cz-ds-canvas: #F4F8FF;
+  --cz-ds-surface: #FFFFFF;
+  --cz-ds-surface-raised: #FFFFFF;
+  --cz-ds-surface-muted: #F7FAFF;
+  --cz-ds-text: #14243B;
+  --cz-ds-text-muted: #64748B;
+  --cz-ds-border: #DCE6F2;
+  --cz-ds-border-strong: #C7D5E5;
+
+  /* Brand and feedback accents */
+  --cz-ds-brand: #145FC8;
+  --cz-ds-brand-hover: #1D4ED8;
+  --cz-ds-accent: #EAB308;
+  --cz-ds-focus: #2563EB;
+
+  /* Shared shape, elevation and spacing scale */
+  --cz-ds-radius-control: 0.625rem;
+  --cz-ds-radius-card: 1rem;
+  --cz-ds-radius-panel: 1.25rem;
+  --cz-ds-shadow-card: 0 8px 24px rgba(15, 35, 65, 0.08);
+  --cz-ds-shadow-panel: 0 16px 40px rgba(15, 35, 65, 0.12);
+  --cz-ds-space-1: 0.25rem;
+  --cz-ds-space-2: 0.5rem;
+  --cz-ds-space-3: 0.75rem;
+  --cz-ds-space-4: 1rem;
+  --cz-ds-space-6: 1.5rem;
+  --cz-ds-space-8: 2rem;
+  --cz-ds-space-10: 2.5rem;
+  --cz-ds-space-12: 3rem;
+}
+
+html[data-theme="dark"],
+html[data-mood="velvet-night-clay"] {
+  /* Dark surfaces and text */
+  color-scheme: dark;
+  --cz-ds-canvas: #0B1422;
+  --cz-ds-surface: #111F32;
+  --cz-ds-surface-raised: #142238;
+  --cz-ds-surface-muted: #162840;
+  --cz-ds-text: #EDF4FF;
+  --cz-ds-text-muted: #A8B8CC;
+  --cz-ds-border: #2C4058;
+  --cz-ds-border-strong: #3A506B;
+
+  /* Brand and feedback accents */
+  --cz-ds-brand: #78AFFF;
+  --cz-ds-brand-hover: #A4C7FF;
+  --cz-ds-accent: #FACC15;
+  --cz-ds-focus: #93C5FD;
+
+  /* Dark elevation */
+  --cz-ds-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --cz-ds-shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.30);
+}
