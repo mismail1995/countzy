@@ -839,7 +839,7 @@ export default function App() {
                 }} placeholder={page ? t.placeholder : "Start typing or paste your content here...\n(Get real-time word count, paragraph metrics, and smart writing statistics instantly)"} spellCheck="true" />
 
                 <div className="editor-trust-strip" aria-label="Privacy and access"><span>✓ 100% Free</span><span>✓ No Signup</span><span>✓ Private in Browser</span></div>
-                {!page && <div className="home-reference-features"><span><b>◷</b>Real-Time Counter</span><span><b>A✓</b>Writing Tools</span><span><b>◷</b>Reading Time</span><span><b>☷</b>Word Density Analysis</span></div>}
+                {!page && <div className="home-reference-features"><span><b><Icon name="words" /></b>Real-Time Counter</span><span><b><Icon name="chars" /></b>Writing Tools</span><span><b><Icon name="reading" /></b>Reading Time</span><span><b><Icon name="lines" /></b>Word Density Analysis</span></div>}
                 <details className="secondary-tools-drawer">
                   <summary>More writing tools</summary>
                 <section className="snapshot-panel" aria-label="Draft snapshots">
