@@ -12,7 +12,6 @@
 
 /* Superseded live-clock base declarations removed; refined block below is authoritative. */
 /* Country-selectable live clock in the header */
-.visitor-country-label select{width:126px;max-width:100%;padding:5px 18px 5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:.64rem;font-weight:700;cursor:pointer}
 textarea{color:#172b49}
 [data-theme=dark] textarea{color:#edf5ff}
 @media(max-width:1000px){.visitor-clock{order:3;margin-left:auto}.app>header.nav{row-gap:8px}}
