@@ -406,3 +406,12 @@ html[data-theme="dark"] .countzy-home-workspace :is(.stats,.stats-grid,.home-inl
 
 /* Homepage: hide the redundant Analyze Text shortcut in dark mode only. */
 html[data-theme="dark"] .app:has(.home-hero)>header .home-analyze-link{display:none!important}
+
+
+/* Dark homepage: keep existing keyword panels and text visible and readable. */
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace :is(.home-density-card,.keyword-analytics){display:block!important;visibility:visible!important;opacity:1!important;color:#e5edf8!important;background:#172437!important}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace :is(.home-density-card,.keyword-analytics) :is(h2,h3,h4,p,li,button,button span,button b,.word-frequency-name,.density-empty,.analytics-empty,.analytics-hint){visibility:visible!important;opacity:1!important;color:#e5edf8!important}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .keyword-highlight-btn{display:flex;width:100%;min-width:0;gap:8px;justify-content:space-between;text-align:left}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .keyword-highlight-btn span{min-width:0;overflow-wrap:anywhere}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .word-frequency-track{background:#34445b!important}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .word-frequency-track>span{background:#60a5fa!important}
