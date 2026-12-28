@@ -636,7 +636,6 @@ export default function App() {
           <span className="countzy-brand-text">Countzy<small>Free, private in browser</small></span>
         </a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          {!page && <a href="/" aria-current="page">Home</a>}
           <a href="/" aria-current={page ? undefined : "page"}>Word Counter</a>
           <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
           <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
