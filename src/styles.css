@@ -487,3 +487,47 @@ footer a { color: var(--blue); }
 @media (forced-colors: active) {
   .tile, .density-card, .privacy-banner, .btn { border: 1px solid CanvasText; }
 }
+/* Fix dark mode tool results, stats tiles, density & quick tools visibility */
+[data-theme="dark"] .stats-column,
+[data-theme="dark"] .stats-grid,
+[data-theme="dark"] .tile,
+[data-theme="dark"] .tile > div,
+[data-theme="dark"] .density-card,
+[data-theme="dark"] .quick-tools {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: var(--ink) !important;
+}
+[data-theme="dark"] .tile {
+  background: #14253a !important;
+  border-color: #2c405b !important;
+}
+[data-theme="dark"] .tile strong {
+  color: #f3f7ff !important;
+}
+[data-theme="dark"] .tile .lbl,
+[data-theme="dark"] .density-content li,
+[data-theme="dark"] .density-empty,
+[data-theme="dark"] .quick-tools p {
+  color: #c2d0e2 !important;
+}
+[data-theme="dark"] .tile.t-reading {
+  background: linear-gradient(100deg, #142f36, #14253a) !important;
+  border-color: #315c55 !important;
+}
+[data-theme="dark"] .density-card,
+[data-theme="dark"] .quick-tools {
+  background: #111f32 !important;
+  border-color: #2a3b52 !important;
+}
+[data-theme="dark"] .density-donut::after {
+  background: #111f32 !important;
+}
+[data-theme="dark"] .density-content li b {
+  color: #edf4ff !important;
+}
+[data-theme="dark"] .quick-tools-grid button {
+  background: #1a2d47 !important;
+  border-color: #354e70 !important;
+  color: #e6f0ff !important;
+}
