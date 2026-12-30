@@ -1192,3 +1192,458 @@ html[data-mood] .app:has(.home-hero) .header-nav a[aria-current="page"] {
     gap: 6px !important;
   }
 }
+
+
+/* PHASE 1 — Word Counter homepage visual refresh.
+   Strictly scoped to the homepage; counter behavior and accessible markup remain intact. */
+.app:has(.home-hero) {
+  --wc1-ink: #14243b;
+  --wc1-muted: #718096;
+  --wc1-line: #e6edf5;
+  --wc1-blue: #1769e8;
+  --wc1-panel: #ffffff;
+  --wc1-canvas: #f4f8ff;
+  background:
+    radial-gradient(ellipse at 4% 3%, rgba(214,232,255,.72), transparent 34%),
+    radial-gradient(ellipse at 96% 20%, rgba(225,240,255,.72), transparent 32%),
+    var(--wc1-canvas) !important;
+  color: var(--wc1-ink) !important;
+}
+
+/* Header: brand left, scrollable links center, fixed-width mode control right. */
+.app:has(.home-hero) > header.nav.soft-header {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: clamp(8px, 1.4vw, 20px) !important;
+  width: min(100% - 40px, 1440px) !important;
+  margin: 12px auto 0 !important;
+  padding: 10px clamp(12px, 2vw, 26px) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: rgba(255,255,255,.88) !important;
+  border: 1px solid rgba(221,232,246,.9) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 28px rgba(41,76,125,.07) !important;
+  backdrop-filter: blur(16px);
+}
+.app:has(.home-hero) > header.nav.soft-header > .brand-placeholder {
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+  gap: 9px !important;
+}
+.app:has(.home-hero) .countzy-brand-mark {
+  width: 42px !important;
+  height: 42px !important;
+  color: #1769e8 !important;
+  background: linear-gradient(145deg,#1d7cf0,#1455d9);
+  border-radius: 12px;
+}
+.app:has(.home-hero) .countzy-brand-text {
+  color: #14243b !important;
+  font-size: 19px !important;
+  line-height: 1.05 !important;
+  font-weight: 800 !important;
+}
+.app:has(.home-hero) .countzy-brand-text small {
+  display: block !important;
+  margin-top: 3px !important;
+  color: #77869a !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: .01em !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: clamp(4px, .8vw, 12px) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav::-webkit-scrollbar { display:none !important; }
+.app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+  flex: 0 0 auto !important;
+  padding: 8px 10px !important;
+  border-radius: 999px !important;
+  color: #53647b !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav a[aria-current="page"] {
+  color: #1769e8 !important;
+  background: #eaf2ff !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .nav-tools {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  gap: 6px !important;
+}
+.app:has(.home-hero) > header.nav.soft-header .theme-toggle {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Compact hero; generous separation from the sticky header. */
+.app:has(.home-hero) main > section.hero.hero-top {
+  width: min(100% - 48px, 1380px) !important;
+  margin: 22px auto 18px !important;
+  padding: 8px 4px 2px !important;
+  text-align: left !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-title {
+  margin: 0 0 8px !important;
+  color: #172a45 !important;
+  font-size: clamp(24px, 2.5vw, 34px) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.035em !important;
+  font-weight: 800 !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-intro {
+  max-width: 760px !important;
+  margin: 0 !important;
+  color: #718096 !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+.app:has(.home-hero) .home-hero .hero-pills { display:none !important; }
+
+/* Two-column editor and live-statistics workspace. */
+.app:has(.home-hero) .countzy-home-workspace {
+  width: min(100% - 48px, 1380px) !important;
+  max-width: 1380px !important;
+  margin: 0 auto 34px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.app:has(.home-hero) .countzy-home-workspace > .dashboard-card {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(310px, .95fr) !important;
+  align-items: start !important;
+  gap: 18px !important;
+  min-width: 0 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column,
+.app:has(.home-hero) .countzy-home-workspace .stats-column {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 18px !important;
+  border: 1px solid #e6edf5 !important;
+  border-radius: 18px !important;
+  background: var(--wc1-panel) !important;
+  box-shadow: 0 8px 26px rgba(37,69,112,.075) !important;
+  overflow-x: clip !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > .actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .home-language {
+  order: -10 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  margin: 0 0 4px !important;
+  padding: 7px 11px !important;
+  border: 1px solid #e2eaf4 !important;
+  border-radius: 12px !important;
+  background: #f8fbff !important;
+  color: #52637a !important;
+  font-size: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .home-language select {
+  min-width: 100px !important;
+  max-width: 140px !important;
+  padding: 4px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #1c2c43 !important;
+  font-size: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 320px !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  border: 1px solid #e2eaf4 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: #1d2b40 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  resize: vertical !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  overflow-x: hidden !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea::placeholder {
+  color: #9aa7b7 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-trust-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 7px 14px !important;
+  margin: 0 !important;
+  color: #7c899a !important;
+  font-size: 11px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-reference-features,
+.app:has(.home-hero) .countzy-home-workspace .home-mobile-feature {
+  display: none !important;
+}
+
+/* Keep all existing editor actions available, but visually quiet and compact. */
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn {
+  min-height: 34px !important;
+  padding: 7px 10px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.clear-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.copy-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.download-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-case-action,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-grammar-action {
+  border-color: #e7edf5 !important;
+  background: #f8faff !important;
+  color: #53647a !important;
+}
+
+/* Statistics panel and pastel two-column metric tiles. */
+.app:has(.home-hero) .countzy-home-workspace .stats-column {
+  display: block !important;
+  padding: 16px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2 {
+  margin: 0 0 12px !important;
+  color: #263a55 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  min-height: 68px !important;
+  padding: 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-words { background:#eef5ff !important; border-color:#e2edff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-chars { background:#f7f0ff !important; border-color:#eee2ff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-sentences { background:#edfbf6 !important; border-color:#dcf5eb !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-paragraphs { background:#fff5ec !important; border-color:#ffead8 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-lines { background:#f2efff !important; border-color:#e8e2ff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-spaces { background:#eafaff !important; border-color:#d9f4fb !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-reading {
+  grid-column: 1 / -1 !important;
+  min-height: 62px !important;
+  background: #eef5ff !important;
+  border-color: #e2edff !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: #2477e8 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-chars .ico { background:#9b59d0 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-sentences .ico { background:#17b987 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-paragraphs .ico { background:#f39a39 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-lines .ico { background:#7653d5 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-spaces .ico { background:#20b9c7 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile > div {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  gap: 2px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong {
+  color: #1b2c43 !important;
+  font-size: 19px !important;
+  line-height: 1.1 !important;
+  font-weight: 800 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl {
+  display: block !important;
+  color: #596b82 !important;
+  font-size: clamp(9px, .72vw, 10px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: .035em !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-density-card {
+  margin-top: 10px !important;
+  padding: 12px !important;
+  border: 1px solid #e6edf5 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+
+/* Below-the-fold homepage content and footer retain their content, gain one visual system. */
+.app:has(.home-hero) main > section.band,
+.app:has(.home-hero) main > section.prose,
+.app:has(.home-hero) main > section.ad-banner {
+  width: min(100% - 48px, 1380px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: clamp(20px,3vw,34px) !important;
+  border: 1px solid #e6edf5 !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 7px 24px rgba(37,69,112,.055) !important;
+}
+.app:has(.home-hero) .countzy-shared-footer {
+  margin-top: 30px !important;
+  padding-top: 28px !important;
+  border-top: 1px solid #e2eaf4 !important;
+  background: #f8fbff !important;
+  color: #263a55 !important;
+}
+
+/* Dark mode remains readable without changing structure or control geometry. */
+html[data-theme="dark"] .app:has(.home-hero),
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) {
+  --wc1-ink:#e8eef8;
+  --wc1-muted:#a9b7ca;
+  --wc1-line:#34445b;
+  --wc1-panel:#172437;
+  --wc1-canvas:#101b2b;
+  background: var(--wc1-canvas) !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .editor-column,
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column,
+html[data-theme="dark"] .app:has(.home-hero) main > section.band,
+html[data-theme="dark"] .app:has(.home-hero) main > section.prose,
+html[data-theme="dark"] .app:has(.home-hero) main > section.ad-banner,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .editor-column,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .stats-column {
+  background: #172437 !important;
+  border-color: #34445b !important;
+  color: #e8eef8 !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .home-hero .countzy-reference-title,
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .home-hero .countzy-reference-title {
+  color: #e8eef8 !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+  background: #101b2b !important;
+  border-color: #34445b !important;
+  color: #e8eef8 !important;
+}
+
+/* Tablet and mobile: keep mode control fixed; let navigation scroll independently. */
+@media (min-width: 601px) and (max-width: 1366px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    gap: 8px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav { gap: 3px !important; }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 900px) {
+  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea { min-height: 280px !important; }
+}
+@media (max-width: 600px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    width: calc(100% - 20px) !important;
+    gap: 7px !important;
+    padding: 8px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .brand-placeholder { gap: 6px !important; }
+  .app:has(.home-hero) .countzy-brand-mark { width: 34px !important; height: 34px !important; }
+  .app:has(.home-hero) .countzy-brand-text { font-size: 15px !important; }
+  .app:has(.home-hero) .countzy-brand-text small { font-size: 9px !important; }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav {
+    gap: 2px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+    padding: 7px 6px !important;
+    font-size: 10px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .menu-btn { display:none !important; }
+  .app:has(.home-hero) main > section.hero.hero-top,
+  .app:has(.home-hero) .countzy-home-workspace,
+  .app:has(.home-hero) main > section.band,
+  .app:has(.home-hero) main > section.prose,
+  .app:has(.home-hero) main > section.ad-banner {
+    width: calc(100% - 24px) !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column,
+  .app:has(.home-hero) .countzy-home-workspace .stats-column { padding: 12px !important; }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats { gap: 7px !important; }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+    min-height: 62px !important;
+    gap: 7px !important;
+    padding: 8px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl { font-size: 9px !important; }
+}
