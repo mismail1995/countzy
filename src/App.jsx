@@ -1143,7 +1143,7 @@ export default function App() {
             </div>
           </div>
           <div className="site-footer-v2-bottom">
-            <span>© ${new Date().getFullYear()} Countzy. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Countzy. All rights reserved.</span>
             <span className="site-footer-v2-private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Private by design</span>
           </div>
         </div>
