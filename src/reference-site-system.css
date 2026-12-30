@@ -1,0 +1,155 @@
+/* Countzy shared reference system — applied to React tool routes only.
+   Visual layer: preserve existing engines, state, IDs, routes and event handlers. */
+:root {
+  --cz-ref-canvas:#f5f9ff;
+  --cz-ref-surface:#fff;
+  --cz-ref-ink:#172b49;
+  --cz-ref-muted:#74839a;
+  --cz-ref-border:#e5ecf5;
+  --cz-ref-blue:#1769e8;
+  --cz-ref-radius:16px;
+  --cz-ref-shadow:0 7px 24px rgba(40,76,125,.075);
+}
+html[data-theme="light"] body { background:var(--cz-ref-canvas); }
+.app:not(:has(.home-hero)) {
+  min-height:100vh;
+  color:var(--cz-ref-ink);
+  background:
+    radial-gradient(ellipse at 3% 2%,rgba(215,235,255,.55),transparent 27%),
+    radial-gradient(ellipse at 98% 3%,rgba(226,241,255,.62),transparent 25%),
+    var(--cz-ref-canvas);
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header {
+  width:min(100% - 40px,1380px)!important;
+  min-height:68px!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:clamp(6px,1vw,16px)!important;
+  padding:8px 12px!important;
+  border:1px solid rgba(226,235,247,.9)!important;
+  border-radius:17px!important;
+  background:rgba(255,255,255,.9)!important;
+  box-shadow:0 5px 22px rgba(35,73,125,.06)!important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header > .brand-placeholder {
+  flex:0 0 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav {
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(2px,.45vw,8px)!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  white-space:nowrap!important;
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav::-webkit-scrollbar {display:none}
+.app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav a {
+  flex:0 0 auto!important;
+  min-height:36px!important;
+  padding:8px 10px!important;
+  border-radius:999px!important;
+  white-space:nowrap!important;
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header > .nav-tools {
+  flex:0 0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  white-space:nowrap!important;
+}
+.app:not(:has(.home-hero)) > header.nav.soft-header .theme-toggle {
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  white-space:nowrap!important;
+}
+/* Shared tool content: one white rounded workspace language across counter routes. */
+.app:not(:has(.home-hero)) main {
+  width:min(100% - 40px,1240px);
+  min-width:0;
+  margin:20px auto 34px;
+}
+.app:not(:has(.home-hero)) main > section,
+.app:not(:has(.home-hero)) main > article,
+.app:not(:has(.home-hero)) main > .tool-card,
+.app:not(:has(.home-hero)) main > .counter-card,
+.app:not(:has(.home-hero)) main > .seo-tool-card {
+  min-width:0;
+  border-radius:var(--cz-ref-radius);
+}
+.app:not(:has(.home-hero)) main :is(.editor-card,.counter-workspace,.tool-workspace,.seo-workspace,.tool-panel,.counter-panel,.editor-panel) {
+  min-width:0;
+  border:1px solid var(--cz-ref-border);
+  border-radius:var(--cz-ref-radius);
+  background:var(--cz-ref-surface);
+  box-shadow:var(--cz-ref-shadow);
+  overflow-wrap:anywhere;
+}
+.app:not(:has(.home-hero)) main :is(textarea,input,select) {
+  min-width:0;
+  max-width:100%;
+  border-radius:11px;
+  border-color:var(--cz-ref-border);
+}
+.app:not(:has(.home-hero)) main textarea {
+  width:100%;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.app:not(:has(.home-hero)) main :is(button,.btn,[type="button"],[type="submit"]) {
+  border-radius:999px;
+}
+.app:not(:has(.home-hero)) main :is(h1,h2,h3) {
+  color:var(--cz-ref-ink);
+  letter-spacing:-.025em;
+}
+.app:not(:has(.home-hero)) main :is(p,.muted,.helper-text,.description) {
+  color:var(--cz-ref-muted);
+}
+.app:not(:has(.home-hero)) .site-footer-v2 {
+  margin-top:28px!important;
+  border-top:1px solid var(--cz-ref-border)!important;
+  background:#f0f5fc!important;
+}
+.app:not(:has(.home-hero)) .site-footer-v2-inner {width:min(100% - 40px,1240px)}
+/* Feedback must remain a sibling before the footer; its card uses the same surface tokens. */
+.app .countzy-feedback-section {
+  position:relative;
+  width:min(100% - 40px,1240px);
+  margin:22px auto 0;
+  padding:18px 0;
+}
+.app .countzy-feedback-card {
+  border:1px solid var(--cz-ref-border)!important;
+  border-radius:var(--cz-ref-radius)!important;
+  background:#fff!important;
+  box-shadow:var(--cz-ref-shadow)!important;
+}
+@media (min-width:601px) and (max-width:1366px) {
+  .app:not(:has(.home-hero)) > header.nav.soft-header {gap:7px!important;padding-inline:9px!important}
+  .app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav {gap:1px!important}
+  .app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav a {padding-inline:6px!important;font-size:11px!important}
+}
+@media (max-width:600px) {
+  .app:not(:has(.home-hero)) > header.nav.soft-header {
+    width:calc(100% - 20px)!important;
+    min-height:58px!important;
+    gap:5px!important;
+    padding:7px!important;
+    border-radius:14px!important;
+  }
+  .app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav {justify-content:flex-start!important}
+  .app:not(:has(.home-hero)) > header.nav.soft-header > .header-nav a {padding:5px 6px!important;font-size:10px!important}
+  .app:not(:has(.home-hero)) main {width:calc(100% - 24px);margin-top:14px}
+  .app .countzy-feedback-section {width:calc(100% - 24px)}
+}
