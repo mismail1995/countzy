@@ -1132,3 +1132,63 @@ html[data-mood] .app:has(.home-hero) .header-nav a[aria-current="page"] {
 .app:has(.home-hero) main > .hero.hero-top {
   padding-top: 24px !important;
 }
+
+
+/* Header tablet fit: keep the brand, scrollable navigation and mode control on one row. */
+.app:has(.home-hero) > header.nav.soft-header {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .brand-placeholder {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav::-webkit-scrollbar {
+  display: none !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .nav-tools {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+.app:has(.home-hero) > header.nav.soft-header .theme-toggle {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (min-width: 851px) and (max-width: 1366px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    gap: 12px !important;
+    padding-left: clamp(12px, 2vw, 24px) !important;
+    padding-right: clamp(12px, 2vw, 24px) !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav {
+    gap: clamp(5px, .7vw, 9px) !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    font-size: 12px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .nav-tools {
+    gap: 6px !important;
+  }
+}
