@@ -1079,3 +1079,56 @@ html[data-mood] .app:has(.home-hero) .header-nav a[aria-current="page"] {
     max-width: 132px !important;
   }
 }
+
+
+/* Homepage desktop layout fixes — CSS only; preserve editor and counter behavior. */
+.app:has(.home-hero) .countzy-home-workspace .dashboard-tool > .editor-column {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column textarea {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  overflow-x: hidden !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .print-export-sheet,
+.app:has(.home-hero) .countzy-home-workspace .print-export-sheet pre {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow: hidden !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+  min-width: 0 !important;
+  gap: 7px !important;
+  padding: 8px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile > div {
+  min-width: 0 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+.app:has(.home-hero) main > .hero.hero-top {
+  padding-top: 24px !important;
+}
