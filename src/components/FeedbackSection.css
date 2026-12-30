@@ -748,10 +748,9 @@
 .countzy-feedback-section .countzy-feedback-submit:disabled { cursor: not-allowed !important; }
 
 
-/* Keep the feedback/review section after the homepage content and FAQ, before the footer. */
-.countzy-feedback-section {
-  order: 999 !important;
-}
+/* DOM order is authoritative: keep feedback before the footer in the app flex column. */
+.app > .countzy-feedback-section { order: 0 !important; }
+.app > footer.site-footer-v2 { order: 1 !important; }
 
 /* Explicit star glyph colors, independent of inherited button text styles. */
 .countzy-feedback-section .countzy-feedback-star-glyph {
