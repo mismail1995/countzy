@@ -655,7 +655,6 @@ export default function App() {
           <div className="hero-copy">
             {!page && <h1 className="countzy-reference-title">Free Online Word Counter &amp; Text Analysis Tool</h1>}
             {!page && <p className="countzy-reference-intro">Count words, characters, sentences, lines, paragraphs, and reading time in real-time.</p>}
-            {!page && <label className="home-language"><span>Select Language</span><select value={countLocale} onChange={e => setCountLocale(e.target.value)} aria-label="Select counting language">{[['auto','Auto'],['en','English'],['ur','Urdu'],['ar','Arabic'],['es','Spanish'],['de','German'],['hi','Hindi'],['zh','Chinese'],['ja','Japanese'],['ko','Korean']].map(([code,name]) => <option key={code} value={code}>{name}</option>)}</select></label>}
             {page && <h1 className={(page?.h1 || t.hero) === 'Free Word Counter Online' ? 'hero-title' : undefined}>{(page?.h1 || t.hero) === 'Free Word Counter Online' ? <><span>Free</span><span className="hero-title-highlight">Word Counter</span><span>Online</span></> : (page?.h1 || t.hero).split(/(Word Counter)/i).map((part, index) => part.toLowerCase() === 'word counter' ? <span className="gradient-or-blue" key={index}>{part}</span> : part)}</h1>}
             {page && <p>{page.intro}</p>}
             <div className="hero-pills" aria-label="Tool benefits">
@@ -831,6 +830,7 @@ export default function App() {
                   <button type="button" className="btn download-btn" onClick={download} disabled={!text}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Download Text</button>
                   {!page && <button type="button" className="btn home-case-action" onClick={() => document.querySelector('.editor-case-tools')?.scrollIntoView({behavior:'smooth',block:'center'})}>Case Converter</button>}
                   {!page && <button type="button" className="btn home-grammar-action" onClick={() => document.querySelector('.writing-issues')?.scrollIntoView({behavior:'smooth',block:'center'})}>Check Grammar</button>}
+                  {!page && <label className="home-language"><span>Select Language</span><select value={countLocale} onChange={e => setCountLocale(e.target.value)} aria-label="Select counting language">{[['auto','Auto'],['en','English'],['ur','Urdu'],['ar','Arabic'],['es','Spanish'],['de','German'],['hi','Hindi'],['zh','Chinese'],['ja','Japanese'],['ko','Korean']].map(([code,name]) => <option key={code} value={code}>{name}</option>)}</select></label>}
                 </div>
                 <textarea id="text" ref={areaRef} dir="auto" value={text} onChange={(e) => changeEditorText(e.target.value)} onKeyDown={(e) => {
                   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
