@@ -1,0 +1,135 @@
+/* Countzy standalone pages — shared reference-system tokens and surfaces.
+   Loaded after legacy page styles; intentionally presentation-only. */
+:root {
+  --cz-ref-canvas: #F4F9FF;
+  --cz-ref-surface: #FFFFFF;
+  --cz-ref-surface-soft: #F5F9FF;
+  --cz-ref-ink: #001F3F;
+  --cz-ref-muted: #36536F;
+  --cz-ref-border: #C9DDF1;
+  --cz-ref-blue: #0066CC;
+  --cz-ref-blue-strong: #003366;
+  --cz-ref-shadow: 0 12px 32px rgba(0, 51, 102, .09);
+  --cz-ref-radius: 22px;
+}
+html[data-theme="dark"] {
+  --cz-ref-canvas: #0A1224;
+  --cz-ref-surface: #101B33;
+  --cz-ref-surface-soft: #14223D;
+  --cz-ref-ink: #E8EEFB;
+  --cz-ref-muted: #A8B9D3;
+  --cz-ref-border: #263B5E;
+  --cz-ref-blue: #60A5FA;
+  --cz-ref-blue-strong: #93C5FD;
+  --cz-ref-shadow: 0 12px 34px rgba(0,0,0,.24);
+}
+body.countzy-content-page {
+  min-width: 320px;
+  margin: 0;
+  background: var(--cz-ref-canvas) !important;
+  color: var(--cz-ref-ink) !important;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+body.countzy-content-page .app {
+  min-height: 100vh;
+  background: transparent !important;
+  color: inherit;
+}
+body.countzy-content-page .app > header.nav.soft-header {
+  width: min(1180px, calc(100% - 40px)) !important;
+  min-height: 66px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 12px auto 0 !important;
+  padding: 9px 14px 9px 18px !important;
+  border: 1px solid var(--cz-ref-border) !important;
+  border-radius: 22px !important;
+  background: var(--cz-ref-surface) !important;
+  box-shadow: var(--cz-ref-shadow) !important;
+  gap: 12px !important;
+}
+body.countzy-content-page .app > header.nav.soft-header .header-nav {
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+  gap: 3px !important;
+}
+body.countzy-content-page .app > header.nav.soft-header .header-nav > a {
+  color: var(--cz-ref-ink) !important;
+  white-space: nowrap !important;
+}
+body.countzy-content-page .app > header.nav.soft-header .header-nav > a[aria-current="page"] {
+  color: #fff !important;
+  background: var(--cz-ref-blue-strong) !important;
+  border-color: var(--cz-ref-blue-strong) !important;
+}
+body.countzy-content-page main,
+body.countzy-content-page main.wrap,
+body.countzy-content-page main.card {
+  width: min(calc(100% - 40px), 1040px) !important;
+  max-width: 1040px !important;
+  min-width: 0 !important;
+  margin: 22px auto 34px !important;
+  padding: clamp(22px, 4vw, 42px) !important;
+  border: 1px solid var(--cz-ref-border) !important;
+  border-radius: var(--cz-ref-radius) !important;
+  background: var(--cz-ref-surface) !important;
+  color: var(--cz-ref-ink) !important;
+  box-shadow: var(--cz-ref-shadow) !important;
+}
+body.countzy-content-page :is(h1,h2,h3,h4,h5,h6) { color: var(--cz-ref-ink) !important; font-family: inherit !important; }
+body.countzy-content-page :is(p,li,small,.note,.lead) { color: var(--cz-ref-muted); }
+body.countzy-content-page a { color: var(--cz-ref-blue-strong); }
+html[data-theme="dark"] body.countzy-content-page a { color: var(--cz-ref-blue); }
+body.countzy-content-page :is(input,textarea,select) {
+  max-width: 100%;
+  border-color: var(--cz-ref-border);
+  border-radius: 12px;
+}
+body.countzy-content-page :is(a,button,input,textarea,select):focus-visible {
+  outline: 3px solid #3399FF !important;
+  outline-offset: 3px !important;
+}
+body.countzy-content-page .site-footer-v2 {
+  margin-top: 28px;
+  border-top: 1px solid var(--cz-ref-border);
+  background: var(--cz-ref-surface) !important;
+  color: var(--cz-ref-muted) !important;
+}
+body.countzy-content-page .site-footer-v2 :is(p,span,a) { color: inherit; }
+body.countzy-guides main { max-width: 1120px !important; }
+body.countzy-guides .article,
+body.countzy-guides .card {
+  border: 1px solid var(--cz-ref-border) !important;
+  border-radius: 18px !important;
+  background: var(--cz-ref-surface) !important;
+  box-shadow: var(--cz-ref-shadow) !important;
+}
+body.countzy-guides .article { padding: clamp(22px, 4vw, 42px) !important; }
+body.countzy-guides .article :is(p,li) { color: var(--cz-ref-muted) !important; }
+body.countzy-guides .callout { border-color: var(--cz-ref-blue); background: var(--cz-ref-surface-soft); }
+body.countzy-guides .card { transition: transform .18s ease, border-color .18s ease; }
+body.countzy-guides .card:hover { border-color: var(--cz-ref-blue) !important; transform: translateY(-2px); }
+body.countzy-guides .site-footer-v2 { background: var(--cz-ref-surface) !important; }
+@media (max-width: 1000px) {
+  body.countzy-content-page .app > header.nav.soft-header { gap: 8px !important; }
+  body.countzy-content-page .app > header.nav.soft-header .header-nav { overflow-x: auto !important; scrollbar-width: thin; }
+}
+@media (max-width: 760px) {
+  body.countzy-content-page .app > header.nav.soft-header { flex-wrap: wrap !important; }
+  body.countzy-content-page .app > header.nav.soft-header .header-nav {
+    order: 3 !important; flex: 0 0 100% !important; width: 100% !important;
+    flex-wrap: wrap !important; white-space: normal !important;
+  }
+  body.countzy-content-page main,
+  body.countzy-content-page main.wrap,
+  body.countzy-content-page main.card {
+    width: calc(100% - 24px) !important; margin: 14px auto 24px !important;
+    padding: 20px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.countzy-content-page *, body.countzy-content-page *::before, body.countzy-content-page *::after {
+    scroll-behavior: auto !important; animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
+}
