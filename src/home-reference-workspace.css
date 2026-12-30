@@ -2062,3 +2062,131 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
   .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile { min-height: 58px !important; gap: 6px !important; padding: 7px !important; }
   .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico { flex-basis: 28px !important; width: 28px !important; height: 28px !important; }
 }
+
+
+/* Phase 1 follow-up: remove homepage-only visual clutter and tighten above-fold layout. */
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2 {
+  position: relative !important;
+  display: block !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 17px !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2::before {
+  content: "Live Statistics" !important;
+  display: block !important;
+  color: #243955 !important;
+  font-size: 14px !important;
+  line-height: 17px !important;
+  font-weight: 750 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* The print/export sheet is for printing only; never let it enter the visible editor flow. */
+.app:has(.home-hero) .countzy-home-workspace .print-export-sheet {
+  display: none !important;
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Preserve screen-reader naming while preventing sr labels from occupying layout space. */
+.app:has(.home-hero) .countzy-home-workspace .editor-column > h2.sr,
+.app:has(.home-hero) .countzy-home-workspace .editor-column > label.sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Compact hero and workspace to keep the full editor and seven metric tiles visible sooner. */
+.app:has(.home-hero) main > section.hero.hero-top {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-title {
+  font-size: clamp(19px,1.8vw,25px) !important;
+  line-height: 1.12 !important;
+  margin-bottom: 3px !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-intro {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace {
+  margin-top: 0 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column,
+.app:has(.home-hero) .countzy-home-workspace .stats-column {
+  padding: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column {
+  gap: 7px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+  min-height: clamp(230px,22vw,300px) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats {
+  gap: 7px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+  min-height: 56px !important;
+  padding: 7px !important;
+  gap: 7px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-words { background: #eef5ff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-words .ico { background: #2477e8 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-chars { background: #f7f0ff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-chars .ico { background: #9b59d0 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-sentences { background: #edfbf6 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-sentences .ico { background: #17b987 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-paragraphs { background: #fff5ec !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-paragraphs .ico { background: #f39a39 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-lines { background: #f2efff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-lines .ico { background: #7653d5 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-spaces { background: #eafaff !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-spaces .ico { background: #20b9c7 !important; }
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-reading {
+  grid-column: 1 / -1 !important;
+  min-height: 52px !important;
+  background: #eef3ff !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-reading .ico {
+  background: #286fe3 !important;
+}
+
+/* Keep homepage controls usable, but put non-reference utility buttons behind the existing tools drawer. */
+.app:has(.home-hero) .countzy-home-workspace .editor-column > .actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .home-language {
+  order: -1 !important;
+  flex: 0 0 100% !important;
+  margin: 0 0 2px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn {
+  min-height: 32px !important;
+}
