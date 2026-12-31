@@ -26,11 +26,11 @@ const required = [
   'wrangler.jsonc',
 ]
 const worker = existsSync(resolve('worker.js')) ? readFileSync(resolve('worker.js'), 'utf8') : ''
+const failures = []
 const wranglerConfig = existsSync(resolve('wrangler.jsonc')) ? readFileSync(resolve('wrangler.jsonc'), 'utf8') : ''
-if (!/not_found_handling\\s*:\\s*["']404-page["']/.test(wranglerConfig)) {
+if (!/not_found_handling\s*:\s*["']404-page["']/.test(wranglerConfig)) {
   failures.push('Cloudflare static assets must use not_found_handling: 404-page.')
 }
-const failures = []
 // Validate security headers whether they are applied individually or via shared constants.
 const securityHeaderStart = worker.indexOf('const SECURITY_HEADERS =')
 const securityHeaderEnd = worker.indexOf('const JSON_HEADERS =')
