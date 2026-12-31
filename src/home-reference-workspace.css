@@ -2661,3 +2661,15 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) main > section.ad-banne
   background: #172438 !important;
   border-color: #34445b !important;
 }
+
+
+/* Explicitly reverse the old homepage-only control hiding rules above. */
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.sample-text-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.paste-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.copy-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.clear-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.download-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-case-action,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-grammar-action {
+  display: inline-flex !important;
+}
