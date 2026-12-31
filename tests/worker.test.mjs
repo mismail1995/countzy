@@ -43,6 +43,26 @@ function postRequest(data, extraHeaders = {}) {
   })
 }
 
+test('legacy meta title URL permanently redirects to the combined SEO checker', async () => {
+  const response = await worker.fetch(
+    new Request('https://getcountzy.com/meta-title-counter/?source=legacy'),
+    { ASSETS: { fetch: async () => new Response('should not fetch assets') } },
+  )
+  assert.equal(response.status, 301)
+  assert.equal(response.headers.get('Location'), 'https://getcountzy.com/meta-description-checker/?source=legacy')
+})
+
+test('sitemap is served from the single public sitemap asset', async () => {
+  const sitemap = '<?xml version="1.0"?><urlset><url><loc>https://getcountzy.com/</loc></url></urlset>'
+  const response = await worker.fetch(
+    new Request('https://getcountzy.com/sitemap.xml'),
+    { ASSETS: { fetch: async () => new Response(sitemap, { headers: { 'Content-Type': 'application/xml' } }) } },
+  )
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('Content-Type'), /application\/xml/)
+  assert.equal(await response.text(), sitemap)
+})
+
 test('GET returns approved reviews and aggregate summary only', async () => {
   const { db, calls } = makeDb()
   const response = await worker.fetch(
