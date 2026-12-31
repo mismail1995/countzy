@@ -2217,3 +2217,459 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
   color: #fff !important;
   font-size: 12px !important;
 }
+
+
+/* Homepage UI pass — restore usable controls and establish a readable, responsive workspace.
+   CSS-only scope: homepage elements only. SEO content, metadata, routes and counter logic are untouched. */
+.app:has(.home-hero) {
+  --home-surface: #ffffff;
+  --home-canvas: #f4f7fc;
+  --home-ink: #17243a;
+  --home-muted: #617087;
+  --home-line: #dfe7f1;
+  --home-accent: #2563d9;
+  --home-accent-soft: #edf4ff;
+  background: var(--home-canvas) !important;
+  color: var(--home-ink) !important;
+}
+.app:has(.home-hero) > header.nav.soft-header {
+  position: relative !important;
+  width: min(100% - 40px, 1240px) !important;
+  min-height: 72px !important;
+  margin: 16px auto 0 !important;
+  padding: 12px 18px !important;
+  gap: 18px !important;
+  border: 1px solid var(--home-line) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 8px 28px rgba(23,48,84,.06) !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav {
+  gap: 5px !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 8px 11px !important;
+  color: #53647b !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  border-radius: 10px !important;
+}
+.app:has(.home-hero) > header.nav.soft-header > .header-nav a[aria-current="page"] {
+  color: #174da9 !important;
+  background: #eaf2ff !important;
+}
+.app:has(.home-hero) > header.nav.soft-header .menu-btn {
+  display: none !important;
+}
+.app:has(.home-hero) main > section.hero.hero-top {
+  width: min(100% - 48px, 1180px) !important;
+  margin: 34px auto 18px !important;
+  padding: 8px 4px 4px !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-title {
+  max-width: 850px !important;
+  margin: 0 0 10px !important;
+  color: #17243a !important;
+  font-size: clamp(30px, 3.5vw, 44px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em !important;
+  font-weight: 800 !important;
+}
+.app:has(.home-hero) .home-hero .countzy-reference-intro {
+  max-width: 760px !important;
+  color: #617087 !important;
+  font-size: clamp(15px, 1.35vw, 18px) !important;
+  line-height: 1.6 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace {
+  width: min(100% - 48px, 1180px) !important;
+  max-width: 1180px !important;
+  margin: 0 auto 38px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, .9fr) !important;
+  align-items: start !important;
+  gap: 20px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column,
+.app:has(.home-hero) .countzy-home-workspace .stats-column {
+  min-width: 0 !important;
+  padding: 20px !important;
+  border: 1px solid var(--home-line) !important;
+  border-radius: 18px !important;
+  background: var(--home-surface) !important;
+  box-shadow: 0 8px 26px rgba(23,48,84,.055) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column {
+  gap: 14px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > .actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  order: 1 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .upload-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 44px !important;
+  padding: 9px 13px !important;
+  border: 1px solid #dce5f0 !important;
+  border-radius: 10px !important;
+  background: #f8faff !important;
+  color: #344761 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn:hover:not(:disabled),
+.app:has(.home-hero) .countzy-home-workspace .actions > .upload-btn:hover {
+  border-color: #9bb9ec !important;
+  background: #f0f5ff !important;
+  color: #174da9 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.upload-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > label.upload-btn {
+  background: #225fd1 !important;
+  border-color: #225fd1 !important;
+  color: #fff !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn:disabled {
+  opacity: .48 !important;
+  cursor: not-allowed !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .home-language {
+  order: 10 !important;
+  display: inline-flex !important;
+  flex: 1 1 220px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 1px solid var(--home-line) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #53647b !important;
+  font-size: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .actions .home-language select {
+  min-width: 100px !important;
+  min-height: 32px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #243650 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+  order: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 360px !important;
+  box-sizing: border-box !important;
+  padding: 18px !important;
+  border: 1px solid #dce5f0 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: #17243a !important;
+  font: 15px/1.7 Inter, system-ui, sans-serif !important;
+  box-shadow: inset 0 1px 2px rgba(20,40,70,.025) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea:focus {
+  border-color: #7da6e9 !important;
+  outline: 3px solid rgba(37,99,217,.14) !important;
+  outline-offset: 1px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-column > textarea::placeholder {
+  color: #8a98aa !important;
+  opacity: 1 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .editor-trust-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 16px !important;
+  color: #687990 !important;
+  font-size: 12px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2 {
+  margin: 0 0 14px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .stats-column > h2::before {
+  color: #243650 !important;
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats {
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+  min-height: 82px !important;
+  padding: 12px !important;
+  gap: 10px !important;
+  border-radius: 13px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .ico {
+  flex-basis: 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong {
+  font-size: clamp(21px, 2vw, 27px) !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile .lbl {
+  font-size: 10px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile.t-reading {
+  min-height: 70px !important;
+}
+.app:has(.home-hero) .countzy-home-workspace .home-density-card {
+  margin-top: 12px !important;
+  padding: 14px !important;
+  border-radius: 13px !important;
+}
+.app:has(.home-hero) main > section.band,
+.app:has(.home-hero) main > section.prose,
+.app:has(.home-hero) main > section.ad-banner {
+  width: min(100% - 48px, 1180px) !important;
+  margin: 18px auto !important;
+  padding: clamp(20px, 3vw, 34px) !important;
+  border: 1px solid var(--home-line) !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 24px rgba(23,48,84,.045) !important;
+}
+.app:has(.home-hero) main > section.band h2,
+.app:has(.home-hero) main > section.prose h2 {
+  color: #1d304b !important;
+  font-size: clamp(22px, 2.5vw, 30px) !important;
+  line-height: 1.25 !important;
+}
+.app:has(.home-hero) main > section.prose p {
+  max-width: 78ch !important;
+  color: #53647b !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+}
+.app:has(.home-hero) :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #2563d9 !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 900px) {
+  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
+@media (max-width: 600px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    width: calc(100% - 24px) !important;
+    min-height: 62px !important;
+    margin-top: 10px !important;
+    padding: 9px 12px !important;
+    gap: 10px !important;
+    border-radius: 15px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .brand-placeholder {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  .app:has(.home-hero) .countzy-brand-mark {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
+  }
+  .app:has(.home-hero) .countzy-brand-text {
+    font-size: 17px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav {
+    display: none !important;
+    position: absolute !important;
+    z-index: 30 !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 10px !important;
+    border: 1px solid var(--home-line) !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 14px 32px rgba(20,40,70,.14) !important;
+    overflow: visible !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav.open {
+    display: flex !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header > .header-nav a {
+    justify-content: flex-start !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools {
+    gap: 8px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .menu-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    border: 1px solid var(--home-line) !important;
+    border-radius: 11px !important;
+    background: #f7f9fd !important;
+    color: #243650 !important;
+  }
+  .app:has(.home-hero) main > section.hero.hero-top,
+  .app:has(.home-hero) .countzy-home-workspace,
+  .app:has(.home-hero) main > section.band,
+  .app:has(.home-hero) main > section.prose,
+  .app:has(.home-hero) main > section.ad-banner {
+    width: calc(100% - 28px) !important;
+  }
+  .app:has(.home-hero) main > section.hero.hero-top {
+    margin-top: 25px !important;
+    margin-bottom: 15px !important;
+    padding: 0 2px !important;
+  }
+  .app:has(.home-hero) .home-hero .countzy-reference-title {
+    font-size: clamp(29px, 8vw, 36px) !important;
+    line-height: 1.13 !important;
+  }
+  .app:has(.home-hero) .home-hero .countzy-reference-intro {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column,
+  .app:has(.home-hero) .countzy-home-workspace .stats-column {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column {
+    gap: 12px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+    min-height: 280px !important;
+    padding: 15px !important;
+    font-size: 16px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .editor-column > .actions {
+    gap: 8px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .actions > .btn,
+  .app:has(.home-hero) .countzy-home-workspace .actions > .upload-btn {
+    flex: 1 1 calc(50% - 8px) !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 9px 10px !important;
+    font-size: 12px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .actions .home-language {
+    flex: 1 1 100% !important;
+    min-height: 44px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats {
+    gap: 8px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile {
+    min-height: 74px !important;
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  .app:has(.home-hero) .countzy-home-workspace .home-inline-stats .tile strong {
+    font-size: 23px !important;
+  }
+  .app:has(.home-hero) main > section.band,
+  .app:has(.home-hero) main > section.prose,
+  .app:has(.home-hero) main > section.ad-banner {
+    padding: 18px !important;
+    border-radius: 15px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app:has(.home-hero) *,
+  .app:has(.home-hero) *::before,
+  .app:has(.home-hero) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+html[data-theme="dark"] .app:has(.home-hero),
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) {
+  --home-surface: #172438;
+  --home-canvas: #0d1829;
+  --home-ink: #edf3fb;
+  --home-muted: #aebbd0;
+  --home-line: #34445b;
+  --home-accent: #75a7ff;
+  --home-accent-soft: #203552;
+  background: var(--home-canvas) !important;
+  color: var(--home-ink) !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) > header.nav.soft-header,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) > header.nav.soft-header,
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .editor-column,
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .editor-column,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .stats-column {
+  background: #172438 !important;
+  border-color: #34445b !important;
+  color: #edf3fb !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .home-hero .countzy-reference-title,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .home-hero .countzy-reference-title,
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2::before,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2::before {
+  color: #edf3fb !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .editor-column > textarea {
+  background: #0d1829 !important;
+  border-color: #40516a !important;
+  color: #edf3fb !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .actions .home-language,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .actions .home-language {
+  background: #172438 !important;
+  border-color: #34445b !important;
+  color: #c0ccdc !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .actions .home-language select,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .actions .home-language select {
+  color: #edf3fb !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) main > section.band,
+html[data-theme="dark"] .app:has(.home-hero) main > section.prose,
+html[data-theme="dark"] .app:has(.home-hero) main > section.ad-banner,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) main > section.band,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) main > section.prose,
+html[data-mood="velvet-night-clay"] .app:has(.home-hero) main > section.ad-banner {
+  background: #172438 !important;
+  border-color: #34445b !important;
+}
+
+
+/* Explicitly reverse the old homepage-only control hiding rules above. */
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.sample-text-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.paste-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.copy-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.clear-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.download-btn,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-case-action,
+.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-grammar-action {
+  display: inline-flex !important;
+}
