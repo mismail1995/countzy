@@ -2192,19 +2192,7 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
 }
 
 
-/* Keep the reference editor surface uncluttered; retain upload as the existing primary file action. */
-.app:has(.home-hero) .countzy-home-workspace .editor-column > .actions {
-  display: contents !important;
-}
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.sample-text-btn,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.paste-btn,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.copy-btn,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.clear-btn,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.download-btn,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-case-action,
-.app:has(.home-hero) .countzy-home-workspace .actions > .btn.home-grammar-action {
-  display: none !important;
-}
+/* Keep the existing action row as a flex container and retain all editor controls. */
 .app:has(.home-hero) .countzy-home-workspace .actions > .btn.upload-btn {
   order: 2 !important;
   align-self: flex-end !important;
