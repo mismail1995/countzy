@@ -2036,7 +2036,7 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
 @media (max-width: 900px) {
   .app:has(.home-hero) .countzy-home-workspace .dashboard-tool { grid-template-columns: minmax(0,1fr) !important; }
 }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .app:has(.home-hero) > header.nav.soft-header {
     width: calc(100% - 20px) !important;
     min-height: 58px !important;
