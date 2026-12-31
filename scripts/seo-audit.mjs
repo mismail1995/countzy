@@ -8,7 +8,6 @@ const pages = [
   'character-counter.html',
   'read-time-calculator.html',
   'meta-description-checker.html',
-  'meta-title-counter.html',
   'seo-character-counter.html',
   'social-media-character-counter.html',
   'privacy-policy.html',
