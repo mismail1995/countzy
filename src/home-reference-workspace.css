@@ -2034,7 +2034,11 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
   .app:has(.home-hero) .countzy-home-workspace .dashboard-tool { grid-template-columns: minmax(0,1.35fr) minmax(290px,.95fr) !important; gap: 12px !important; }
 }
 @media (max-width: 900px) {
-  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool { grid-template-columns: minmax(0,1fr) !important; }
+  .app:has(.home-hero) .countzy-home-workspace .dashboard-tool,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .dashboard-tool,
+  html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace .dashboard-tool {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
 }
 @media (max-width: 760px) {
   .app:has(.home-hero) > header.nav.soft-header {
