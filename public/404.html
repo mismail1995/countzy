@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f8ff">
+  <title>Page Not Found | Countzy</title>
+  <meta name="description" content="The page you are looking for could not be found. Return to Countzy or explore our free writing tools.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/countzy-design-tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--cz-ds-canvas, #F4F8FF); }
+    body { min-height: 100vh; margin: 0; padding: 24px; display: grid; grid-template-rows: auto 1fr auto; color: var(--cz-ds-text, #14243B); background: var(--cz-ds-canvas, #F4F8FF); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--cz-ds-focus, #2563EB); outline-offset: 4px; }
+    .topbar { width: min(100%, 1080px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: #fff; background: #2563EB; }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .top-link { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--cz-ds-border, #DCE6F2); border-radius: 12px; text-decoration: none; font-size: .9rem; font-weight: 600; }
+    main { width: min(100%, 760px); margin: 44px auto; align-self: center; padding: clamp(28px, 6vw, 64px); border: 1px solid var(--cz-ds-border, #DCE6F2); border-radius: 24px; background: var(--cz-ds-surface, #fff); box-shadow: var(--cz-ds-shadow-panel, 0 16px 40px rgba(15,35,65,.12)); text-align: center; }
+    .code { margin: 0 0 10px; color: var(--cz-ds-brand, #145FC8); font-size: clamp(3.5rem, 13vw, 6.5rem); line-height: 1; font-weight: 800; letter-spacing: -.08em; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.2; letter-spacing: -.04em; }
+    .message { max-width: 490px; margin: 16px auto 28px; color: var(--cz-ds-text-muted, #64748B); line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; border: 1px solid var(--cz-ds-border-strong, #C7D5E5); border-radius: 12px; color: var(--cz-ds-text, #14243B); background: var(--cz-ds-surface, #fff); text-decoration: none; font-weight: 700; }
+    .button.primary { color: #fff; border-color: #145FC8; background: #145FC8; }
+    .button:hover { filter: brightness(.97); }
+    .explore { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--cz-ds-border, #DCE6F2); }
+    .explore h2 { margin: 0 0 14px; font-size: 1rem; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
+    .links a { color: var(--cz-ds-brand, #145FC8); font-size: .92rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { width: min(100%, 1080px); margin: 0 auto; color: var(--cz-ds-text-muted, #64748B); font-size: .82rem; text-align: center; }
+    @media (max-width: 480px) { body { padding: 16px; } main { margin: 24px auto; padding: 30px 20px; } .top-link { padding: 0 10px; font-size: .82rem; } .actions { flex-direction: column; } .button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+  <script>
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('countzy-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Countzy home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h2m3 0h2m-7 3.8h2m3 0h2m-7 3.2h2m3 0h2"/></svg>
+      </span>
+      <span>Countzy</span>
+    </a>
+    <a class="top-link" href="/">Back to home</a>
+  </header>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>We couldn't find that page</h1>
+    <p class="message">The link may be outdated, or the page may have moved. You can return to Countzy or explore one of the free writing tools below.</p>
+    <div class="actions">
+      <a class="button primary" href="/">Go to Word Counter</a>
+      <a class="button" href="/blog/">Browse writing guides</a>
+    </div>
+    <section class="explore" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Popular tools</h2>
+      <nav class="links" aria-label="Popular writing tools">
+        <a href="/essay-word-counter/">Essay Counter</a>
+        <a href="/character-counter/">Character Counter</a>
+        <a href="/sentence-counter/">Sentence Counter</a>
+        <a href="/read-time-calculator/">Reading Time</a>
+      </nav>
+    </section>
+  </main>
+  <footer>© 2027 Countzy. Free online writing tools.</footer>
+</body>
+</html>
