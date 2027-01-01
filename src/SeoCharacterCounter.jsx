@@ -98,7 +98,7 @@ function SeoCharacterCounter() {
           <a href="/sentence-counter/">Sentence Counter</a>
           <a href="/read-time-calculator/">Reading Time</a>
           <a href="/seo-character-counter/" aria-current="page">SEO Character Counter</a>
-          <a href="/blog/">Guides</a>
+          <a href="/blog/">Blog</a>
         </nav>
         <div className="nav-tools scc-nav-tools">
           <ThemeToggle dark={dark} onToggle={toggleTheme} />
@@ -110,6 +110,9 @@ function SeoCharacterCounter() {
           <p className="scc-eyebrow">FREE SEO & WRITING TOOL</p>
           <h1>SEO Character Counter</h1>
           <p className="scc-intro">Check character and word counts for SEO titles, meta descriptions or any text. Switch modes to see useful planning guidance and a live preview while you write.</p>
+          <div className="scc-benefits" aria-label="Tool benefits">
+            <span>Instant results</span><span>Private in browser</span><span>Free, no signup</span>
+          </div>
         </div>
         <section className="scc-card" aria-labelledby="scc-editor-heading">
           <div className="scc-card-heading"><div><h2 id="scc-editor-heading">Choose a counting mode</h2><p>Counts update instantly as you type or paste.</p></div><span className="scc-live">LIVE COUNTER</span></div>
@@ -131,21 +134,39 @@ function SeoCharacterCounter() {
           <p className="scc-message" role="status" aria-live="polite">{message}</p>
         </section>
         <section className="scc-preview-section" aria-labelledby="scc-preview-heading">
-          <div><p className="scc-eyebrow">LIVE PREVIEW</p><h2 id="scc-preview-heading">Search result example</h2><p className="scc-muted">This is an illustration only. Search engines may choose different text or display a different title or snippet.</p></div>
+          <div className="scc-section-heading"><p className="scc-eyebrow">LIVE PREVIEW</p><h2 id="scc-preview-heading">Search result example</h2><p className="scc-muted">This is an illustration only. Search engines may choose different text or display a different title or snippet.</p></div>
           <div className="scc-preview"><div className="scc-url"><span className="scc-favicon">C</span><span>https://example.com › page</span></div><div className="scc-result-title" dir="auto">{previewTitle}</div><p className="scc-result-description" dir="auto">{previewDescription}</p></div>
         </section>
-        <section className="scc-info">
-          <h2>How to use the SEO character counter</h2>
-          <ol><li>Choose SEO Title, Meta Description or General Text.</li><li>Type or paste your text into the editor.</li><li>Review the live character count, word count and remaining characters where a planning range applies.</li><li>Copy your text when you are ready, or clear the editor to start again.</li></ol>
-          <h2>Are SEO character limits fixed?</h2>
-          <p>No. The suggested ranges in this tool are editorial planning references, not official search-engine limits. Search result titles and snippets can change according to the query, device, available display space and page content. Google may rewrite a title link or generate a snippet from the page instead of using the exact text supplied in metadata. Use the count to edit concise, accurate wording rather than treating a target number as a ranking rule.</p>
-          <h2>Character counting and Unicode text</h2>
-          <p>The counter counts user-perceived characters (grapheme clusters) where the browser supports Unicode text segmentation. This helps avoid counting many emoji or combined characters as several visible characters. Word totals are estimates based on groups of letters and numbers. Different applications can use different counting rules, so check the requirements of the platform where you plan to publish.</p>
-          <h2>Frequently asked questions</h2>
-          <h3>What is a useful SEO title length?</h3><p>Around 50–60 characters is a common editorial starting point. It is not a fixed Google limit, and actual display depends on pixel width and other factors.</p>
-          <h3>What is a useful meta description length?</h3><p>Around 150–160 characters is often used for planning, but search engines do not enforce a fixed character limit and may shorten or rewrite snippets.</p>
-          <h3>Does this tool count emoji?</h3><p>It uses Unicode grapheme segmentation when available, which generally counts a combined emoji sequence as one user-perceived character.</p>
-          <h3>Does Countzy save my text?</h3><p>The counter processes your text in the browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.</p>
+        <section className="scc-related" aria-labelledby="scc-related-heading">
+          <div className="scc-section-heading"><p className="scc-eyebrow">MORE TOOLS</p><h2 id="scc-related-heading">Explore more free writing tools</h2><p className="scc-muted">Choose another Countzy tool when you need a different text check.</p></div>
+          <div className="scc-related-grid">
+            <a href="/"><strong>Word Counter</strong><span>Count words and review text statistics.</span></a>
+            <a href="/character-counter/"><strong>Character Counter</strong><span>Check characters with and without spaces.</span></a>
+            <a href="/meta-description-checker/"><strong>Meta Description Checker</strong><span>Review a search snippet description.</span></a>
+            <a href="/social-media-character-counter/"><strong>Social Media Character Counter</strong><span>Check the length of social posts.</span></a>
+          </div>
+        </section>
+        <section className="scc-info" aria-labelledby="scc-guide-heading">
+          <div className="scc-info-section">
+            <p className="scc-eyebrow">USING THE TOOL</p>
+            <h2 id="scc-guide-heading">How to use the SEO character counter</h2>
+            <ol><li>Choose SEO Title, Meta Description or General Text.</li><li>Type or paste your text into the editor.</li><li>Review the live character count, word count and remaining characters where a planning range applies.</li><li>Copy your text when you are ready, or clear the editor to start again.</li></ol>
+          </div>
+          <div className="scc-info-section">
+            <h2>Are SEO character limits fixed?</h2>
+            <p>No. The suggested ranges in this tool are editorial planning references, not official search-engine limits. Search result titles and snippets can change according to the query, device, available display space and page content. Google may rewrite a title link or generate a snippet from the page instead of using the exact text supplied in metadata. Use the count to edit concise, accurate wording rather than treating a target number as a ranking rule.</p>
+          </div>
+          <div className="scc-info-section">
+            <h2>Character counting and Unicode text</h2>
+            <p>The counter counts user-perceived characters (grapheme clusters) where the browser supports Unicode text segmentation. This helps avoid counting many emoji or combined characters as several visible characters. Word totals are estimates based on groups of letters and numbers. Different applications can use different counting rules, so check the requirements of the platform where you plan to publish.</p>
+          </div>
+          <div className="scc-info-section scc-faq" aria-labelledby="scc-faq-heading">
+            <h2 id="scc-faq-heading">Frequently asked questions</h2>
+            <details><summary>What is a useful SEO title length?</summary><p>Around 50–60 characters is a common editorial starting point. It is not a fixed Google limit, and actual display depends on pixel width and other factors.</p></details>
+            <details><summary>What is a useful meta description length?</summary><p>Around 150–160 characters is often used for planning, but search engines do not enforce a fixed character limit and may shorten or rewrite snippets.</p></details>
+            <details><summary>Does this tool count emoji?</summary><p>It uses Unicode grapheme segmentation when available, which generally counts a combined emoji sequence as one user-perceived character.</p></details>
+            <details><summary>Does Countzy save my text?</summary><p>The counter processes your text in the browser and does not submit it to a Countzy server. Copying uses your browser’s clipboard permission.</p></details>
+          </div>
         </section>
       </main>
       <SharedFooter />
