@@ -312,3 +312,188 @@ html[data-theme="light"] .scc-progress span:not(.over) {background:#0066CC;}
 @media (prefers-reduced-motion: reduce) {
   .scc-related-grid a { transition:none; }
 }
+
+
+/* SEO Character Counter: compact mobile layout in both color themes. */
+@media (max-width: 760px) {
+  .app > header.nav.soft-header.scc-header {
+    width: calc(100% - 24px) !important;
+    min-height: 62px !important;
+    margin: 10px auto 0 !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    border-radius: 20px !important;
+    flex-wrap: wrap !important;
+  }
+  .scc-header .brand-placeholder {
+    min-width: 0 !important;
+    max-width: calc(100% - 122px) !important;
+    gap: 7px !important;
+  }
+  .scc-header .countzy-brand-mark {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .scc-header .countzy-brand-text {
+    min-width: 0 !important;
+    font-size: 17px !important;
+  }
+  .scc-header .countzy-brand-text small { display: none !important; }
+  .scc-header .nav-tools {
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+    margin-left: auto !important;
+  }
+  .scc-header .theme-toggle.theme-name-button {
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 76px !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-slider-track {
+    width: 74px !important;
+    min-width: 74px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-slider-thumb {
+    top: 2px !important;
+    left: 2px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
+    transform: translateX(36px) !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-active-icon {
+    width: 21px !important;
+    min-width: 21px !important;
+    height: 21px !important;
+    min-height: 21px !important;
+  }
+  .scc-header .menu-btn {
+    display: grid !important;
+    place-items: center !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+  }
+  .scc-header .header-nav {
+    display: none !important;
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 7px !important;
+    border-radius: 15px !important;
+  }
+  .scc-header .header-nav.open { display: flex !important; }
+  .scc-header .header-nav > a {
+    width: 100% !important;
+    min-height: 40px !important;
+    justify-content: flex-start !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .scc-main {
+    width: calc(100% - 24px) !important;
+    padding: 26px 0 42px !important;
+  }
+  .scc-hero {
+    width: 100%;
+    margin: 0 auto 22px !important;
+    padding: 0 2px;
+  }
+  .scc-main h1 {
+    max-width: 100%;
+    font-size: clamp(27px, 7.2vw, 36px) !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.04em !important;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .scc-intro {
+    max-width: 560px;
+    margin-top: 12px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+  .scc-benefits { gap: 7px !important; margin-top: 14px !important; }
+  .scc-benefits span { padding: 6px 10px !important; font-size: 11px !important; }
+
+  .scc-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+  .scc-card-heading { align-items: flex-start !important; gap: 10px !important; }
+  .scc-card h2 { font-size: 19px !important; line-height: 1.3 !important; }
+  .scc-live { font-size: 9px !important; padding: 6px 9px !important; }
+  .scc-mode-tabs { gap: 6px !important; margin-top: 16px !important; }
+  .scc-mode-tabs button {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    padding: 9px 8px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  .scc-card textarea { min-width: 0; padding: 13px !important; font-size: 16px !important; }
+  .scc-stats { gap: 7px !important; }
+  .scc-stats > div { min-width: 0 !important; padding: 11px 7px !important; }
+  .scc-stats strong { font-size: clamp(16px, 5vw, 20px) !important; line-height: 1.2 !important; }
+  .scc-stats span { font-size: 10px !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+  .scc-status { gap: 7px !important; padding: 11px !important; font-size: 11px !important; }
+  .scc-actions { gap: 8px !important; }
+  .scc-actions button { min-height: 42px !important; padding: 10px 13px !important; }
+
+  .scc-preview-section { margin-top: 28px !important; }
+  .scc-preview { min-width: 0; padding: 16px !important; overflow-wrap: anywhere; }
+  .scc-result-title { font-size: 18px !important; }
+  .scc-related { margin-top: 28px !important; }
+  .scc-related-grid { gap: 10px !important; }
+  .scc-related-grid a { padding: 15px !important; }
+  .scc-info { margin-top: 28px !important; padding: 17px !important; }
+}
+
+@media (max-width: 380px) {
+  .scc-header .brand-placeholder { max-width: calc(100% - 112px) !important; }
+  .scc-header .countzy-brand-text { font-size: 16px !important; }
+  .scc-header .nav-tools { gap: 4px !important; }
+  .scc-header .theme-toggle.theme-name-button {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    flex-basis: 68px !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-slider-track {
+    width: 66px !important;
+    min-width: 66px !important;
+  }
+  .scc-header .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
+    transform: translateX(28px) !important;
+  }
+  .scc-main h1 { font-size: 27px !important; }
+  .scc-intro { font-size: 14px !important; }
+  .scc-card { padding: 13px !important; }
+  .scc-mode-tabs button { padding: 9px 6px !important; font-size: 11px !important; }
+  .scc-stats { gap: 5px !important; }
+  .scc-stats > div { padding: 9px 4px !important; }
+  .scc-stats span { font-size: 9px !important; }
+  .scc-status { display: grid !important; grid-template-columns: 8px minmax(0,1fr) !important; }
+  .scc-status > span:last-child { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scc-header .theme-toggle.theme-name-button .theme-slider-thumb { transition: none !important; }
+}
