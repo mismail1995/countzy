@@ -2110,14 +2110,17 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
     flex: 0 1 auto !important;
     width: auto !important;
     min-width: 0 !important;
-    max-width: max-content !important;
+    max-width: calc(100% - 132px) !important;
+    margin-left: -4px !important;
     margin-right: 0 !important;
   }
   .app:has(.home-hero) > header.nav.soft-header .countzy-brand-text {
     flex: 0 1 auto !important;
     min-width: 0 !important;
+    max-width: 100% !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
+    white-space: nowrap !important;
   }
   .app:has(.home-hero) > header.nav.soft-header .nav-tools {
     flex: 0 0 auto !important;
@@ -2143,6 +2146,10 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
     flex-basis:32px !important;
     width:32px !important;
     height:32px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .brand-placeholder {
+    max-width: calc(100% - 132px) !important;
+    margin-left: -4px !important;
   }
   .app:has(.home-hero) > header.nav.soft-header .countzy-brand-text {
     font-size:14px !important;
