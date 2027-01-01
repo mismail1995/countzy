@@ -3,7 +3,7 @@
   position: sticky !important;
   top: 12px !important;
   z-index: 100 !important;
-  width: min(1180px, calc(100% - 40px)) !important;
+  width: min(1200px, calc(100% - 40px)) !important;
   min-height: 66px !important;
   height: auto !important;
   max-height: none !important;
@@ -96,7 +96,7 @@
 }
 @media (max-width: 1000px) {
   .app > header.nav.soft-header {
-    width:calc(100% - 24px) !important;
+    width:min(1200px,calc(100% - 40px)) !important;
     min-height:62px !important;
     padding:8px 10px 8px 14px !important;
     gap:8px !important;
