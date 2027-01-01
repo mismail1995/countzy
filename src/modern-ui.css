@@ -1758,33 +1758,6 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
     margin:0 0 0 auto !important;
     order:2 !important;
   }
-  .app:has(.home-hero) > header.nav.soft-header .theme-toggle.theme-name-button {
-    flex:0 0 44px !important;
-    width:44px !important;
-    min-width:44px !important;
-    max-width:44px !important;
-    height:44px !important;
-    min-height:44px !important;
-  }
-  .app:has(.home-hero) > header.nav.soft-header .theme-slider-track {
-    width:40px !important;
-    min-width:40px !important;
-    height:40px !important;
-    min-height:40px !important;
-  }
-  .app:has(.home-hero) > header.nav.soft-header .theme-slider-thumb {
-    width:40px !important;
-    min-width:40px !important;
-    height:40px !important;
-    min-height:40px !important;
-    transform:none !important;
-  }
-  .app:has(.home-hero) > header.nav.soft-header .theme-active-icon {
-    width:20px !important;
-    min-width:20px !important;
-    height:20px !important;
-    min-height:20px !important;
-  }
   .app:has(.home-hero) > header.nav.soft-header .menu-btn {
     display:grid !important;
     flex:0 0 40px !important;
@@ -2091,11 +2064,25 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
   }
   .app:has(.home-hero) > header.nav.soft-header .countzy-brand-text { font-size:15px !important; }
   .app:has(.home-hero) > header.nav.soft-header .nav-tools { gap:4px !important; }
-  .app:has(.home-hero) > header.nav.soft-header .theme-toggle.theme-name-button {
-    flex-basis:40px !important;
-    width:40px !important;
-    min-width:40px !important;
-    max-width:40px !important;
+  .app > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button {
+    flex-basis:96px !important;
+    width:96px !important;
+    min-width:96px !important;
+    max-width:96px !important;
+  }
+  .app > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button .theme-slider-track {
+    width:92px !important;
+    min-width:92px !important;
+    max-width:92px !important;
+  }
+  .app > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button .theme-slider-thumb {
+    width:38px !important;
+    min-width:38px !important;
+    height:38px !important;
+    min-height:38px !important;
+  }
+  .app > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
+    transform:translateX(48px) !important;
   }
   .app:has(.home-hero) > main > .hero.home-hero { padding:20px 12px 14px !important; }
   html[data-theme] .app:has(.home-hero) > main > .hero.home-hero .countzy-reference-title {
