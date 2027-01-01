@@ -113,3 +113,15 @@
     flex: 1 1 auto;
   }
 }
+
+
+/* Responsive navigation: keep the standalone tool links available on mobile. */
+.smc-header{position:relative}
+.smc-menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:42px;padding:9px;border:1px solid var(--smc-border);border-radius:10px;background:var(--smc-card);cursor:pointer}
+.smc-menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--smc-text)}
+@media(max-width:680px){
+  .smc-menu-toggle{display:flex;flex:0 0 auto}
+  .smc-header nav.smc-nav-open{position:absolute;z-index:20;top:calc(100% - 1px);left:16px;right:16px;display:flex;flex-direction:column;gap:0;padding:8px;border:1px solid var(--smc-border);border-radius:12px;background:var(--smc-card);box-shadow:0 12px 28px #07152b24}
+  .smc-header nav.smc-nav-open a{display:block;padding:12px;border-radius:8px}
+  .smc-header nav.smc-nav-open a:hover{background:var(--smc-input)}
+}

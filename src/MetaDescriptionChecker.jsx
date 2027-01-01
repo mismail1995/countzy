@@ -21,6 +21,7 @@ function MetaDescriptionChecker() {
   const [copyMessage, setCopyMessage] = useState('')
   const [copied, setCopied] = useState(false)
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const metrics = useMemo(() => {
     const canvas = document.createElement('canvas')
@@ -91,11 +92,11 @@ function MetaDescriptionChecker() {
     <div className="mdc-shell">
       <header className="mdc-header">
         <a className="mdc-brand" href="/" aria-label="Countzy home"><span className="mdc-mark">C</span> Countzy</a>
-        <nav aria-label="Main navigation">
+        <button className="mdc-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mdc-main-navigation" onClick={() => setMenuOpen(open => !open)}><span></span><span></span><span></span></button>
+        <nav id="mdc-main-navigation" className={menuOpen ? 'mdc-nav-open' : ''} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
           <a href="/read-time-calculator/">Reading Time</a>
-          <a href="/meta-title-counter/">Meta Title Counter</a>
           <a href="/social-media-character-counter/">Social Media Character Counter</a>
         </nav>
         <ThemeToggle dark={dark} onToggle={toggleTheme} />
