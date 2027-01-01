@@ -887,8 +887,8 @@ html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-
   stroke-linejoin:round !important;
 }
 .app > main > .dashboard-wrap {
-  width:min(1240px,calc(100% - 40px)) !important;
-  max-width:1240px !important;
+  width:min(1200px,calc(100% - 40px)) !important;
+  max-width:1200px !important;
   margin:0 auto 18px !important;
 }
 .app > main > .dashboard-wrap > .dashboard-card {
