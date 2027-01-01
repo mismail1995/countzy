@@ -2172,3 +2172,22 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
     transform:translateX(36px) !important;
   }
 }
+
+/* Dark desktop homepage statistics: restore clear, high-contrast text. */
+@media (min-width: 901px) {
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column h2,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column .analytics-panel,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column .micro-metrics {
+    color: #F8FAFC !important;
+  }
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-grid .tile strong {
+    color: #F8FAFC !important;
+  }
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-grid .tile .lbl,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column .analytics-panel p,
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column .micro-metrics p {
+    color: #CBD5E1 !important;
+  }
+}
+
