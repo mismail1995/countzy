@@ -66,13 +66,7 @@ html[data-theme="light"] body { background:var(--cz-ref-canvas); }
   align-items:center!important;
   white-space:nowrap!important;
 }
-.app:not(:has(.home-hero)) > header.nav.soft-header .theme-toggle {
-  flex:0 0 40px!important;
-  width:40px!important;
-  min-width:40px!important;
-  min-height:40px!important;
-  white-space:nowrap!important;
-}
+
 /* Shared tool content: one white rounded workspace language across counter routes. */
 .app:not(:has(.home-hero)) main {
   width:min(100% - 40px,1240px);
