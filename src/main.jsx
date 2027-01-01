@@ -47,7 +47,6 @@ createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 )
 
-import './theme-button.css'
 import './modern-ui.css'
 
 import './countzy-blue-theme.css'
