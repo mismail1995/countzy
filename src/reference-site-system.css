@@ -20,7 +20,7 @@ html[data-theme="light"] body { background:var(--cz-ref-canvas); }
     var(--cz-ref-canvas);
 }
 .app:not(:has(.home-hero)) > header.nav.soft-header {
-  width:min(100% - 40px,1380px)!important;
+  width:min(1200px,calc(100% - 40px))!important;
   min-height:68px!important;
   display:flex!important;
   flex-flow:row nowrap!important;
@@ -69,7 +69,7 @@ html[data-theme="light"] body { background:var(--cz-ref-canvas); }
 
 /* Shared tool content: one white rounded workspace language across counter routes. */
 .app:not(:has(.home-hero)) main {
-  width:min(100% - 40px,1240px);
+  width:min(1200px,calc(100% - 40px));
   min-width:0;
   margin:20px auto 34px;
 }
@@ -115,7 +115,7 @@ html[data-theme="light"] body { background:var(--cz-ref-canvas); }
   border-top:1px solid var(--cz-ref-border)!important;
   background:#f0f5fc!important;
 }
-.app:not(:has(.home-hero)) .site-footer-v2-inner {width:min(100% - 40px,1240px)}
+.app:not(:has(.home-hero)) .site-footer-v2-inner {width:min(1200px,calc(100% - 40px))}
 /* Feedback must remain a sibling before the footer; its card uses the same surface tokens. */
 .app .countzy-feedback-section {
   position:relative;
@@ -163,7 +163,7 @@ html[data-theme="light"] body { background:var(--cz-ref-canvas); }
     flex-flow:row wrap!important;
     align-items:center!important;
     justify-content:space-between!important;
-    width:100%!important;
+    width:calc(100% - 24px)!important;
     height:auto!important;
     min-height:0!important;
     max-height:none!important;
