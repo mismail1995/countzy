@@ -410,3 +410,14 @@ html:has(.app .header-nav a[aria-current="page"][href="/read-time-calculator/"])
     min-width: 0;
   }
 }
+
+/* Fix: keep the homepage Live Statistics heading readable in dark mode.
+   The visible label is rendered by the h2::before pseudo-element. */
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2::before {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2 {
+  color: #F8FAFC !important;
+}
