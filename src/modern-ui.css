@@ -2096,3 +2096,72 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
 @media (prefers-reduced-motion: reduce) {
   .app:has(.home-hero) > header.nav.soft-header .theme-toggle .theme-slider-thumb { transition:none !important; }
 }
+
+
+/* Keep the homepage mobile brand, theme switch and menu on one row.
+   The previous wrap + growing brand caused the tools to drop below the logo,
+   most noticeably in dark mode when the brand text measured wider. */
+@media (max-width: 760px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .brand-placeholder {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: max-content !important;
+    margin-right: 0 !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .countzy-brand-text {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools {
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    margin-left: auto !important;
+    order: 2 !important;
+    flex-wrap: nowrap !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .header-nav.open {
+    position:relative !important;
+    flex:0 0 100% !important;
+    width:100% !important;
+  }
+}
+@media (max-width: 380px) {
+  .app:has(.home-hero) > header.nav.soft-header {
+    gap:4px !important;
+    padding-left:6px !important;
+    padding-right:6px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .countzy-brand-mark {
+    flex-basis:32px !important;
+    width:32px !important;
+    height:32px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .countzy-brand-text {
+    font-size:14px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools {
+    gap:3px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button {
+    flex-basis:84px !important;
+    width:84px !important;
+    min-width:84px !important;
+    max-width:84px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button .theme-slider-track {
+    width:80px !important;
+    min-width:80px !important;
+    max-width:80px !important;
+  }
+  .app:has(.home-hero) > header.nav.soft-header .nav-tools > .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
+    transform:translateX(36px) !important;
+  }
+}
