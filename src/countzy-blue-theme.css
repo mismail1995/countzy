@@ -421,3 +421,19 @@ html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-colu
 html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column > h2 {
   color: #F8FAFC !important;
 }
+
+/* Keep the homepage editor and Live Statistics side-by-side on desktop in light mode. */
+@media (min-width: 901px) {
+  html[data-theme="light"] .app > main .countzy-home-workspace .dashboard-tool {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.62fr) minmax(330px, .88fr) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+  html[data-theme="light"] .app > main .countzy-home-workspace .stats-column {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+}
