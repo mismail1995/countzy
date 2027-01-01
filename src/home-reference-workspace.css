@@ -2232,3 +2232,41 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
   color: #fff !important;
   font-size: 12px !important;
 }
+
+
+/* Match the homepage outer container width to the shared tool-page layout. */
+.app:has(.home-hero) > header.nav.soft-header {
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+.app:has(.home-hero) main {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.app:has(.home-hero) .home-hero,
+.app:has(.home-hero) .countzy-home-workspace {
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+.app:has(.home-hero) .home-hero {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.app:has(.home-hero) .countzy-home-workspace {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+@media (max-width: 600px) {
+  .app:has(.home-hero) .home-hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .app:has(.home-hero) .countzy-home-workspace {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
