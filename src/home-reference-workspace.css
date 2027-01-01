@@ -2270,3 +2270,13 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
     padding-right: 16px !important;
   }
 }
+
+/* Dark desktop: prevent the global stats-column pseudo heading from
+   duplicating the visible "Live Statistics" heading on the h2 element. */
+@media (min-width: 901px) {
+  html[data-theme="dark"] .app:has(.home-hero) .countzy-home-workspace .stats-column::before {
+    content: none !important;
+    display: none !important;
+  }
+}
+
