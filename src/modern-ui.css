@@ -2172,3 +2172,24 @@ html[data-theme="light"] .app > footer.site-footer-v2 .site-footer-v2-column nav
     transform:translateX(36px) !important;
   }
 }
+
+/* Match the compact dark-theme spacing in the light homepage on mobile.
+   Keep this scoped to light mode so the already-correct dark layout is untouched. */
+@media (max-width: 760px) {
+  html[data-theme="light"] .app:has(.home-hero) > main > .hero.home-hero {
+    height:auto !important;
+    min-height:0 !important;
+    padding-bottom:4px !important;
+    margin-bottom:0 !important;
+  }
+  html[data-theme="light"] .app:has(.home-hero) > main > .hero.home-hero .hero-copy {
+    gap:8px !important;
+  }
+  html[data-theme="light"] .app:has(.home-hero) > main > .hero.home-hero .hero-pills {
+    margin-bottom:0 !important;
+  }
+  html[data-theme="light"] .app:has(.home-hero) > main > .countzy-home-workspace {
+    margin-top:0 !important;
+  }
+}
+
