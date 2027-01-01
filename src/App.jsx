@@ -42,13 +42,8 @@ function Tile({ k, value, label, big }) {
 const PILLS = ['Instant results', 'Private text processing', 'Free, no signup']
 
 const MOODS = [
-  { id: 'cloud-frost', label: 'Cloud Frost' },
-  { id: 'warm-peach-cream', label: 'Warm Peach Cream' },
-  { id: 'matcha-mist', label: 'Matcha Mist' },
-  { id: 'velvet-night-clay', label: 'Velvet Night Clay' },
-  { id: 'flower-pastel', label: 'Flower Pastel' },
-  { id: 'clean-white', label: 'Clean White' },
-  { id: 'focus-today', label: 'Focus Today' },
+  { id: 'cloud-frost', label: 'Light' },
+  { id: 'velvet-night-clay', label: 'Dark' },
 ]
 
 const FEATURES = [

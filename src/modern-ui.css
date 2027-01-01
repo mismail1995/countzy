@@ -81,35 +81,54 @@ html[data-theme] .header-nav a[aria-current="page"] {
 }
 html[data-theme] .nav-tools { gap:10px!important; }
 
-/* Small icon-only day/night switch; existing React state/localStorage is unchanged. */
+/* One canonical, accessible sun/moon control for every page and theme. */
 html[data-theme] .theme-toggle.theme-name-button {
-  width:64px!important; min-width:64px!important; max-width:64px!important;
-  height:38px!important; min-height:38px!important; flex:0 0 64px!important;
-  padding:0!important; border:0!important; background:transparent!important;
-  box-shadow:none!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;flex:0 0 44px!important;
+  padding:0!important;
+  border:1px solid var(--cz-border)!important;
+  border-radius:50%!important;
+  background:var(--cz-surface)!important;
+  color:var(--cz-text)!important;
+  box-shadow:0 2px 8px rgba(15,23,42,.08)!important;
+  cursor:pointer!important;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+html[data-theme] .theme-toggle.theme-name-button:hover {
+  border-color:var(--cz-accent)!important;
+  box-shadow:0 3px 12px rgba(16,185,129,.16)!important;
+}
+html[data-theme] .theme-toggle.theme-name-button:focus-visible {
+  outline:3px solid rgba(16,185,129,.42)!important;
+  outline-offset:3px!important;
 }
 html[data-theme] .theme-toggle.theme-name-button .theme-slider-track {
-  width:60px!important; min-width:60px!important; height:34px!important; min-height:34px!important;
-  padding:3px!important; border:1px solid #E7DCEC!important;
-  border-radius:999px!important;
-  background:linear-gradient(110deg,#F7EAF3,#EEE9FA)!important;
-  box-shadow:inset 0 1px 3px rgba(80,55,100,.08)!important;
+  display:grid!important;place-items:center!important;
+  position:static!important;
+  width:40px!important;min-width:40px!important;
+  height:40px!important;min-height:40px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
 }
 html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb {
-  top:4px!important; left:4px!important; width:24px!important; min-width:24px!important;
-  height:24px!important; min-height:24px!important; border:1px solid rgba(255,255,255,.9)!important;
-  border-radius:50%!important; background:#fff!important;
-  box-shadow:0 2px 5px rgba(45,35,70,.18)!important; transform:translateX(0)!important;
-}
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] {
-  transform:translateX(26px)!important;
+  position:static!important;display:grid!important;place-items:center!important;
+  width:40px!important;min-width:40px!important;
+  height:40px!important;min-height:40px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;transform:none!important;
+  transition:none!important;
 }
 html[data-theme] .theme-toggle.theme-name-button .theme-active-icon {
-  width:15px!important; min-width:15px!important; height:15px!important; min-height:15px!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:20px!important;min-width:20px!important;
+  height:20px!important;min-height:20px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
 }
-html[data-theme] .theme-toggle.theme-name-button .theme-active-sun { color:#C18A35!important; }
-html[data-theme] .theme-toggle.theme-name-button .theme-active-moon { color:#8060A7!important; }
-html[data-theme] .theme-toggle.theme-name-button .theme-slider-thumb span { display:none!important; }
+html[data-theme] .theme-toggle.theme-name-button .theme-active-sun {color:#A66B16!important;}
+html[data-theme] .theme-toggle.theme-name-button .theme-active-moon {color:#059669!important;}
 
 html[data-theme] .hero.hero-top {
   max-width:1120px!important;
@@ -868,8 +887,8 @@ html[data-theme="light"] .app > header.nav.soft-header .theme-toggle.theme-name-
   stroke-linejoin:round !important;
 }
 .app > main > .dashboard-wrap {
-  width:min(1240px,calc(100% - 40px)) !important;
-  max-width:1240px !important;
+  width:min(1200px,calc(100% - 40px)) !important;
+  max-width:1200px !important;
   margin:0 auto 18px !important;
 }
 .app > main > .dashboard-wrap > .dashboard-card {

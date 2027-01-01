@@ -1609,7 +1609,7 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
 }
 @media (max-width: 600px) {
   .app:has(.home-hero) > header.nav.soft-header {
-    width: calc(100% - 20px) !important;
+    width: calc(100% - 24px) !important;
     gap: 7px !important;
     padding: 8px !important;
   }
@@ -1764,7 +1764,7 @@ html[data-mood="velvet-night-clay"] .app:has(.home-hero) .countzy-home-workspace
 
 /* Compact heading and two-card workspace like the supplied reference. */
 .app:has(.home-hero) main > section.hero.hero-top {
-  width: min(100% - 52px, 1380px) !important;
+  width: min(1200px, calc(100% - 40px)) !important;
   margin: 18px auto 14px !important;
   padding: 0 !important;
 }
