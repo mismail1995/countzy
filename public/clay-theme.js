@@ -43,10 +43,10 @@
   }
 
   function mount() {
-    var existing = document.querySelectorAll('.page-theme-toggle');
-    for (var i = 1; i < existing.length; i += 1) existing[i].remove();
+    document.querySelectorAll('.page-theme-toggle').forEach(function (existing) {
+      existing.remove();
+    });
 
-    var button = document.querySelector('.page-theme-toggle');
     var target = document.querySelector('.page-nav-right') ||
       document.querySelector('.site-header .nav') ||
       document.querySelector('.site-header nav') ||
@@ -54,15 +54,13 @@
       document.querySelector('header');
     if (!target) return;
 
-    if (!button) {
-      button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'page-theme-toggle';
-      button.addEventListener('click', function () {
-        applyTheme(root.getAttribute('data-theme') === 'dark' ? LIGHT : DARK, true);
-      });
-      target.insertBefore(button, target.querySelector('.menu-btn'));
-    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'page-theme-toggle';
+    button.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? LIGHT : DARK, true);
+    });
+    target.insertBefore(button, target.querySelector('.menu-btn'));
     applyTheme(savedTheme(), false);
   }
 
