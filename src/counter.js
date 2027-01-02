@@ -26,11 +26,15 @@ export function detectTextLanguage(text) {
   return 'en'
 }
 
+const HAS_EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u
+
 function countWords(text, locale) {
   if (!text.trim()) return 0
   const segmenter = getSegmenter(locale, 'word')
-  if (segmenter) return [...segmenter.segment(text)].filter((part) => part.isWordLike).length
-  return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part)).length
+  if (segmenter) {
+    return [...segmenter.segment(text)].filter((part) => part.isWordLike || HAS_EMOJI.test(part.segment)).length
+  }
+  return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part) || HAS_EMOJI.test(part)).length
 }
 
 function protectNonTerminalPeriods(text) {
