@@ -290,7 +290,12 @@ export default function App() {
   const s = useMemo(() => analyze(text, page ? 'auto' : countLocale), [text, page, countLocale])
   useEffect(() => { if (!page) import('./home-reference-workspace.css') }, [page])
   const microMetrics = useMemo(() => {
-    const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []
+    const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter(s.detectedLanguage, { granularity: 'word' })
+      : null
+    const words = segmenter
+      ? [...segmenter.segment(text)].filter((part) => part.isWordLike).map((part) => part.segment)
+      : (text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || [])
     const longestWord = words.reduce((longest, word) => word.length > longest.length ? word : longest, '')
     return { averageSentence: s.sentences ? (s.words / s.sentences).toFixed(1) : '—', longestWord: longestWord || '—', speakingTime: formatReading(Math.ceil((s.words / 130) * 60)), readingTime: formatReading(Math.ceil((s.words / 200) * 60)) }
   }, [text, s])
