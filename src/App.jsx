@@ -954,7 +954,7 @@ export default function App() {
                   <div className="character-limits">
                     <h3>Social &amp; SEO character limits</h3>
                     {characterLimits.map((item) => {
-                      const count = [...text].length
+                      const count = s.chars
                       const percent = Math.min(100, (count / item.limit) * 100)
                       const over = count > item.limit
                       return <div className="limit-row" key={item.label}>
