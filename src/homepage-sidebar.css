@@ -236,7 +236,9 @@ html[data-mood="velvet-night-clay"] .app.homepage-sidebar-layout > header.homepa
     z-index: 70;
     display: none !important;
     flex: 0 0 100% !important;
-    width: 100% !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+    right: auto !important;
     max-height: min(70vh, 520px);
     overflow-y: auto !important;
     padding: 10px !important;
