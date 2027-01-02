@@ -1,10 +1,10 @@
 import { WPM } from './content.js'
 
-const SPACE_ALL = /[\s\u200B\uFEFF]/gu
-const HAS_WORD_CHAR = /[\p{L}\p{N}]/u
-const UPPERCASE = /\p{Lu}/u
-const LOWERCASE = /\p{Ll}/u
-const PERIOD_MARKER = '\uE000'
+const SPACE_ALL = /[\\s\\u200B\\uFEFF]/gu
+const HAS_WORD_CHAR = /[\\p{L}\\p{N}]/u
+const UPPERCASE = /\\p{Lu}/u
+const LOWERCASE = /\\p{Ll}/u
+const PERIOD_MARKER = '\\uE000'
 const SEGMENTERS = new Map()
 
 function getSegmenter(locale, granularity) {
@@ -15,18 +15,18 @@ function getSegmenter(locale, granularity) {
 }
 
 export function detectTextLanguage(text) {
-  if (/[\u3040-\u30ff]/u.test(text)) return 'ja'
-  if (/[\u4e00-\u9fff]/u.test(text)) return 'zh'
-  if (/[\uac00-\ud7af]/u.test(text)) return 'ko'
-  if (/[\u0900-\u097f]/u.test(text)) return 'hi'
-  if (/[\u0600-\u06ff\u0750-\u077f]/u.test(text)) {
+  if (/[\\u3040-\\u30ff]/u.test(text)) return 'ja'
+  if (/[\\u4e00-\\u9fff]/u.test(text)) return 'zh'
+  if (/[\\uac00-\\ud7af]/u.test(text)) return 'ko'
+  if (/[\\u0900-\\u097f]/u.test(text)) return 'hi'
+  if (/[\\u0600-\\u06ff\\u0750-\\u077f]/u.test(text)) {
     return /[ٹڈڑںھہےپچژگکی]/u.test(text) ? 'ur' : 'ar'
   }
-  if (/[\u0400-\u04ff]/u.test(text)) return 'ru'
+  if (/[\\u0400-\\u04ff]/u.test(text)) return 'ru'
   return 'en'
 }
 
-const HAS_EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u
+const HAS_EMOJI = /\\p{Extended_Pictographic}|\\p{Regional_Indicator}|\\u20e3/u
 
 function countWords(text, locale) {
   if (!text.trim()) return 0
@@ -34,14 +34,15 @@ function countWords(text, locale) {
   if (segmenter) {
     return [...segmenter.segment(text)].filter((part) => part.isWordLike || HAS_EMOJI.test(part.segment)).length
   }
-  return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part) || HAS_EMOJI.test(part)).length
+  // Zero-width spaces and BOMs are valid word separators even without Intl.Segmenter.
+  return text.replace(/[\\u200B\\uFEFF]/gu, ' ').trim().split(/\\s+/u).filter((part) => HAS_WORD_CHAR.test(part) || HAS_EMOJI.test(part)).length
 }
 
 function protectNonTerminalPeriods(text) {
   return text
-    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./giu, (match) => match.replace(/\./gu, PERIOD_MARKER))
-    .replace(/\b(?:[A-Za-z]\.){2,}/gu, (match) => match.replace(/\./gu, PERIOD_MARKER))
-    .replace(/(\d)\.(\d)/gu, (_match, left, right) => left + PERIOD_MARKER + right)
+    .replace(/\\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\\.g|i\\.e)\\./giu, (match) => match.replace(/\\./gu, PERIOD_MARKER))
+    .replace(/\\b(?:[A-Za-z]\\.){2,}/gu, (match) => match.replace(/\\./gu, PERIOD_MARKER))
+    .replace(/(\\d)\\.(\\d)/gu, (_match, left, right) => left + PERIOD_MARKER + right)
 }
 
 function countSentences(text, locale) {
@@ -53,7 +54,7 @@ function countSentences(text, locale) {
     if (segmenter) return [...segmenter.segment(protectedText)].filter((part) => part.segment.trim()).length
   }
 
-  const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=(?:["'”’»）)\]}]+)?(?:\s|$))/gu)
+  const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=(?:["'”’»）)\\]}]+)?(?:\\s|$))/gu)
   return terminators ? terminators.length : 0
 }
 
@@ -80,7 +81,7 @@ export function analyze(text, requestedLocale = 'auto') {
       const isEmojiModifier = codePoint >= 0x1F3FB && codePoint <= 0x1F3FF
       const isVariationSelector = codePoint >= 0xFE00 && codePoint <= 0xFE0F
         || codePoint >= 0xE0100 && codePoint <= 0xE01EF
-      const isExtend = /[\p{Mark}\p{Grapheme_Extend}]/u.test(character)
+      const isExtend = /[\\p{Mark}\\p{Grapheme_Extend}]/u.test(character)
         || isEmojiModifier || isVariationSelector
 
       if (count === 0) {
@@ -101,9 +102,9 @@ export function analyze(text, requestedLocale = 'auto') {
   const capitalLetters = charsArray.filter((ch) => UPPERCASE.test(ch)).length
   const smallLetters = charsArray.filter((ch) => LOWERCASE.test(ch)).length
   const sentences = countSentences(text, locale)
-  const paragraphs = text.trim() ? text.trim().split(/(?:\r\n|\r|\n)\s*(?:\r\n|\r|\n)+/u).filter((paragraph) => paragraph.trim()).length : 0
-  const lines = text === '' ? 0 : text.split(/\r\n|\r|\n/u).length
-  const spaces = (text.match(/[ \u00a0]/gu) || []).length
+  const paragraphs = text.trim() ? text.trim().split(/(?:\\r\\n|\\r|\\n)\\s*(?:\\r\\n|\\r|\\n)+/u).filter((paragraph) => paragraph.trim()).length : 0
+  const lines = text === '' ? 0 : text.split(/\\r\\n|\\r|\\n/u).length
+  const spaces = (text.match(/[ \\u00a0]/gu) || []).length
   const readingSeconds = words === 0 ? 0 : ['zh', 'ja', 'ko'].includes(locale)
     ? Math.max(1, Math.round((charsNoSpace / 500) * 60))
     : Math.max(1, Math.round((words / WPM) * 60))
