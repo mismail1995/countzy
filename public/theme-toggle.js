@@ -40,28 +40,14 @@
     });
   }
 
-  function createButton() {
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'theme-toggle theme-name-button';
-    button.innerHTML = '<span class="theme-slider-track" aria-hidden="true"><span class="theme-slider-thumb" data-mode="light"><svg class="theme-active-icon theme-active-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></span>';
-    button.addEventListener('click', function () {
-      applyMood(root.getAttribute('data-mood') === 'velvet-night-clay' ? 'cloud-frost' : 'velvet-night-clay', true);
+  function removeVisibleThemeControls() {
+    document.querySelectorAll('.page-theme-toggle, .theme-toggle.theme-name-button').forEach(function (button) {
+      button.remove();
     });
-    return button;
   }
 
   function mount() {
-    var existing = document.querySelector('.page-theme-toggle, .theme-toggle.theme-name-button');
-    var target = document.querySelector('.page-nav-right') ||
-      document.querySelector('.site-header .nav') ||
-      document.querySelector('.site-header nav') ||
-      document.querySelector('header nav') ||
-      document.querySelector('header');
-    if (!target) return;
-    var button = createButton();
-    if (existing) existing.replaceWith(button);
-    else target.insertBefore(button, target.querySelector('.menu-btn'));
+    removeVisibleThemeControls();
     applyMood(savedMood(), false);
   }
 
