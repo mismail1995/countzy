@@ -116,3 +116,15 @@ test('website language does not alter explicit text-language analysis', () => {
   const source = 'This is a simple English sentence.'
   assert.equal(analyze(source, 'en').words, analyze(source, 'zh').words)
 })
+
+test('keeps common grapheme clusters intact without Intl.Segmenter', () => {
+  const originalSegmenter = Intl.Segmenter
+  try {
+    Intl.Segmenter = undefined
+    const result = analyze('Café 😀 👍🏽 👨‍👩‍👧‍👦 🇵🇰')
+    assert.equal(result.chars, 12)
+    assert.equal(result.charsNoSpace, 8)
+  } finally {
+    Intl.Segmenter = originalSegmenter
+  }
+})
