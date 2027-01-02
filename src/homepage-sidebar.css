@@ -311,3 +311,100 @@ html[data-mood="velvet-night-clay"] .app.homepage-sidebar-layout > header.homepa
   width: min(100% - 36px, 1180px);
   justify-self: center;
 }
+
+
+/* Professional navigation refinement — preserve existing layout and behavior. */
+.app.homepage-sidebar-layout {
+  grid-template-columns: 16.5rem minmax(0, 1fr) !important;
+  --sidebar-accent: #167a56;
+  --sidebar-active: rgba(22, 122, 86, .09);
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar {
+  padding: clamp(1.25rem, 2vw, 1.75rem) 1rem !important;
+  gap: 1.75rem !important;
+  border-right-color: color-mix(in srgb, var(--sidebar-line) 82%, transparent) !important;
+}
+.app.homepage-sidebar-layout .countzy-brand-mark {
+  color: var(--sidebar-accent);
+}
+.app.homepage-sidebar-layout .countzy-brand-text {
+  letter-spacing: -.035em;
+}
+.app.homepage-sidebar-layout .countzy-brand-text small {
+  font-size: .6875rem;
+  letter-spacing: 0;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav {
+  gap: .375rem !important;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav::before {
+  content: "YOUR TOOLS";
+  display: block;
+  margin: 0 0 .35rem .75rem;
+  color: var(--sidebar-muted);
+  font-size: .6875rem;
+  font-weight: 750;
+  letter-spacing: .095em;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav a {
+  min-height: 2.875rem !important;
+  padding: .7rem .8rem !important;
+  border: 1px solid transparent;
+  border-radius: .75rem !important;
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--sidebar-accent) 18%, transparent);
+  box-shadow: inset 3px 0 0 var(--sidebar-accent);
+  font-weight: 700 !important;
+}
+.app.homepage-sidebar-layout .sidebar-nav-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: .88;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar > .nav-tools {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sidebar-line);
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar .menu-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .75rem;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar .menu-btn:hover {
+  border-color: var(--sidebar-accent);
+  background: var(--sidebar-active);
+  color: var(--sidebar-accent);
+}
+.app.homepage-sidebar-layout > header.homepage-sidebar :is(a, button):focus-visible {
+  outline: 3px solid var(--sidebar-accent);
+  outline-offset: 3px;
+}
+.app.homepage-sidebar-layout.sidebar-collapsed > header.homepage-sidebar > .header-nav::before {
+  display: none;
+}
+.app.homepage-sidebar-layout.sidebar-collapsed > header.homepage-sidebar > .header-nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--sidebar-accent);
+}
+html[data-theme="dark"] .app.homepage-sidebar-layout,
+html[data-mood="velvet-night-clay"] .app.homepage-sidebar-layout {
+  --sidebar-accent: #55d6a4;
+  --sidebar-active: rgba(85, 214, 164, .12);
+}
+@media (max-width: 1100px) {
+  .app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav::before {
+    margin: .25rem .75rem .5rem;
+  }
+  .app.homepage-sidebar-layout > header.homepage-sidebar > .header-nav a {
+    min-height: 3rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app.homepage-sidebar-layout > header.homepage-sidebar .menu-btn {
+    transition: none;
+  }
+}
