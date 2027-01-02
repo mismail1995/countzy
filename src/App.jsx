@@ -625,9 +625,9 @@ export default function App() {
     : 'conic-gradient(#dce3ef 0% 100%)'
 
   return (
-    <div className="app">
+    <div className={page ? "app" : `app homepage-sidebar-layout${menuOpen ? " sidebar-collapsed" : ""}`}>
       <a className="skip" href="#counter">Skip to the word counter</a>
-      <header ref={headerRef} className="nav soft-header">
+      <header ref={headerRef} className={`nav soft-header${!page ? " homepage-sidebar" : ""}${!page && menuOpen ? " sidebar-collapsed" : ""}`}>
         <a className="brand-placeholder" href="/" aria-label="Countzy home">
           <svg className="countzy-brand-mark" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true" focusable="false">
             <rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" />
@@ -636,12 +636,12 @@ export default function App() {
           <span className="countzy-brand-text">Countzy<small>Free, private in browser</small></span>
         </a>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
-          <a href="/" aria-current={page ? undefined : "page"}>Word Counter</a>
-          <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}>Character Counter</a>
-          <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}>Sentence Counter</a>
-          <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}>Reading Time</a>
-          <a href="/seo-character-counter/" aria-current={pageKey.includes('seo-character-counter') ? 'page' : undefined}>SEO Character Counter</a>
-          <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}>Blog</a>
+          <a href="/" aria-current={page ? undefined : "page"}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Word Counter</span></a>
+          <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 5 3.5 12 7 19M17 5l3.5 7-3.5 7M14 4l-4 16" /></svg><span>Character Counter</span></a>
+          <a href="/sentence-counter/" aria-current={pageKey.includes('sentence-counter') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h13M4 11h10M4 16h8" /><circle cx="19" cy="17" r="1.5" /></svg><span>Sentence Counter</span></a>
+          <a href="/read-time-calculator/" aria-current={pageKey.includes('read-time-calculator') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></svg><span>Reading Time</span></a>
+          <a href="/seo-character-counter/" aria-current={pageKey.includes('seo-character-counter') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h5M8 17h3" /></svg><span>SEO Character Counter</span></a>
+          <a href="/blog/" aria-current={pageKey.includes('/blog') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 6h16M8 10h8M8 14h7" /></svg><span>Blog</span></a>
         </nav>
         <div className="nav-tools">
           <ThemeToggle dark={mood === 'velvet-night-clay'} onToggle={() => {
