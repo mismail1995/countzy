@@ -61,9 +61,34 @@ export function analyze(text, requestedLocale = 'auto') {
   const locale = requestedLocale === 'auto' ? detectTextLanguage(text) : requestedLocale
   const charsArray = [...text]
   const graphemeSegmenter = getSegmenter(locale, 'grapheme')
-  const countGraphemes = (value) => graphemeSegmenter
-    ? [...graphemeSegmenter.segment(value)].length
-    : [...value].length
+  const countGraphemes = (value) => {
+    if (graphemeSegmenter) return [...graphemeSegmenter.segment(value)].length
+
+    // Keep common visible grapheme clusters intact in browsers without Intl.Segmenter.
+    let count = 0
+    let regionalIndicatorRun = 0
+    let joinNext = false
+    for (const character of value) {
+      const codePoint = character.codePointAt(0)
+      const isRegionalIndicator = codePoint >= 0x1F1E6 && codePoint <= 0x1F1FF
+      const isEmojiModifier = codePoint >= 0x1F3FB && codePoint <= 0x1F3FF
+      const isVariationSelector = codePoint >= 0xFE00 && codePoint <= 0xFE0F
+        || codePoint >= 0xE0100 && codePoint <= 0xE01EF
+      const isExtend = /[\\p{Mark}\\p{Grapheme_Extend}]/u.test(character)
+        || isEmojiModifier || isVariationSelector
+
+      if (count === 0) {
+        count = 1
+      } else if (!isExtend && !joinNext) {
+        if (!(isRegionalIndicator && regionalIndicatorRun % 2 === 1)) count += 1
+      }
+
+      if (isRegionalIndicator) regionalIndicatorRun += 1
+      else if (!isExtend && codePoint !== 0x200D) regionalIndicatorRun = 0
+      joinNext = codePoint === 0x200D
+    }
+    return count
+  }
   const words = countWords(text, locale)
   const chars = countGraphemes(text)
   const charsNoSpace = countGraphemes(text.replace(SPACE_ALL, ''))
