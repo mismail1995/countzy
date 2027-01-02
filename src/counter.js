@@ -79,7 +79,7 @@ export function analyze(text, requestedLocale = 'auto') {
 
       if (count === 0) {
         count = 1
-      } else if (!isExtend && !joinNext) {
+      } else if (!isExtend && codePoint !== 0x200D && !joinNext) {
         if (!(isRegionalIndicator && regionalIndicatorRun % 2 === 1)) count += 1
       }
 
