@@ -261,7 +261,7 @@ html[data-theme="light"] .app:has(.home-hero) .countzy-home-workspace .editor-co
 /* Homepage visual alignment with the supplied reference, December 2026.
    Scoped to the homepage and its existing light theme. */
 @media (min-width:901px){
-html[data-theme="light"] .app:has(.home-hero){min-height:100vh;padding:32px 24px 56px;box-sizing:border-box;background:radial-gradient(ellipse at 52% 20%,#f8fafc 0%,#edf2f7 72%,#e6edf4 100%)}
+html[data-theme="light"] .app:has(.home-hero){min-height:100vh;padding:12px 24px 56px;box-sizing:border-box;background:radial-gradient(ellipse at 52% 20%,#f8fafc 0%,#edf2f7 72%,#e6edf4 100%)}
 html[data-theme="light"] .app:has(.home-hero)>header.nav.soft-header{width:min(100%,1040px);max-width:1040px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:22px;box-sizing:border-box}
 html[data-theme="light"] .app:has(.home-hero)>header .brand-placeholder{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
 html[data-theme="light"] .app:has(.home-hero)>header .countzy-brand-mark{flex:0 0 40px;width:40px;height:40px;padding:5px;box-sizing:border-box;background:linear-gradient(145deg,#2563c9,#52b9e8);color:#fff;border-radius:8px}
