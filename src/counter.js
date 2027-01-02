@@ -50,19 +50,23 @@ function countSentences(text, locale) {
   }
 
   const terminators = protectedText.match(/[.!?…؟۔。！？]+(?=(?:["'”’»）)\]}]+)?(?:\s|$))/gu)
-  return terminators ? terminators.length : 1
+  return terminators ? terminators.length : 0
 }
 
 export function analyze(text, requestedLocale = 'auto') {
   const locale = requestedLocale === 'auto' ? detectTextLanguage(text) : requestedLocale
   const charsArray = [...text]
+  const graphemeSegmenter = getSegmenter(locale, 'grapheme')
+  const countGraphemes = (value) => graphemeSegmenter
+    ? [...graphemeSegmenter.segment(value)].length
+    : [...value].length
   const words = countWords(text, locale)
-  const chars = charsArray.length
-  const charsNoSpace = [...text.replace(SPACE_ALL, '')].length
+  const chars = countGraphemes(text)
+  const charsNoSpace = countGraphemes(text.replace(SPACE_ALL, ''))
   const capitalLetters = charsArray.filter((ch) => UPPERCASE.test(ch)).length
   const smallLetters = charsArray.filter((ch) => LOWERCASE.test(ch)).length
   const sentences = countSentences(text, locale)
-  const paragraphs = text.split(/\r\n|\r|\n/u).filter((line) => line.trim()).length
+  const paragraphs = text.trim() ? text.trim().split(/(?:\r\n|\r|\n)\s*(?:\r\n|\r|\n)+/u).filter((paragraph) => paragraph.trim()).length : 0
   const lines = text === '' ? 0 : text.split(/\r\n|\r|\n/u).length
   const spaces = (text.match(/[ \u00a0]/gu) || []).length
   const readingSeconds = words === 0 ? 0 : ['zh', 'ja', 'ko'].includes(locale)
