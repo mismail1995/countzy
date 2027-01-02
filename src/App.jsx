@@ -337,16 +337,24 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
 
-  // Mobile menu: close with Escape, outside click, or when returning to desktop width.
+  // Shared sidebar: manage focus, scroll lock, Escape, outside click and responsive close.
   useEffect(() => {
+    document.body.classList.toggle('countzy-menu-open', menuOpen)
     if (!menuOpen) return
+    const firstLink = headerRef.current?.querySelector('.header-nav a')
+    firstLink?.focus({ preventScroll: true })
     const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
-    const onResize = () => { if (window.innerWidth >= 900) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 1100) setMenuOpen(false) }
     const onPointerDown = (e) => { if (!headerRef.current?.contains(e.target)) setMenuOpen(false) }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('resize', onResize)
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointerDown); window.removeEventListener('resize', onResize) }
+    return () => {
+      document.body.classList.remove('countzy-menu-open')
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('resize', onResize)
+    }
   }, [menuOpen])
 
   const flash = (m) => {
