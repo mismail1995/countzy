@@ -49,6 +49,7 @@ function SocialMediaCharacterCounter() {
   const [message, setMessage] = useState('')
   const [copied, setCopied] = useState(false)
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const [menuOpen, setMenuOpen] = useState(false)
   const settings = PLATFORMS[platform]
   const metrics = useMemo(() => ({
     characters: countSeoCharacters(value),
@@ -96,12 +97,13 @@ function SocialMediaCharacterCounter() {
     <div className="smc-shell">
       <header className="smc-header">
         <a className="smc-brand" href="/" aria-label="Countzy home"><span className="smc-mark">C</span> Countzy</a>
-        <nav aria-label="Main navigation">
+        <button className="smc-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="smc-main-navigation" onClick={() => setMenuOpen(open => !open)}><span></span><span></span><span></span></button>
+        <nav id="smc-main-navigation" className={menuOpen ? 'smc-nav-open' : ''} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
           <a href="/seo-character-counter/">SEO Character Counter</a>
           <a href="/meta-description-checker/">Meta Description Checker</a>
-          <a href="/meta-title-counter/">Meta Title Counter</a>
+          <a href="/read-time-calculator/">Reading Time</a>
         </nav>
         <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
