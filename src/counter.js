@@ -74,7 +74,7 @@ export function analyze(text, requestedLocale = 'auto') {
       const isEmojiModifier = codePoint >= 0x1F3FB && codePoint <= 0x1F3FF
       const isVariationSelector = codePoint >= 0xFE00 && codePoint <= 0xFE0F
         || codePoint >= 0xE0100 && codePoint <= 0xE01EF
-      const isExtend = /[\\p{Mark}\\p{Grapheme_Extend}]/u.test(character)
+      const isExtend = /[\p{Mark}\p{Grapheme_Extend}]/u.test(character)
         || isEmojiModifier || isVariationSelector
 
       if (count === 0) {
