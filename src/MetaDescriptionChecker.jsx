@@ -5,7 +5,6 @@ import {
   countDescriptionWords,
   measureDescriptionPixels,
 } from './metaDescriptionUtils.js'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 const GUIDANCE = [
   { max: 0, label: 'Add a description', detail: 'Enter a description to see its length.' },
@@ -98,7 +97,6 @@ function MetaDescriptionChecker() {
           <a href="/meta-title-counter/">Meta Title Counter</a>
           <a href="/social-media-character-counter/">Social Media Character Counter</a>
         </nav>
-        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
 
       <main className="mdc-main">
