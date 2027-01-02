@@ -26,10 +26,16 @@ test('counts uppercase and lowercase Unicode letters', () => {
   assert.equal(result.smallLetters, 4)
 })
 
-test('counts an emoji as one character', () => {
-  const result = analyze('Hi 😀')
+test('counts emoji grapheme clusters as single characters', () => {
+  const result = analyze('Hi 😀 👨‍👩‍👧‍👦 👍🏽')
+  assert.equal(result.chars, 8)
+  assert.equal(result.charsNoSpace, 5)
+})
+
+test('counts combining marks as part of one visible character', () => {
+  const result = analyze('Café')
   assert.equal(result.chars, 4)
-  assert.equal(result.charsNoSpace, 3)
+  assert.equal(result.charsNoSpace, 4)
 })
 
 test('recognizes Urdu sentence punctuation', () => {
@@ -60,10 +66,14 @@ test('counts sentence punctuation before closing quotation marks', () => {
   assert.equal(result.paragraphs, 1)
 })
 
-test('counts non-empty lines as paragraphs and preserves blank lines in line count', () => {
-  const result = analyze('First line\n\nSecond line')
+test('counts paragraph blocks and preserves blank lines in line count', () => {
+  const result = analyze('First line\ncontinues here\n\nSecond paragraph\nwith another line')
   assert.equal(result.paragraphs, 2)
-  assert.equal(result.lines, 3)
+  assert.equal(result.lines, 5)
+})
+
+test('returns zero sentences when text has no sentence-ending punctuation', () => {
+  assert.equal(analyze('A short heading without punctuation').sentences, 0)
 })
 
 test('returns zero reading time for empty text and formats durations', () => {

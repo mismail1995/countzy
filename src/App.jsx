@@ -1058,7 +1058,7 @@ export default function App() {
             <li><b>Words:</b> groups of letters or numbers separated by whitespace.</li>
             <li><b>Characters:</b> with spaces, plus a separate count without spaces.</li>
             <li><b>Sentences:</b> text ending in a period, question mark or exclamation mark (or the Urdu ۔ and ؟).</li>
-            <li><b>Paragraphs:</b> every line of text, like Microsoft Word counts them.</li>
+            <li><b>Paragraphs:</b> groups of non-empty lines separated by a blank line.</li>
             <li><b>Lines and spaces:</b> the number of line breaks plus one, and the number of space characters.</li>
           </ul><p>Rules differ between tools and style guides, so check your own word limit if an assignment or publisher counts differently.</p></div>}
           <div className="related-tools">
