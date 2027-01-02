@@ -68,8 +68,14 @@ export function analyze(text, requestedLocale = 'auto') {
     let count = 0
     let regionalIndicatorRun = 0
     let joinNext = false
+    let previousWasCarriageReturn = false
     for (const character of value) {
       const codePoint = character.codePointAt(0)
+      if (codePoint === 0x0A && previousWasCarriageReturn) {
+        previousWasCarriageReturn = false
+        continue
+      }
+      previousWasCarriageReturn = codePoint === 0x0D
       const isRegionalIndicator = codePoint >= 0x1F1E6 && codePoint <= 0x1F1FF
       const isEmojiModifier = codePoint >= 0x1F3FB && codePoint <= 0x1F3FF
       const isVariationSelector = codePoint >= 0xFE00 && codePoint <= 0xFE0F
