@@ -625,7 +625,7 @@ export default function App() {
   return (
     <div className={page ? "app" : `app homepage-sidebar-layout${menuOpen ? " sidebar-collapsed" : ""}`}>
       <a className="skip" href="#counter">Skip to the word counter</a>
-      <header ref={headerRef} className={`nav soft-header${!page ? " homepage-sidebar" : ""}${!page && menuOpen ? " sidebar-collapsed" : ""}`}>
+      <header ref={headerRef} onClick={(event) => { if (event.target === event.currentTarget && menuOpen) setMenuOpen(false) }} className={`nav soft-header${!page ? " homepage-sidebar" : ""}${!page && menuOpen ? " sidebar-collapsed" : ""}`}>
         <nav id="site-nav" className={`header-nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation" onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false) }}>
           <a href="/" aria-current={page ? undefined : "page"}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Word Counter</span></a>
           <a href="/character-counter/" aria-current={pageKey.includes('character-counter') ? 'page' : undefined}><svg className="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 5 3.5 12 7 19M17 5l3.5 7-3.5 7M14 4l-4 16" /></svg><span>Character Counter</span></a>
