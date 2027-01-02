@@ -133,8 +133,8 @@ test('counts CRLF line endings as one grapheme without Intl.Segmenter', () => {
   const originalSegmenter = Intl.Segmenter
   try {
     Intl.Segmenter = undefined
-    assert.equal(analyze('A\\r\\nB').chars, 3)
-    assert.equal(analyze('A\\r\\nB').charsNoSpace, 2)
+    assert.equal(analyze('A\r\nB').chars, 3)
+    assert.equal(analyze('A\r\nB').charsNoSpace, 2)
   } finally {
     Intl.Segmenter = originalSegmenter
   }
