@@ -552,3 +552,12 @@ body.countzy-menu-open { overflow: hidden !important; }
     transition: none;
   }
 }
+
+
+/* Content, guide and legal pages: remove the brand logo/wordmark from the header. */
+body.countzy-content-page .app > header.nav.soft-header .brand-placeholder {
+  display: none !important;
+}
+body.countzy-content-page .app > header.nav.soft-header {
+  justify-content: flex-end !important;
+}
