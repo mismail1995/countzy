@@ -122,8 +122,8 @@ test('keeps common grapheme clusters intact without Intl.Segmenter', () => {
   try {
     Intl.Segmenter = undefined
     const result = analyze('Café 😀 👍🏽 👨‍👩‍👧‍👦 🇵🇰')
-    assert.equal(result.chars, 11)
-    assert.equal(result.charsNoSpace, 7)
+    assert.equal(result.chars, 12)
+    assert.equal(result.charsNoSpace, 8)
   } finally {
     Intl.Segmenter = originalSegmenter
   }
