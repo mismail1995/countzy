@@ -301,3 +301,11 @@ html[data-mood="velvet-night-clay"] .app.homepage-sidebar-layout > header.homepa
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Keep homepage feedback and footer across the full application grid. */
+.app.homepage-sidebar-layout > .countzy-feedback-section,
+.app.homepage-sidebar-layout > .site-footer-v2 {
+  grid-column: 1 / -1;
+  width: min(100% - 36px, 1180px);
+  justify-self: center;
+}
