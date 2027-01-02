@@ -102,12 +102,16 @@ async function authenticate(request, env) {
   if (!rawToken || !/^[a-f0-9]{64}$/.test(rawToken)) return null
   const tokenHash = await sha256(rawToken)
   const session = await env.REVIEWS_DB.prepare(
-    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND u.is_active = 1"
+    "SELECT s.id AS session_id, s.admin_user_id, s.csrf_token_hash, s.expires_at, s.last_seen_at, u.username, u.display_name, u.must_change_password, u.email, u.phone, u.email_verified_at, u.phone_verified_at FROM admin_sessions s JOIN admin_users u ON u.id = s.admin_user_id WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND julianday(s.last_seen_at) > julianday('now', '-30 minutes') AND u.is_active = 1"
   ).bind(tokenHash).first()
   if (!session) return null
   const csrf = cookie[CSRF_COOKIE]
   if (!csrf || !/^[a-f0-9]{64}$/.test(csrf)) return null
   if (!safeEqual(await sha256(csrf), session.csrf_token_hash)) return null
+  const activity = await env.REVIEWS_DB.prepare(
+    "UPDATE admin_sessions SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND revoked_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AND julianday(last_seen_at) > julianday('now', '-30 minutes')"
+  ).bind(session.session_id).run()
+  if (!activity.meta?.changes) return null
   return { ...session, csrf }
 }
 
