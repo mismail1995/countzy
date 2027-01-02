@@ -32,6 +32,11 @@ test('counts emoji grapheme clusters as single characters', () => {
   assert.equal(result.charsNoSpace, 5)
 })
 
+test('counts standalone emoji tokens as words', () => {
+  const result = analyze('Hi 😀 😍 👍🏽 👨‍👩‍👧‍👦 ❤️ 🇵🇰')
+  assert.equal(result.words, 7)
+})
+
 test('counts combining marks as part of one visible character', () => {
   const result = analyze('Café')
   assert.equal(result.chars, 4)
