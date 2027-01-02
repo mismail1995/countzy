@@ -28,8 +28,8 @@ test('counts uppercase and lowercase Unicode letters', () => {
 
 test('counts emoji grapheme clusters as single characters', () => {
   const result = analyze('Hi 😀 👨‍👩‍👧‍👦 👍🏽')
-  assert.equal(result.chars, 9)
-  assert.equal(result.charsNoSpace, 6)
+  assert.equal(result.chars, 8)
+  assert.equal(result.charsNoSpace, 5)
 })
 
 test('counts combining marks as part of one visible character', () => {
