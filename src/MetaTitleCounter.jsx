@@ -80,10 +80,6 @@ function MetaTitleCounter() {
   return (
     <div className="mtc-shell">
       <header className="nav soft-header mtc-header">
-        <a className="brand-placeholder" href="/" aria-label="Countzy home">
-          <svg className="countzy-brand-mark" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" /><path d="M27.5 13.5a10 10 0 1 0 0 13M13 16h13M13 21h10M13 26h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span>Countzy</span>
-        </a>
         <nav id="site-nav" className={"header-nav" + (menuOpen ? " open" : "")} aria-label="Main navigation" onClick={event => { if (event.target.closest("a")) setMenuOpen(false) }}>
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
