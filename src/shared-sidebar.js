@@ -22,6 +22,9 @@
   button.addEventListener('click', () => {
     setOpen(button.getAttribute('aria-expanded') !== 'true');
   });
+  header.addEventListener('click', (event) => {
+    if (event.target === header && nav.classList.contains('open')) setOpen(false);
+  });
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
   });
