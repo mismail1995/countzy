@@ -94,7 +94,6 @@ function SocialMediaCharacterCounter() {
   return (
     <div className="smc-shell">
       <header className="smc-header">
-        <a className="smc-brand" href="/" aria-label="Countzy home"><span className="smc-mark">C</span> Countzy</a>
         <nav aria-label="Main navigation">
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
