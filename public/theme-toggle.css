@@ -50,3 +50,9 @@
   .theme-toggle.theme-name-button .theme-slider-thumb[data-mode="dark"] { transform: translateX(54px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .theme-toggle.theme-name-button .theme-slider-thumb { transition: none !important; } }
+
+/* Brand mark and visible theme switch are intentionally absent across all pages. */
+.site-footer-v2-logo,
+.brand-placeholder,
+.page-theme-toggle,
+.theme-toggle.theme-name-button { display:none !important; }
