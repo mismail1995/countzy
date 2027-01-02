@@ -349,3 +349,158 @@ body.countzy-content-page {
     padding: 15px 12px !important;
   }
 }
+
+
+/* Unified Countzy navigation drawer for all tool, guide and information pages. */
+.app > header.nav.soft-header:not(.homepage-sidebar) .menu-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  margin-left: auto !important;
+  border: 1px solid var(--cz-border, #c9d5e5) !important;
+  border-radius: 12px !important;
+  background: var(--surface, #fff) !important;
+  color: var(--text, #183052) !important;
+  cursor: pointer !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 102 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: min(340px, 88vw) !important;
+  max-width: 88vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 82px 18px 24px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--cz-border, #dce6f2) !important;
+  border-radius: 0 20px 20px 0 !important;
+  background: var(--surface, #fff) !important;
+  box-shadow: 18px 0 48px rgba(15, 23, 42, .16) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(-105%) !important;
+  transition: transform .22s ease, visibility .22s ease !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav.open {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 12px 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: var(--text, #183052) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a:hover,
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a[aria-current="page"] {
+  background: var(--active-bg, #eaf2ff) !important;
+  color: var(--primary, #145fc8) !important;
+  border-color: var(--cz-border, #dce6f2) !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar):has(.header-nav.open)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  background: rgba(8, 18, 34, .48);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.app > header.nav.soft-header:not(.homepage-sidebar):has(.header-nav.open) .menu-btn {
+  position: relative !important;
+  z-index: 103 !important;
+}
+html[data-theme="dark"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav,
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav {
+  background: #111d2e !important;
+  border-color: #2e4058 !important;
+}
+html[data-theme="dark"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a,
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a {
+  color: #e6eef9 !important;
+}
+html[data-theme="dark"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a:hover,
+html[data-theme="dark"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a[aria-current="page"],
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a:hover,
+html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a[aria-current="page"] {
+  background: #1d3555 !important;
+  color: #a9caff !important;
+}
+@media (max-width: 1100px) {
+  .app > header.nav.soft-header.homepage-sidebar .header-nav {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 102 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: min(340px, 88vw) !important;
+    max-width: 88vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: 82px 18px 24px !important;
+    border: 0 !important;
+    border-right: 1px solid var(--sidebar-line, #dce6f2) !important;
+    border-radius: 0 20px 20px 0 !important;
+    background: var(--sidebar-bg, #fff) !important;
+    box-shadow: 18px 0 48px rgba(15, 23, 42, .16) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(-105%) !important;
+    transition: transform .22s ease, visibility .22s ease !important;
+  }
+  .app > header.nav.soft-header.homepage-sidebar .header-nav.open {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+  .app > header.nav.soft-header.homepage-sidebar:has(.header-nav.open)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    background: rgba(8, 18, 34, .48);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .app > header.nav.soft-header.homepage-sidebar:has(.header-nav.open) .menu-btn {
+    position: relative !important;
+    z-index: 103 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > header.nav.soft-header .header-nav {
+    transition: none !important;
+  }
+}
+
+/* Prevent background scrolling while a navigation drawer is open. */
+body.countzy-menu-open { overflow: hidden !important; }

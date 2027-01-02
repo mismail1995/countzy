@@ -49,3 +49,5 @@ import './modern-ui.css'
 
 import './countzy-blue-theme.css'
 import './homepage-sidebar.css'
+
+import './shared-home-header.css'
