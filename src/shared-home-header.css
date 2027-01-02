@@ -504,3 +504,51 @@ html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-
 
 /* Prevent background scrolling while a navigation drawer is open. */
 body.countzy-menu-open { overflow: hidden !important; }
+
+
+/* Professional shared drawer refinement for tools, guides and information pages. */
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav {
+  width: min(20rem, 88vw) !important;
+  padding: clamp(5rem, 10vh, 6rem) 1rem 1.5rem !important;
+  gap: .375rem !important;
+  border-right: 1px solid var(--cz-border, #dce6f2) !important;
+  border-radius: 0 1.125rem 1.125rem 0 !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav::before {
+  content: "EXPLORE COUNTZY";
+  display: block;
+  margin: 0 0 .65rem .8rem;
+  color: var(--text-muted, #64748b);
+  font-size: .6875rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a {
+  min-height: 3rem !important;
+  padding: .75rem .85rem !important;
+  border-radius: .75rem !important;
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .header-nav > a[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--primary, #167a56);
+  font-weight: 700 !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .menu-btn {
+  border-radius: .75rem !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) .menu-btn:hover {
+  border-color: var(--primary, #167a56) !important;
+  color: var(--primary, #167a56) !important;
+}
+.app > header.nav.soft-header:not(.homepage-sidebar) :is(a, button):focus-visible {
+  outline: 3px solid var(--primary, #167a56) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > header.nav.soft-header:not(.homepage-sidebar) .menu-btn {
+    transition: none;
+  }
+}
