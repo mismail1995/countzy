@@ -1,7 +1,6 @@
 import SharedFooter from './components/SharedFooter.jsx'
 import { useMemo, useState } from 'react'
 import { countTitleCharacters, countTitleWords } from './metaTitleUtils.js'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 function MetaTitleCounter() {
   const [title, setTitle] = useState('')
@@ -96,7 +95,6 @@ function MetaTitleCounter() {
           <a href="/blog/">Guides</a>
         </nav>
         <div className="nav-tools">
-          <ThemeToggle dark={dark} onToggle={toggleTheme} />
           <button type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen(open => !open)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close menu" : "Open menu"}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
