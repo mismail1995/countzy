@@ -501,3 +501,6 @@ html[data-mood="velvet-night-clay"] .app > header.nav.soft-header:not(.homepage-
     transition: none !important;
   }
 }
+
+/* Prevent background scrolling while a navigation drawer is open. */
+body.countzy-menu-open { overflow: hidden !important; }
