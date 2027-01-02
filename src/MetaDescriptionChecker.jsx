@@ -5,7 +5,6 @@ import {
   countDescriptionWords,
   measureDescriptionPixels,
 } from './metaDescriptionUtils.js'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 const GUIDANCE = [
   { max: 0, label: 'Add a description', detail: 'Enter a description to see its length.' },
@@ -90,7 +89,6 @@ function MetaDescriptionChecker() {
   return (
     <div className="mdc-shell">
       <header className="mdc-header">
-        <a className="mdc-brand" href="/" aria-label="Countzy home"><span className="mdc-mark">C</span> Countzy</a>
         <nav aria-label="Main navigation">
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
@@ -98,7 +96,6 @@ function MetaDescriptionChecker() {
           <a href="/meta-title-counter/">Meta Title Counter</a>
           <a href="/social-media-character-counter/">Social Media Character Counter</a>
         </nav>
-        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
 
       <main className="mdc-main">

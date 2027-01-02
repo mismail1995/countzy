@@ -25,7 +25,6 @@ class AppErrorBoundary extends React.Component {
       return (
         <main className="app-error" role="alert" aria-labelledby="app-error-title">
           <div className="app-error-card">
-            <a className="app-error-brand" href="/" aria-label="Countzy home">Countzy</a>
             <h1 id="app-error-title">Something went wrong</h1>
             <p>The counter could not load correctly. Your text is not sent to our servers. Please reload the page and try again.</p>
             <button type="button" onClick={() => window.location.reload()}>Reload Countzy</button>

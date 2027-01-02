@@ -1,7 +1,6 @@
 import SharedFooter from './components/SharedFooter.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 const MODES = {
   title: { label: 'SEO Title', limit: 60, guide: 'Around 50–60 characters is a common editorial guide, not a Google limit.', placeholder: 'Example: Free Online Word Counter | Countzy' },
@@ -91,7 +90,6 @@ function SeoCharacterCounter() {
   return (
     <div className="app scc-shell">
       <header className="nav soft-header scc-header">
-        <a className="brand-placeholder" href="/" aria-label="Countzy home"><svg className="countzy-brand-mark" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" /><path d="M27.5 13.5a10 10 0 1 0 0 13M13 16h13M13 21h10M13 26h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="countzy-brand-text">Countzy<small>Free, private in browser</small></span></a>
         <nav id="site-nav" className={"header-nav scc-header-nav" + (menuOpen ? " open" : "")} aria-label="Main navigation" onClick={event => { if (event.target.closest("a")) setMenuOpen(false) }}>
           <a href="/">Word Counter</a>
           <a href="/character-counter/">Character Counter</a>
@@ -101,7 +99,6 @@ function SeoCharacterCounter() {
           <a href="/blog/">Blog</a>
         </nav>
         <div className="nav-tools scc-nav-tools">
-          <ThemeToggle dark={dark} onToggle={toggleTheme} />
           <button type="button" className="icon-btn menu-btn" onClick={() => setMenuOpen(open => !open)} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close menu" : "Open menu"}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg></button>
         </div>
       </header>

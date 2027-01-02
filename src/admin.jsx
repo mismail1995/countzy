@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import './admin.css'
 import './theme-button.css'
 import './admin-theme.css'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 const csrfCookie = () => {
   const entry = document.cookie.split('; ').find(item => item.startsWith('countzy_admin_csrf='))
@@ -171,8 +170,6 @@ function AdminApp() {
   return (
     <main className="admin-shell">
       <header className="admin-header">
-        <a className="admin-brand" href="/" aria-label="Countzy home"><span className="brand-mark">C</span><span>Countzy <small>PRIVATE ADMIN</small></span></a>
-        <ThemeToggle dark={dark} onToggle={toggleTheme} />
         {admin && <button className="button button-quiet" onClick={signOut} disabled={busy}>Sign out</button>}
       </header>
 
