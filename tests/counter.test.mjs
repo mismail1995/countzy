@@ -139,3 +139,14 @@ test('counts CRLF line endings as one grapheme without Intl.Segmenter', () => {
     Intl.Segmenter = originalSegmenter
   }
 })
+
+
+test('splits zero-width spaces and BOMs as word separators without Intl.Segmenter', () => {
+  const originalSegmenter = Intl.Segmenter
+  try {
+    Intl.Segmenter = undefined
+    assert.equal(analyze('hello\u200Bworld\uFEFFagain').words, 3)
+  } finally {
+    Intl.Segmenter = originalSegmenter
+  }
+})

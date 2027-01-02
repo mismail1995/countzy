@@ -34,7 +34,8 @@ function countWords(text, locale) {
   if (segmenter) {
     return [...segmenter.segment(text)].filter((part) => part.isWordLike || HAS_EMOJI.test(part.segment)).length
   }
-  return text.trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part) || HAS_EMOJI.test(part)).length
+  // Zero-width spaces and BOMs are valid word separators even without Intl.Segmenter.
+  return text.replace(/[\u200B\uFEFF]/gu, ' ').trim().split(/\s+/u).filter((part) => HAS_WORD_CHAR.test(part) || HAS_EMOJI.test(part)).length
 }
 
 function protectNonTerminalPeriods(text) {
