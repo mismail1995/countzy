@@ -1,7 +1,6 @@
 import SharedFooter from './components/SharedFooter.jsx'
 import { useMemo, useState } from 'react'
 import { countSeoCharacters, countSeoWords } from './seoCharacterUtils.js'
-import ThemeToggle from './components/ThemeToggle.jsx'
 
 const PLATFORMS = {
   instagram: {
@@ -103,7 +102,6 @@ function SocialMediaCharacterCounter() {
           <a href="/meta-description-checker/">Meta Description Checker</a>
           <a href="/meta-title-counter/">Meta Title Counter</a>
         </nav>
-        <ThemeToggle dark={dark} onToggle={toggleTheme} />
       </header>
 
       <main className="smc-main">
